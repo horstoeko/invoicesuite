@@ -50,6 +50,7 @@ class InvoiceSuitePeppol30SelfBillingCreditNoteProvider extends InvoiceSuitePepp
             'ProfileId' => 'urn:fdc:peppol.eu:2017:poacc:selfbilling:01:1.0',
             'AllowInvoiceDocumentReferenceDocumentType' => false,
             'AllowBuyerOrderReferenceIssueDate' => false,
+            'UseDefaultPaymentMeansCodeName' => false,
             'AllowedDocumentTypes' => ['261'],
         ];
     }

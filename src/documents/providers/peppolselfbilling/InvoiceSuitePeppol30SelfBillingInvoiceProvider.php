@@ -50,6 +50,7 @@ class InvoiceSuitePeppol30SelfBillingInvoiceProvider extends InvoiceSuitePeppol3
             'ProfileId' => 'urn:fdc:peppol.eu:2017:poacc:selfbilling:01:1.0',
             'AllowInvoiceDocumentReferenceDocumentType' => false,
             'AllowBuyerOrderReferenceIssueDate' => false,
+            'UseDefaultPaymentMeansCodeName' => false,
             'AllowedDocumentTypes' => ['389', '527'],
         ];
     }

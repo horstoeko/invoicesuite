@@ -41,6 +41,7 @@ class InvoiceSuitePintEuCreditNoteProvider extends InvoiceSuitePeppol30CreditNot
             'ProfileId' => 'urn:peppol:bis:billing',
             'AllowInvoiceDocumentReferenceDocumentType' => false,
             'AllowBuyerOrderReferenceIssueDate' => false,
+            'UseDefaultPaymentMeansCodeName' => false,
             'AllowedDocumentTypes' => ['81', '83', '381', '396', '532'],
         ];
     }

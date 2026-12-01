@@ -57,6 +57,7 @@ class InvoiceSuiteCtcFrUBLCreditNoteProvider extends InvoiceSuitePeppol30CreditN
             // ram:BuyerOrderReferencedDocument/ram:FormattedIssueDateTime in CII, which the
             // EXTENDED-based CII provider already writes as BT-X-147
             'AllowBuyerOrderReferenceIssueDate' => true,
+            'UseDefaultPaymentMeansCodeName' => false,
         ];
     }
 

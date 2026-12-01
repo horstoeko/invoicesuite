@@ -64,6 +64,7 @@ class InvoiceSuitePeppol30CreditNoteProvider extends InvoiceSuiteAbstractDocumen
             'ProfileId' => 'urn:fdc:peppol.eu:2017:poacc:billing:01:1.0',
             'AllowInvoiceDocumentReferenceDocumentType' => true,
             'AllowBuyerOrderReferenceIssueDate' => false,
+            'UseDefaultPaymentMeansCodeName' => false,
         ];
     }
 

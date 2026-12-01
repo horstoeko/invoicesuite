@@ -8,6 +8,8 @@ use DateTime;
 use DateTimeInterface;
 use Exception;
 use horstoeko\invoicesuite\documents\abstracts\InvoiceSuiteAbstractDocumentFormatProvider;
+use horstoeko\invoicesuite\documents\providers\nlcius\InvoiceSuiteNlciusUBLCreditNoteProvider;
+use horstoeko\invoicesuite\documents\providers\nlcius\InvoiceSuiteNlciusUBLInvoiceProvider;
 use horstoeko\invoicesuite\documents\providers\peppol\InvoiceSuitePeppol30CreditNoteProvider;
 use horstoeko\invoicesuite\documents\providers\peppol\InvoiceSuitePeppol30InvoiceProvider;
 use horstoeko\invoicesuite\documents\providers\zffx\InvoiceSuiteZfFxComfortProvider;
@@ -1264,9 +1266,11 @@ final class UtilsTest extends TestCase
 
             $defaultProviderClasses = $classFinder->getClassesWhenItsSubClassOf(InvoiceSuiteAbstractDocumentFormatProvider::class, true);
 
-            $this->assertCount(18, $defaultProviderClasses);
+            $this->assertCount(20, $defaultProviderClasses);
             $this->assertContains(InvoiceSuitePeppol30InvoiceProvider::class, $defaultProviderClasses);
             $this->assertContains(InvoiceSuiteZfFxComfortProvider::class, $defaultProviderClasses);
+            $this->assertContains(InvoiceSuiteNlciusUBLInvoiceProvider::class, $defaultProviderClasses);
+            $this->assertContains(InvoiceSuiteNlciusUBLCreditNoteProvider::class, $defaultProviderClasses);
             $this->assertFileDoesNotExist($cacheFullFilename);
 
             // Clearing the finder removes its class list and in-memory results

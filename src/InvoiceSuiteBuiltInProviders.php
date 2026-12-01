@@ -145,6 +145,20 @@ final class InvoiceSuiteBuiltInProviders
     public const CTC_FR_UBL_CREDIT_NOTE = 'ctcfrublcreditnote';
 
     /**
+     * Provider unique ID for SI-UBL 2.0 / NLCIUS invoice documents.
+     *
+     * @var string
+     */
+    public const NLCIUS_UBL_INVOICE = 'nlciusublinvoice';
+
+    /**
+     * Provider unique ID for SI-UBL 2.0 / NLCIUS credit note documents.
+     *
+     * @var string
+     */
+    public const NLCIUS_UBL_CREDIT_NOTE = 'nlciusublcreditnote';
+
+    /**
      * Provider unique ID for FatturaPA documents.
      *
      * @var string
@@ -181,6 +195,8 @@ final class InvoiceSuiteBuiltInProviders
             self::PINT_EU_CREDIT_NOTE,
             self::CTC_FR_UBL_INVOICE,
             self::CTC_FR_UBL_CREDIT_NOTE,
+            self::NLCIUS_UBL_INVOICE,
+            self::NLCIUS_UBL_CREDIT_NOTE,
             self::FATTURA_PA,
         ];
     }

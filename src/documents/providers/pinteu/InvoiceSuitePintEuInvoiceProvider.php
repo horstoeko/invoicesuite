@@ -41,6 +41,7 @@ class InvoiceSuitePintEuInvoiceProvider extends InvoiceSuitePeppol30InvoiceProvi
             'ProfileId' => 'urn:peppol:bis:billing',
             'AllowInvoiceDocumentReferenceDocumentType' => false,
             'AllowBuyerOrderReferenceIssueDate' => false,
+            'UseDefaultPaymentMeansCodeName' => false,
             'AllowedDocumentTypes' => [
                 '71',
                 '80',
