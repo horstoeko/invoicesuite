@@ -10924,7 +10924,7 @@ class InvoiceSuitePeppol30CreditNoteProviderReader extends InvoiceSuiteAbstractD
         $newTaxCategory = $documentAllowanceCharge->firstTaxCategory()?->getID()?->getValue() ?? '';
         $newTaxType = $documentAllowanceCharge->firstTaxCategory()?->getTaxScheme()?->getID()?->getValue() ?? '';
         $newTaxPercent = $documentAllowanceCharge->firstTaxCategory()?->getPercent()?->getValue() ?? 0.0;
-        $newAllowanceChargeReason = $documentAllowanceCharge->firstAllowanceChargeReason()->getValue() ?? '';
+        $newAllowanceChargeReason = $documentAllowanceCharge->firstAllowanceChargeReason()?->getValue() ?? '';
         $newAllowanceChargeReasonCode = $documentAllowanceCharge->getAllowanceChargeReasonCode()?->getValue() ?? '';
         $newAllowanceChargePercent = $documentAllowanceCharge->getMultiplierFactorNumeric()?->getValue() ?? 0.0;
 
