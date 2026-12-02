@@ -798,7 +798,7 @@ final class ZfFxExtendedDocumentReaderTest extends TestCase
 
         static::$document->getDocumentSellerTaxRepresentativeDescription($newDescription);
 
-        $this->assertSame('', $newDescription);
+        $this->assertNull($newDescription);
 
         // Role code
 
@@ -969,7 +969,7 @@ final class ZfFxExtendedDocumentReaderTest extends TestCase
 
         static::$document->getDocumentBuyerTaxRepresentativeDescription($newDescription);
 
-        $this->assertSame('', $newDescription);
+        $this->assertNull($newDescription);
 
         // Role code
 
@@ -1140,7 +1140,7 @@ final class ZfFxExtendedDocumentReaderTest extends TestCase
 
         static::$document->getDocumentSalesAgentDescription($newDescription);
 
-        $this->assertSame('', $newDescription);
+        $this->assertNull($newDescription);
 
         // Role code
 
@@ -1311,7 +1311,7 @@ final class ZfFxExtendedDocumentReaderTest extends TestCase
 
         static::$document->getDocumentBuyerAgentDescription($newDescription);
 
-        $this->assertSame('', $newDescription);
+        $this->assertNull($newDescription);
 
         // Role code
 
@@ -1482,7 +1482,7 @@ final class ZfFxExtendedDocumentReaderTest extends TestCase
 
         static::$document->getDocumentProductEndUserDescription($newDescription);
 
-        $this->assertSame('', $newDescription);
+        $this->assertNull($newDescription);
 
         // Role code
 
@@ -1653,7 +1653,7 @@ final class ZfFxExtendedDocumentReaderTest extends TestCase
 
         static::$document->getDocumentShipToDescription($newDescription);
 
-        $this->assertSame('', $newDescription);
+        $this->assertNull($newDescription);
 
         // Role code
 
@@ -1824,7 +1824,7 @@ final class ZfFxExtendedDocumentReaderTest extends TestCase
 
         static::$document->getDocumentUltimateShipToDescription($newDescription);
 
-        $this->assertSame('', $newDescription);
+        $this->assertNull($newDescription);
 
         // Role code
 
@@ -1995,7 +1995,7 @@ final class ZfFxExtendedDocumentReaderTest extends TestCase
 
         static::$document->getDocumentShipFromDescription($newDescription);
 
-        $this->assertSame('', $newDescription);
+        $this->assertNull($newDescription);
 
         // Role code
 
@@ -2166,7 +2166,7 @@ final class ZfFxExtendedDocumentReaderTest extends TestCase
 
         static::$document->getDocumentInvoicerDescription($newDescription);
 
-        $this->assertSame('', $newDescription);
+        $this->assertNull($newDescription);
 
         // Role code
 
@@ -2337,7 +2337,7 @@ final class ZfFxExtendedDocumentReaderTest extends TestCase
 
         static::$document->getDocumentInvoiceeDescription($newDescription);
 
-        $this->assertSame('', $newDescription);
+        $this->assertNull($newDescription);
 
         // Role code
 
@@ -2508,7 +2508,7 @@ final class ZfFxExtendedDocumentReaderTest extends TestCase
 
         static::$document->getDocumentPayeeDescription($newDescription);
 
-        $this->assertSame('', $newDescription);
+        $this->assertNull($newDescription);
 
         // Role code
 
@@ -2679,7 +2679,7 @@ final class ZfFxExtendedDocumentReaderTest extends TestCase
 
         static::$document->getDocumentPayerDescription($newDescription);
 
-        $this->assertSame('', $newDescription);
+        $this->assertNull($newDescription);
 
         // Role code
 
@@ -2944,7 +2944,7 @@ final class ZfFxExtendedDocumentReaderTest extends TestCase
 
         $this->assertSame('Payment Term Description 1', $newDescription);
         $this->assertSame('19700131', $newDueDate?->format('Ymd'));
-        $this->assertSame('', $newMandate);
+        $this->assertNull($newMandate);
 
         $this->assertTrue(static::$document->firstDocumentPaymentPenaltyTermsInLastPaymentTerm());
 
@@ -2994,7 +2994,7 @@ final class ZfFxExtendedDocumentReaderTest extends TestCase
 
         $this->assertSame('Payment Term Description 2', $newDescription);
         $this->assertSame('19700331', $newDueDate?->format('Ymd'));
-        $this->assertSame('', $newMandate);
+        $this->assertNull($newMandate);
 
         $this->assertFalse(static::$document->firstDocumentPaymentPenaltyTermsInLastPaymentTerm());
         $this->assertFalse(static::$document->nextDocumentPaymentPenaltyTermsInLastPaymentTerm());
@@ -3253,8 +3253,8 @@ final class ZfFxExtendedDocumentReaderTest extends TestCase
         $this->assertSame('VAT', $newTaxType);
         $this->assertEqualsWithDelta(7.0, $newTaxAmount, PHP_FLOAT_EPSILON);
         $this->assertEqualsWithDelta(7.0, $newTaxPercent, PHP_FLOAT_EPSILON);
-        $this->assertSame('', $newExemptionReason);
-        $this->assertSame('', $newExemptionReasonCode);
+        $this->assertNull($newExemptionReason);
+        $this->assertNull($newExemptionReasonCode);
         $this->assertFalse(static::$document->nextDocumentSpecifiedAdvancePaymentIncludedTradeTax());
 
         static::$document->getDocumentSpecifiedAdvancePaymentInvoiceSpecifiedReferencedDocument(
@@ -3284,12 +3284,12 @@ final class ZfFxExtendedDocumentReaderTest extends TestCase
             $newExemptionReasonCode
         );
 
-        $this->assertSame('', $newTaxCategory);
+        $this->assertNull($newTaxCategory);
         $this->assertSame('VAT', $newTaxType);
         $this->assertEqualsWithDelta(38.0, $newTaxAmount, PHP_FLOAT_EPSILON);
-        $this->assertEqualsWithDelta(0.0, $newTaxPercent, PHP_FLOAT_EPSILON);
-        $this->assertSame('', $newExemptionReason);
-        $this->assertSame('', $newExemptionReasonCode);
+        $this->assertNull($newTaxPercent);
+        $this->assertNull($newExemptionReason);
+        $this->assertNull($newExemptionReasonCode);
         $this->assertFalse(static::$document->nextDocumentSpecifiedAdvancePaymentIncludedTradeTax());
 
         static::$document->getDocumentSpecifiedAdvancePaymentInvoiceSpecifiedReferencedDocument(
@@ -3298,9 +3298,9 @@ final class ZfFxExtendedDocumentReaderTest extends TestCase
             $newTypeCode
         );
 
-        $this->assertSame('', $newReferenceNumber);
+        $this->assertNull($newReferenceNumber);
         $this->assertNull($newReferenceDate);
-        $this->assertSame('', $newTypeCode);
+        $this->assertNull($newTypeCode);
         $this->assertFalse(static::$document->nextDocumentSpecifiedAdvancePayment());
     }
 
@@ -3470,7 +3470,7 @@ final class ZfFxExtendedDocumentReaderTest extends TestCase
 
         $this->assertSame('PRODUCTCLASSCODE-2', $newProductClassificationCode);
         $this->assertSame('PRODUCTLISTID-2', $newProductClassificationListId);
-        $this->assertSame('', $newProductClassificationListVersionId);
+        $this->assertNull($newProductClassificationListVersionId);
         $this->assertSame('PRODUCTCLASSNAME-2', $newProductClassificationCodeClassname);
 
         $this->assertFalse(static::$document->nextDocumentPositionProductClassification());
@@ -3962,12 +3962,12 @@ final class ZfFxExtendedDocumentReaderTest extends TestCase
             $newExemptionReasonCode
         );
 
-        $this->assertSame('', $newTaxCategory);
-        $this->assertSame('', $newTaxType);
-        $this->assertEqualsWithDelta(0.0, $newTaxAmount, PHP_FLOAT_EPSILON);
-        $this->assertEqualsWithDelta(0.0, $newTaxPercent, PHP_FLOAT_EPSILON);
-        $this->assertSame('', $newExemptionReason);
-        $this->assertSame('', $newExemptionReasonCode);
+        $this->assertNull($newTaxCategory);
+        $this->assertNull($newTaxType);
+        $this->assertNull($newTaxAmount);
+        $this->assertNull($newTaxPercent);
+        $this->assertNull($newExemptionReason);
+        $this->assertNull($newExemptionReasonCode);
 
         // Second position
 
@@ -4021,7 +4021,7 @@ final class ZfFxExtendedDocumentReaderTest extends TestCase
 
         static::$document->getDocumentPositionShipToDescription($newDescription);
 
-        $this->assertSame('', $newDescription);
+        $this->assertNull($newDescription);
 
         // Role code
 
@@ -4156,7 +4156,7 @@ final class ZfFxExtendedDocumentReaderTest extends TestCase
 
         static::$document->getDocumentPositionUltimateShipToDescription($newDescription);
 
-        $this->assertSame('', $newDescription);
+        $this->assertNull($newDescription);
 
         // Role code
 

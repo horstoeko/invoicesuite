@@ -391,13 +391,31 @@ class ZugferdDocumentReader extends ZugferdDocument
         ?string &$documentLanguage,
         ?DateTimeInterface &$effectiveSpecifiedPeriod
     ): static {
-        $this->documentReader->getDocumentNo($documentNo);
-        $this->documentReader->getDocumentType($documentTypeCode);
+        $this->documentReader->getDocumentNo($readerValue);
+        $documentNo = $readerValue ?? '';
+
+        $this->documentReader->getDocumentType($readerValue);
+
+        $documentTypeCode = $readerValue ?? '';
+
         $this->documentReader->getDocumentDate($documentDate);
-        $this->documentReader->getDocumentCurrency($invoiceCurrency);
-        $this->documentReader->getDocumentTaxCurrency($taxCurrency);
-        $this->documentReader->getDocumentDescription($documentName);
-        $this->documentReader->getDocumentLanguage($documentLanguage);
+
+        $this->documentReader->getDocumentCurrency($readerValue);
+
+        $invoiceCurrency = $readerValue ?? '';
+
+        $this->documentReader->getDocumentTaxCurrency($readerValue);
+
+        $taxCurrency = $readerValue ?? '';
+
+        $this->documentReader->getDocumentDescription($readerValue);
+
+        $documentName = $readerValue ?? '';
+
+        $this->documentReader->getDocumentLanguage($readerValue);
+
+        $documentLanguage = $readerValue ?? '';
+
         $this->documentReader->getDocumentCompleteDate($effectiveSpecifiedPeriod);
 
         return $this;
@@ -441,11 +459,13 @@ class ZugferdDocumentReader extends ZugferdDocument
         $paymentReference = '';
 
         if ($this->documentReader->firstDocumentPaymentCreditorReferenceID()) {
-            $this->documentReader->getDocumentPaymentCreditorReferenceID($creditorReferenceID);
+            $this->documentReader->getDocumentPaymentCreditorReferenceID($readerValue);
+            $creditorReferenceID = $readerValue ?? '';
         }
 
         if ($this->documentReader->firstDocumentPaymentReference()) {
-            $this->documentReader->getDocumentPaymentReference($paymentReference);
+            $this->documentReader->getDocumentPaymentReference($readerValue);
+            $paymentReference = $readerValue ?? '';
         }
 
         return $this;
@@ -462,7 +482,9 @@ class ZugferdDocumentReader extends ZugferdDocument
     public function getDocumentBuyerReference(
         ?string &$buyerReference
     ): static {
-        $this->documentReader->getDocumentBuyerReference($buyerReference);
+        $this->documentReader->getDocumentBuyerReference($readerBuyerReference);
+
+        $buyerReference = $readerBuyerReference ?? '';
 
         return $this;
     }
@@ -494,7 +516,9 @@ class ZugferdDocumentReader extends ZugferdDocument
     public function getIsDocumentCopy(
         ?bool &$copyIndicator
     ): static {
-        $this->documentReader->getDocumentIsCopy($copyIndicator);
+        $this->documentReader->getDocumentIsCopy($readerCopyIndicator);
+
+        $copyIndicator = $readerCopyIndicator ?? false;
 
         return $this;
     }
@@ -510,7 +534,9 @@ class ZugferdDocumentReader extends ZugferdDocument
     public function getIsTestDocument(
         ?bool &$testDocumentIndicator
     ): static {
-        $this->documentReader->getDocumentIsTest($testDocumentIndicator);
+        $this->documentReader->getDocumentIsTest($readerTestDocumentIndicator);
+
+        $testDocumentIndicator = $readerTestDocumentIndicator ?? false;
 
         return $this;
     }
@@ -532,9 +558,9 @@ class ZugferdDocumentReader extends ZugferdDocument
             do {
                 $this->documentReader->getDocumentNote($newContent, $newContentCode, $newSubjectCode);
                 InvoiceSuiteArrayUtils::pushArrayToIntIndexedArray($notes, [
-                    'contentcode' => $newContentCode,
-                    'subjectcode' => $newSubjectCode,
-                    'content' => $newContent,
+                    'contentcode' => $newContentCode ?? '',
+                    'subjectcode' => $newSubjectCode ?? '',
+                    'content' => $newContent ?? '',
                 ]);
             } while ($this->documentReader->nextDocumentNote());
         }
@@ -563,8 +589,11 @@ class ZugferdDocumentReader extends ZugferdDocument
         $name = '';
         $description = '';
 
-        $this->documentReader->getDocumentSellerName($name);
-        $this->documentReader->getDocumentSellerDescription($description);
+        $this->documentReader->getDocumentSellerName($readerValue);
+        $name = $readerValue ?? '';
+
+        $this->documentReader->getDocumentSellerDescription($readerValue);
+        $description = $readerValue ?? '';
 
         if ($this->documentReader->firstDocumentSellerId()) {
             do {
@@ -661,14 +690,21 @@ class ZugferdDocumentReader extends ZugferdDocument
 
         if ($this->documentReader->firstDocumentSellerAddress()) {
             $this->documentReader->getDocumentSellerAddress(
-                $lineOne,
-                $lineTwo,
-                $lineThree,
-                $postCode,
-                $city,
-                $country,
+                $readerLineOne,
+                $readerLineTwo,
+                $readerLineThree,
+                $readerPostCode,
+                $readerCity,
+                $readerCountry,
                 $newSubDivision
             );
+
+            $lineOne = $readerLineOne ?? '';
+            $lineTwo = $readerLineTwo ?? '';
+            $lineThree = $readerLineThree ?? '';
+            $postCode = $readerPostCode ?? '';
+            $city = $readerCity ?? '';
+            $country = $readerCountry ?? '';
 
             InvoiceSuiteArrayUtils::pushStringToIntIndexedArray($subDivision, $newSubDivision);
         }
@@ -699,10 +735,14 @@ class ZugferdDocumentReader extends ZugferdDocument
 
         if ($this->documentReader->firstDocumentSellerLegalOrganisation()) {
             $this->documentReader->getDocumentSellerLegalOrganisation(
-                $legalOrgType,
-                $legalOrgId,
-                $legalOrgName
+                $readerLegalOrgType,
+                $readerLegalOrgId,
+                $readerLegalOrgName
             );
+
+            $legalOrgType = $readerLegalOrgType ?? '';
+            $legalOrgId = $readerLegalOrgId ?? '';
+            $legalOrgName = $readerLegalOrgName ?? '';
         }
 
         return $this;
@@ -754,12 +794,18 @@ class ZugferdDocumentReader extends ZugferdDocument
         ?string &$contactEmailAddress
     ): static {
         $this->documentReader->getDocumentSellerContact(
-            $contactPersonName,
-            $contactDepartmentName,
-            $contactPhoneNo,
-            $contactFaxNo,
-            $contactEmailAddress
+            $readerContactPersonName,
+            $readerContactDepartmentName,
+            $readerContactPhoneNo,
+            $readerContactFaxNo,
+            $readerContactEmailAddress
         );
+
+        $contactPersonName = $readerContactPersonName ?? '';
+        $contactDepartmentName = $readerContactDepartmentName ?? '';
+        $contactPhoneNo = $readerContactPhoneNo ?? '';
+        $contactFaxNo = $readerContactFaxNo ?? '';
+        $contactEmailAddress = $readerContactEmailAddress ?? '';
 
         return $this;
     }
@@ -783,9 +829,12 @@ class ZugferdDocumentReader extends ZugferdDocument
 
         if ($this->documentReader->firstDocumentSellerCommunication()) {
             $this->documentReader->getDocumentSellerCommunication(
-                $uriScheme,
-                $uri
+                $readerUriScheme,
+                $readerUri
             );
+
+            $uriScheme = $readerUriScheme ?? '';
+            $uri = $readerUri ?? '';
         }
 
         return $this;
@@ -812,7 +861,8 @@ class ZugferdDocumentReader extends ZugferdDocument
         $name = '';
         $description = '';
 
-        $this->documentReader->getDocumentBuyerName($name);
+        $this->documentReader->getDocumentBuyerName($readerName);
+        $name = $readerName ?? '';
 
         if ($this->documentReader->firstDocumentBuyerId()) {
             do {
@@ -909,14 +959,21 @@ class ZugferdDocumentReader extends ZugferdDocument
 
         if ($this->documentReader->firstDocumentBuyerAddress()) {
             $this->documentReader->getDocumentBuyerAddress(
-                $lineOne,
-                $lineTwo,
-                $lineThree,
-                $postCode,
-                $city,
-                $country,
+                $readerLineOne,
+                $readerLineTwo,
+                $readerLineThree,
+                $readerPostCode,
+                $readerCity,
+                $readerCountry,
                 $newSubDivision
             );
+
+            $lineOne = $readerLineOne ?? '';
+            $lineTwo = $readerLineTwo ?? '';
+            $lineThree = $readerLineThree ?? '';
+            $postCode = $readerPostCode ?? '';
+            $city = $readerCity ?? '';
+            $country = $readerCountry ?? '';
 
             InvoiceSuiteArrayUtils::pushStringToIntIndexedArray($subDivision, $newSubDivision);
         }
@@ -947,10 +1004,14 @@ class ZugferdDocumentReader extends ZugferdDocument
 
         if ($this->documentReader->firstDocumentBuyerLegalOrganisation()) {
             $this->documentReader->getDocumentBuyerLegalOrganisation(
-                $legalOrgType,
-                $legalOrgId,
-                $legalOrgName
+                $readerLegalOrgType,
+                $readerLegalOrgId,
+                $readerLegalOrgName
             );
+
+            $legalOrgType = $readerLegalOrgType ?? '';
+            $legalOrgId = $readerLegalOrgId ?? '';
+            $legalOrgName = $readerLegalOrgName ?? '';
         }
 
         return $this;
@@ -1002,12 +1063,18 @@ class ZugferdDocumentReader extends ZugferdDocument
         ?string &$contactEmailAddress
     ): static {
         $this->documentReader->getDocumentBuyerContact(
-            $contactPersonName,
-            $contactDepartmentName,
-            $contactPhoneNo,
-            $contactFaxNo,
-            $contactEmailAddress
+            $readerContactPersonName,
+            $readerContactDepartmentName,
+            $readerContactPhoneNo,
+            $readerContactFaxNo,
+            $readerContactEmailAddress
         );
+
+        $contactPersonName = $readerContactPersonName ?? '';
+        $contactDepartmentName = $readerContactDepartmentName ?? '';
+        $contactPhoneNo = $readerContactPhoneNo ?? '';
+        $contactFaxNo = $readerContactFaxNo ?? '';
+        $contactEmailAddress = $readerContactEmailAddress ?? '';
 
         return $this;
     }
@@ -1031,9 +1098,12 @@ class ZugferdDocumentReader extends ZugferdDocument
 
         if ($this->documentReader->firstDocumentBuyerCommunication()) {
             $this->documentReader->getDocumentBuyerCommunication(
-                $uriScheme,
-                $uri
+                $readerUriScheme,
+                $readerUri
             );
+
+            $uriScheme = $readerUriScheme ?? '';
+            $uri = $readerUri ?? '';
         }
 
         return $this;
@@ -1060,7 +1130,8 @@ class ZugferdDocumentReader extends ZugferdDocument
         $name = '';
         $description = '';
 
-        $this->documentReader->getDocumentSellerTaxRepresentativeName($name);
+        $this->documentReader->getDocumentSellerTaxRepresentativeName($readerName);
+        $name = $readerName ?? '';
 
         if ($this->documentReader->firstDocumentSellerTaxRepresentativeId()) {
             do {
@@ -1157,14 +1228,21 @@ class ZugferdDocumentReader extends ZugferdDocument
 
         if ($this->documentReader->firstDocumentSellerTaxRepresentativeAddress()) {
             $this->documentReader->getDocumentSellerTaxRepresentativeAddress(
-                $lineOne,
-                $lineTwo,
-                $lineThree,
-                $postCode,
-                $city,
-                $country,
+                $readerLineOne,
+                $readerLineTwo,
+                $readerLineThree,
+                $readerPostCode,
+                $readerCity,
+                $readerCountry,
                 $newSubDivision
             );
+
+            $lineOne = $readerLineOne ?? '';
+            $lineTwo = $readerLineTwo ?? '';
+            $lineThree = $readerLineThree ?? '';
+            $postCode = $readerPostCode ?? '';
+            $city = $readerCity ?? '';
+            $country = $readerCountry ?? '';
 
             InvoiceSuiteArrayUtils::pushStringToIntIndexedArray($subDivision, $newSubDivision);
         }
@@ -1195,10 +1273,14 @@ class ZugferdDocumentReader extends ZugferdDocument
 
         if ($this->documentReader->firstDocumentSellerTaxRepresentativeLegalOrganisation()) {
             $this->documentReader->getDocumentSellerTaxRepresentativeLegalOrganisation(
-                $legalOrgType,
-                $legalOrgId,
-                $legalOrgName
+                $readerLegalOrgType,
+                $readerLegalOrgId,
+                $readerLegalOrgName
             );
+
+            $legalOrgType = $readerLegalOrgType ?? '';
+            $legalOrgId = $readerLegalOrgId ?? '';
+            $legalOrgName = $readerLegalOrgName ?? '';
         }
 
         return $this;
@@ -1250,12 +1332,18 @@ class ZugferdDocumentReader extends ZugferdDocument
         ?string &$contactEmailAddress
     ): static {
         $this->documentReader->getDocumentSellerTaxRepresentativeContact(
-            $contactPersonName,
-            $contactDepartmentName,
-            $contactPhoneNo,
-            $contactFaxNo,
-            $contactEmailAddress
+            $readerContactPersonName,
+            $readerContactDepartmentName,
+            $readerContactPhoneNo,
+            $readerContactFaxNo,
+            $readerContactEmailAddress
         );
+
+        $contactPersonName = $readerContactPersonName ?? '';
+        $contactDepartmentName = $readerContactDepartmentName ?? '';
+        $contactPhoneNo = $readerContactPhoneNo ?? '';
+        $contactFaxNo = $readerContactFaxNo ?? '';
+        $contactEmailAddress = $readerContactEmailAddress ?? '';
 
         return $this;
     }
@@ -1281,7 +1369,8 @@ class ZugferdDocumentReader extends ZugferdDocument
         $name = '';
         $description = '';
 
-        $this->documentReader->getDocumentBuyerTaxRepresentativeName($name);
+        $this->documentReader->getDocumentBuyerTaxRepresentativeName($readerName);
+        $name = $readerName ?? '';
 
         if ($this->documentReader->firstDocumentBuyerTaxRepresentativeId()) {
             do {
@@ -1378,14 +1467,21 @@ class ZugferdDocumentReader extends ZugferdDocument
 
         if ($this->documentReader->firstDocumentBuyerTaxRepresentativeAddress()) {
             $this->documentReader->getDocumentBuyerTaxRepresentativeAddress(
-                $lineOne,
-                $lineTwo,
-                $lineThree,
-                $postCode,
-                $city,
-                $country,
+                $readerLineOne,
+                $readerLineTwo,
+                $readerLineThree,
+                $readerPostCode,
+                $readerCity,
+                $readerCountry,
                 $newSubDivision
             );
+
+            $lineOne = $readerLineOne ?? '';
+            $lineTwo = $readerLineTwo ?? '';
+            $lineThree = $readerLineThree ?? '';
+            $postCode = $readerPostCode ?? '';
+            $city = $readerCity ?? '';
+            $country = $readerCountry ?? '';
 
             InvoiceSuiteArrayUtils::pushStringToIntIndexedArray($subDivision, $newSubDivision);
         }
@@ -1416,10 +1512,14 @@ class ZugferdDocumentReader extends ZugferdDocument
 
         if ($this->documentReader->firstDocumentBuyerTaxRepresentativeLegalOrganisation()) {
             $this->documentReader->getDocumentBuyerTaxRepresentativeLegalOrganisation(
-                $legalOrgType,
-                $legalOrgId,
-                $legalOrgName
+                $readerLegalOrgType,
+                $readerLegalOrgId,
+                $readerLegalOrgName
             );
+
+            $legalOrgType = $readerLegalOrgType ?? '';
+            $legalOrgId = $readerLegalOrgId ?? '';
+            $legalOrgName = $readerLegalOrgName ?? '';
         }
 
         return $this;
@@ -1471,12 +1571,18 @@ class ZugferdDocumentReader extends ZugferdDocument
         ?string &$contactEmailAddress
     ): static {
         $this->documentReader->getDocumentBuyerTaxRepresentativeContact(
-            $contactPersonName,
-            $contactDepartmentName,
-            $contactPhoneNo,
-            $contactFaxNo,
-            $contactEmailAddress
+            $readerContactPersonName,
+            $readerContactDepartmentName,
+            $readerContactPhoneNo,
+            $readerContactFaxNo,
+            $readerContactEmailAddress
         );
+
+        $contactPersonName = $readerContactPersonName ?? '';
+        $contactDepartmentName = $readerContactDepartmentName ?? '';
+        $contactPhoneNo = $readerContactPhoneNo ?? '';
+        $contactFaxNo = $readerContactFaxNo ?? '';
+        $contactEmailAddress = $readerContactEmailAddress ?? '';
 
         return $this;
     }
@@ -1502,7 +1608,8 @@ class ZugferdDocumentReader extends ZugferdDocument
         $name = '';
         $description = '';
 
-        $this->documentReader->getDocumentSalesAgentName($name);
+        $this->documentReader->getDocumentSalesAgentName($readerName);
+        $name = $readerName ?? '';
 
         if ($this->documentReader->firstDocumentSalesAgentId()) {
             do {
@@ -1599,14 +1706,21 @@ class ZugferdDocumentReader extends ZugferdDocument
 
         if ($this->documentReader->firstDocumentSalesAgentAddress()) {
             $this->documentReader->getDocumentSalesAgentAddress(
-                $lineOne,
-                $lineTwo,
-                $lineThree,
-                $postCode,
-                $city,
-                $country,
+                $readerLineOne,
+                $readerLineTwo,
+                $readerLineThree,
+                $readerPostCode,
+                $readerCity,
+                $readerCountry,
                 $newSubDivision
             );
+
+            $lineOne = $readerLineOne ?? '';
+            $lineTwo = $readerLineTwo ?? '';
+            $lineThree = $readerLineThree ?? '';
+            $postCode = $readerPostCode ?? '';
+            $city = $readerCity ?? '';
+            $country = $readerCountry ?? '';
 
             InvoiceSuiteArrayUtils::pushStringToIntIndexedArray($subDivision, $newSubDivision);
         }
@@ -1637,10 +1751,14 @@ class ZugferdDocumentReader extends ZugferdDocument
 
         if ($this->documentReader->firstDocumentSalesAgentLegalOrganisation()) {
             $this->documentReader->getDocumentSalesAgentLegalOrganisation(
-                $legalOrgType,
-                $legalOrgId,
-                $legalOrgName
+                $readerLegalOrgType,
+                $readerLegalOrgId,
+                $readerLegalOrgName
             );
+
+            $legalOrgType = $readerLegalOrgType ?? '';
+            $legalOrgId = $readerLegalOrgId ?? '';
+            $legalOrgName = $readerLegalOrgName ?? '';
         }
 
         return $this;
@@ -1692,12 +1810,18 @@ class ZugferdDocumentReader extends ZugferdDocument
         ?string &$contactEmailAddress
     ): static {
         $this->documentReader->getDocumentSalesAgentContact(
-            $contactPersonName,
-            $contactDepartmentName,
-            $contactPhoneNo,
-            $contactFaxNo,
-            $contactEmailAddress
+            $readerContactPersonName,
+            $readerContactDepartmentName,
+            $readerContactPhoneNo,
+            $readerContactFaxNo,
+            $readerContactEmailAddress
         );
+
+        $contactPersonName = $readerContactPersonName ?? '';
+        $contactDepartmentName = $readerContactDepartmentName ?? '';
+        $contactPhoneNo = $readerContactPhoneNo ?? '';
+        $contactFaxNo = $readerContactFaxNo ?? '';
+        $contactEmailAddress = $readerContactEmailAddress ?? '';
 
         return $this;
     }
@@ -1723,7 +1847,8 @@ class ZugferdDocumentReader extends ZugferdDocument
         $name = '';
         $description = '';
 
-        $this->documentReader->getDocumentBuyerAgentName($name);
+        $this->documentReader->getDocumentBuyerAgentName($readerName);
+        $name = $readerName ?? '';
 
         if ($this->documentReader->firstDocumentBuyerAgentId()) {
             do {
@@ -1820,14 +1945,21 @@ class ZugferdDocumentReader extends ZugferdDocument
 
         if ($this->documentReader->firstDocumentBuyerAgentAddress()) {
             $this->documentReader->getDocumentBuyerAgentAddress(
-                $lineOne,
-                $lineTwo,
-                $lineThree,
-                $postCode,
-                $city,
-                $country,
+                $readerLineOne,
+                $readerLineTwo,
+                $readerLineThree,
+                $readerPostCode,
+                $readerCity,
+                $readerCountry,
                 $newSubDivision
             );
+
+            $lineOne = $readerLineOne ?? '';
+            $lineTwo = $readerLineTwo ?? '';
+            $lineThree = $readerLineThree ?? '';
+            $postCode = $readerPostCode ?? '';
+            $city = $readerCity ?? '';
+            $country = $readerCountry ?? '';
 
             InvoiceSuiteArrayUtils::pushStringToIntIndexedArray($subDivision, $newSubDivision);
         }
@@ -1858,10 +1990,14 @@ class ZugferdDocumentReader extends ZugferdDocument
 
         if ($this->documentReader->firstDocumentBuyerAgentLegalOrganisation()) {
             $this->documentReader->getDocumentBuyerAgentLegalOrganisation(
-                $legalOrgType,
-                $legalOrgId,
-                $legalOrgName
+                $readerLegalOrgType,
+                $readerLegalOrgId,
+                $readerLegalOrgName
             );
+
+            $legalOrgType = $readerLegalOrgType ?? '';
+            $legalOrgId = $readerLegalOrgId ?? '';
+            $legalOrgName = $readerLegalOrgName ?? '';
         }
 
         return $this;
@@ -1913,12 +2049,18 @@ class ZugferdDocumentReader extends ZugferdDocument
         ?string &$contactEmailAddress
     ): static {
         $this->documentReader->getDocumentBuyerAgentContact(
-            $contactPersonName,
-            $contactDepartmentName,
-            $contactPhoneNo,
-            $contactFaxNo,
-            $contactEmailAddress
+            $readerContactPersonName,
+            $readerContactDepartmentName,
+            $readerContactPhoneNo,
+            $readerContactFaxNo,
+            $readerContactEmailAddress
         );
+
+        $contactPersonName = $readerContactPersonName ?? '';
+        $contactDepartmentName = $readerContactDepartmentName ?? '';
+        $contactPhoneNo = $readerContactPhoneNo ?? '';
+        $contactFaxNo = $readerContactFaxNo ?? '';
+        $contactEmailAddress = $readerContactEmailAddress ?? '';
 
         return $this;
     }
@@ -1944,7 +2086,8 @@ class ZugferdDocumentReader extends ZugferdDocument
         $name = '';
         $description = '';
 
-        $this->documentReader->getDocumentProductEndUserName($name);
+        $this->documentReader->getDocumentProductEndUserName($readerName);
+        $name = $readerName ?? '';
 
         if ($this->documentReader->firstDocumentProductEndUserId()) {
             do {
@@ -2041,14 +2184,21 @@ class ZugferdDocumentReader extends ZugferdDocument
 
         if ($this->documentReader->firstDocumentProductEndUserAddress()) {
             $this->documentReader->getDocumentProductEndUserAddress(
-                $lineOne,
-                $lineTwo,
-                $lineThree,
-                $postCode,
-                $city,
-                $country,
+                $readerLineOne,
+                $readerLineTwo,
+                $readerLineThree,
+                $readerPostCode,
+                $readerCity,
+                $readerCountry,
                 $newSubDivision
             );
+
+            $lineOne = $readerLineOne ?? '';
+            $lineTwo = $readerLineTwo ?? '';
+            $lineThree = $readerLineThree ?? '';
+            $postCode = $readerPostCode ?? '';
+            $city = $readerCity ?? '';
+            $country = $readerCountry ?? '';
 
             InvoiceSuiteArrayUtils::pushStringToIntIndexedArray($subDivision, $newSubDivision);
         }
@@ -2079,10 +2229,14 @@ class ZugferdDocumentReader extends ZugferdDocument
 
         if ($this->documentReader->firstDocumentProductEndUserLegalOrganisation()) {
             $this->documentReader->getDocumentProductEndUserLegalOrganisation(
-                $legalOrgType,
-                $legalOrgId,
-                $legalOrgName
+                $readerLegalOrgType,
+                $readerLegalOrgId,
+                $readerLegalOrgName
             );
+
+            $legalOrgType = $readerLegalOrgType ?? '';
+            $legalOrgId = $readerLegalOrgId ?? '';
+            $legalOrgName = $readerLegalOrgName ?? '';
         }
 
         return $this;
@@ -2134,12 +2288,18 @@ class ZugferdDocumentReader extends ZugferdDocument
         ?string &$contactEmailAddress
     ): static {
         $this->documentReader->getDocumentProductEndUserContact(
-            $contactPersonName,
-            $contactDepartmentName,
-            $contactPhoneNo,
-            $contactFaxNo,
-            $contactEmailAddress
+            $readerContactPersonName,
+            $readerContactDepartmentName,
+            $readerContactPhoneNo,
+            $readerContactFaxNo,
+            $readerContactEmailAddress
         );
+
+        $contactPersonName = $readerContactPersonName ?? '';
+        $contactDepartmentName = $readerContactDepartmentName ?? '';
+        $contactPhoneNo = $readerContactPhoneNo ?? '';
+        $contactFaxNo = $readerContactFaxNo ?? '';
+        $contactEmailAddress = $readerContactEmailAddress ?? '';
 
         return $this;
     }
@@ -2165,7 +2325,8 @@ class ZugferdDocumentReader extends ZugferdDocument
         $name = '';
         $description = '';
 
-        $this->documentReader->getDocumentShipToName($name);
+        $this->documentReader->getDocumentShipToName($readerName);
+        $name = $readerName ?? '';
 
         if ($this->documentReader->firstDocumentShipToId()) {
             do {
@@ -2262,14 +2423,21 @@ class ZugferdDocumentReader extends ZugferdDocument
 
         if ($this->documentReader->firstDocumentShipToAddress()) {
             $this->documentReader->getDocumentShipToAddress(
-                $lineOne,
-                $lineTwo,
-                $lineThree,
-                $postCode,
-                $city,
-                $country,
+                $readerLineOne,
+                $readerLineTwo,
+                $readerLineThree,
+                $readerPostCode,
+                $readerCity,
+                $readerCountry,
                 $newSubDivision
             );
+
+            $lineOne = $readerLineOne ?? '';
+            $lineTwo = $readerLineTwo ?? '';
+            $lineThree = $readerLineThree ?? '';
+            $postCode = $readerPostCode ?? '';
+            $city = $readerCity ?? '';
+            $country = $readerCountry ?? '';
 
             InvoiceSuiteArrayUtils::pushStringToIntIndexedArray($subDivision, $newSubDivision);
         }
@@ -2300,10 +2468,14 @@ class ZugferdDocumentReader extends ZugferdDocument
 
         if ($this->documentReader->firstDocumentShipToLegalOrganisation()) {
             $this->documentReader->getDocumentShipToLegalOrganisation(
-                $legalOrgType,
-                $legalOrgId,
-                $legalOrgName
+                $readerLegalOrgType,
+                $readerLegalOrgId,
+                $readerLegalOrgName
             );
+
+            $legalOrgType = $readerLegalOrgType ?? '';
+            $legalOrgId = $readerLegalOrgId ?? '';
+            $legalOrgName = $readerLegalOrgName ?? '';
         }
 
         return $this;
@@ -2355,12 +2527,18 @@ class ZugferdDocumentReader extends ZugferdDocument
         ?string &$contactEmailAddress
     ): static {
         $this->documentReader->getDocumentShipToContact(
-            $contactPersonName,
-            $contactDepartmentName,
-            $contactPhoneNo,
-            $contactFaxNo,
-            $contactEmailAddress
+            $readerContactPersonName,
+            $readerContactDepartmentName,
+            $readerContactPhoneNo,
+            $readerContactFaxNo,
+            $readerContactEmailAddress
         );
+
+        $contactPersonName = $readerContactPersonName ?? '';
+        $contactDepartmentName = $readerContactDepartmentName ?? '';
+        $contactPhoneNo = $readerContactPhoneNo ?? '';
+        $contactFaxNo = $readerContactFaxNo ?? '';
+        $contactEmailAddress = $readerContactEmailAddress ?? '';
 
         return $this;
     }
@@ -2386,7 +2564,8 @@ class ZugferdDocumentReader extends ZugferdDocument
         $name = '';
         $description = '';
 
-        $this->documentReader->getDocumentUltimateShipToName($name);
+        $this->documentReader->getDocumentUltimateShipToName($readerName);
+        $name = $readerName ?? '';
 
         if ($this->documentReader->firstDocumentUltimateShipToId()) {
             do {
@@ -2483,14 +2662,21 @@ class ZugferdDocumentReader extends ZugferdDocument
 
         if ($this->documentReader->firstDocumentUltimateShipToAddress()) {
             $this->documentReader->getDocumentUltimateShipToAddress(
-                $lineOne,
-                $lineTwo,
-                $lineThree,
-                $postCode,
-                $city,
-                $country,
+                $readerLineOne,
+                $readerLineTwo,
+                $readerLineThree,
+                $readerPostCode,
+                $readerCity,
+                $readerCountry,
                 $newSubDivision
             );
+
+            $lineOne = $readerLineOne ?? '';
+            $lineTwo = $readerLineTwo ?? '';
+            $lineThree = $readerLineThree ?? '';
+            $postCode = $readerPostCode ?? '';
+            $city = $readerCity ?? '';
+            $country = $readerCountry ?? '';
 
             InvoiceSuiteArrayUtils::pushStringToIntIndexedArray($subDivision, $newSubDivision);
         }
@@ -2521,10 +2707,14 @@ class ZugferdDocumentReader extends ZugferdDocument
 
         if ($this->documentReader->firstDocumentUltimateShipToLegalOrganisation()) {
             $this->documentReader->getDocumentUltimateShipToLegalOrganisation(
-                $legalOrgType,
-                $legalOrgId,
-                $legalOrgName
+                $readerLegalOrgType,
+                $readerLegalOrgId,
+                $readerLegalOrgName
             );
+
+            $legalOrgType = $readerLegalOrgType ?? '';
+            $legalOrgId = $readerLegalOrgId ?? '';
+            $legalOrgName = $readerLegalOrgName ?? '';
         }
 
         return $this;
@@ -2576,12 +2766,18 @@ class ZugferdDocumentReader extends ZugferdDocument
         ?string &$contactEmailAddress
     ): static {
         $this->documentReader->getDocumentUltimateShipToContact(
-            $contactPersonName,
-            $contactDepartmentName,
-            $contactPhoneNo,
-            $contactFaxNo,
-            $contactEmailAddress
+            $readerContactPersonName,
+            $readerContactDepartmentName,
+            $readerContactPhoneNo,
+            $readerContactFaxNo,
+            $readerContactEmailAddress
         );
+
+        $contactPersonName = $readerContactPersonName ?? '';
+        $contactDepartmentName = $readerContactDepartmentName ?? '';
+        $contactPhoneNo = $readerContactPhoneNo ?? '';
+        $contactFaxNo = $readerContactFaxNo ?? '';
+        $contactEmailAddress = $readerContactEmailAddress ?? '';
 
         return $this;
     }
@@ -2607,7 +2803,8 @@ class ZugferdDocumentReader extends ZugferdDocument
         $name = '';
         $description = '';
 
-        $this->documentReader->getDocumentShipFromName($name);
+        $this->documentReader->getDocumentShipFromName($readerName);
+        $name = $readerName ?? '';
 
         if ($this->documentReader->firstDocumentShipFromId()) {
             do {
@@ -2704,14 +2901,21 @@ class ZugferdDocumentReader extends ZugferdDocument
 
         if ($this->documentReader->firstDocumentShipFromAddress()) {
             $this->documentReader->getDocumentShipFromAddress(
-                $lineOne,
-                $lineTwo,
-                $lineThree,
-                $postCode,
-                $city,
-                $country,
+                $readerLineOne,
+                $readerLineTwo,
+                $readerLineThree,
+                $readerPostCode,
+                $readerCity,
+                $readerCountry,
                 $newSubDivision
             );
+
+            $lineOne = $readerLineOne ?? '';
+            $lineTwo = $readerLineTwo ?? '';
+            $lineThree = $readerLineThree ?? '';
+            $postCode = $readerPostCode ?? '';
+            $city = $readerCity ?? '';
+            $country = $readerCountry ?? '';
 
             InvoiceSuiteArrayUtils::pushStringToIntIndexedArray($subDivision, $newSubDivision);
         }
@@ -2742,10 +2946,14 @@ class ZugferdDocumentReader extends ZugferdDocument
 
         if ($this->documentReader->firstDocumentShipFromLegalOrganisation()) {
             $this->documentReader->getDocumentShipFromLegalOrganisation(
-                $legalOrgType,
-                $legalOrgId,
-                $legalOrgName
+                $readerLegalOrgType,
+                $readerLegalOrgId,
+                $readerLegalOrgName
             );
+
+            $legalOrgType = $readerLegalOrgType ?? '';
+            $legalOrgId = $readerLegalOrgId ?? '';
+            $legalOrgName = $readerLegalOrgName ?? '';
         }
 
         return $this;
@@ -2797,12 +3005,18 @@ class ZugferdDocumentReader extends ZugferdDocument
         ?string &$contactEmailAddress
     ): static {
         $this->documentReader->getDocumentShipFromContact(
-            $contactPersonName,
-            $contactDepartmentName,
-            $contactPhoneNo,
-            $contactFaxNo,
-            $contactEmailAddress
+            $readerContactPersonName,
+            $readerContactDepartmentName,
+            $readerContactPhoneNo,
+            $readerContactFaxNo,
+            $readerContactEmailAddress
         );
+
+        $contactPersonName = $readerContactPersonName ?? '';
+        $contactDepartmentName = $readerContactDepartmentName ?? '';
+        $contactPhoneNo = $readerContactPhoneNo ?? '';
+        $contactFaxNo = $readerContactFaxNo ?? '';
+        $contactEmailAddress = $readerContactEmailAddress ?? '';
 
         return $this;
     }
@@ -2828,7 +3042,8 @@ class ZugferdDocumentReader extends ZugferdDocument
         $name = '';
         $description = '';
 
-        $this->documentReader->getDocumentInvoicerName($name);
+        $this->documentReader->getDocumentInvoicerName($readerName);
+        $name = $readerName ?? '';
 
         if ($this->documentReader->firstDocumentInvoicerId()) {
             do {
@@ -2925,14 +3140,21 @@ class ZugferdDocumentReader extends ZugferdDocument
 
         if ($this->documentReader->firstDocumentInvoicerAddress()) {
             $this->documentReader->getDocumentInvoicerAddress(
-                $lineOne,
-                $lineTwo,
-                $lineThree,
-                $postCode,
-                $city,
-                $country,
+                $readerLineOne,
+                $readerLineTwo,
+                $readerLineThree,
+                $readerPostCode,
+                $readerCity,
+                $readerCountry,
                 $newSubDivision
             );
+
+            $lineOne = $readerLineOne ?? '';
+            $lineTwo = $readerLineTwo ?? '';
+            $lineThree = $readerLineThree ?? '';
+            $postCode = $readerPostCode ?? '';
+            $city = $readerCity ?? '';
+            $country = $readerCountry ?? '';
 
             InvoiceSuiteArrayUtils::pushStringToIntIndexedArray($subDivision, $newSubDivision);
         }
@@ -2963,10 +3185,14 @@ class ZugferdDocumentReader extends ZugferdDocument
 
         if ($this->documentReader->firstDocumentInvoicerLegalOrganisation()) {
             $this->documentReader->getDocumentInvoicerLegalOrganisation(
-                $legalOrgType,
-                $legalOrgId,
-                $legalOrgName
+                $readerLegalOrgType,
+                $readerLegalOrgId,
+                $readerLegalOrgName
             );
+
+            $legalOrgType = $readerLegalOrgType ?? '';
+            $legalOrgId = $readerLegalOrgId ?? '';
+            $legalOrgName = $readerLegalOrgName ?? '';
         }
 
         return $this;
@@ -3018,12 +3244,18 @@ class ZugferdDocumentReader extends ZugferdDocument
         ?string &$contactEmailAddress
     ): static {
         $this->documentReader->getDocumentInvoicerContact(
-            $contactPersonName,
-            $contactDepartmentName,
-            $contactPhoneNo,
-            $contactFaxNo,
-            $contactEmailAddress
+            $readerContactPersonName,
+            $readerContactDepartmentName,
+            $readerContactPhoneNo,
+            $readerContactFaxNo,
+            $readerContactEmailAddress
         );
+
+        $contactPersonName = $readerContactPersonName ?? '';
+        $contactDepartmentName = $readerContactDepartmentName ?? '';
+        $contactPhoneNo = $readerContactPhoneNo ?? '';
+        $contactFaxNo = $readerContactFaxNo ?? '';
+        $contactEmailAddress = $readerContactEmailAddress ?? '';
 
         return $this;
     }
@@ -3049,7 +3281,8 @@ class ZugferdDocumentReader extends ZugferdDocument
         $name = '';
         $description = '';
 
-        $this->documentReader->getDocumentInvoiceeName($name);
+        $this->documentReader->getDocumentInvoiceeName($readerName);
+        $name = $readerName ?? '';
 
         if ($this->documentReader->firstDocumentInvoiceeId()) {
             do {
@@ -3146,14 +3379,21 @@ class ZugferdDocumentReader extends ZugferdDocument
 
         if ($this->documentReader->firstDocumentInvoiceeAddress()) {
             $this->documentReader->getDocumentInvoiceeAddress(
-                $lineOne,
-                $lineTwo,
-                $lineThree,
-                $postCode,
-                $city,
-                $country,
+                $readerLineOne,
+                $readerLineTwo,
+                $readerLineThree,
+                $readerPostCode,
+                $readerCity,
+                $readerCountry,
                 $newSubDivision
             );
+
+            $lineOne = $readerLineOne ?? '';
+            $lineTwo = $readerLineTwo ?? '';
+            $lineThree = $readerLineThree ?? '';
+            $postCode = $readerPostCode ?? '';
+            $city = $readerCity ?? '';
+            $country = $readerCountry ?? '';
 
             InvoiceSuiteArrayUtils::pushStringToIntIndexedArray($subDivision, $newSubDivision);
         }
@@ -3184,10 +3424,14 @@ class ZugferdDocumentReader extends ZugferdDocument
 
         if ($this->documentReader->firstDocumentInvoiceeLegalOrganisation()) {
             $this->documentReader->getDocumentInvoiceeLegalOrganisation(
-                $legalOrgType,
-                $legalOrgId,
-                $legalOrgName
+                $readerLegalOrgType,
+                $readerLegalOrgId,
+                $readerLegalOrgName
             );
+
+            $legalOrgType = $readerLegalOrgType ?? '';
+            $legalOrgId = $readerLegalOrgId ?? '';
+            $legalOrgName = $readerLegalOrgName ?? '';
         }
 
         return $this;
@@ -3239,12 +3483,18 @@ class ZugferdDocumentReader extends ZugferdDocument
         ?string &$contactEmailAddress
     ): static {
         $this->documentReader->getDocumentInvoiceeContact(
-            $contactPersonName,
-            $contactDepartmentName,
-            $contactPhoneNo,
-            $contactFaxNo,
-            $contactEmailAddress
+            $readerContactPersonName,
+            $readerContactDepartmentName,
+            $readerContactPhoneNo,
+            $readerContactFaxNo,
+            $readerContactEmailAddress
         );
+
+        $contactPersonName = $readerContactPersonName ?? '';
+        $contactDepartmentName = $readerContactDepartmentName ?? '';
+        $contactPhoneNo = $readerContactPhoneNo ?? '';
+        $contactFaxNo = $readerContactFaxNo ?? '';
+        $contactEmailAddress = $readerContactEmailAddress ?? '';
 
         return $this;
     }
@@ -3271,7 +3521,8 @@ class ZugferdDocumentReader extends ZugferdDocument
         $name = '';
         $description = '';
 
-        $this->documentReader->getDocumentPayeeName($name);
+        $this->documentReader->getDocumentPayeeName($readerName);
+        $name = $readerName ?? '';
 
         if ($this->documentReader->firstDocumentPayeeId()) {
             do {
@@ -3368,14 +3619,21 @@ class ZugferdDocumentReader extends ZugferdDocument
 
         if ($this->documentReader->firstDocumentPayeeAddress()) {
             $this->documentReader->getDocumentPayeeAddress(
-                $lineOne,
-                $lineTwo,
-                $lineThree,
-                $postCode,
-                $city,
-                $country,
+                $readerLineOne,
+                $readerLineTwo,
+                $readerLineThree,
+                $readerPostCode,
+                $readerCity,
+                $readerCountry,
                 $newSubDivision
             );
+
+            $lineOne = $readerLineOne ?? '';
+            $lineTwo = $readerLineTwo ?? '';
+            $lineThree = $readerLineThree ?? '';
+            $postCode = $readerPostCode ?? '';
+            $city = $readerCity ?? '';
+            $country = $readerCountry ?? '';
 
             InvoiceSuiteArrayUtils::pushStringToIntIndexedArray($subDivision, $newSubDivision);
         }
@@ -3406,10 +3664,14 @@ class ZugferdDocumentReader extends ZugferdDocument
 
         if ($this->documentReader->firstDocumentPayeeLegalOrganisation()) {
             $this->documentReader->getDocumentPayeeLegalOrganisation(
-                $legalOrgType,
-                $legalOrgId,
-                $legalOrgName
+                $readerLegalOrgType,
+                $readerLegalOrgId,
+                $readerLegalOrgName
             );
+
+            $legalOrgType = $readerLegalOrgType ?? '';
+            $legalOrgId = $readerLegalOrgId ?? '';
+            $legalOrgName = $readerLegalOrgName ?? '';
         }
 
         return $this;
@@ -3461,12 +3723,18 @@ class ZugferdDocumentReader extends ZugferdDocument
         ?string &$contactEmailAddress
     ): static {
         $this->documentReader->getDocumentPayeeContact(
-            $contactPersonName,
-            $contactDepartmentName,
-            $contactPhoneNo,
-            $contactFaxNo,
-            $contactEmailAddress
+            $readerContactPersonName,
+            $readerContactDepartmentName,
+            $readerContactPhoneNo,
+            $readerContactFaxNo,
+            $readerContactEmailAddress
         );
+
+        $contactPersonName = $readerContactPersonName ?? '';
+        $contactDepartmentName = $readerContactDepartmentName ?? '';
+        $contactPhoneNo = $readerContactPhoneNo ?? '';
+        $contactFaxNo = $readerContactFaxNo ?? '';
+        $contactEmailAddress = $readerContactEmailAddress ?? '';
 
         return $this;
     }
@@ -3493,7 +3761,8 @@ class ZugferdDocumentReader extends ZugferdDocument
         $name = '';
         $description = '';
 
-        $this->documentReader->getDocumentPayerName($name);
+        $this->documentReader->getDocumentPayerName($readerName);
+        $name = $readerName ?? '';
 
         if ($this->documentReader->firstDocumentPayerId()) {
             do {
@@ -3590,14 +3859,21 @@ class ZugferdDocumentReader extends ZugferdDocument
 
         if ($this->documentReader->firstDocumentPayerAddress()) {
             $this->documentReader->getDocumentPayerAddress(
-                $lineOne,
-                $lineTwo,
-                $lineThree,
-                $postCode,
-                $city,
-                $country,
+                $readerLineOne,
+                $readerLineTwo,
+                $readerLineThree,
+                $readerPostCode,
+                $readerCity,
+                $readerCountry,
                 $newSubDivision
             );
+
+            $lineOne = $readerLineOne ?? '';
+            $lineTwo = $readerLineTwo ?? '';
+            $lineThree = $readerLineThree ?? '';
+            $postCode = $readerPostCode ?? '';
+            $city = $readerCity ?? '';
+            $country = $readerCountry ?? '';
 
             InvoiceSuiteArrayUtils::pushStringToIntIndexedArray($subDivision, $newSubDivision);
         }
@@ -3628,10 +3904,14 @@ class ZugferdDocumentReader extends ZugferdDocument
 
         if ($this->documentReader->firstDocumentPayerLegalOrganisation()) {
             $this->documentReader->getDocumentPayerLegalOrganisation(
-                $legalOrgType,
-                $legalOrgId,
-                $legalOrgName
+                $readerLegalOrgType,
+                $readerLegalOrgId,
+                $readerLegalOrgName
             );
+
+            $legalOrgType = $readerLegalOrgType ?? '';
+            $legalOrgId = $readerLegalOrgId ?? '';
+            $legalOrgName = $readerLegalOrgName ?? '';
         }
 
         return $this;
@@ -3683,12 +3963,18 @@ class ZugferdDocumentReader extends ZugferdDocument
         ?string &$contactEmailAddress
     ): static {
         $this->documentReader->getDocumentPayerContact(
-            $contactPersonName,
-            $contactDepartmentName,
-            $contactPhoneNo,
-            $contactFaxNo,
-            $contactEmailAddress
+            $readerContactPersonName,
+            $readerContactDepartmentName,
+            $readerContactPhoneNo,
+            $readerContactFaxNo,
+            $readerContactEmailAddress
         );
+
+        $contactPersonName = $readerContactPersonName ?? '';
+        $contactDepartmentName = $readerContactDepartmentName ?? '';
+        $contactPhoneNo = $readerContactPhoneNo ?? '';
+        $contactFaxNo = $readerContactFaxNo ?? '';
+        $contactEmailAddress = $readerContactEmailAddress ?? '';
 
         return $this;
     }
@@ -3704,7 +3990,8 @@ class ZugferdDocumentReader extends ZugferdDocument
     public function getDocumentDeliveryTerms(
         ?string &$code
     ): static {
-        $this->documentReader->getDocumentDeliveryTerms($code);
+        $this->documentReader->getDocumentDeliveryTerms($readerCode);
+        $code = $readerCode ?? '';
 
         return $this;
     }
@@ -3728,9 +4015,11 @@ class ZugferdDocumentReader extends ZugferdDocument
 
         if ($this->documentReader->firstDocumentSellerOrderReference()) {
             $this->documentReader->getDocumentSellerOrderReference(
-                $issuerAssignedId,
+                $readerIssuerAssignedId,
                 $issueDate
             );
+
+            $issuerAssignedId = $readerIssuerAssignedId ?? '';
         }
 
         return $this;
@@ -3755,9 +4044,11 @@ class ZugferdDocumentReader extends ZugferdDocument
 
         if ($this->documentReader->firstDocumentBuyerOrderReference()) {
             $this->documentReader->getDocumentBuyerOrderReference(
-                $issuerAssignedId,
+                $readerIssuerAssignedId,
                 $issueDate
             );
+
+            $issuerAssignedId = $readerIssuerAssignedId ?? '';
         }
 
         return $this;
@@ -3782,9 +4073,11 @@ class ZugferdDocumentReader extends ZugferdDocument
 
         if ($this->documentReader->firstDocumentQuotationReference()) {
             $this->documentReader->getDocumentQuotationReference(
-                $issuerAssignedId,
+                $readerIssuerAssignedId,
                 $issueDate
             );
+
+            $issuerAssignedId = $readerIssuerAssignedId ?? '';
         }
 
         return $this;
@@ -3809,9 +4102,11 @@ class ZugferdDocumentReader extends ZugferdDocument
 
         if ($this->documentReader->firstDocumentContractReference()) {
             $this->documentReader->getDocumentContractReference(
-                $issuerAssignedId,
+                $readerIssuerAssignedId,
                 $issueDate
             );
+
+            $issuerAssignedId = $readerIssuerAssignedId ?? '';
         }
 
         return $this;
@@ -3886,13 +4181,17 @@ class ZugferdDocumentReader extends ZugferdDocument
         $name = [];
 
         $this->documentReader->getDocumentAdditionalReference(
-            $issuerAssignedId,
+            $readerIssuerAssignedId,
             $issueDate,
-            $typeCode,
-            $refTypeCode,
+            $readerTypeCode,
+            $readerRefTypeCode,
             $newDescription,
             $newInvoiceSuiteAttachment
         );
+
+        $issuerAssignedId = $readerIssuerAssignedId ?? '';
+        $typeCode = $readerTypeCode ?? '';
+        $refTypeCode = $readerRefTypeCode ?? '';
 
         InvoiceSuiteArrayUtils::pushStringToIntIndexedArray($name, $newDescription);
 
@@ -3934,11 +4233,11 @@ class ZugferdDocumentReader extends ZugferdDocument
                 InvoiceSuiteArrayUtils::pushStringToIntIndexedArray($name, $newDescription);
 
                 InvoiceSuiteArrayUtils::pushArrayToIntIndexedArray($refDocs, [
-                    'IssuerAssignedID' => $issuerAssignedId,
+                    'IssuerAssignedID' => $issuerAssignedId ?? '',
                     'URIID' => '',
                     'LineID' => '',
-                    'TypeCode' => $typeCode,
-                    'ReferenceTypeCode' => $refTypeCode,
+                    'TypeCode' => $typeCode ?? '',
+                    'ReferenceTypeCode' => $refTypeCode ?? '',
                     'FormattedIssueDateTime' => $issueDate,
                 ]);
             } while ($this->documentReader->nextDocumentAdditionalReference());
@@ -3987,10 +4286,13 @@ class ZugferdDocumentReader extends ZugferdDocument
         ?DateTimeInterface &$issueDate
     ): static {
         $this->documentReader->getDocumentInvoiceReference(
-            $issuerAssignedId,
+            $readerIssuerAssignedId,
             $issueDate,
-            $typeCode
+            $readerTypeCode
         );
+
+        $issuerAssignedId = $readerIssuerAssignedId ?? '';
+        $typeCode = $readerTypeCode ?? '';
 
         return $this;
     }
@@ -4017,8 +4319,8 @@ class ZugferdDocumentReader extends ZugferdDocument
                 );
 
                 InvoiceSuiteArrayUtils::pushArrayToIntIndexedArray($invoiceRefDocs, [
-                    'IssuerAssignedID' => $newReferenceNumber,
-                    'TypeCode' => $newTypeCode,
+                    'IssuerAssignedID' => $newReferenceNumber ?? '',
+                    'TypeCode' => $newTypeCode ?? '',
                     'FormattedIssueDateTime' => $newReferenceDate,
                 ]);
             } while ($this->documentReader->nextDocumentInvoiceReference());
@@ -4064,9 +4366,11 @@ class ZugferdDocumentReader extends ZugferdDocument
         ?DateTimeInterface &$issueDate
     ): static {
         $this->documentReader->getDocumentUltimateCustomerOrderReference(
-            $issuerAssignedId,
+            $readerIssuerAssignedId,
             $issueDate
         );
+
+        $issuerAssignedId = $readerIssuerAssignedId ?? '';
 
         return $this;
     }
@@ -4092,7 +4396,7 @@ class ZugferdDocumentReader extends ZugferdDocument
                 );
 
                 InvoiceSuiteArrayUtils::pushArrayToIntIndexedArray($refdocs, [
-                    'IssuerAssignedID' => $newReferenceNumber,
+                    'IssuerAssignedID' => $newReferenceNumber ?? '',
                     'FormattedIssueDateTime' => $newReferenceDate,
                     'issueDate' => $newReferenceDate,
                 ]);
@@ -4120,7 +4424,9 @@ class ZugferdDocumentReader extends ZugferdDocument
         $name = '';
 
         if ($this->documentReader->firstDocumentProjectReference()) {
-            $this->documentReader->getDocumentProjectReference($id, $name);
+            $this->documentReader->getDocumentProjectReference($readerId, $readerName);
+            $id = $readerId ?? '';
+            $name = $readerName ?? '';
         }
 
         return $this;
@@ -4161,9 +4467,11 @@ class ZugferdDocumentReader extends ZugferdDocument
 
         if ($this->documentReader->firstDocumentDespatchAdviceReference()) {
             $this->documentReader->getDocumentDespatchAdviceReference(
-                $issuerAssignedId,
+                $readerIssuerAssignedId,
                 $issueDate
             );
+
+            $issuerAssignedId = $readerIssuerAssignedId ?? '';
         }
 
         return $this;
@@ -4188,9 +4496,11 @@ class ZugferdDocumentReader extends ZugferdDocument
 
         if ($this->documentReader->firstDocumentReceivingAdviceReference()) {
             $this->documentReader->getDocumentReceivingAdviceReference(
-                $issuerAssignedId,
+                $readerIssuerAssignedId,
                 $issueDate
             );
+
+            $issuerAssignedId = $readerIssuerAssignedId ?? '';
         }
 
         return $this;
@@ -4215,9 +4525,11 @@ class ZugferdDocumentReader extends ZugferdDocument
 
         if ($this->documentReader->firstDocumentDeliveryNoteReference()) {
             $this->documentReader->getDocumentDeliveryNoteReference(
-                $issuerAssignedId,
+                $readerIssuerAssignedId,
                 $issueDate
             );
+
+            $issuerAssignedId = $readerIssuerAssignedId ?? '';
         }
 
         return $this;
@@ -4289,19 +4601,30 @@ class ZugferdDocumentReader extends ZugferdDocument
         $cardType = '';
 
         $this->documentReader->getDocumentPaymentMean(
-            $typeCode,
-            $information,
-            $cardId,
-            $cardHolderName,
-            $buyerIban,
-            $payeeIban,
-            $payeeAccountName,
-            $payeePropId,
-            $payeeBic,
+            $readerTypeCode,
+            $readerInformation,
+            $readerCardId,
+            $readerCardHolderName,
+            $readerBuyerIban,
+            $readerPayeeIban,
+            $readerPayeeAccountName,
+            $readerPayeePropId,
+            $readerPayeeBic,
             $newPaymentReference,
             $newMandate,
-            $buyerAccountName
+            $readerBuyerAccountName
         );
+
+        $typeCode = $readerTypeCode ?? '';
+        $information = $readerInformation ?? '';
+        $cardId = $readerCardId ?? '';
+        $cardHolderName = $readerCardHolderName ?? '';
+        $buyerIban = $readerBuyerIban ?? '';
+        $payeeIban = $readerPayeeIban ?? '';
+        $payeeAccountName = $readerPayeeAccountName ?? '';
+        $payeePropId = $readerPayeePropId ?? '';
+        $payeeBic = $readerPayeeBic ?? '';
+        $buyerAccountName = $readerBuyerAccountName ?? '';
 
         return $this;
     }
@@ -4373,16 +4696,25 @@ class ZugferdDocumentReader extends ZugferdDocument
         $allowanceChargeBasisAmount = 0.0;
 
         $this->documentReader->getDocumentTax(
-            $categoryCode,
-            $typeCode,
-            $basisAmount,
-            $calculatedAmount,
-            $rateApplicablePercent,
-            $exemptionReason,
-            $exemptionReasonCode,
+            $readerCategoryCode,
+            $readerTypeCode,
+            $readerBasisAmount,
+            $readerCalculatedAmount,
+            $readerRateApplicablePercent,
+            $readerExemptionReason,
+            $readerExemptionReasonCode,
             $taxPointDate,
-            $dueDateTypeCode
+            $readerDueDateTypeCode
         );
+
+        $categoryCode = $readerCategoryCode ?? '';
+        $typeCode = $readerTypeCode ?? '';
+        $basisAmount = $readerBasisAmount ?? 0.0;
+        $calculatedAmount = $readerCalculatedAmount ?? 0.0;
+        $rateApplicablePercent = $readerRateApplicablePercent ?? 0.0;
+        $exemptionReason = $readerExemptionReason ?? '';
+        $exemptionReasonCode = $readerExemptionReasonCode ?? '';
+        $dueDateTypeCode = $readerDueDateTypeCode ?? '';
 
         return $this;
     }
@@ -4444,25 +4776,25 @@ class ZugferdDocumentReader extends ZugferdDocument
                 );
 
                 InvoiceSuiteArrayUtils::pushArrayToIntIndexedArray($allowanceCharge, [
-                    'chargeindicator' => $newChargeIndicator,
+                    'chargeindicator' => $newChargeIndicator ?? false,
                     'sequencenumeric' => 0,
-                    'calculationpercent' => $newAllowanceChargePercent,
-                    'basisamount' => $newAllowanceChargeBaseAmount,
+                    'calculationpercent' => $newAllowanceChargePercent ?? 0.0,
+                    'basisamount' => $newAllowanceChargeBaseAmount ?? 0.0,
                     'basisquantity' => 0.0,
-                    'actualAmount' => $newAllowanceChargeAmount,
-                    'reasoncode' => $newAllowanceChargeReasonCode,
-                    'reason' => $newAllowanceChargeReason,
+                    'actualAmount' => $newAllowanceChargeAmount ?? 0.0,
+                    'reasoncode' => $newAllowanceChargeReasonCode ?? '',
+                    'reason' => $newAllowanceChargeReason ?? '',
                     'taxcalculatedamount' => 0.0,
-                    'taxtypecode' => $newTaxType,
+                    'taxtypecode' => $newTaxType ?? '',
                     'taxexemptionreason' => '',
                     'taxbasisamount' => 0.0,
                     'taxlinetotalbasisamount' => 0.0,
                     'taxallowancechargebasisamount' => 0.0,
-                    'taxcategorycode' => $newTaxCategory,
+                    'taxcategorycode' => $newTaxCategory ?? '',
                     'taxexemptionreasoncode' => '',
                     'taxpointdate' => null,
                     'taxduedatetypecode' => '',
-                    'taxrateapplicablepercent' => $newTaxPercent,
+                    'taxrateapplicablepercent' => $newTaxPercent ?? 0.0,
                 ]);
             } while ($this->documentReader->nextDocumentAllowanceCharge());
         }
@@ -4542,16 +4874,26 @@ class ZugferdDocumentReader extends ZugferdDocument
         $basisQuantityUnitCode = '';
 
         $this->documentReader->getDocumentAllowanceCharge(
-            $isCharge,
-            $actualAmount,
-            $basisAmount,
-            $taxCategoryCode,
-            $taxTypeCode,
-            $rateApplicablePercent,
-            $reason,
-            $reasonCode,
-            $calculationPercent
+            $readerIsCharge,
+            $readerActualAmount,
+            $readerBasisAmount,
+            $readerTaxCategoryCode,
+            $readerTaxTypeCode,
+            $readerRateApplicablePercent,
+            $readerReason,
+            $readerReasonCode,
+            $readerCalculationPercent
         );
+
+        $isCharge = $readerIsCharge ?? false;
+        $actualAmount = $readerActualAmount ?? 0.0;
+        $basisAmount = $readerBasisAmount ?? 0.0;
+        $taxCategoryCode = $readerTaxCategoryCode ?? '';
+        $taxTypeCode = $readerTaxTypeCode ?? '';
+        $rateApplicablePercent = $readerRateApplicablePercent ?? 0.0;
+        $reason = $readerReason ?? '';
+        $reasonCode = $readerReasonCode ?? '';
+        $calculationPercent = $readerCalculationPercent ?? 0.0;
 
         return $this;
     }
@@ -4602,12 +4944,15 @@ class ZugferdDocumentReader extends ZugferdDocument
         ?array &$rateApplicablePercents
     ): static {
         $this->documentReader->getDocumentLogisticServiceCharge(
-            $appliedAmount,
-            $description,
+            $readerAppliedAmount,
+            $readerDescription,
             $newTaxCategory,
             $newTaxType,
             $newTaxPercent
         );
+
+        $appliedAmount = $readerAppliedAmount ?? 0.0;
+        $description = $readerDescription ?? '';
 
         $taxCategoryCodes = [];
         $taxTypeCodes = [];
@@ -4615,7 +4960,7 @@ class ZugferdDocumentReader extends ZugferdDocument
 
         InvoiceSuiteArrayUtils::pushStringToIntIndexedArray($taxCategoryCodes, $newTaxCategory);
         InvoiceSuiteArrayUtils::pushStringToIntIndexedArray($taxTypeCodes, $newTaxType);
-        InvoiceSuiteArrayUtils::pushFloatToIntIndexedArray($rateApplicablePercents, $newTaxPercent);
+        InvoiceSuiteArrayUtils::pushFloatToIntIndexedArray($rateApplicablePercents, $newTaxPercent ?? 0.0);
 
         return $this;
     }
@@ -4642,9 +4987,9 @@ class ZugferdDocumentReader extends ZugferdDocument
                 );
 
                 InvoiceSuiteArrayUtils::pushArrayToIntIndexedArray($paymentTerms, [
-                    'description' => $newDescription,
+                    'description' => $newDescription ?? '',
                     'duedate' => $newDueDate,
-                    'directdebitmandateid' => $newMandate,
+                    'directdebitmandateid' => $newMandate ?? '',
                     'partialpaymentamount' => 0.0,
                 ]);
             } while ($this->documentReader->nextDocumentPaymentTerm());
@@ -4693,10 +5038,13 @@ class ZugferdDocumentReader extends ZugferdDocument
         ?string &$directDebitMandateID
     ): static {
         $this->documentReader->getDocumentPaymentTerm(
-            $description,
+            $readerDescription,
             $dueDate,
-            $directDebitMandateID
+            $readerDirectDebitMandateID
         );
+
+        $description = $readerDescription ?? '';
+        $directDebitMandateID = $readerDirectDebitMandateID ?? '';
 
         return $this;
     }
@@ -4736,13 +5084,19 @@ class ZugferdDocumentReader extends ZugferdDocument
 
         if ($this->documentReader->firstDocumentPaymentDiscountTermsInLastPaymentTerm()) {
             $this->documentReader->getDocumentPaymentDiscountTermsInLastPaymentTerm(
-                $basisAmount,
-                $actualDiscountAmount,
-                $calculationPercent,
+                $readerBasisAmount,
+                $readerActualDiscountAmount,
+                $readerCalculationPercent,
                 $basisDateTime,
-                $basisPeriodMeasureValue,
-                $basisPeriodMeasureUnitCode
+                $readerBasisPeriodMeasureValue,
+                $readerBasisPeriodMeasureUnitCode
             );
+
+            $basisAmount = $readerBasisAmount ?? 0.0;
+            $actualDiscountAmount = $readerActualDiscountAmount ?? 0.0;
+            $calculationPercent = $readerCalculationPercent ?? 0.0;
+            $basisPeriodMeasureValue = $readerBasisPeriodMeasureValue ?? 0.0;
+            $basisPeriodMeasureUnitCode = $readerBasisPeriodMeasureUnitCode ?? '';
         }
 
         return $this;
@@ -4783,13 +5137,19 @@ class ZugferdDocumentReader extends ZugferdDocument
 
         if ($this->documentReader->firstDocumentPaymentPenaltyTermsInLastPaymentTerm()) {
             $this->documentReader->getDocumentPaymentPenaltyTermsInLastPaymentTerm(
-                $basisAmount,
-                $actualPenaltyAmount,
-                $calculationPercent,
+                $readerBasisAmount,
+                $readerActualPenaltyAmount,
+                $readerCalculationPercent,
                 $basisDateTime,
-                $basisPeriodMeasureValue,
-                $basisPeriodMeasureUnitCode
+                $readerBasisPeriodMeasureValue,
+                $readerBasisPeriodMeasureUnitCode
             );
+
+            $basisAmount = $readerBasisAmount ?? 0.0;
+            $actualPenaltyAmount = $readerActualPenaltyAmount ?? 0.0;
+            $calculationPercent = $readerCalculationPercent ?? 0.0;
+            $basisPeriodMeasureValue = $readerBasisPeriodMeasureValue ?? 0.0;
+            $basisPeriodMeasureUnitCode = $readerBasisPeriodMeasureUnitCode ?? '';
         }
 
         return $this;
@@ -4832,9 +5192,12 @@ class ZugferdDocumentReader extends ZugferdDocument
         ?string &$typeCode
     ): static {
         $this->documentReader->getDocumentPostingReference(
-            $typeCode,
-            $id
+            $readerTypeCode,
+            $readerId
         );
+
+        $typeCode = $readerTypeCode ?? '';
+        $id = $readerId ?? '';
 
         return $this;
     }
@@ -4875,17 +5238,27 @@ class ZugferdDocumentReader extends ZugferdDocument
         ?float &$totalPrepaidAmount
     ): static {
         $this->documentReader->getDocumentSummation(
-            $lineTotalAmount,
-            $chargeTotalAmount,
-            $allowanceTotalAmount,
-            $taxBasisTotalAmount,
-            $taxTotalAmount,
+            $readerLineTotalAmount,
+            $readerChargeTotalAmount,
+            $readerAllowanceTotalAmount,
+            $readerTaxBasisTotalAmount,
+            $readerTaxTotalAmount,
             $taxTotalAmount2,
-            $grandTotalAmount,
-            $duePayableAmount,
-            $totalPrepaidAmount,
-            $roundingAmount
+            $readerGrandTotalAmount,
+            $readerDuePayableAmount,
+            $readerTotalPrepaidAmount,
+            $readerRoundingAmount
         );
+
+        $lineTotalAmount = $readerLineTotalAmount ?? 0.0;
+        $chargeTotalAmount = $readerChargeTotalAmount ?? 0.0;
+        $allowanceTotalAmount = $readerAllowanceTotalAmount ?? 0.0;
+        $taxBasisTotalAmount = $readerTaxBasisTotalAmount ?? 0.0;
+        $taxTotalAmount = $readerTaxTotalAmount ?? 0.0;
+        $grandTotalAmount = $readerGrandTotalAmount ?? 0.0;
+        $duePayableAmount = $readerDuePayableAmount ?? 0.0;
+        $totalPrepaidAmount = $readerTotalPrepaidAmount ?? 0.0;
+        $roundingAmount = $readerRoundingAmount ?? 0.0;
 
         return $this;
     }
@@ -4930,11 +5303,15 @@ class ZugferdDocumentReader extends ZugferdDocument
         ?string &$lineStatusReasonCode
     ): static {
         $this->documentReader->getDocumentPosition(
-            $lineId,
+            $readerLineId,
             $newParentPositionId,
-            $lineStatusCode,
-            $lineStatusReasonCode
+            $readerLineStatusCode,
+            $readerLineStatusReasonCode
         );
+
+        $lineId = $readerLineId ?? '';
+        $lineStatusCode = $readerLineStatusCode ?? '';
+        $lineStatusReasonCode = $readerLineStatusReasonCode ?? '';
 
         return $this;
     }
@@ -4979,10 +5356,14 @@ class ZugferdDocumentReader extends ZugferdDocument
         ?string &$subjectCode
     ): static {
         $this->documentReader->getDocumentPositionNote(
-            $content,
-            $contentCode,
-            $subjectCode
+            $readerContent,
+            $readerContentCode,
+            $readerSubjectCode
         );
+
+        $content = $readerContent ?? '';
+        $contentCode = $readerContentCode ?? '';
+        $subjectCode = $readerSubjectCode ?? '';
 
         return $this;
     }
@@ -5015,12 +5396,12 @@ class ZugferdDocumentReader extends ZugferdDocument
     ): static {
         $this->documentReader->getDocumentPositionProductDetails(
             $newProductId,
-            $name,
-            $description,
-            $sellerAssignedID,
-            $buyerAssignedID,
-            $globalID,
-            $globalIDType,
+            $readerName,
+            $readerDescription,
+            $readerSellerAssignedID,
+            $readerBuyerAssignedID,
+            $readerGlobalID,
+            $readerGlobalIDType,
             $newProductIndustryId,
             $newProductModelId,
             $newProductBatchId,
@@ -5028,6 +5409,13 @@ class ZugferdDocumentReader extends ZugferdDocument
             $newProductModelName,
             $newProductOriginTradeCountry
         );
+
+        $name = $readerName ?? '';
+        $description = $readerDescription ?? '';
+        $sellerAssignedID = $readerSellerAssignedID ?? '';
+        $buyerAssignedID = $readerBuyerAssignedID ?? '';
+        $globalID = $readerGlobalID ?? '';
+        $globalIDType = $readerGlobalIDType ?? '';
 
         return $this;
     }
@@ -5075,19 +5463,31 @@ class ZugferdDocumentReader extends ZugferdDocument
     ): static {
         $this->documentReader->getDocumentPositionProductDetails(
             $newProductId,
-            $name,
-            $description,
-            $sellerAssignedID,
-            $buyerAssignedID,
-            $globalID,
-            $globalIDType,
-            $industryAssignedID,
-            $modelID,
-            $batchID,
-            $brandName,
-            $modelName,
+            $readerName,
+            $readerDescription,
+            $readerSellerAssignedID,
+            $readerBuyerAssignedID,
+            $readerGlobalID,
+            $readerGlobalIDType,
+            $readerIndustryAssignedID,
+            $readerModelID,
+            $readerBatchID,
+            $readerBrandName,
+            $readerModelName,
             $newProductOriginTradeCountry
         );
+
+        $name = $readerName ?? '';
+        $description = $readerDescription ?? '';
+        $sellerAssignedID = $readerSellerAssignedID ?? '';
+        $buyerAssignedID = $readerBuyerAssignedID ?? '';
+        $globalID = $readerGlobalID ?? '';
+        $globalIDType = $readerGlobalIDType ?? '';
+        $industryAssignedID = $readerIndustryAssignedID ?? '';
+        $modelID = $readerModelID ?? '';
+        $batchID = $readerBatchID ?? '';
+        $brandName = $readerBrandName ?? '';
+        $modelName = $readerModelName ?? '';
 
         return $this;
     }
@@ -5138,12 +5538,18 @@ class ZugferdDocumentReader extends ZugferdDocument
         ?string &$valueMeasureUnitCode
     ): static {
         $this->documentReader->getDocumentPositionProductCharacteristic(
-            $description,
-            $value,
-            $typeCode,
-            $valueMeasure,
-            $valueMeasureUnitCode
+            $readerDescription,
+            $readerValue,
+            $readerTypeCode,
+            $readerValueMeasure,
+            $readerValueMeasureUnitCode
         );
+
+        $description = $readerDescription ?? '';
+        $value = $readerValue ?? '';
+        $typeCode = $readerTypeCode ?? '';
+        $valueMeasure = $readerValueMeasure ?? 0.0;
+        $valueMeasureUnitCode = $readerValueMeasureUnitCode ?? '';
 
         return $this;
     }
@@ -5191,11 +5597,16 @@ class ZugferdDocumentReader extends ZugferdDocument
         ?string &$listVersionID
     ): static {
         $this->documentReader->getDocumentPositionProductClassification(
-            $classCode,
-            $listID,
-            $listVersionID,
-            $className
+            $readerClassCode,
+            $readerListID,
+            $readerListVersionID,
+            $readerClassName
         );
+
+        $classCode = $readerClassCode ?? '';
+        $listID = $readerListID ?? '';
+        $listVersionID = $readerListVersionID ?? '';
+        $className = $readerClassName ?? '';
 
         return $this;
     }
@@ -5258,16 +5669,24 @@ class ZugferdDocumentReader extends ZugferdDocument
 
         $this->documentReader->getDocumentPositionReferencedProduct(
             $newProductId,
-            $name,
-            $description,
-            $sellerAssignedID,
-            $buyerAssignedID,
+            $readerName,
+            $readerDescription,
+            $readerSellerAssignedID,
+            $readerBuyerAssignedID,
             $newProductGlobalId,
             $newProductGlobalIdType,
-            $industryAssignedID,
-            $unitQuantity,
-            $unitCode
+            $readerIndustryAssignedID,
+            $readerUnitQuantity,
+            $readerUnitCode
         );
+
+        $name = $readerName ?? '';
+        $description = $readerDescription ?? '';
+        $sellerAssignedID = $readerSellerAssignedID ?? '';
+        $buyerAssignedID = $readerBuyerAssignedID ?? '';
+        $industryAssignedID = $readerIndustryAssignedID ?? '';
+        $unitQuantity = $readerUnitQuantity ?? 0.0;
+        $unitCode = $readerUnitCode ?? '';
 
         InvoiceSuiteArrayUtils::pushStringToStringIndexedArray(
             $globalID,
@@ -5302,8 +5721,10 @@ class ZugferdDocumentReader extends ZugferdDocument
             $newProductBatchId,
             $newProductBrandName,
             $newProductModelName,
-            $country
+            $readerCountry
         );
+
+        $country = $readerCountry ?? '';
 
         return $this;
     }
@@ -5331,10 +5752,13 @@ class ZugferdDocumentReader extends ZugferdDocument
 
         if ($this->documentReader->firstDocumentPositionSellerOrderReference()) {
             $this->documentReader->getDocumentPositionSellerOrderReference(
-                $issuerAssignedId,
-                $lineId,
+                $readerIssuerAssignedId,
+                $readerLineId,
                 $issueDate
             );
+
+            $issuerAssignedId = $readerIssuerAssignedId ?? '';
+            $lineId = $readerLineId ?? '';
         }
 
         return $this;
@@ -5363,10 +5787,13 @@ class ZugferdDocumentReader extends ZugferdDocument
 
         if ($this->documentReader->firstDocumentPositionBuyerOrderReference()) {
             $this->documentReader->getDocumentPositionBuyerOrderReference(
-                $issuerAssignedId,
-                $lineId,
+                $readerIssuerAssignedId,
+                $readerLineId,
                 $issueDate
             );
+
+            $issuerAssignedId = $readerIssuerAssignedId ?? '';
+            $lineId = $readerLineId ?? '';
         }
 
         return $this;
@@ -5395,10 +5822,13 @@ class ZugferdDocumentReader extends ZugferdDocument
 
         if ($this->documentReader->firstDocumentPositionQuotationReference()) {
             $this->documentReader->getDocumentPositionQuotationReference(
-                $issuerAssignedId,
-                $lineId,
+                $readerIssuerAssignedId,
+                $readerLineId,
                 $issueDate
             );
+
+            $issuerAssignedId = $readerIssuerAssignedId ?? '';
+            $lineId = $readerLineId ?? '';
         }
 
         return $this;
@@ -5427,10 +5857,13 @@ class ZugferdDocumentReader extends ZugferdDocument
 
         if ($this->documentReader->firstDocumentPositionContractReference()) {
             $this->documentReader->getDocumentPositionContractReference(
-                $issuerAssignedId,
-                $lineId,
+                $readerIssuerAssignedId,
+                $readerLineId,
                 $issueDate
             );
+
+            $issuerAssignedId = $readerIssuerAssignedId ?? '';
+            $lineId = $readerLineId ?? '';
         }
 
         return $this;
@@ -5493,14 +5926,19 @@ class ZugferdDocumentReader extends ZugferdDocument
         $name = [];
 
         $this->documentReader->getDocumentPositionAdditionalReference(
-            $issuerAssignedId,
-            $lineId,
+            $readerIssuerAssignedId,
+            $readerLineId,
             $issueDate,
-            $typeCode,
-            $refTypeCode,
+            $readerTypeCode,
+            $readerRefTypeCode,
             $newDescription,
             $newInvoiceSuiteAttachment
         );
+
+        $issuerAssignedId = $readerIssuerAssignedId ?? '';
+        $lineId = $readerLineId ?? '';
+        $typeCode = $readerTypeCode ?? '';
+        $refTypeCode = $readerRefTypeCode ?? '';
 
         InvoiceSuiteArrayUtils::pushStringToIntIndexedArray($name, $newDescription);
 
@@ -5553,10 +5991,13 @@ class ZugferdDocumentReader extends ZugferdDocument
         ?DateTimeInterface &$issueDate
     ): static {
         $this->documentReader->getDocumentPositionUltimateCustomerOrderReference(
-            $issuerAssignedId,
-            $lineId,
+            $readerIssuerAssignedId,
+            $readerLineId,
             $issueDate
         );
+
+        $issuerAssignedId = $readerIssuerAssignedId ?? '';
+        $lineId = $readerLineId ?? '';
 
         return $this;
     }
@@ -5579,10 +6020,14 @@ class ZugferdDocumentReader extends ZugferdDocument
         ?string &$basisQuantityUnitCode
     ): static {
         $this->documentReader->getDocumentPositionGrossPrice(
-            $amount,
-            $basisQuantity,
-            $basisQuantityUnitCode
+            $readerAmount,
+            $readerBasisQuantity,
+            $readerBasisQuantityUnitCode
         );
+
+        $amount = $readerAmount ?? 0.0;
+        $basisQuantity = $readerBasisQuantity ?? 0.0;
+        $basisQuantityUnitCode = $readerBasisQuantityUnitCode ?? '';
 
         return $this;
     }
@@ -5661,13 +6106,20 @@ class ZugferdDocumentReader extends ZugferdDocument
         $basisQuantityUnitCode = '';
 
         $this->documentReader->getDocumentPositionGrossPriceAllowanceCharge(
-            $actualAmount,
-            $isCharge,
-            $calculationPercent,
-            $basisAmount,
-            $reason,
-            $reasonCode
+            $readerActualAmount,
+            $readerIsCharge,
+            $readerCalculationPercent,
+            $readerBasisAmount,
+            $readerReason,
+            $readerReasonCode
         );
+
+        $actualAmount = $readerActualAmount ?? 0.0;
+        $isCharge = $readerIsCharge ?? false;
+        $calculationPercent = $readerCalculationPercent ?? 0.0;
+        $basisAmount = $readerBasisAmount ?? 0.0;
+        $reason = $readerReason ?? '';
+        $reasonCode = $readerReasonCode ?? '';
 
         return $this;
     }
@@ -5690,10 +6142,14 @@ class ZugferdDocumentReader extends ZugferdDocument
         ?string &$basisQuantityUnitCode
     ): static {
         $this->documentReader->getDocumentPositionNetPrice(
-            $amount,
-            $basisQuantity,
-            $basisQuantityUnitCode
+            $readerAmount,
+            $readerBasisQuantity,
+            $readerBasisQuantityUnitCode
         );
+
+        $amount = $readerAmount ?? 0.0;
+        $basisQuantity = $readerBasisQuantity ?? 0.0;
+        $basisQuantityUnitCode = $readerBasisQuantityUnitCode ?? '';
 
         return $this;
     }
@@ -5725,13 +6181,20 @@ class ZugferdDocumentReader extends ZugferdDocument
         ?string &$exemptionReasonCode
     ): static {
         $this->documentReader->getDocumentPositionNetPriceTax(
-            $categoryCode,
-            $typeCode,
-            $calculatedAmount,
-            $rateApplicablePercent,
-            $exemptionReason,
-            $exemptionReasonCode
+            $readerCategoryCode,
+            $readerTypeCode,
+            $readerCalculatedAmount,
+            $readerRateApplicablePercent,
+            $readerExemptionReason,
+            $readerExemptionReasonCode
         );
+
+        $categoryCode = $readerCategoryCode ?? '';
+        $typeCode = $readerTypeCode ?? '';
+        $calculatedAmount = $readerCalculatedAmount ?? 0.0;
+        $rateApplicablePercent = $readerRateApplicablePercent ?? 0.0;
+        $exemptionReason = $readerExemptionReason ?? '';
+        $exemptionReasonCode = $readerExemptionReasonCode ?? '';
 
         return $this;
     }
@@ -5763,15 +6226,22 @@ class ZugferdDocumentReader extends ZugferdDocument
         ?string &$packageQuantityUnitCode
     ): static {
         $this->documentReader->getDocumentPositionQuantities(
-            $billedQuantity,
-            $billedQuantityUnitCode,
-            $chargeFreeQuantity,
-            $chargeFreeQuantityUnitCpde,
-            $packageQuantity,
-            $packageQuantityUnitCode,
+            $readerBilledQuantity,
+            $readerBilledQuantityUnitCode,
+            $readerChargeFreeQuantity,
+            $readerChargeFreeQuantityUnitCpde,
+            $readerPackageQuantity,
+            $readerPackageQuantityUnitCode,
             $newPerPackageUnitQuantity,
             $newPerPackageUnitQuantityUnit
         );
+
+        $billedQuantity = $readerBilledQuantity ?? 0.0;
+        $billedQuantityUnitCode = $readerBilledQuantityUnitCode ?? '';
+        $chargeFreeQuantity = $readerChargeFreeQuantity ?? 0.0;
+        $chargeFreeQuantityUnitCpde = $readerChargeFreeQuantityUnitCpde ?? '';
+        $packageQuantity = $readerPackageQuantity ?? 0.0;
+        $packageQuantityUnitCode = $readerPackageQuantityUnitCode ?? '';
 
         return $this;
     }
@@ -5817,10 +6287,13 @@ class ZugferdDocumentReader extends ZugferdDocument
 
         if ($this->documentReader->firstDocumentPositionDespatchAdviceReference()) {
             $this->documentReader->getDocumentPositionDespatchAdviceReference(
-                $issuerAssignedId,
-                $lineId,
+                $readerIssuerAssignedId,
+                $readerLineId,
                 $issueDate
             );
+
+            $issuerAssignedId = $readerIssuerAssignedId ?? '';
+            $lineId = $readerLineId ?? '';
         }
 
         return $this;
@@ -5849,10 +6322,13 @@ class ZugferdDocumentReader extends ZugferdDocument
 
         if ($this->documentReader->firstDocumentPositionReceivingAdviceReference()) {
             $this->documentReader->getDocumentPositionReceivingAdviceReference(
-                $issuerAssignedId,
-                $lineId,
+                $readerIssuerAssignedId,
+                $readerLineId,
                 $issueDate
             );
+
+            $issuerAssignedId = $readerIssuerAssignedId ?? '';
+            $lineId = $readerLineId ?? '';
         }
 
         return $this;
@@ -5881,10 +6357,13 @@ class ZugferdDocumentReader extends ZugferdDocument
 
         if ($this->documentReader->firstDocumentPositionDeliveryNoteReference()) {
             $this->documentReader->getDocumentPositionDeliveryNoteReference(
-                $issuerAssignedId,
-                $lineId,
+                $readerIssuerAssignedId,
+                $readerLineId,
                 $issueDate
             );
+
+            $issuerAssignedId = $readerIssuerAssignedId ?? '';
+            $lineId = $readerLineId ?? '';
         }
 
         return $this;
@@ -5939,13 +6418,20 @@ class ZugferdDocumentReader extends ZugferdDocument
         ?string &$exemptionReasonCode
     ): static {
         $this->documentReader->getDocumentPositionTax(
-            $categoryCode,
-            $typeCode,
-            $calculatedAmount,
-            $rateApplicablePercent,
-            $exemptionReason,
-            $exemptionReasonCode
+            $readerCategoryCode,
+            $readerTypeCode,
+            $readerCalculatedAmount,
+            $readerRateApplicablePercent,
+            $readerExemptionReason,
+            $readerExemptionReasonCode
         );
+
+        $categoryCode = $readerCategoryCode ?? '';
+        $typeCode = $readerTypeCode ?? '';
+        $calculatedAmount = $readerCalculatedAmount ?? 0.0;
+        $rateApplicablePercent = $readerRateApplicablePercent ?? 0.0;
+        $exemptionReason = $readerExemptionReason ?? '';
+        $exemptionReasonCode = $readerExemptionReasonCode ?? '';
 
         return $this;
     }
@@ -6052,13 +6538,20 @@ class ZugferdDocumentReader extends ZugferdDocument
         $basisQuantityUnitCode = '';
 
         $this->documentReader->getDocumentPositionAllowanceCharge(
-            $isCharge,
-            $actualAmount,
-            $basisAmount,
-            $reason,
-            $reasonCode,
-            $calculationPercent
+            $readerIsCharge,
+            $readerActualAmount,
+            $readerBasisAmount,
+            $readerReason,
+            $readerReasonCode,
+            $readerCalculationPercent
         );
+
+        $isCharge = $readerIsCharge ?? false;
+        $actualAmount = $readerActualAmount ?? 0.0;
+        $basisAmount = $readerBasisAmount ?? 0.0;
+        $reason = $readerReason ?? '';
+        $reasonCode = $readerReasonCode ?? '';
+        $calculationPercent = $readerCalculationPercent ?? 0.0;
 
         return $this;
     }
@@ -6091,13 +6584,20 @@ class ZugferdDocumentReader extends ZugferdDocument
         ?string &$reason
     ): static {
         $this->documentReader->getDocumentPositionAllowanceCharge(
-            $isCharge,
-            $actualAmount,
-            $basisAmount,
-            $reason,
-            $reasonCode,
-            $calculationPercent
+            $readerIsCharge,
+            $readerActualAmount,
+            $readerBasisAmount,
+            $readerReason,
+            $readerReasonCode,
+            $readerCalculationPercent
         );
+
+        $isCharge = $readerIsCharge ?? false;
+        $actualAmount = $readerActualAmount ?? 0.0;
+        $basisAmount = $readerBasisAmount ?? 0.0;
+        $reason = $readerReason ?? '';
+        $reasonCode = $readerReasonCode ?? '';
+        $calculationPercent = $readerCalculationPercent ?? 0.0;
 
         return $this;
     }
@@ -6119,12 +6619,14 @@ class ZugferdDocumentReader extends ZugferdDocument
         $totalAllowanceChargeAmount = 0.0;
 
         $this->documentReader->getDocumentPositionSummation(
-            $lineTotalAmount,
+            $readerLineTotalAmount,
             $newChargeTotalAmount,
             $newDiscountTotalAmount,
             $newTaxTotalAmount,
             $newGrossAmount
         );
+
+        $lineTotalAmount = $readerLineTotalAmount ?? 0.0;
 
         return $this;
     }
@@ -6141,12 +6643,14 @@ class ZugferdDocumentReader extends ZugferdDocument
         ?float &$lineTotalAmount
     ): static {
         $this->documentReader->getDocumentPositionSummation(
-            $lineTotalAmount,
+            $readerLineTotalAmount,
             $newChargeTotalAmount,
             $newDiscountTotalAmount,
             $newTaxTotalAmount,
             $newGrossAmount
         );
+
+        $lineTotalAmount = $readerLineTotalAmount ?? 0.0;
 
         return $this;
     }
@@ -6180,12 +6684,18 @@ class ZugferdDocumentReader extends ZugferdDocument
         $totalAllowanceChargeAmount = 0.0;
 
         $this->documentReader->getDocumentPositionSummation(
-            $lineTotalAmount,
-            $chargeTotalAmount,
-            $allowanceTotalAmount,
-            $taxTotalAmount,
-            $grandTotalAmount
+            $readerLineTotalAmount,
+            $readerChargeTotalAmount,
+            $readerAllowanceTotalAmount,
+            $readerTaxTotalAmount,
+            $readerGrandTotalAmount
         );
+
+        $lineTotalAmount = $readerLineTotalAmount ?? 0.0;
+        $chargeTotalAmount = $readerChargeTotalAmount ?? 0.0;
+        $allowanceTotalAmount = $readerAllowanceTotalAmount ?? 0.0;
+        $taxTotalAmount = $readerTaxTotalAmount ?? 0.0;
+        $grandTotalAmount = $readerGrandTotalAmount ?? 0.0;
 
         return $this;
     }
@@ -6217,11 +6727,15 @@ class ZugferdDocumentReader extends ZugferdDocument
 
         if ($this->documentReader->firstDocumentPositionInvoiceReference()) {
             $this->documentReader->getDocumentPositionInvoiceReference(
-                $issuerAssignedId,
-                $lineid,
+                $readerIssuerAssignedId,
+                $readerLineid,
                 $issueDate,
-                $typeCode
+                $readerTypeCode
             );
+
+            $issuerAssignedId = $readerIssuerAssignedId ?? '';
+            $lineid = $readerLineid ?? '';
+            $typeCode = $readerTypeCode ?? '';
         }
 
         return $this;
@@ -6267,10 +6781,14 @@ class ZugferdDocumentReader extends ZugferdDocument
         ?string &$refTypeCode
     ): static {
         $this->documentReader->getDocumentPositionAdditionalObjectReference(
-            $issuerAssignedId,
-            $typeCode,
-            $refTypeCode
+            $readerIssuerAssignedId,
+            $readerTypeCode,
+            $readerRefTypeCode
         );
+
+        $issuerAssignedId = $readerIssuerAssignedId ?? '';
+        $typeCode = $readerTypeCode ?? '';
+        $refTypeCode = $readerRefTypeCode ?? '';
 
         return $this;
     }
@@ -6290,9 +6808,12 @@ class ZugferdDocumentReader extends ZugferdDocument
         ?string &$typeCode
     ): static {
         $this->documentReader->getDocumentPositionPostingReference(
-            $typeCode,
-            $id
+            $readerTypeCode,
+            $readerId
         );
+
+        $typeCode = $readerTypeCode ?? '';
+        $id = $readerId ?? '';
 
         return $this;
     }
@@ -6363,7 +6884,8 @@ class ZugferdDocumentReader extends ZugferdDocument
         $taxCurrencyAmount = 0.0;
         $exchangeRate = 0.0;
 
-        $this->documentReader->getDocumentTaxCurrency($taxCurrency);
+        $this->documentReader->getDocumentTaxCurrency($readerTaxCurrency);
+        $taxCurrency = $readerTaxCurrency ?? '';
 
         if (InvoiceSuiteStringUtils::stringIsNullOrEmpty($taxCurrency)) {
             return $this;

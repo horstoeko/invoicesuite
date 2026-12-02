@@ -206,7 +206,7 @@ final class PaymentTermsWithEmptyDescriptionTest extends TestCase
 
         $documentReader->getDocumentPaymentTerm($newDescription, $newDueDate, $newMandate);
 
-        $this->assertSame('', $newDescription);
+        $this->assertNull($newDescription);
         $this->assertInstanceOf(DateTimeInterface::class, $newDueDate);
         $this->assertSame('19700131', $newDueDate->format('Ymd'));
     }
