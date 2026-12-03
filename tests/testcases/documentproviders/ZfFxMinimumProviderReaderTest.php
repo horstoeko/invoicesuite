@@ -3365,5 +3365,16 @@ final class ZfFxMinimumProviderReaderTest extends TestCase
         $this->assertInstanceOf(InvoiceSuiteDocumentHeaderDTO::class, $newDocmentDTO);
 
         $this->assertSame('2025-04-000001', $newDocmentDTO?->getNumber());
+        $this->assertCount(1, $newDocmentDTO?->getSummations());
+        $this->assertNull($newDocmentDTO?->getSummations()[0]->getNetAmount());
+        $this->assertNull($newDocmentDTO?->getSummations()[0]->getChargeTotalAmount());
+        $this->assertNull($newDocmentDTO?->getSummations()[0]->getDiscountTotalAmount());
+        $this->assertNull($newDocmentDTO?->getSummations()[0]->getTaxTotalAmount2());
+        $this->assertNull($newDocmentDTO?->getSummations()[0]->getPrepaidAmount());
+        $this->assertNull($newDocmentDTO?->getSummations()[0]->getRoungingAmount());
+        $this->assertSame(4.0, $newDocmentDTO?->getSummations()[0]->getTaxBasisAmount());
+        $this->assertSame(5.0, $newDocmentDTO?->getSummations()[0]->getTaxTotalAmount());
+        $this->assertSame(7.0, $newDocmentDTO?->getSummations()[0]->getGrossAmount());
+        $this->assertSame(8.0, $newDocmentDTO?->getSummations()[0]->getDueAmount());
     }
 }

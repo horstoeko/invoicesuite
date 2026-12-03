@@ -3724,5 +3724,10 @@ final class ZfFxComfortProviderReaderTest extends TestCase
         $this->assertInstanceOf(InvoiceSuiteDocumentHeaderDTO::class, $newDocmentDTO);
 
         $this->assertSame('2025-04-000001', $newDocmentDTO?->getNumber());
+        $this->assertCount(1, $newDocmentDTO?->getPositions()[0]->getGrossPrice()?->getAllowanceCharges() ?? []);
+        $this->assertSame(1.0, $newDocmentDTO?->getPositions()[0]->getGrossPrice()?->getAllowanceCharges()[0]->getAmount());
+        $this->assertFalse($newDocmentDTO?->getPositions()[0]->getGrossPrice()?->getAllowanceCharges()[0]->getChargeIndicator());
+        $this->assertNull($newDocmentDTO?->getPositions()[0]->getGrossPrice()?->getAllowanceCharges()[0]->getBaseAmount());
+        $this->assertNull($newDocmentDTO?->getPositions()[0]->getGrossPrice()?->getAllowanceCharges()[0]->getPercent());
     }
 }
