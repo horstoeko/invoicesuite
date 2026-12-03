@@ -5,7 +5,13 @@ declare(strict_types=1);
 namespace horstoeko\invoicesuite\tests\testcases\documentreadbuild;
 
 use DateTimeInterface;
+use horstoeko\invoicesuite\documents\dto\InvoiceSuiteAddressDTO;
 use horstoeko\invoicesuite\documents\dto\InvoiceSuiteDocumentHeaderDTO;
+use horstoeko\invoicesuite\documents\dto\InvoiceSuiteIdDTO;
+use horstoeko\invoicesuite\documents\dto\InvoiceSuiteOrganisationDTO;
+use horstoeko\invoicesuite\documents\dto\InvoiceSuitePartyDTO;
+use horstoeko\invoicesuite\documents\dto\InvoiceSuiteReferenceDocumentDTO;
+use horstoeko\invoicesuite\documents\dto\InvoiceSuiteSummationDTO;
 use horstoeko\invoicesuite\InvoiceSuiteDocumentBuilder;
 use horstoeko\invoicesuite\InvoiceSuiteDocumentReader;
 use horstoeko\invoicesuite\tests\TestCase;
@@ -3361,25 +3367,434 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
 
     public function testConvertToDTO(): void
     {
-        static::$document->convertToDTO($newDocmentDTO);
+        static::$document->convertToDTO($documentDTO);
 
-        $this->assertInstanceOf(InvoiceSuiteDocumentHeaderDTO::class, $newDocmentDTO);
+        $this->assertInstanceOf(InvoiceSuiteDocumentHeaderDTO::class, $documentDTO);
 
-        $this->assertSame('2025-04-000001', $newDocmentDTO?->getNumber());
-        $this->assertCount(1, $newDocmentDTO?->getSummations());
-        $this->assertNull($newDocmentDTO?->getSummations()[0]->getNetAmount());
-        $this->assertNull($newDocmentDTO?->getSummations()[0]->getChargeTotalAmount());
-        $this->assertNull($newDocmentDTO?->getSummations()[0]->getDiscountTotalAmount());
-        $this->assertNull($newDocmentDTO?->getSummations()[0]->getTaxTotalAmount2());
-        $this->assertNull($newDocmentDTO?->getSummations()[0]->getPrepaidAmount());
-        $this->assertNull($newDocmentDTO?->getSummations()[0]->getRoungingAmount());
-        $this->assertSame(4.0, $newDocmentDTO?->getSummations()[0]->getTaxBasisAmount());
-        $this->assertSame(5.0, $newDocmentDTO?->getSummations()[0]->getTaxTotalAmount());
-        $this->assertSame(7.0, $newDocmentDTO?->getSummations()[0]->getGrossAmount());
-        $this->assertSame(8.0, $newDocmentDTO?->getSummations()[0]->getDueAmount());
+        // General information
 
-        $this->assertSame([], $newDocmentDTO?->getSellerParty()?->getRoleCodes());
-        $this->assertSame([], $newDocmentDTO?->getBuyerParty()?->getRoleCodes());
+        $this->assertSame('2025-04-000001', $documentDTO->getNumber());
+        $this->assertSame('380', $documentDTO->getType());
+        $this->assertNull($documentDTO->getDescription());
+        $this->assertNull($documentDTO->getLanguage());
+        $this->assertInstanceOf(DateTimeInterface::class, $documentDTO->getDate());
+        $this->assertSame('19700101', $documentDTO->getDate()->format('Ymd'));
+        $this->assertNull($documentDTO->getCompleteDate());
+        $this->assertSame('EUR', $documentDTO->getCurrency());
+        $this->assertNull($documentDTO->getTaxCurrency());
+        $this->assertNull($documentDTO->getIsCopy());
+        $this->assertNull($documentDTO->getIsTest());
+
+        // Supply chain events
+
+        $this->assertSame([], $documentDTO->getSupplyChainEvents());
+
+        // Notes
+
+        $this->assertSame([], $documentDTO->getNotes());
+
+        // Billing periods
+
+        $this->assertSame([], $documentDTO->getBillingPeriods());
+
+        // Posting references
+
+        $this->assertSame([], $documentDTO->getPostingReferences());
+
+        // Seller order references
+
+        $this->assertSame([], $documentDTO->getSellerOrderReferences());
+
+        // Buyer order references
+
+        $this->assertCount(1, $documentDTO->getBuyerOrderReferences());
+
+        $buyerOrderReference = $documentDTO->getBuyerOrderReferences()[0];
+
+        $this->assertInstanceOf(InvoiceSuiteReferenceDocumentDTO::class, $buyerOrderReference);
+        $this->assertSame('BO-1', $buyerOrderReference->getReferenceNumber());
+        $this->assertNull($buyerOrderReference->getReferenceDate());
+
+        // Quotation references
+
+        $this->assertSame([], $documentDTO->getQuotationReferences());
+
+        // Contract references
+
+        $this->assertSame([], $documentDTO->getContractReferences());
+
+        // Additional references
+
+        $this->assertSame([], $documentDTO->getAdditionalReferences());
+
+        // Invoice references
+
+        $this->assertSame([], $documentDTO->getInvoiceReferences());
+
+        // Project references
+
+        $this->assertSame([], $documentDTO->getProjectReferences());
+
+        // Ultimate customer order references
+
+        $this->assertSame([], $documentDTO->getUltimateCustomerOrderReferences());
+
+        // Despatch advice references
+
+        $this->assertSame([], $documentDTO->getDespatchAdviceReferences());
+
+        // Receiving advice references
+
+        $this->assertSame([], $documentDTO->getReceivingAdviceReferences());
+
+        // Delivery note references
+
+        $this->assertSame([], $documentDTO->getDeliveryNoteReferences());
+
+        // Seller party
+
+        $sellerParty = $documentDTO->getSellerParty();
+
+        $this->assertInstanceOf(InvoiceSuitePartyDTO::class, $sellerParty);
+        $this->assertSame(['Lieferant GmbH'], $sellerParty->getNames());
+        $this->assertSame([], $sellerParty->getDescriptions());
+        $this->assertSame([], $sellerParty->getRoleCodes());
+        $this->assertSame([], $sellerParty->getIds());
+        $this->assertSame([], $sellerParty->getGlobalIds());
+
+        $this->assertCount(3, $sellerParty->getTaxRegistrations());
+
+        $taxRegistration = $sellerParty->getTaxRegistrations()[0];
+
+        $this->assertInstanceOf(InvoiceSuiteIdDTO::class, $taxRegistration);
+        $this->assertSame('893489787987', $taxRegistration->getId());
+        $this->assertSame('VA', $taxRegistration->getIdType());
+
+        $taxRegistration = $sellerParty->getTaxRegistrations()[1];
+
+        $this->assertInstanceOf(InvoiceSuiteIdDTO::class, $taxRegistration);
+        $this->assertSame('893489787987-X', $taxRegistration->getId());
+        $this->assertSame('FC', $taxRegistration->getIdType());
+
+        $taxRegistration = $sellerParty->getTaxRegistrations()[2];
+
+        $this->assertInstanceOf(InvoiceSuiteIdDTO::class, $taxRegistration);
+        $this->assertSame('893489787987-AA', $taxRegistration->getId());
+        $this->assertSame('VA', $taxRegistration->getIdType());
+
+        $this->assertCount(1, $sellerParty->getAddresses());
+
+        $address = $sellerParty->getAddresses()[0];
+
+        $this->assertInstanceOf(InvoiceSuiteAddressDTO::class, $address);
+        $this->assertNull($address->getAddressLine1());
+        $this->assertNull($address->getAddressLine2());
+        $this->assertNull($address->getAddressLine3());
+        $this->assertNull($address->getPostcode());
+        $this->assertNull($address->getCity());
+        $this->assertSame('DE', $address->getCountry());
+        $this->assertNull($address->getSubDivision());
+
+        $this->assertCount(1, $sellerParty->getLegalOrganisations());
+
+        $legalOrganisation = $sellerParty->getLegalOrganisations()[0];
+
+        $this->assertInstanceOf(InvoiceSuiteOrganisationDTO::class, $legalOrganisation);
+        $this->assertSame('3874837489237', $legalOrganisation->getId());
+        $this->assertSame('8884', $legalOrganisation->getIdType());
+        $this->assertNull($legalOrganisation->getName());
+        $this->assertSame([], $sellerParty->getContacts());
+        $this->assertSame([], $sellerParty->getCommunications());
+
+        // Buyer party
+
+        $buyerParty = $documentDTO->getBuyerParty();
+
+        $this->assertInstanceOf(InvoiceSuitePartyDTO::class, $buyerParty);
+        $this->assertSame(['Kunde GmbH'], $buyerParty->getNames());
+        $this->assertSame([], $buyerParty->getDescriptions());
+        $this->assertSame([], $buyerParty->getRoleCodes());
+        $this->assertSame([], $buyerParty->getIds());
+        $this->assertSame([], $buyerParty->getGlobalIds());
+        $this->assertSame([], $buyerParty->getTaxRegistrations());
+        $this->assertSame([], $buyerParty->getAddresses());
+
+        $this->assertCount(1, $buyerParty->getLegalOrganisations());
+
+        $legalOrganisation = $buyerParty->getLegalOrganisations()[0];
+
+        $this->assertInstanceOf(InvoiceSuiteOrganisationDTO::class, $legalOrganisation);
+        $this->assertSame('3874837489237', $legalOrganisation->getId());
+        $this->assertSame('8884', $legalOrganisation->getIdType());
+        $this->assertNull($legalOrganisation->getName());
+        $this->assertSame([], $buyerParty->getContacts());
+        $this->assertSame([], $buyerParty->getCommunications());
+
+        // Seller tax representative party
+
+        $sellerTaxRepresentativeParty = $documentDTO->getSellerTaxRepresentativeParty();
+
+        $this->assertInstanceOf(InvoiceSuitePartyDTO::class, $sellerTaxRepresentativeParty);
+        $this->assertSame([], $sellerTaxRepresentativeParty->getNames());
+        $this->assertSame([], $sellerTaxRepresentativeParty->getDescriptions());
+        $this->assertSame([], $sellerTaxRepresentativeParty->getRoleCodes());
+        $this->assertSame([], $sellerTaxRepresentativeParty->getIds());
+        $this->assertSame([], $sellerTaxRepresentativeParty->getGlobalIds());
+        $this->assertSame([], $sellerTaxRepresentativeParty->getTaxRegistrations());
+        $this->assertSame([], $sellerTaxRepresentativeParty->getAddresses());
+        $this->assertSame([], $sellerTaxRepresentativeParty->getLegalOrganisations());
+        $this->assertSame([], $sellerTaxRepresentativeParty->getContacts());
+        $this->assertSame([], $sellerTaxRepresentativeParty->getCommunications());
+
+        // Buyer tax representative party
+
+        $buyerTaxRepresentativeParty = $documentDTO->getBuyerTaxRepresentativeParty();
+
+        $this->assertInstanceOf(InvoiceSuitePartyDTO::class, $buyerTaxRepresentativeParty);
+        $this->assertSame([], $buyerTaxRepresentativeParty->getNames());
+        $this->assertSame([], $buyerTaxRepresentativeParty->getDescriptions());
+        $this->assertSame([], $buyerTaxRepresentativeParty->getRoleCodes());
+        $this->assertSame([], $buyerTaxRepresentativeParty->getIds());
+        $this->assertSame([], $buyerTaxRepresentativeParty->getGlobalIds());
+        $this->assertSame([], $buyerTaxRepresentativeParty->getTaxRegistrations());
+        $this->assertSame([], $buyerTaxRepresentativeParty->getAddresses());
+        $this->assertSame([], $buyerTaxRepresentativeParty->getLegalOrganisations());
+        $this->assertSame([], $buyerTaxRepresentativeParty->getContacts());
+        $this->assertSame([], $buyerTaxRepresentativeParty->getCommunications());
+
+        // Sales agent party
+
+        $salesAgentParty = $documentDTO->getSalesAgentParty();
+
+        $this->assertInstanceOf(InvoiceSuitePartyDTO::class, $salesAgentParty);
+        $this->assertSame([], $salesAgentParty->getNames());
+        $this->assertSame([], $salesAgentParty->getDescriptions());
+        $this->assertSame([], $salesAgentParty->getRoleCodes());
+        $this->assertSame([], $salesAgentParty->getIds());
+        $this->assertSame([], $salesAgentParty->getGlobalIds());
+        $this->assertSame([], $salesAgentParty->getTaxRegistrations());
+        $this->assertSame([], $salesAgentParty->getAddresses());
+        $this->assertSame([], $salesAgentParty->getLegalOrganisations());
+        $this->assertSame([], $salesAgentParty->getContacts());
+        $this->assertSame([], $salesAgentParty->getCommunications());
+
+        // Buyer agent party
+
+        $buyerAgentParty = $documentDTO->getBuyerAgentParty();
+
+        $this->assertInstanceOf(InvoiceSuitePartyDTO::class, $buyerAgentParty);
+        $this->assertSame([], $buyerAgentParty->getNames());
+        $this->assertSame([], $buyerAgentParty->getDescriptions());
+        $this->assertSame([], $buyerAgentParty->getRoleCodes());
+        $this->assertSame([], $buyerAgentParty->getIds());
+        $this->assertSame([], $buyerAgentParty->getGlobalIds());
+        $this->assertSame([], $buyerAgentParty->getTaxRegistrations());
+        $this->assertSame([], $buyerAgentParty->getAddresses());
+        $this->assertSame([], $buyerAgentParty->getLegalOrganisations());
+        $this->assertSame([], $buyerAgentParty->getContacts());
+        $this->assertSame([], $buyerAgentParty->getCommunications());
+
+        // Product end user party
+
+        $productEndUserParty = $documentDTO->getProductEndUserParty();
+
+        $this->assertInstanceOf(InvoiceSuitePartyDTO::class, $productEndUserParty);
+        $this->assertSame([], $productEndUserParty->getNames());
+        $this->assertSame([], $productEndUserParty->getDescriptions());
+        $this->assertSame([], $productEndUserParty->getRoleCodes());
+        $this->assertSame([], $productEndUserParty->getIds());
+        $this->assertSame([], $productEndUserParty->getGlobalIds());
+        $this->assertSame([], $productEndUserParty->getTaxRegistrations());
+        $this->assertSame([], $productEndUserParty->getAddresses());
+        $this->assertSame([], $productEndUserParty->getLegalOrganisations());
+        $this->assertSame([], $productEndUserParty->getContacts());
+        $this->assertSame([], $productEndUserParty->getCommunications());
+
+        // Ship to party
+
+        $shipToParty = $documentDTO->getShipToParty();
+
+        $this->assertInstanceOf(InvoiceSuitePartyDTO::class, $shipToParty);
+        $this->assertSame([], $shipToParty->getNames());
+        $this->assertSame([], $shipToParty->getDescriptions());
+        $this->assertSame([], $shipToParty->getRoleCodes());
+        $this->assertSame([], $shipToParty->getIds());
+        $this->assertSame([], $shipToParty->getGlobalIds());
+        $this->assertSame([], $shipToParty->getTaxRegistrations());
+        $this->assertSame([], $shipToParty->getAddresses());
+        $this->assertSame([], $shipToParty->getLegalOrganisations());
+        $this->assertSame([], $shipToParty->getContacts());
+        $this->assertSame([], $shipToParty->getCommunications());
+
+        // Ultimate ship to party
+
+        $ultimateShipToParty = $documentDTO->getUltimateShipToParty();
+
+        $this->assertInstanceOf(InvoiceSuitePartyDTO::class, $ultimateShipToParty);
+        $this->assertSame([], $ultimateShipToParty->getNames());
+        $this->assertSame([], $ultimateShipToParty->getDescriptions());
+        $this->assertSame([], $ultimateShipToParty->getRoleCodes());
+        $this->assertSame([], $ultimateShipToParty->getIds());
+        $this->assertSame([], $ultimateShipToParty->getGlobalIds());
+        $this->assertSame([], $ultimateShipToParty->getTaxRegistrations());
+        $this->assertSame([], $ultimateShipToParty->getAddresses());
+        $this->assertSame([], $ultimateShipToParty->getLegalOrganisations());
+        $this->assertSame([], $ultimateShipToParty->getContacts());
+        $this->assertSame([], $ultimateShipToParty->getCommunications());
+
+        // Ship from party
+
+        $shipFromParty = $documentDTO->getShipFromParty();
+
+        $this->assertInstanceOf(InvoiceSuitePartyDTO::class, $shipFromParty);
+        $this->assertSame([], $shipFromParty->getNames());
+        $this->assertSame([], $shipFromParty->getDescriptions());
+        $this->assertSame([], $shipFromParty->getRoleCodes());
+        $this->assertSame([], $shipFromParty->getIds());
+        $this->assertSame([], $shipFromParty->getGlobalIds());
+        $this->assertSame([], $shipFromParty->getTaxRegistrations());
+        $this->assertSame([], $shipFromParty->getAddresses());
+        $this->assertSame([], $shipFromParty->getLegalOrganisations());
+        $this->assertSame([], $shipFromParty->getContacts());
+        $this->assertSame([], $shipFromParty->getCommunications());
+
+        // Invoicer party
+
+        $invoicerParty = $documentDTO->getInvoicerParty();
+
+        $this->assertInstanceOf(InvoiceSuitePartyDTO::class, $invoicerParty);
+        $this->assertSame([], $invoicerParty->getNames());
+        $this->assertSame([], $invoicerParty->getDescriptions());
+        $this->assertSame([], $invoicerParty->getRoleCodes());
+        $this->assertSame([], $invoicerParty->getIds());
+        $this->assertSame([], $invoicerParty->getGlobalIds());
+        $this->assertSame([], $invoicerParty->getTaxRegistrations());
+        $this->assertSame([], $invoicerParty->getAddresses());
+        $this->assertSame([], $invoicerParty->getLegalOrganisations());
+        $this->assertSame([], $invoicerParty->getContacts());
+        $this->assertSame([], $invoicerParty->getCommunications());
+
+        // Invoicee party
+
+        $invoiceeParty = $documentDTO->getInvoiceeParty();
+
+        $this->assertInstanceOf(InvoiceSuitePartyDTO::class, $invoiceeParty);
+        $this->assertSame([], $invoiceeParty->getNames());
+        $this->assertSame([], $invoiceeParty->getDescriptions());
+        $this->assertSame([], $invoiceeParty->getRoleCodes());
+        $this->assertSame([], $invoiceeParty->getIds());
+        $this->assertSame([], $invoiceeParty->getGlobalIds());
+        $this->assertSame([], $invoiceeParty->getTaxRegistrations());
+        $this->assertSame([], $invoiceeParty->getAddresses());
+        $this->assertSame([], $invoiceeParty->getLegalOrganisations());
+        $this->assertSame([], $invoiceeParty->getContacts());
+        $this->assertSame([], $invoiceeParty->getCommunications());
+
+        // Payee party
+
+        $payeeParty = $documentDTO->getPayeeParty();
+
+        $this->assertInstanceOf(InvoiceSuitePartyDTO::class, $payeeParty);
+        $this->assertSame([], $payeeParty->getNames());
+        $this->assertSame([], $payeeParty->getDescriptions());
+        $this->assertSame([], $payeeParty->getRoleCodes());
+        $this->assertSame([], $payeeParty->getIds());
+        $this->assertSame([], $payeeParty->getGlobalIds());
+        $this->assertSame([], $payeeParty->getTaxRegistrations());
+        $this->assertSame([], $payeeParty->getAddresses());
+        $this->assertSame([], $payeeParty->getLegalOrganisations());
+        $this->assertSame([], $payeeParty->getContacts());
+        $this->assertSame([], $payeeParty->getCommunications());
+
+        // Payer party
+
+        $payerParty = $documentDTO->getPayerParty();
+
+        $this->assertInstanceOf(InvoiceSuitePartyDTO::class, $payerParty);
+        $this->assertSame([], $payerParty->getNames());
+        $this->assertSame([], $payerParty->getDescriptions());
+        $this->assertSame([], $payerParty->getRoleCodes());
+        $this->assertSame([], $payerParty->getIds());
+        $this->assertSame([], $payerParty->getGlobalIds());
+        $this->assertSame([], $payerParty->getTaxRegistrations());
+        $this->assertSame([], $payerParty->getAddresses());
+        $this->assertSame([], $payerParty->getLegalOrganisations());
+        $this->assertSame([], $payerParty->getContacts());
+        $this->assertSame([], $payerParty->getCommunications());
+
+        // Payment means
+
+        $this->assertSame([], $documentDTO->getPaymentMeans());
+
+        // Payment terms
+
+        $this->assertSame([], $documentDTO->getPaymentTerms());
+
+        // Creditor references
+
+        $this->assertSame([], $documentDTO->getCreditorReferences());
+
+        // Payment references
+
+        $this->assertSame([], $documentDTO->getPaymentReferences());
+
+        // Buyer references
+
+        $this->assertCount(1, $documentDTO->getBuyerReferences());
+
+        $buyerReference = $documentDTO->getBuyerReferences()[0];
+
+        $this->assertInstanceOf(InvoiceSuiteIdDTO::class, $buyerReference);
+        $this->assertSame('LEITWEGID', $buyerReference->getId());
+        $this->assertNull($buyerReference->getIdType());
+
+        // Positions
+
+        $this->assertSame([], $documentDTO->getPositions());
+
+        // Delivery terms
+
+        $this->assertCount(1, $documentDTO->getDeliveryTerms());
+
+        $deliveryTerm = $documentDTO->getDeliveryTerms()[0];
+
+        $this->assertInstanceOf(InvoiceSuiteIdDTO::class, $deliveryTerm);
+        $this->assertNull($deliveryTerm->getId());
+        $this->assertNull($deliveryTerm->getIdType());
+
+        // Taxes
+
+        $this->assertSame([], $documentDTO->getTaxes());
+
+        // Allowance charges
+
+        $this->assertSame([], $documentDTO->getAllowanceCharges());
+
+        // Service charges
+
+        $this->assertSame([], $documentDTO->getServiceCharges());
+
+        // Summations
+
+        $this->assertCount(1, $documentDTO->getSummations());
+
+        $summation = $documentDTO->getSummations()[0];
+
+        $this->assertInstanceOf(InvoiceSuiteSummationDTO::class, $summation);
+        $this->assertNull($summation->getNetAmount());
+        $this->assertNull($summation->getChargeTotalAmount());
+        $this->assertNull($summation->getDiscountTotalAmount());
+        $this->assertEqualsWithDelta(4.0, $summation->getTaxBasisAmount(), PHP_FLOAT_EPSILON);
+        $this->assertEqualsWithDelta(5.0, $summation->getTaxTotalAmount(), PHP_FLOAT_EPSILON);
+        $this->assertNull($summation->getTaxTotalAmount2());
+        $this->assertEqualsWithDelta(7.0, $summation->getGrossAmount(), PHP_FLOAT_EPSILON);
+        $this->assertEqualsWithDelta(8.0, $summation->getDueAmount(), PHP_FLOAT_EPSILON);
+        $this->assertNull($summation->getPrepaidAmount());
+        $this->assertNull($summation->getRoungingAmount());
+
+        // Specified advance payments
+
+        $this->assertSame([], $documentDTO->getSpecifiedAdvancePayments());
     }
 
     public function testCopyToBuilder(): void
