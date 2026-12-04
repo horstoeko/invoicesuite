@@ -200,9 +200,7 @@ class InvoiceSuiteArrayUtils
         array &$array,
         array $value
     ): void {
-        // @phpstan-ignore paramOut.type
         if (!static::empty($value)) {
-            // @phpstan-ignore paramOut.type
             $array[] = $value;
         }
     }
