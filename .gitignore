@@ -145,3 +145,5 @@ phpstan.txt
 !/assets/logo.png
 !/assets/noai.png
 !/bin
+
+!docs/release-notes
