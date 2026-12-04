@@ -56,7 +56,7 @@ jobs:
 
       - name: Prepend version-specific release notes
         run: |
-          releaseNotesHeader=".github/release-notes/${GITHUB_REF_NAME}.md"
+          releaseNotesHeader="docs/release-notes/${GITHUB_REF_NAME}.md"
 
           if [ -f "$releaseNotesHeader" ]; then
             {
