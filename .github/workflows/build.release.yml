@@ -54,6 +54,20 @@ jobs:
           touch build/releasenotes.txt
           cat build/releasenotes.txt
 
+      - name: Prepend version-specific release notes
+        run: |
+          releaseNotesHeader=".github/release-notes/${GITHUB_REF_NAME}.md"
+
+          if [ -f "$releaseNotesHeader" ]; then
+            {
+              cat "$releaseNotesHeader"
+              printf '\n\n## Changes\n\n'
+              cat build/releasenotes.txt
+            } > build/releasenotes-with-notices.txt
+
+            mv build/releasenotes-with-notices.txt build/releasenotes.txt
+          fi
+
       - name: Create GitHub release
         uses: ncipollo/release-action@v1.21.0
         with:
