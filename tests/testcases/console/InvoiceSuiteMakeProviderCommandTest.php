@@ -56,6 +56,12 @@ final class InvoiceSuiteMakeProviderCommandTest extends InvoiceSuiteConsoleComma
 
         $this->assertStringContainsString('class MyTestProvider extends InvoiceSuiteAbstractDocumentFormatProvider', $outputProviderClassFileContents);
         $this->assertStringContainsString('class MyTestProviderReader extends InvoiceSuiteAbstractDocumentFormatReader', $outputProviderReaderClassFileContents);
+        $this->assertStringContainsString('$newDocumentNo = null;', $outputProviderReaderClassFileContents);
+        $this->assertStringContainsString('$newDocumentIsCopy = null;', $outputProviderReaderClassFileContents);
+        $this->assertStringContainsString('$newGrossAmount = null;', $outputProviderReaderClassFileContents);
+        $this->assertStringContainsString('@param-out null|string $newDocumentNo', $outputProviderReaderClassFileContents);
+        $this->assertStringContainsString('@param-out null|bool $newDocumentIsCopy', $outputProviderReaderClassFileContents);
+        $this->assertStringContainsString('@param-out null|float $newGrossAmount', $outputProviderReaderClassFileContents);
         $this->assertStringContainsString('class MyTestProviderBuilder extends InvoiceSuiteAbstractDocumentFormatBuilder', $outputProviderBuilderClassFileContents);
     }
 

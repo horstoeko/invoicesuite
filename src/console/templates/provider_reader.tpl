@@ -42,7 +42,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newDocumentNo The document no issued by the seller
      * @return static
      *
-     * @param-out string $newDocumentNo
+     * @param-out null|string $newDocumentNo
      */
     public function getDocumentNo(
         ?string &$newDocumentNo
@@ -50,7 +50,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newDocumentNo = '';
+        $newDocumentNo = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -64,7 +64,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newDocumentType The type of the document
      * @return static
      *
-     * @param-out string $newDocumentType
+     * @param-out null|string $newDocumentType
      */
     public function getDocumentType(
         ?string &$newDocumentType
@@ -72,7 +72,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newDocumentType = '';
+        $newDocumentType = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -86,7 +86,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newDocumentDescription The documenttype as free text
      * @return static
      *
-     * @param-out string $newDocumentDescription
+     * @param-out null|string $newDocumentDescription
      */
     public function getDocumentDescription(
         ?string &$newDocumentDescription
@@ -94,7 +94,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newDocumentDescription = '';
+        $newDocumentDescription = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -108,7 +108,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newDocumentLanguage Language indicator. The language code in which the document was written
      * @return static
      *
-     * @param-out string $newDocumentLanguage
+     * @param-out null|string $newDocumentLanguage
      */
     public function getDocumentLanguage(
         ?string &$newDocumentLanguage
@@ -116,7 +116,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newDocumentLanguage = '';
+        $newDocumentLanguage = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -174,7 +174,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newDocumentCurrency Code for the invoice currency
      * @return static
      *
-     * @param-out string $newDocumentCurrency
+     * @param-out null|string $newDocumentCurrency
      */
     public function getDocumentCurrency(
         ?string &$newDocumentCurrency
@@ -182,7 +182,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newDocumentCurrency = '';
+        $newDocumentCurrency = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -196,7 +196,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newDocumentTaxCurrency Code for the tax currency
      * @return static
      *
-     * @param-out string $newDocumentTaxCurrency
+     * @param-out null|string $newDocumentTaxCurrency
      */
     public function getDocumentTaxCurrency(
         ?string &$newDocumentTaxCurrency
@@ -204,7 +204,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newDocumentTaxCurrency = '';
+        $newDocumentTaxCurrency = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -218,7 +218,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|bool $newDocumentIsCopy Indicates that the document is a copy
      * @return static
      *
-     * @param-out bool $newDocumentIsCopy
+     * @param-out null|bool $newDocumentIsCopy
      */
     public function getDocumentIsCopy(
         ?bool &$newDocumentIsCopy
@@ -226,7 +226,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newDocumentIsCopy = false;
+        $newDocumentIsCopy = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -240,7 +240,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|bool $newDocumentIsTest Indicates that the document is a test
      * @return static
      *
-     * @param-out bool $newDocumentIsTest
+     * @param-out null|bool $newDocumentIsTest
      */
     public function getDocumentIsTest(
         ?bool &$newDocumentIsTest
@@ -248,7 +248,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newDocumentIsTest = false;
+        $newDocumentIsTest = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -296,9 +296,9 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newSubjectCode Qualification of the free text for the invoice
      * @return static
      *
-     * @param-out string $newContent
-     * @param-out string $newContentCode
-     * @param-out string $newSubjectCode
+     * @param-out null|string $newContent
+     * @param-out null|string $newContentCode
+     * @param-out null|string $newSubjectCode
      */
     public function getDocumentNote(
         ?string &$newContent,
@@ -308,9 +308,9 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newContent = '';
-        $newContentCode = '';
-        $newSubjectCode = '';
+        $newContent = null;
+        $newContentCode = null;
+        $newSubjectCode = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -360,7 +360,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      *
      * @param-out null|DateTimeInterface $newStartDate
      * @param-out null|DateTimeInterface $newEndDate
-     * @param-out string                 $newDescription
+     * @param-out null|string                 $newDescription
      */
     public function getDocumentBillingPeriod(
         ?DateTimeInterface &$newStartDate,
@@ -372,7 +372,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
 
         $newStartDate = null;
         $newEndDate = null;
-        $newDescription = '';
+        $newDescription = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -419,8 +419,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newAccountId Posting reference of the byuer
      * @return static
      *
-     * @param-out string $newType
-     * @param-out string $newAccountId
+     * @param-out null|string $newType
+     * @param-out null|string $newAccountId
      */
     public function getDocumentPostingReference(
         ?string &$newType,
@@ -429,8 +429,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newType = '';
-        $newAccountId = '';
+        $newType = null;
+        $newAccountId = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -477,7 +477,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|DateTimeInterface $newReferenceDate   Seller's order confirmation date
      * @return static
      *
-     * @param-out string                 $newReferenceNumber
+     * @param-out null|string                 $newReferenceNumber
      * @param-out null|DateTimeInterface $newReferenceDate
      */
     public function getDocumentSellerOrderReference(
@@ -487,7 +487,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newReferenceNumber = '';
+        $newReferenceNumber = null;
         $newReferenceDate = null;
         // TODO: Implement method.
 
@@ -535,7 +535,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|DateTimeInterface $newReferenceDate   Buyer's order date
      * @return static
      *
-     * @param-out string                 $newReferenceNumber
+     * @param-out null|string                 $newReferenceNumber
      * @param-out null|DateTimeInterface $newReferenceDate
      */
     public function getDocumentBuyerOrderReference(
@@ -545,7 +545,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newReferenceNumber = '';
+        $newReferenceNumber = null;
         $newReferenceDate = null;
         // TODO: Implement method.
 
@@ -593,7 +593,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|DateTimeInterface $newReferenceDate   Quotation date
      * @return static
      *
-     * @param-out string                 $newReferenceNumber
+     * @param-out null|string                 $newReferenceNumber
      * @param-out null|DateTimeInterface $newReferenceDate
      */
     public function getDocumentQuotationReference(
@@ -603,7 +603,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newReferenceNumber = '';
+        $newReferenceNumber = null;
         $newReferenceDate = null;
         // TODO: Implement method.
 
@@ -651,7 +651,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|DateTimeInterface $newReferenceDate   Contract date
      * @return static
      *
-     * @param-out string                 $newReferenceNumber
+     * @param-out null|string                 $newReferenceNumber
      * @param-out null|DateTimeInterface $newReferenceDate
      */
     public function getDocumentContractReference(
@@ -661,7 +661,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newReferenceNumber = '';
+        $newReferenceNumber = null;
         $newReferenceDate = null;
         // TODO: Implement method.
 
@@ -713,11 +713,11 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|InvoiceSuiteAttachment $newInvoiceSuiteAttachment Additional document attachment
      * @return static
      *
-     * @param-out string                      $newReferenceNumber
+     * @param-out null|string                      $newReferenceNumber
      * @param-out null|DateTimeInterface      $newReferenceDate
-     * @param-out string                      $newTypeCode
-     * @param-out string                      $newReferenceTypeCode
-     * @param-out string                      $newDescription
+     * @param-out null|string                      $newTypeCode
+     * @param-out null|string                      $newReferenceTypeCode
+     * @param-out null|string                      $newDescription
      * @param-out null|InvoiceSuiteAttachment $newInvoiceSuiteAttachment
      */
     public function getDocumentAdditionalReference(
@@ -731,11 +731,11 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newReferenceNumber = '';
+        $newReferenceNumber = null;
         $newReferenceDate = null;
-        $newTypeCode = '';
-        $newReferenceTypeCode = '';
-        $newDescription = '';
+        $newTypeCode = null;
+        $newReferenceTypeCode = null;
+        $newDescription = null;
         $newInvoiceSuiteAttachment = null;
         // TODO: Implement method.
 
@@ -784,9 +784,9 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string            $newTypeCode        Type code of previous invoice
      * @return static
      *
-     * @param-out string                 $newReferenceNumber
+     * @param-out null|string                 $newReferenceNumber
      * @param-out null|DateTimeInterface $newReferenceDate
-     * @param-out string                 $newTypeCode
+     * @param-out null|string                 $newTypeCode
      */
     public function getDocumentInvoiceReference(
         ?string &$newReferenceNumber,
@@ -796,9 +796,9 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newReferenceNumber = '';
+        $newReferenceNumber = null;
         $newReferenceDate = null;
-        $newTypeCode = '';
+        $newTypeCode = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -845,8 +845,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newName            Project name
      * @return static
      *
-     * @param-out string $newReferenceNumber
-     * @param-out string $newName
+     * @param-out null|string $newReferenceNumber
+     * @param-out null|string $newName
      */
     public function getDocumentProjectReference(
         ?string &$newReferenceNumber,
@@ -855,8 +855,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newReferenceNumber = '';
-        $newName = '';
+        $newReferenceNumber = null;
+        $newName = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -903,7 +903,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|DateTimeInterface $newReferenceDate   Ultimate customer order date
      * @return static
      *
-     * @param-out string                 $newReferenceNumber
+     * @param-out null|string                 $newReferenceNumber
      * @param-out null|DateTimeInterface $newReferenceDate
      */
     public function getDocumentUltimateCustomerOrderReference(
@@ -913,7 +913,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newReferenceNumber = '';
+        $newReferenceNumber = null;
         $newReferenceDate = null;
         // TODO: Implement method.
 
@@ -961,7 +961,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|DateTimeInterface $newReferenceDate   Shipping notification date
      * @return static
      *
-     * @param-out string                 $newReferenceNumber
+     * @param-out null|string                 $newReferenceNumber
      * @param-out null|DateTimeInterface $newReferenceDate
      */
     public function getDocumentDespatchAdviceReference(
@@ -971,7 +971,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newReferenceNumber = '';
+        $newReferenceNumber = null;
         $newReferenceDate = null;
         // TODO: Implement method.
 
@@ -1019,7 +1019,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|DateTimeInterface $newReferenceDate   Receipt notification date
      * @return static
      *
-     * @param-out string                 $newReferenceNumber
+     * @param-out null|string                 $newReferenceNumber
      * @param-out null|DateTimeInterface $newReferenceDate
      */
     public function getDocumentReceivingAdviceReference(
@@ -1029,7 +1029,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newReferenceNumber = '';
+        $newReferenceNumber = null;
         $newReferenceDate = null;
         // TODO: Implement method.
 
@@ -1077,7 +1077,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|DateTimeInterface $newReferenceDate   Delivery slip date
      * @return static
      *
-     * @param-out string                 $newReferenceNumber
+     * @param-out null|string                 $newReferenceNumber
      * @param-out null|DateTimeInterface $newReferenceDate
      */
     public function getDocumentDeliveryNoteReference(
@@ -1087,7 +1087,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newReferenceNumber = '';
+        $newReferenceNumber = null;
         $newReferenceDate = null;
         // TODO: Implement method.
 
@@ -1124,7 +1124,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newBuyerReference An identifier assigned by the buyer and used for internal routing
      * @return static
      *
-     * @param-out string $newBuyerReference
+     * @param-out null|string $newBuyerReference
      */
     public function getDocumentBuyerReference(
         ?string &$newBuyerReference
@@ -1132,7 +1132,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newBuyerReference = '';
+        $newBuyerReference = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -1146,7 +1146,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newCode The code indicating the type of delivery for these commercial delivery terms. To be selected from the entries in the list UNTDID 4053 + INCOTERMS
      * @return static
      *
-     * @param-out string $newCode
+     * @param-out null|string $newCode
      */
     public function getDocumentDeliveryTerms(
         ?string &$newCode = null
@@ -1154,7 +1154,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newCode = '';
+        $newCode = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -1168,7 +1168,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newName the full formal name under which the party is registered
      * @return static
      *
-     * @param-out string $newName
+     * @param-out null|string $newName
      */
     public function getDocumentSellerName(
         ?string &$newName
@@ -1176,7 +1176,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newName = '';
+        $newName = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -1190,7 +1190,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newDescription Further legal information that is relevant for the seller
      * @return static
      *
-     * @param-out string $newDescription
+     * @param-out null|string $newDescription
      */
     public function getDocumentSellerDescription(
         ?string &$newDescription
@@ -1198,7 +1198,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newDescription = '';
+        $newDescription = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -1212,7 +1212,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newRoleCode The role code (UNTDID 3035)
      * @return static
      *
-     * @param-out string $newRoleCode
+     * @param-out null|string $newRoleCode
      */
     public function getDocumentSellerRoleCode(
         ?string &$newRoleCode
@@ -1220,7 +1220,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newRoleCode = '';
+        $newRoleCode = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -1266,7 +1266,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newId An identifier of the party. In many systems, identification is key information.
      * @return static
      *
-     * @param-out string $newId
+     * @param-out null|string $newId
      */
     public function getDocumentSellerId(
         ?string &$newId
@@ -1274,7 +1274,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newId = '';
+        $newId = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -1321,8 +1321,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newGlobalIdType type of the global identifier of the party
      * @return static
      *
-     * @param-out string $newGlobalId
-     * @param-out string $newGlobalIdType
+     * @param-out null|string $newGlobalId
+     * @param-out null|string $newGlobalIdType
      */
     public function getDocumentSellerGlobalId(
         ?string &$newGlobalId,
@@ -1331,8 +1331,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newGlobalId = '';
-        $newGlobalIdType = '';
+        $newGlobalId = null;
+        $newGlobalIdType = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -1379,8 +1379,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newTaxRegistrationId   tax identification number
      * @return static
      *
-     * @param-out string $newTaxRegistrationType
-     * @param-out string $newTaxRegistrationId
+     * @param-out null|string $newTaxRegistrationType
+     * @param-out null|string $newTaxRegistrationId
      */
     public function getDocumentSellerTaxRegistration(
         ?string &$newTaxRegistrationType,
@@ -1389,8 +1389,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newTaxRegistrationType = '';
-        $newTaxRegistrationId = '';
+        $newTaxRegistrationType = null;
+        $newTaxRegistrationId = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -1442,13 +1442,13 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newSubDivision  region or federal state in which the party's address is located
      * @return static
      *
-     * @param-out string $newAddressLine1
-     * @param-out string $newAddressLine2
-     * @param-out string $newAddressLine3
-     * @param-out string $newPostcode
-     * @param-out string $newCity
-     * @param-out string $newCountryId
-     * @param-out string $newSubDivision
+     * @param-out null|string $newAddressLine1
+     * @param-out null|string $newAddressLine2
+     * @param-out null|string $newAddressLine3
+     * @param-out null|string $newPostcode
+     * @param-out null|string $newCity
+     * @param-out null|string $newCountryId
+     * @param-out null|string $newSubDivision
      */
     public function getDocumentSellerAddress(
         ?string &$newAddressLine1,
@@ -1462,13 +1462,13 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newAddressLine1 = '';
-        $newAddressLine2 = '';
-        $newAddressLine3 = '';
-        $newPostcode = '';
-        $newCity = '';
-        $newCountryId = '';
-        $newSubDivision = '';
+        $newAddressLine1 = null;
+        $newAddressLine2 = null;
+        $newAddressLine3 = null;
+        $newPostcode = null;
+        $newCity = null;
+        $newCountryId = null;
+        $newSubDivision = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -1516,9 +1516,9 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newName name by which the party is known, if different from the party's name
      * @return static
      *
-     * @param-out string $newType
-     * @param-out string $newId
-     * @param-out string $newName
+     * @param-out null|string $newType
+     * @param-out null|string $newId
+     * @param-out null|string $newName
      */
     public function getDocumentSellerLegalOrganisation(
         ?string &$newType,
@@ -1528,9 +1528,9 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newType = '';
-        $newId = '';
-        $newName = '';
+        $newType = null;
+        $newId = null;
+        $newName = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -1580,11 +1580,11 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newEmailAddress   E-Mail address of the contact point
      * @return static
      *
-     * @param-out string $newPersonName
-     * @param-out string $newDepartmentName
-     * @param-out string $newPhoneNumber
-     * @param-out string $newFaxNumber
-     * @param-out string $newEmailAddress
+     * @param-out null|string $newPersonName
+     * @param-out null|string $newDepartmentName
+     * @param-out null|string $newPhoneNumber
+     * @param-out null|string $newFaxNumber
+     * @param-out null|string $newEmailAddress
      */
     public function getDocumentSellerContact(
         ?string &$newPersonName,
@@ -1596,11 +1596,11 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newPersonName = '';
-        $newDepartmentName = '';
-        $newPhoneNumber = '';
-        $newFaxNumber = '';
-        $newEmailAddress = '';
+        $newPersonName = null;
+        $newDepartmentName = null;
+        $newPhoneNumber = null;
+        $newFaxNumber = null;
+        $newEmailAddress = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -1647,8 +1647,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newUri  the party's electronic address
      * @return static
      *
-     * @param-out string $newType
-     * @param-out string $newUri
+     * @param-out null|string $newType
+     * @param-out null|string $newUri
      */
     public function getDocumentSellerCommunication(
         ?string &$newType,
@@ -1657,8 +1657,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newType = '';
-        $newUri = '';
+        $newType = null;
+        $newUri = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -1672,7 +1672,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newName the full formal name under which the party is registered
      * @return static
      *
-     * @param-out string $newName
+     * @param-out null|string $newName
      */
     public function getDocumentBuyerName(
         ?string &$newName
@@ -1680,7 +1680,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newName = '';
+        $newName = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -1694,7 +1694,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newDescription Additional information about the buyer/customer party
      * @return static
      *
-     * @param-out string $newDescription
+     * @param-out null|string $newDescription
      */
     public function getDocumentBuyerDescription(
         ?string &$newDescription
@@ -1702,7 +1702,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newDescription = '';
+        $newDescription = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -1716,7 +1716,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newRoleCode The role code (UNTDID 3035)
      * @return static
      *
-     * @param-out string $newRoleCode
+     * @param-out null|string $newRoleCode
      */
     public function getDocumentBuyerRoleCode(
         ?string &$newRoleCode
@@ -1724,7 +1724,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newRoleCode = '';
+        $newRoleCode = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -1770,7 +1770,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newId An identifier of the party. In many systems, identification is key information.
      * @return static
      *
-     * @param-out string $newId
+     * @param-out null|string $newId
      */
     public function getDocumentBuyerId(
         ?string &$newId
@@ -1778,7 +1778,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newId = '';
+        $newId = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -1825,8 +1825,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newGlobalIdType type of the global identifier of the party
      * @return static
      *
-     * @param-out string $newGlobalId
-     * @param-out string $newGlobalIdType
+     * @param-out null|string $newGlobalId
+     * @param-out null|string $newGlobalIdType
      */
     public function getDocumentBuyerGlobalId(
         ?string &$newGlobalId,
@@ -1835,8 +1835,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newGlobalId = '';
-        $newGlobalIdType = '';
+        $newGlobalId = null;
+        $newGlobalIdType = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -1883,8 +1883,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newTaxRegistrationId   tax identification number
      * @return static
      *
-     * @param-out string $newTaxRegistrationType
-     * @param-out string $newTaxRegistrationId
+     * @param-out null|string $newTaxRegistrationType
+     * @param-out null|string $newTaxRegistrationId
      */
     public function getDocumentBuyerTaxRegistration(
         ?string &$newTaxRegistrationType,
@@ -1893,8 +1893,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newTaxRegistrationType = '';
-        $newTaxRegistrationId = '';
+        $newTaxRegistrationType = null;
+        $newTaxRegistrationId = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -1946,13 +1946,13 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newSubDivision  region or federal state in which the party's address is located
      * @return static
      *
-     * @param-out string $newAddressLine1
-     * @param-out string $newAddressLine2
-     * @param-out string $newAddressLine3
-     * @param-out string $newPostcode
-     * @param-out string $newCity
-     * @param-out string $newCountryId
-     * @param-out string $newSubDivision
+     * @param-out null|string $newAddressLine1
+     * @param-out null|string $newAddressLine2
+     * @param-out null|string $newAddressLine3
+     * @param-out null|string $newPostcode
+     * @param-out null|string $newCity
+     * @param-out null|string $newCountryId
+     * @param-out null|string $newSubDivision
      */
     public function getDocumentBuyerAddress(
         ?string &$newAddressLine1,
@@ -1966,13 +1966,13 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newAddressLine1 = '';
-        $newAddressLine2 = '';
-        $newAddressLine3 = '';
-        $newPostcode = '';
-        $newCity = '';
-        $newCountryId = '';
-        $newSubDivision = '';
+        $newAddressLine1 = null;
+        $newAddressLine2 = null;
+        $newAddressLine3 = null;
+        $newPostcode = null;
+        $newCity = null;
+        $newCountryId = null;
+        $newSubDivision = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -2020,9 +2020,9 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newName name by which the party is known, if different from the party's name
      * @return static
      *
-     * @param-out string $newType
-     * @param-out string $newId
-     * @param-out string $newName
+     * @param-out null|string $newType
+     * @param-out null|string $newId
+     * @param-out null|string $newName
      */
     public function getDocumentBuyerLegalOrganisation(
         ?string &$newType,
@@ -2032,9 +2032,9 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newType = '';
-        $newId = '';
-        $newName = '';
+        $newType = null;
+        $newId = null;
+        $newName = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -2084,11 +2084,11 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newEmailAddress   E-Mail address of the contact point
      * @return static
      *
-     * @param-out string $newPersonName
-     * @param-out string $newDepartmentName
-     * @param-out string $newPhoneNumber
-     * @param-out string $newFaxNumber
-     * @param-out string $newEmailAddress
+     * @param-out null|string $newPersonName
+     * @param-out null|string $newDepartmentName
+     * @param-out null|string $newPhoneNumber
+     * @param-out null|string $newFaxNumber
+     * @param-out null|string $newEmailAddress
      */
     public function getDocumentBuyerContact(
         ?string &$newPersonName,
@@ -2100,11 +2100,11 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newPersonName = '';
-        $newDepartmentName = '';
-        $newPhoneNumber = '';
-        $newFaxNumber = '';
-        $newEmailAddress = '';
+        $newPersonName = null;
+        $newDepartmentName = null;
+        $newPhoneNumber = null;
+        $newFaxNumber = null;
+        $newEmailAddress = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -2151,8 +2151,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newUri  the party's electronic address
      * @return static
      *
-     * @param-out string $newType
-     * @param-out string $newUri
+     * @param-out null|string $newType
+     * @param-out null|string $newUri
      */
     public function getDocumentBuyerCommunication(
         ?string &$newType,
@@ -2161,8 +2161,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newType = '';
-        $newUri = '';
+        $newType = null;
+        $newUri = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -2176,7 +2176,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newName the full formal name under which the party is registered
      * @return static
      *
-     * @param-out string $newName
+     * @param-out null|string $newName
      */
     public function getDocumentSellerTaxRepresentativeName(
         ?string &$newName
@@ -2184,7 +2184,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newName = '';
+        $newName = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -2198,7 +2198,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newDescription Additional information about the seller's tax representative party
      * @return static
      *
-     * @param-out string $newDescription
+     * @param-out null|string $newDescription
      */
     public function getDocumentSellerTaxRepresentativeDescription(
         ?string &$newDescription
@@ -2206,7 +2206,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newDescription = '';
+        $newDescription = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -2220,7 +2220,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newRoleCode The role code (UNTDID 3035)
      * @return static
      *
-     * @param-out string $newRoleCode
+     * @param-out null|string $newRoleCode
      */
     public function getDocumentSellerTaxRepresentativeRoleCode(
         ?string &$newRoleCode
@@ -2228,7 +2228,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newRoleCode = '';
+        $newRoleCode = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -2274,7 +2274,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newId An identifier of the party. In many systems, identification is key information.
      * @return static
      *
-     * @param-out string $newId
+     * @param-out null|string $newId
      */
     public function getDocumentSellerTaxRepresentativeId(
         ?string &$newId
@@ -2282,7 +2282,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newId = '';
+        $newId = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -2329,8 +2329,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newGlobalIdType type of the global identifier of the party
      * @return static
      *
-     * @param-out string $newGlobalId
-     * @param-out string $newGlobalIdType
+     * @param-out null|string $newGlobalId
+     * @param-out null|string $newGlobalIdType
      */
     public function getDocumentSellerTaxRepresentativeGlobalId(
         ?string &$newGlobalId,
@@ -2339,8 +2339,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newGlobalId = '';
-        $newGlobalIdType = '';
+        $newGlobalId = null;
+        $newGlobalIdType = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -2387,8 +2387,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newTaxRegistrationId   tax identification number
      * @return static
      *
-     * @param-out string $newTaxRegistrationType
-     * @param-out string $newTaxRegistrationId
+     * @param-out null|string $newTaxRegistrationType
+     * @param-out null|string $newTaxRegistrationId
      */
     public function getDocumentSellerTaxRepresentativeTaxRegistration(
         ?string &$newTaxRegistrationType,
@@ -2397,8 +2397,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newTaxRegistrationType = '';
-        $newTaxRegistrationId = '';
+        $newTaxRegistrationType = null;
+        $newTaxRegistrationId = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -2450,13 +2450,13 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newSubDivision  region or federal state in which the party's address is located
      * @return static
      *
-     * @param-out string $newAddressLine1
-     * @param-out string $newAddressLine2
-     * @param-out string $newAddressLine3
-     * @param-out string $newPostcode
-     * @param-out string $newCity
-     * @param-out string $newCountryId
-     * @param-out string $newSubDivision
+     * @param-out null|string $newAddressLine1
+     * @param-out null|string $newAddressLine2
+     * @param-out null|string $newAddressLine3
+     * @param-out null|string $newPostcode
+     * @param-out null|string $newCity
+     * @param-out null|string $newCountryId
+     * @param-out null|string $newSubDivision
      */
     public function getDocumentSellerTaxRepresentativeAddress(
         ?string &$newAddressLine1,
@@ -2470,13 +2470,13 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newAddressLine1 = '';
-        $newAddressLine2 = '';
-        $newAddressLine3 = '';
-        $newPostcode = '';
-        $newCity = '';
-        $newCountryId = '';
-        $newSubDivision = '';
+        $newAddressLine1 = null;
+        $newAddressLine2 = null;
+        $newAddressLine3 = null;
+        $newPostcode = null;
+        $newCity = null;
+        $newCountryId = null;
+        $newSubDivision = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -2524,9 +2524,9 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newName name by which the party is known, if different from the party's name
      * @return static
      *
-     * @param-out string $newType
-     * @param-out string $newId
-     * @param-out string $newName
+     * @param-out null|string $newType
+     * @param-out null|string $newId
+     * @param-out null|string $newName
      */
     public function getDocumentSellerTaxRepresentativeLegalOrganisation(
         ?string &$newType,
@@ -2536,9 +2536,9 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newType = '';
-        $newId = '';
-        $newName = '';
+        $newType = null;
+        $newId = null;
+        $newName = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -2588,11 +2588,11 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newEmailAddress   E-Mail address of the contact point
      * @return static
      *
-     * @param-out string $newPersonName
-     * @param-out string $newDepartmentName
-     * @param-out string $newPhoneNumber
-     * @param-out string $newFaxNumber
-     * @param-out string $newEmailAddress
+     * @param-out null|string $newPersonName
+     * @param-out null|string $newDepartmentName
+     * @param-out null|string $newPhoneNumber
+     * @param-out null|string $newFaxNumber
+     * @param-out null|string $newEmailAddress
      */
     public function getDocumentSellerTaxRepresentativeContact(
         ?string &$newPersonName,
@@ -2604,11 +2604,11 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newPersonName = '';
-        $newDepartmentName = '';
-        $newPhoneNumber = '';
-        $newFaxNumber = '';
-        $newEmailAddress = '';
+        $newPersonName = null;
+        $newDepartmentName = null;
+        $newPhoneNumber = null;
+        $newFaxNumber = null;
+        $newEmailAddress = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -2655,8 +2655,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newUri  the party's electronic address
      * @return static
      *
-     * @param-out string $newType
-     * @param-out string $newUri
+     * @param-out null|string $newType
+     * @param-out null|string $newUri
      */
     public function getDocumentSellerTaxRepresentativeCommunication(
         ?string &$newType,
@@ -2665,8 +2665,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newType = '';
-        $newUri = '';
+        $newType = null;
+        $newUri = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -2680,7 +2680,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newName the full formal name under which the party is registered
      * @return static
      *
-     * @param-out string $newName
+     * @param-out null|string $newName
      */
     public function getDocumentBuyerTaxRepresentativeName(
         ?string &$newName
@@ -2688,7 +2688,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newName = '';
+        $newName = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -2702,7 +2702,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newDescription Additional information about the buyer's tax representative party
      * @return static
      *
-     * @param-out string $newDescription
+     * @param-out null|string $newDescription
      */
     public function getDocumentBuyerTaxRepresentativeDescription(
         ?string &$newDescription
@@ -2710,7 +2710,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newDescription = '';
+        $newDescription = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -2724,7 +2724,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newRoleCode The role code (UNTDID 3035)
      * @return static
      *
-     * @param-out string $newRoleCode
+     * @param-out null|string $newRoleCode
      */
     public function getDocumentBuyerTaxRepresentativeRoleCode(
         ?string &$newRoleCode
@@ -2732,7 +2732,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newRoleCode = '';
+        $newRoleCode = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -2778,7 +2778,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newId An identifier of the party. In many systems, identification is key information.
      * @return static
      *
-     * @param-out string $newId
+     * @param-out null|string $newId
      */
     public function getDocumentBuyerTaxRepresentativeId(
         ?string &$newId
@@ -2786,7 +2786,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newId = '';
+        $newId = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -2833,8 +2833,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newGlobalIdType type of the global identifier of the party
      * @return static
      *
-     * @param-out string $newGlobalId
-     * @param-out string $newGlobalIdType
+     * @param-out null|string $newGlobalId
+     * @param-out null|string $newGlobalIdType
      */
     public function getDocumentBuyerTaxRepresentativeGlobalId(
         ?string &$newGlobalId,
@@ -2843,8 +2843,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newGlobalId = '';
-        $newGlobalIdType = '';
+        $newGlobalId = null;
+        $newGlobalIdType = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -2891,8 +2891,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newTaxRegistrationId   tax identification number
      * @return static
      *
-     * @param-out string $newTaxRegistrationType
-     * @param-out string $newTaxRegistrationId
+     * @param-out null|string $newTaxRegistrationType
+     * @param-out null|string $newTaxRegistrationId
      */
     public function getDocumentBuyerTaxRepresentativeTaxRegistration(
         ?string &$newTaxRegistrationType,
@@ -2901,8 +2901,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newTaxRegistrationType = '';
-        $newTaxRegistrationId = '';
+        $newTaxRegistrationType = null;
+        $newTaxRegistrationId = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -2954,13 +2954,13 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newSubDivision  region or federal state in which the party's address is located
      * @return static
      *
-     * @param-out string $newAddressLine1
-     * @param-out string $newAddressLine2
-     * @param-out string $newAddressLine3
-     * @param-out string $newPostcode
-     * @param-out string $newCity
-     * @param-out string $newCountryId
-     * @param-out string $newSubDivision
+     * @param-out null|string $newAddressLine1
+     * @param-out null|string $newAddressLine2
+     * @param-out null|string $newAddressLine3
+     * @param-out null|string $newPostcode
+     * @param-out null|string $newCity
+     * @param-out null|string $newCountryId
+     * @param-out null|string $newSubDivision
      */
     public function getDocumentBuyerTaxRepresentativeAddress(
         ?string &$newAddressLine1,
@@ -2974,13 +2974,13 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newAddressLine1 = '';
-        $newAddressLine2 = '';
-        $newAddressLine3 = '';
-        $newPostcode = '';
-        $newCity = '';
-        $newCountryId = '';
-        $newSubDivision = '';
+        $newAddressLine1 = null;
+        $newAddressLine2 = null;
+        $newAddressLine3 = null;
+        $newPostcode = null;
+        $newCity = null;
+        $newCountryId = null;
+        $newSubDivision = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -3028,9 +3028,9 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newName name by which the party is known, if different from the party's name
      * @return static
      *
-     * @param-out string $newType
-     * @param-out string $newId
-     * @param-out string $newName
+     * @param-out null|string $newType
+     * @param-out null|string $newId
+     * @param-out null|string $newName
      */
     public function getDocumentBuyerTaxRepresentativeLegalOrganisation(
         ?string &$newType,
@@ -3040,9 +3040,9 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newType = '';
-        $newId = '';
-        $newName = '';
+        $newType = null;
+        $newId = null;
+        $newName = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -3092,11 +3092,11 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newEmailAddress   E-Mail address of the contact point
      * @return static
      *
-     * @param-out string $newPersonName
-     * @param-out string $newDepartmentName
-     * @param-out string $newPhoneNumber
-     * @param-out string $newFaxNumber
-     * @param-out string $newEmailAddress
+     * @param-out null|string $newPersonName
+     * @param-out null|string $newDepartmentName
+     * @param-out null|string $newPhoneNumber
+     * @param-out null|string $newFaxNumber
+     * @param-out null|string $newEmailAddress
      */
     public function getDocumentBuyerTaxRepresentativeContact(
         ?string &$newPersonName,
@@ -3108,11 +3108,11 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newPersonName = '';
-        $newDepartmentName = '';
-        $newPhoneNumber = '';
-        $newFaxNumber = '';
-        $newEmailAddress = '';
+        $newPersonName = null;
+        $newDepartmentName = null;
+        $newPhoneNumber = null;
+        $newFaxNumber = null;
+        $newEmailAddress = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -3159,8 +3159,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newUri  the party's electronic address
      * @return static
      *
-     * @param-out string $newType
-     * @param-out string $newUri
+     * @param-out null|string $newType
+     * @param-out null|string $newUri
      */
     public function getDocumentBuyerTaxRepresentativeCommunication(
         ?string &$newType,
@@ -3169,8 +3169,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newType = '';
-        $newUri = '';
+        $newType = null;
+        $newUri = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -3184,7 +3184,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newName the full formal name under which the party is registered
      * @return static
      *
-     * @param-out string $newName
+     * @param-out null|string $newName
      */
     public function getDocumentSalesAgentName(
         ?string &$newName
@@ -3192,7 +3192,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newName = '';
+        $newName = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -3206,7 +3206,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newDescription Additional information about the sales agent party
      * @return static
      *
-     * @param-out string $newDescription
+     * @param-out null|string $newDescription
      */
     public function getDocumentSalesAgentDescription(
         ?string &$newDescription
@@ -3214,7 +3214,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newDescription = '';
+        $newDescription = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -3228,7 +3228,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newRoleCode The role code (UNTDID 3035)
      * @return static
      *
-     * @param-out string $newRoleCode
+     * @param-out null|string $newRoleCode
      */
     public function getDocumentSalesAgentRoleCode(
         ?string &$newRoleCode
@@ -3236,7 +3236,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newRoleCode = '';
+        $newRoleCode = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -3282,7 +3282,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newId An identifier of the party. In many systems, identification is key information.
      * @return static
      *
-     * @param-out string $newId
+     * @param-out null|string $newId
      */
     public function getDocumentSalesAgentId(
         ?string &$newId
@@ -3290,7 +3290,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newId = '';
+        $newId = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -3337,8 +3337,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newGlobalIdType type of the global identifier of the party
      * @return static
      *
-     * @param-out string $newGlobalId
-     * @param-out string $newGlobalIdType
+     * @param-out null|string $newGlobalId
+     * @param-out null|string $newGlobalIdType
      */
     public function getDocumentSalesAgentGlobalId(
         ?string &$newGlobalId,
@@ -3347,8 +3347,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newGlobalId = '';
-        $newGlobalIdType = '';
+        $newGlobalId = null;
+        $newGlobalIdType = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -3395,8 +3395,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newTaxRegistrationId   tax identification number
      * @return static
      *
-     * @param-out string $newTaxRegistrationType
-     * @param-out string $newTaxRegistrationId
+     * @param-out null|string $newTaxRegistrationType
+     * @param-out null|string $newTaxRegistrationId
      */
     public function getDocumentSalesAgentTaxRegistration(
         ?string &$newTaxRegistrationType,
@@ -3405,8 +3405,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newTaxRegistrationType = '';
-        $newTaxRegistrationId = '';
+        $newTaxRegistrationType = null;
+        $newTaxRegistrationId = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -3458,13 +3458,13 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newSubDivision  region or federal state in which the party's address is located
      * @return static
      *
-     * @param-out string $newAddressLine1
-     * @param-out string $newAddressLine2
-     * @param-out string $newAddressLine3
-     * @param-out string $newPostcode
-     * @param-out string $newCity
-     * @param-out string $newCountryId
-     * @param-out string $newSubDivision
+     * @param-out null|string $newAddressLine1
+     * @param-out null|string $newAddressLine2
+     * @param-out null|string $newAddressLine3
+     * @param-out null|string $newPostcode
+     * @param-out null|string $newCity
+     * @param-out null|string $newCountryId
+     * @param-out null|string $newSubDivision
      */
     public function getDocumentSalesAgentAddress(
         ?string &$newAddressLine1,
@@ -3478,13 +3478,13 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newAddressLine1 = '';
-        $newAddressLine2 = '';
-        $newAddressLine3 = '';
-        $newPostcode = '';
-        $newCity = '';
-        $newCountryId = '';
-        $newSubDivision = '';
+        $newAddressLine1 = null;
+        $newAddressLine2 = null;
+        $newAddressLine3 = null;
+        $newPostcode = null;
+        $newCity = null;
+        $newCountryId = null;
+        $newSubDivision = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -3532,9 +3532,9 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newName name by which the party is known, if different from the party's name
      * @return static
      *
-     * @param-out string $newType
-     * @param-out string $newId
-     * @param-out string $newName
+     * @param-out null|string $newType
+     * @param-out null|string $newId
+     * @param-out null|string $newName
      */
     public function getDocumentSalesAgentLegalOrganisation(
         ?string &$newType,
@@ -3544,9 +3544,9 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newType = '';
-        $newId = '';
-        $newName = '';
+        $newType = null;
+        $newId = null;
+        $newName = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -3596,11 +3596,11 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newEmailAddress   E-Mail address of the contact point
      * @return static
      *
-     * @param-out string $newPersonName
-     * @param-out string $newDepartmentName
-     * @param-out string $newPhoneNumber
-     * @param-out string $newFaxNumber
-     * @param-out string $newEmailAddress
+     * @param-out null|string $newPersonName
+     * @param-out null|string $newDepartmentName
+     * @param-out null|string $newPhoneNumber
+     * @param-out null|string $newFaxNumber
+     * @param-out null|string $newEmailAddress
      */
     public function getDocumentSalesAgentContact(
         ?string &$newPersonName,
@@ -3612,11 +3612,11 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newPersonName = '';
-        $newDepartmentName = '';
-        $newPhoneNumber = '';
-        $newFaxNumber = '';
-        $newEmailAddress = '';
+        $newPersonName = null;
+        $newDepartmentName = null;
+        $newPhoneNumber = null;
+        $newFaxNumber = null;
+        $newEmailAddress = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -3663,8 +3663,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newUri  the party's electronic address
      * @return static
      *
-     * @param-out string $newType
-     * @param-out string $newUri
+     * @param-out null|string $newType
+     * @param-out null|string $newUri
      */
     public function getDocumentSalesAgentCommunication(
         ?string &$newType,
@@ -3673,8 +3673,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newType = '';
-        $newUri = '';
+        $newType = null;
+        $newUri = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -3688,7 +3688,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newName the full formal name under which the party is registered
      * @return static
      *
-     * @param-out string $newName
+     * @param-out null|string $newName
      */
     public function getDocumentBuyerAgentName(
         ?string &$newName
@@ -3696,7 +3696,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newName = '';
+        $newName = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -3710,7 +3710,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newDescription Additional information about the buyer agent party
      * @return static
      *
-     * @param-out string $newDescription
+     * @param-out null|string $newDescription
      */
     public function getDocumentBuyerAgentDescription(
         ?string &$newDescription
@@ -3718,7 +3718,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newDescription = '';
+        $newDescription = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -3732,7 +3732,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newRoleCode The role code (UNTDID 3035)
      * @return static
      *
-     * @param-out string $newRoleCode
+     * @param-out null|string $newRoleCode
      */
     public function getDocumentBuyerAgentRoleCode(
         ?string &$newRoleCode
@@ -3740,7 +3740,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newRoleCode = '';
+        $newRoleCode = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -3786,7 +3786,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newId An identifier of the party. In many systems, identification is key information.
      * @return static
      *
-     * @param-out string $newId
+     * @param-out null|string $newId
      */
     public function getDocumentBuyerAgentId(
         ?string &$newId
@@ -3794,7 +3794,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newId = '';
+        $newId = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -3841,8 +3841,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newGlobalIdType type of the global identifier of the party
      * @return static
      *
-     * @param-out string $newGlobalId
-     * @param-out string $newGlobalIdType
+     * @param-out null|string $newGlobalId
+     * @param-out null|string $newGlobalIdType
      */
     public function getDocumentBuyerAgentGlobalId(
         ?string &$newGlobalId,
@@ -3851,8 +3851,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newGlobalId = '';
-        $newGlobalIdType = '';
+        $newGlobalId = null;
+        $newGlobalIdType = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -3899,8 +3899,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newTaxRegistrationId   tax identification number
      * @return static
      *
-     * @param-out string $newTaxRegistrationType
-     * @param-out string $newTaxRegistrationId
+     * @param-out null|string $newTaxRegistrationType
+     * @param-out null|string $newTaxRegistrationId
      */
     public function getDocumentBuyerAgentTaxRegistration(
         ?string &$newTaxRegistrationType,
@@ -3909,8 +3909,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newTaxRegistrationType = '';
-        $newTaxRegistrationId = '';
+        $newTaxRegistrationType = null;
+        $newTaxRegistrationId = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -3962,13 +3962,13 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newSubDivision  region or federal state in which the party's address is located
      * @return static
      *
-     * @param-out string $newAddressLine1
-     * @param-out string $newAddressLine2
-     * @param-out string $newAddressLine3
-     * @param-out string $newPostcode
-     * @param-out string $newCity
-     * @param-out string $newCountryId
-     * @param-out string $newSubDivision
+     * @param-out null|string $newAddressLine1
+     * @param-out null|string $newAddressLine2
+     * @param-out null|string $newAddressLine3
+     * @param-out null|string $newPostcode
+     * @param-out null|string $newCity
+     * @param-out null|string $newCountryId
+     * @param-out null|string $newSubDivision
      */
     public function getDocumentBuyerAgentAddress(
         ?string &$newAddressLine1,
@@ -3982,13 +3982,13 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newAddressLine1 = '';
-        $newAddressLine2 = '';
-        $newAddressLine3 = '';
-        $newPostcode = '';
-        $newCity = '';
-        $newCountryId = '';
-        $newSubDivision = '';
+        $newAddressLine1 = null;
+        $newAddressLine2 = null;
+        $newAddressLine3 = null;
+        $newPostcode = null;
+        $newCity = null;
+        $newCountryId = null;
+        $newSubDivision = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -4036,9 +4036,9 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newName name by which the party is known, if different from the party's name
      * @return static
      *
-     * @param-out string $newType
-     * @param-out string $newId
-     * @param-out string $newName
+     * @param-out null|string $newType
+     * @param-out null|string $newId
+     * @param-out null|string $newName
      */
     public function getDocumentBuyerAgentLegalOrganisation(
         ?string &$newType,
@@ -4048,9 +4048,9 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newType = '';
-        $newId = '';
-        $newName = '';
+        $newType = null;
+        $newId = null;
+        $newName = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -4100,11 +4100,11 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newEmailAddress   E-Mail address of the contact point
      * @return static
      *
-     * @param-out string $newPersonName
-     * @param-out string $newDepartmentName
-     * @param-out string $newPhoneNumber
-     * @param-out string $newFaxNumber
-     * @param-out string $newEmailAddress
+     * @param-out null|string $newPersonName
+     * @param-out null|string $newDepartmentName
+     * @param-out null|string $newPhoneNumber
+     * @param-out null|string $newFaxNumber
+     * @param-out null|string $newEmailAddress
      */
     public function getDocumentBuyerAgentContact(
         ?string &$newPersonName,
@@ -4116,11 +4116,11 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newPersonName = '';
-        $newDepartmentName = '';
-        $newPhoneNumber = '';
-        $newFaxNumber = '';
-        $newEmailAddress = '';
+        $newPersonName = null;
+        $newDepartmentName = null;
+        $newPhoneNumber = null;
+        $newFaxNumber = null;
+        $newEmailAddress = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -4167,8 +4167,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newUri  the party's electronic address
      * @return static
      *
-     * @param-out string $newType
-     * @param-out string $newUri
+     * @param-out null|string $newType
+     * @param-out null|string $newUri
      */
     public function getDocumentBuyerAgentCommunication(
         ?string &$newType,
@@ -4177,8 +4177,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newType = '';
-        $newUri = '';
+        $newType = null;
+        $newUri = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -4192,7 +4192,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newName the full formal name under which the party is registered
      * @return static
      *
-     * @param-out string $newName
+     * @param-out null|string $newName
      */
     public function getDocumentProductEndUserName(
         ?string &$newName
@@ -4200,7 +4200,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newName = '';
+        $newName = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -4214,7 +4214,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newDescription Additional information about the product end user party
      * @return static
      *
-     * @param-out string $newDescription
+     * @param-out null|string $newDescription
      */
     public function getDocumentProductEndUserDescription(
         ?string &$newDescription
@@ -4222,7 +4222,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newDescription = '';
+        $newDescription = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -4236,7 +4236,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newRoleCode The role code (UNTDID 3035)
      * @return static
      *
-     * @param-out string $newRoleCode
+     * @param-out null|string $newRoleCode
      */
     public function getDocumentProductEndUserRoleCode(
         ?string &$newRoleCode
@@ -4244,7 +4244,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newRoleCode = '';
+        $newRoleCode = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -4290,7 +4290,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newId An identifier of the party. In many systems, identification is key information.
      * @return static
      *
-     * @param-out string $newId
+     * @param-out null|string $newId
      */
     public function getDocumentProductEndUserId(
         ?string &$newId
@@ -4298,7 +4298,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newId = '';
+        $newId = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -4345,8 +4345,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newGlobalIdType type of the global identifier of the party
      * @return static
      *
-     * @param-out string $newGlobalId
-     * @param-out string $newGlobalIdType
+     * @param-out null|string $newGlobalId
+     * @param-out null|string $newGlobalIdType
      */
     public function getDocumentProductEndUserGlobalId(
         ?string &$newGlobalId,
@@ -4355,8 +4355,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newGlobalId = '';
-        $newGlobalIdType = '';
+        $newGlobalId = null;
+        $newGlobalIdType = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -4403,8 +4403,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newTaxRegistrationId   tax identification number
      * @return static
      *
-     * @param-out string $newTaxRegistrationType
-     * @param-out string $newTaxRegistrationId
+     * @param-out null|string $newTaxRegistrationType
+     * @param-out null|string $newTaxRegistrationId
      */
     public function getDocumentProductEndUserTaxRegistration(
         ?string &$newTaxRegistrationType,
@@ -4413,8 +4413,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newTaxRegistrationType = '';
-        $newTaxRegistrationId = '';
+        $newTaxRegistrationType = null;
+        $newTaxRegistrationId = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -4466,13 +4466,13 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newSubDivision  region or federal state in which the party's address is located
      * @return static
      *
-     * @param-out string $newAddressLine1
-     * @param-out string $newAddressLine2
-     * @param-out string $newAddressLine3
-     * @param-out string $newPostcode
-     * @param-out string $newCity
-     * @param-out string $newCountryId
-     * @param-out string $newSubDivision
+     * @param-out null|string $newAddressLine1
+     * @param-out null|string $newAddressLine2
+     * @param-out null|string $newAddressLine3
+     * @param-out null|string $newPostcode
+     * @param-out null|string $newCity
+     * @param-out null|string $newCountryId
+     * @param-out null|string $newSubDivision
      */
     public function getDocumentProductEndUserAddress(
         ?string &$newAddressLine1,
@@ -4486,13 +4486,13 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newAddressLine1 = '';
-        $newAddressLine2 = '';
-        $newAddressLine3 = '';
-        $newPostcode = '';
-        $newCity = '';
-        $newCountryId = '';
-        $newSubDivision = '';
+        $newAddressLine1 = null;
+        $newAddressLine2 = null;
+        $newAddressLine3 = null;
+        $newPostcode = null;
+        $newCity = null;
+        $newCountryId = null;
+        $newSubDivision = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -4540,9 +4540,9 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newName name by which the party is known, if different from the party's name
      * @return static
      *
-     * @param-out string $newType
-     * @param-out string $newId
-     * @param-out string $newName
+     * @param-out null|string $newType
+     * @param-out null|string $newId
+     * @param-out null|string $newName
      */
     public function getDocumentProductEndUserLegalOrganisation(
         ?string &$newType,
@@ -4552,9 +4552,9 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newType = '';
-        $newId = '';
-        $newName = '';
+        $newType = null;
+        $newId = null;
+        $newName = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -4604,11 +4604,11 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newEmailAddress   E-Mail address of the contact point
      * @return static
      *
-     * @param-out string $newPersonName
-     * @param-out string $newDepartmentName
-     * @param-out string $newPhoneNumber
-     * @param-out string $newFaxNumber
-     * @param-out string $newEmailAddress
+     * @param-out null|string $newPersonName
+     * @param-out null|string $newDepartmentName
+     * @param-out null|string $newPhoneNumber
+     * @param-out null|string $newFaxNumber
+     * @param-out null|string $newEmailAddress
      */
     public function getDocumentProductEndUserContact(
         ?string &$newPersonName,
@@ -4620,11 +4620,11 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newPersonName = '';
-        $newDepartmentName = '';
-        $newPhoneNumber = '';
-        $newFaxNumber = '';
-        $newEmailAddress = '';
+        $newPersonName = null;
+        $newDepartmentName = null;
+        $newPhoneNumber = null;
+        $newFaxNumber = null;
+        $newEmailAddress = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -4671,8 +4671,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newUri  the party's electronic address
      * @return static
      *
-     * @param-out string $newType
-     * @param-out string $newUri
+     * @param-out null|string $newType
+     * @param-out null|string $newUri
      */
     public function getDocumentProductEndUserCommunication(
         ?string &$newType,
@@ -4681,8 +4681,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newType = '';
-        $newUri = '';
+        $newType = null;
+        $newUri = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -4696,7 +4696,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newName the full formal name under which the party is registered
      * @return static
      *
-     * @param-out string $newName
+     * @param-out null|string $newName
      */
     public function getDocumentShipToName(
         ?string &$newName
@@ -4704,7 +4704,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newName = '';
+        $newName = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -4718,7 +4718,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newDescription Additional information about the ship-to party
      * @return static
      *
-     * @param-out string $newDescription
+     * @param-out null|string $newDescription
      */
     public function getDocumentShipToDescription(
         ?string &$newDescription
@@ -4726,7 +4726,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newDescription = '';
+        $newDescription = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -4740,7 +4740,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newRoleCode The role code (UNTDID 3035)
      * @return static
      *
-     * @param-out string $newRoleCode
+     * @param-out null|string $newRoleCode
      */
     public function getDocumentShipToRoleCode(
         ?string &$newRoleCode
@@ -4748,7 +4748,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newRoleCode = '';
+        $newRoleCode = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -4794,7 +4794,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newId An identifier of the party. In many systems, identification is key information.
      * @return static
      *
-     * @param-out string $newId
+     * @param-out null|string $newId
      */
     public function getDocumentShipToId(
         ?string &$newId
@@ -4802,7 +4802,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newId = '';
+        $newId = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -4849,8 +4849,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newGlobalIdType type of the global identifier of the party
      * @return static
      *
-     * @param-out string $newGlobalId
-     * @param-out string $newGlobalIdType
+     * @param-out null|string $newGlobalId
+     * @param-out null|string $newGlobalIdType
      */
     public function getDocumentShipToGlobalId(
         ?string &$newGlobalId,
@@ -4859,8 +4859,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newGlobalId = '';
-        $newGlobalIdType = '';
+        $newGlobalId = null;
+        $newGlobalIdType = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -4907,8 +4907,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newTaxRegistrationId   tax identification number
      * @return static
      *
-     * @param-out string $newTaxRegistrationType
-     * @param-out string $newTaxRegistrationId
+     * @param-out null|string $newTaxRegistrationType
+     * @param-out null|string $newTaxRegistrationId
      */
     public function getDocumentShipToTaxRegistration(
         ?string &$newTaxRegistrationType,
@@ -4917,8 +4917,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newTaxRegistrationType = '';
-        $newTaxRegistrationId = '';
+        $newTaxRegistrationType = null;
+        $newTaxRegistrationId = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -4970,13 +4970,13 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newSubDivision  region or federal state in which the party's address is located
      * @return static
      *
-     * @param-out string $newAddressLine1
-     * @param-out string $newAddressLine2
-     * @param-out string $newAddressLine3
-     * @param-out string $newPostcode
-     * @param-out string $newCity
-     * @param-out string $newCountryId
-     * @param-out string $newSubDivision
+     * @param-out null|string $newAddressLine1
+     * @param-out null|string $newAddressLine2
+     * @param-out null|string $newAddressLine3
+     * @param-out null|string $newPostcode
+     * @param-out null|string $newCity
+     * @param-out null|string $newCountryId
+     * @param-out null|string $newSubDivision
      */
     public function getDocumentShipToAddress(
         ?string &$newAddressLine1,
@@ -4990,13 +4990,13 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newAddressLine1 = '';
-        $newAddressLine2 = '';
-        $newAddressLine3 = '';
-        $newPostcode = '';
-        $newCity = '';
-        $newCountryId = '';
-        $newSubDivision = '';
+        $newAddressLine1 = null;
+        $newAddressLine2 = null;
+        $newAddressLine3 = null;
+        $newPostcode = null;
+        $newCity = null;
+        $newCountryId = null;
+        $newSubDivision = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -5044,9 +5044,9 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newName name by which the party is known, if different from the party's name
      * @return static
      *
-     * @param-out string $newType
-     * @param-out string $newId
-     * @param-out string $newName
+     * @param-out null|string $newType
+     * @param-out null|string $newId
+     * @param-out null|string $newName
      */
     public function getDocumentShipToLegalOrganisation(
         ?string &$newType,
@@ -5056,9 +5056,9 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newType = '';
-        $newId = '';
-        $newName = '';
+        $newType = null;
+        $newId = null;
+        $newName = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -5108,11 +5108,11 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newEmailAddress   E-Mail address of the contact point
      * @return static
      *
-     * @param-out string $newPersonName
-     * @param-out string $newDepartmentName
-     * @param-out string $newPhoneNumber
-     * @param-out string $newFaxNumber
-     * @param-out string $newEmailAddress
+     * @param-out null|string $newPersonName
+     * @param-out null|string $newDepartmentName
+     * @param-out null|string $newPhoneNumber
+     * @param-out null|string $newFaxNumber
+     * @param-out null|string $newEmailAddress
      */
     public function getDocumentShipToContact(
         ?string &$newPersonName,
@@ -5124,11 +5124,11 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newPersonName = '';
-        $newDepartmentName = '';
-        $newPhoneNumber = '';
-        $newFaxNumber = '';
-        $newEmailAddress = '';
+        $newPersonName = null;
+        $newDepartmentName = null;
+        $newPhoneNumber = null;
+        $newFaxNumber = null;
+        $newEmailAddress = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -5175,8 +5175,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newUri  the party's electronic address
      * @return static
      *
-     * @param-out string $newType
-     * @param-out string $newUri
+     * @param-out null|string $newType
+     * @param-out null|string $newUri
      */
     public function getDocumentShipToCommunication(
         ?string &$newType,
@@ -5185,8 +5185,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newType = '';
-        $newUri = '';
+        $newType = null;
+        $newUri = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -5200,7 +5200,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newName the full formal name under which the party is registered
      * @return static
      *
-     * @param-out string $newName
+     * @param-out null|string $newName
      */
     public function getDocumentUltimateShipToName(
         ?string &$newName
@@ -5208,7 +5208,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newName = '';
+        $newName = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -5222,7 +5222,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newDescription Additional information about the ultimate ship-to party
      * @return static
      *
-     * @param-out string $newDescription
+     * @param-out null|string $newDescription
      */
     public function getDocumentUltimateShipToDescription(
         ?string &$newDescription
@@ -5230,7 +5230,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newDescription = '';
+        $newDescription = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -5244,7 +5244,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newRoleCode The role code (UNTDID 3035)
      * @return static
      *
-     * @param-out string $newRoleCode
+     * @param-out null|string $newRoleCode
      */
     public function getDocumentUltimateShipToRoleCode(
         ?string &$newRoleCode
@@ -5252,7 +5252,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newRoleCode = '';
+        $newRoleCode = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -5298,7 +5298,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newId An identifier of the party. In many systems, identification is key information.
      * @return static
      *
-     * @param-out string $newId
+     * @param-out null|string $newId
      */
     public function getDocumentUltimateShipToId(
         ?string &$newId
@@ -5306,7 +5306,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newId = '';
+        $newId = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -5353,8 +5353,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newGlobalIdType type of the global identifier of the party
      * @return static
      *
-     * @param-out string $newGlobalId
-     * @param-out string $newGlobalIdType
+     * @param-out null|string $newGlobalId
+     * @param-out null|string $newGlobalIdType
      */
     public function getDocumentUltimateShipToGlobalId(
         ?string &$newGlobalId,
@@ -5363,8 +5363,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newGlobalId = '';
-        $newGlobalIdType = '';
+        $newGlobalId = null;
+        $newGlobalIdType = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -5411,8 +5411,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newTaxRegistrationId   tax identification number
      * @return static
      *
-     * @param-out string $newTaxRegistrationType
-     * @param-out string $newTaxRegistrationId
+     * @param-out null|string $newTaxRegistrationType
+     * @param-out null|string $newTaxRegistrationId
      */
     public function getDocumentUltimateShipToTaxRegistration(
         ?string &$newTaxRegistrationType,
@@ -5421,8 +5421,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newTaxRegistrationType = '';
-        $newTaxRegistrationId = '';
+        $newTaxRegistrationType = null;
+        $newTaxRegistrationId = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -5474,13 +5474,13 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newSubDivision  region or federal state in which the party's address is located
      * @return static
      *
-     * @param-out string $newAddressLine1
-     * @param-out string $newAddressLine2
-     * @param-out string $newAddressLine3
-     * @param-out string $newPostcode
-     * @param-out string $newCity
-     * @param-out string $newCountryId
-     * @param-out string $newSubDivision
+     * @param-out null|string $newAddressLine1
+     * @param-out null|string $newAddressLine2
+     * @param-out null|string $newAddressLine3
+     * @param-out null|string $newPostcode
+     * @param-out null|string $newCity
+     * @param-out null|string $newCountryId
+     * @param-out null|string $newSubDivision
      */
     public function getDocumentUltimateShipToAddress(
         ?string &$newAddressLine1,
@@ -5494,13 +5494,13 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newAddressLine1 = '';
-        $newAddressLine2 = '';
-        $newAddressLine3 = '';
-        $newPostcode = '';
-        $newCity = '';
-        $newCountryId = '';
-        $newSubDivision = '';
+        $newAddressLine1 = null;
+        $newAddressLine2 = null;
+        $newAddressLine3 = null;
+        $newPostcode = null;
+        $newCity = null;
+        $newCountryId = null;
+        $newSubDivision = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -5548,9 +5548,9 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newName name by which the party is known, if different from the party's name
      * @return static
      *
-     * @param-out string $newType
-     * @param-out string $newId
-     * @param-out string $newName
+     * @param-out null|string $newType
+     * @param-out null|string $newId
+     * @param-out null|string $newName
      */
     public function getDocumentUltimateShipToLegalOrganisation(
         ?string &$newType,
@@ -5560,9 +5560,9 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newType = '';
-        $newId = '';
-        $newName = '';
+        $newType = null;
+        $newId = null;
+        $newName = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -5612,11 +5612,11 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newEmailAddress   E-Mail address of the contact point
      * @return static
      *
-     * @param-out string $newPersonName
-     * @param-out string $newDepartmentName
-     * @param-out string $newPhoneNumber
-     * @param-out string $newFaxNumber
-     * @param-out string $newEmailAddress
+     * @param-out null|string $newPersonName
+     * @param-out null|string $newDepartmentName
+     * @param-out null|string $newPhoneNumber
+     * @param-out null|string $newFaxNumber
+     * @param-out null|string $newEmailAddress
      */
     public function getDocumentUltimateShipToContact(
         ?string &$newPersonName,
@@ -5628,11 +5628,11 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newPersonName = '';
-        $newDepartmentName = '';
-        $newPhoneNumber = '';
-        $newFaxNumber = '';
-        $newEmailAddress = '';
+        $newPersonName = null;
+        $newDepartmentName = null;
+        $newPhoneNumber = null;
+        $newFaxNumber = null;
+        $newEmailAddress = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -5679,8 +5679,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newUri  the party's electronic address
      * @return static
      *
-     * @param-out string $newType
-     * @param-out string $newUri
+     * @param-out null|string $newType
+     * @param-out null|string $newUri
      */
     public function getDocumentUltimateShipToCommunication(
         ?string &$newType,
@@ -5689,8 +5689,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newType = '';
-        $newUri = '';
+        $newType = null;
+        $newUri = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -5704,7 +5704,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newName the full formal name under which the party is registered
      * @return static
      *
-     * @param-out string $newName
+     * @param-out null|string $newName
      */
     public function getDocumentShipFromName(
         ?string &$newName
@@ -5712,7 +5712,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newName = '';
+        $newName = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -5726,7 +5726,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newDescription Additional information about the ship-from party
      * @return static
      *
-     * @param-out string $newDescription
+     * @param-out null|string $newDescription
      */
     public function getDocumentShipFromDescription(
         ?string &$newDescription
@@ -5734,7 +5734,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newDescription = '';
+        $newDescription = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -5748,7 +5748,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newRoleCode The role code (UNTDID 3035)
      * @return static
      *
-     * @param-out string $newRoleCode
+     * @param-out null|string $newRoleCode
      */
     public function getDocumentShipFromRoleCode(
         ?string &$newRoleCode
@@ -5756,7 +5756,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newRoleCode = '';
+        $newRoleCode = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -5802,7 +5802,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newId An identifier of the party. In many systems, identification is key information.
      * @return static
      *
-     * @param-out string $newId
+     * @param-out null|string $newId
      */
     public function getDocumentShipFromId(
         ?string &$newId
@@ -5810,7 +5810,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newId = '';
+        $newId = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -5857,8 +5857,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newGlobalIdType type of the global identifier of the party
      * @return static
      *
-     * @param-out string $newGlobalId
-     * @param-out string $newGlobalIdType
+     * @param-out null|string $newGlobalId
+     * @param-out null|string $newGlobalIdType
      */
     public function getDocumentShipFromGlobalId(
         ?string &$newGlobalId,
@@ -5867,8 +5867,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newGlobalId = '';
-        $newGlobalIdType = '';
+        $newGlobalId = null;
+        $newGlobalIdType = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -5915,8 +5915,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newTaxRegistrationId   tax identification number
      * @return static
      *
-     * @param-out string $newTaxRegistrationType
-     * @param-out string $newTaxRegistrationId
+     * @param-out null|string $newTaxRegistrationType
+     * @param-out null|string $newTaxRegistrationId
      */
     public function getDocumentShipFromTaxRegistration(
         ?string &$newTaxRegistrationType,
@@ -5925,8 +5925,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newTaxRegistrationType = '';
-        $newTaxRegistrationId = '';
+        $newTaxRegistrationType = null;
+        $newTaxRegistrationId = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -5978,13 +5978,13 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newSubDivision  region or federal state in which the party's address is located
      * @return static
      *
-     * @param-out string $newAddressLine1
-     * @param-out string $newAddressLine2
-     * @param-out string $newAddressLine3
-     * @param-out string $newPostcode
-     * @param-out string $newCity
-     * @param-out string $newCountryId
-     * @param-out string $newSubDivision
+     * @param-out null|string $newAddressLine1
+     * @param-out null|string $newAddressLine2
+     * @param-out null|string $newAddressLine3
+     * @param-out null|string $newPostcode
+     * @param-out null|string $newCity
+     * @param-out null|string $newCountryId
+     * @param-out null|string $newSubDivision
      */
     public function getDocumentShipFromAddress(
         ?string &$newAddressLine1,
@@ -5998,13 +5998,13 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newAddressLine1 = '';
-        $newAddressLine2 = '';
-        $newAddressLine3 = '';
-        $newPostcode = '';
-        $newCity = '';
-        $newCountryId = '';
-        $newSubDivision = '';
+        $newAddressLine1 = null;
+        $newAddressLine2 = null;
+        $newAddressLine3 = null;
+        $newPostcode = null;
+        $newCity = null;
+        $newCountryId = null;
+        $newSubDivision = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -6052,9 +6052,9 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newName name by which the party is known, if different from the party's name
      * @return static
      *
-     * @param-out string $newType
-     * @param-out string $newId
-     * @param-out string $newName
+     * @param-out null|string $newType
+     * @param-out null|string $newId
+     * @param-out null|string $newName
      */
     public function getDocumentShipFromLegalOrganisation(
         ?string &$newType,
@@ -6064,9 +6064,9 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newType = '';
-        $newId = '';
-        $newName = '';
+        $newType = null;
+        $newId = null;
+        $newName = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -6116,11 +6116,11 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newEmailAddress   E-Mail address of the contact point
      * @return static
      *
-     * @param-out string $newPersonName
-     * @param-out string $newDepartmentName
-     * @param-out string $newPhoneNumber
-     * @param-out string $newFaxNumber
-     * @param-out string $newEmailAddress
+     * @param-out null|string $newPersonName
+     * @param-out null|string $newDepartmentName
+     * @param-out null|string $newPhoneNumber
+     * @param-out null|string $newFaxNumber
+     * @param-out null|string $newEmailAddress
      */
     public function getDocumentShipFromContact(
         ?string &$newPersonName,
@@ -6132,11 +6132,11 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newPersonName = '';
-        $newDepartmentName = '';
-        $newPhoneNumber = '';
-        $newFaxNumber = '';
-        $newEmailAddress = '';
+        $newPersonName = null;
+        $newDepartmentName = null;
+        $newPhoneNumber = null;
+        $newFaxNumber = null;
+        $newEmailAddress = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -6183,8 +6183,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newUri  the party's electronic address
      * @return static
      *
-     * @param-out string $newType
-     * @param-out string $newUri
+     * @param-out null|string $newType
+     * @param-out null|string $newUri
      */
     public function getDocumentShipFromCommunication(
         ?string &$newType,
@@ -6193,8 +6193,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newType = '';
-        $newUri = '';
+        $newType = null;
+        $newUri = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -6208,7 +6208,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newName the full formal name under which the party is registered
      * @return static
      *
-     * @param-out string $newName
+     * @param-out null|string $newName
      */
     public function getDocumentInvoicerName(
         ?string &$newName
@@ -6216,7 +6216,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newName = '';
+        $newName = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -6230,7 +6230,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newDescription Additional information about the invoicer party
      * @return static
      *
-     * @param-out string $newDescription
+     * @param-out null|string $newDescription
      */
     public function getDocumentInvoicerDescription(
         ?string &$newDescription
@@ -6238,7 +6238,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newDescription = '';
+        $newDescription = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -6252,7 +6252,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newRoleCode The role code (UNTDID 3035)
      * @return static
      *
-     * @param-out string $newRoleCode
+     * @param-out null|string $newRoleCode
      */
     public function getDocumentInvoicerRoleCode(
         ?string &$newRoleCode
@@ -6260,7 +6260,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newRoleCode = '';
+        $newRoleCode = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -6306,7 +6306,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newId An identifier of the party. In many systems, identification is key information.
      * @return static
      *
-     * @param-out string $newId
+     * @param-out null|string $newId
      */
     public function getDocumentInvoicerId(
         ?string &$newId
@@ -6314,7 +6314,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newId = '';
+        $newId = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -6361,8 +6361,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newGlobalIdType type of the global identifier of the party
      * @return static
      *
-     * @param-out string $newGlobalId
-     * @param-out string $newGlobalIdType
+     * @param-out null|string $newGlobalId
+     * @param-out null|string $newGlobalIdType
      */
     public function getDocumentInvoicerGlobalId(
         ?string &$newGlobalId,
@@ -6371,8 +6371,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newGlobalId = '';
-        $newGlobalIdType = '';
+        $newGlobalId = null;
+        $newGlobalIdType = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -6419,8 +6419,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newTaxRegistrationId   tax identification number
      * @return static
      *
-     * @param-out string $newTaxRegistrationType
-     * @param-out string $newTaxRegistrationId
+     * @param-out null|string $newTaxRegistrationType
+     * @param-out null|string $newTaxRegistrationId
      */
     public function getDocumentInvoicerTaxRegistration(
         ?string &$newTaxRegistrationType,
@@ -6429,8 +6429,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newTaxRegistrationType = '';
-        $newTaxRegistrationId = '';
+        $newTaxRegistrationType = null;
+        $newTaxRegistrationId = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -6482,13 +6482,13 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newSubDivision  region or federal state in which the party's address is located
      * @return static
      *
-     * @param-out string $newAddressLine1
-     * @param-out string $newAddressLine2
-     * @param-out string $newAddressLine3
-     * @param-out string $newPostcode
-     * @param-out string $newCity
-     * @param-out string $newCountryId
-     * @param-out string $newSubDivision
+     * @param-out null|string $newAddressLine1
+     * @param-out null|string $newAddressLine2
+     * @param-out null|string $newAddressLine3
+     * @param-out null|string $newPostcode
+     * @param-out null|string $newCity
+     * @param-out null|string $newCountryId
+     * @param-out null|string $newSubDivision
      */
     public function getDocumentInvoicerAddress(
         ?string &$newAddressLine1,
@@ -6502,13 +6502,13 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newAddressLine1 = '';
-        $newAddressLine2 = '';
-        $newAddressLine3 = '';
-        $newPostcode = '';
-        $newCity = '';
-        $newCountryId = '';
-        $newSubDivision = '';
+        $newAddressLine1 = null;
+        $newAddressLine2 = null;
+        $newAddressLine3 = null;
+        $newPostcode = null;
+        $newCity = null;
+        $newCountryId = null;
+        $newSubDivision = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -6556,9 +6556,9 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newName name by which the party is known, if different from the party's name
      * @return static
      *
-     * @param-out string $newType
-     * @param-out string $newId
-     * @param-out string $newName
+     * @param-out null|string $newType
+     * @param-out null|string $newId
+     * @param-out null|string $newName
      */
     public function getDocumentInvoicerLegalOrganisation(
         ?string &$newType,
@@ -6568,9 +6568,9 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newType = '';
-        $newId = '';
-        $newName = '';
+        $newType = null;
+        $newId = null;
+        $newName = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -6620,11 +6620,11 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newEmailAddress   E-Mail address of the contact point
      * @return static
      *
-     * @param-out string $newPersonName
-     * @param-out string $newDepartmentName
-     * @param-out string $newPhoneNumber
-     * @param-out string $newFaxNumber
-     * @param-out string $newEmailAddress
+     * @param-out null|string $newPersonName
+     * @param-out null|string $newDepartmentName
+     * @param-out null|string $newPhoneNumber
+     * @param-out null|string $newFaxNumber
+     * @param-out null|string $newEmailAddress
      */
     public function getDocumentInvoicerContact(
         ?string &$newPersonName,
@@ -6636,11 +6636,11 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newPersonName = '';
-        $newDepartmentName = '';
-        $newPhoneNumber = '';
-        $newFaxNumber = '';
-        $newEmailAddress = '';
+        $newPersonName = null;
+        $newDepartmentName = null;
+        $newPhoneNumber = null;
+        $newFaxNumber = null;
+        $newEmailAddress = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -6687,8 +6687,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newUri  the party's electronic address
      * @return static
      *
-     * @param-out string $newType
-     * @param-out string $newUri
+     * @param-out null|string $newType
+     * @param-out null|string $newUri
      */
     public function getDocumentInvoicerCommunication(
         ?string &$newType,
@@ -6697,8 +6697,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newType = '';
-        $newUri = '';
+        $newType = null;
+        $newUri = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -6712,7 +6712,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newName the full formal name under which the party is registered
      * @return static
      *
-     * @param-out string $newName
+     * @param-out null|string $newName
      */
     public function getDocumentInvoiceeName(
         ?string &$newName
@@ -6720,7 +6720,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newName = '';
+        $newName = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -6734,7 +6734,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newDescription Additional information about the invoicee party
      * @return static
      *
-     * @param-out string $newDescription
+     * @param-out null|string $newDescription
      */
     public function getDocumentInvoiceeDescription(
         ?string &$newDescription
@@ -6742,7 +6742,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newDescription = '';
+        $newDescription = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -6756,7 +6756,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newRoleCode The role code (UNTDID 3035)
      * @return static
      *
-     * @param-out string $newRoleCode
+     * @param-out null|string $newRoleCode
      */
     public function getDocumentInvoiceeRoleCode(
         ?string &$newRoleCode
@@ -6764,7 +6764,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newRoleCode = '';
+        $newRoleCode = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -6810,7 +6810,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newId An identifier of the party. In many systems, identification is key information.
      * @return static
      *
-     * @param-out string $newId
+     * @param-out null|string $newId
      */
     public function getDocumentInvoiceeId(
         ?string &$newId
@@ -6818,7 +6818,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newId = '';
+        $newId = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -6865,8 +6865,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newGlobalIdType type of the global identifier of the party
      * @return static
      *
-     * @param-out string $newGlobalId
-     * @param-out string $newGlobalIdType
+     * @param-out null|string $newGlobalId
+     * @param-out null|string $newGlobalIdType
      */
     public function getDocumentInvoiceeGlobalId(
         ?string &$newGlobalId,
@@ -6875,8 +6875,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newGlobalId = '';
-        $newGlobalIdType = '';
+        $newGlobalId = null;
+        $newGlobalIdType = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -6923,8 +6923,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newTaxRegistrationId   tax identification number
      * @return static
      *
-     * @param-out string $newTaxRegistrationType
-     * @param-out string $newTaxRegistrationId
+     * @param-out null|string $newTaxRegistrationType
+     * @param-out null|string $newTaxRegistrationId
      */
     public function getDocumentInvoiceeTaxRegistration(
         ?string &$newTaxRegistrationType,
@@ -6933,8 +6933,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newTaxRegistrationType = '';
-        $newTaxRegistrationId = '';
+        $newTaxRegistrationType = null;
+        $newTaxRegistrationId = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -6986,13 +6986,13 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newSubDivision  region or federal state in which the party's address is located
      * @return static
      *
-     * @param-out string $newAddressLine1
-     * @param-out string $newAddressLine2
-     * @param-out string $newAddressLine3
-     * @param-out string $newPostcode
-     * @param-out string $newCity
-     * @param-out string $newCountryId
-     * @param-out string $newSubDivision
+     * @param-out null|string $newAddressLine1
+     * @param-out null|string $newAddressLine2
+     * @param-out null|string $newAddressLine3
+     * @param-out null|string $newPostcode
+     * @param-out null|string $newCity
+     * @param-out null|string $newCountryId
+     * @param-out null|string $newSubDivision
      */
     public function getDocumentInvoiceeAddress(
         ?string &$newAddressLine1,
@@ -7006,13 +7006,13 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newAddressLine1 = '';
-        $newAddressLine2 = '';
-        $newAddressLine3 = '';
-        $newPostcode = '';
-        $newCity = '';
-        $newCountryId = '';
-        $newSubDivision = '';
+        $newAddressLine1 = null;
+        $newAddressLine2 = null;
+        $newAddressLine3 = null;
+        $newPostcode = null;
+        $newCity = null;
+        $newCountryId = null;
+        $newSubDivision = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -7060,9 +7060,9 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newName name by which the party is known, if different from the party's name
      * @return static
      *
-     * @param-out string $newType
-     * @param-out string $newId
-     * @param-out string $newName
+     * @param-out null|string $newType
+     * @param-out null|string $newId
+     * @param-out null|string $newName
      */
     public function getDocumentInvoiceeLegalOrganisation(
         ?string &$newType,
@@ -7072,9 +7072,9 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newType = '';
-        $newId = '';
-        $newName = '';
+        $newType = null;
+        $newId = null;
+        $newName = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -7124,11 +7124,11 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newEmailAddress   E-Mail address of the contact point
      * @return static
      *
-     * @param-out string $newPersonName
-     * @param-out string $newDepartmentName
-     * @param-out string $newPhoneNumber
-     * @param-out string $newFaxNumber
-     * @param-out string $newEmailAddress
+     * @param-out null|string $newPersonName
+     * @param-out null|string $newDepartmentName
+     * @param-out null|string $newPhoneNumber
+     * @param-out null|string $newFaxNumber
+     * @param-out null|string $newEmailAddress
      */
     public function getDocumentInvoiceeContact(
         ?string &$newPersonName,
@@ -7140,11 +7140,11 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newPersonName = '';
-        $newDepartmentName = '';
-        $newPhoneNumber = '';
-        $newFaxNumber = '';
-        $newEmailAddress = '';
+        $newPersonName = null;
+        $newDepartmentName = null;
+        $newPhoneNumber = null;
+        $newFaxNumber = null;
+        $newEmailAddress = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -7191,8 +7191,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newUri  the party's electronic address
      * @return static
      *
-     * @param-out string $newType
-     * @param-out string $newUri
+     * @param-out null|string $newType
+     * @param-out null|string $newUri
      */
     public function getDocumentInvoiceeCommunication(
         ?string &$newType,
@@ -7201,8 +7201,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newType = '';
-        $newUri = '';
+        $newType = null;
+        $newUri = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -7216,7 +7216,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newName the full formal name under which the party is registered
      * @return static
      *
-     * @param-out string $newName
+     * @param-out null|string $newName
      */
     public function getDocumentPayeeName(
         ?string &$newName
@@ -7224,7 +7224,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newName = '';
+        $newName = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -7238,7 +7238,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newDescription Additional information about the payee party
      * @return static
      *
-     * @param-out string $newDescription
+     * @param-out null|string $newDescription
      */
     public function getDocumentPayeeDescription(
         ?string &$newDescription
@@ -7246,7 +7246,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newDescription = '';
+        $newDescription = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -7260,7 +7260,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newRoleCode The role code (UNTDID 3035)
      * @return static
      *
-     * @param-out string $newRoleCode
+     * @param-out null|string $newRoleCode
      */
     public function getDocumentPayeeRoleCode(
         ?string &$newRoleCode
@@ -7268,7 +7268,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newRoleCode = '';
+        $newRoleCode = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -7314,7 +7314,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newId An identifier of the party. In many systems, identification is key information.
      * @return static
      *
-     * @param-out string $newId
+     * @param-out null|string $newId
      */
     public function getDocumentPayeeId(
         ?string &$newId
@@ -7322,7 +7322,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newId = '';
+        $newId = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -7369,8 +7369,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newGlobalIdType type of the global identifier of the party
      * @return static
      *
-     * @param-out string $newGlobalId
-     * @param-out string $newGlobalIdType
+     * @param-out null|string $newGlobalId
+     * @param-out null|string $newGlobalIdType
      */
     public function getDocumentPayeeGlobalId(
         ?string &$newGlobalId,
@@ -7379,8 +7379,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newGlobalId = '';
-        $newGlobalIdType = '';
+        $newGlobalId = null;
+        $newGlobalIdType = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -7427,8 +7427,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newTaxRegistrationId   tax identification number
      * @return static
      *
-     * @param-out string $newTaxRegistrationType
-     * @param-out string $newTaxRegistrationId
+     * @param-out null|string $newTaxRegistrationType
+     * @param-out null|string $newTaxRegistrationId
      */
     public function getDocumentPayeeTaxRegistration(
         ?string &$newTaxRegistrationType,
@@ -7437,8 +7437,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newTaxRegistrationType = '';
-        $newTaxRegistrationId = '';
+        $newTaxRegistrationType = null;
+        $newTaxRegistrationId = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -7490,13 +7490,13 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newSubDivision  region or federal state in which the party's address is located
      * @return static
      *
-     * @param-out string $newAddressLine1
-     * @param-out string $newAddressLine2
-     * @param-out string $newAddressLine3
-     * @param-out string $newPostcode
-     * @param-out string $newCity
-     * @param-out string $newCountryId
-     * @param-out string $newSubDivision
+     * @param-out null|string $newAddressLine1
+     * @param-out null|string $newAddressLine2
+     * @param-out null|string $newAddressLine3
+     * @param-out null|string $newPostcode
+     * @param-out null|string $newCity
+     * @param-out null|string $newCountryId
+     * @param-out null|string $newSubDivision
      */
     public function getDocumentPayeeAddress(
         ?string &$newAddressLine1,
@@ -7510,13 +7510,13 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newAddressLine1 = '';
-        $newAddressLine2 = '';
-        $newAddressLine3 = '';
-        $newPostcode = '';
-        $newCity = '';
-        $newCountryId = '';
-        $newSubDivision = '';
+        $newAddressLine1 = null;
+        $newAddressLine2 = null;
+        $newAddressLine3 = null;
+        $newPostcode = null;
+        $newCity = null;
+        $newCountryId = null;
+        $newSubDivision = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -7564,9 +7564,9 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newName name by which the party is known, if different from the party's name
      * @return static
      *
-     * @param-out string $newType
-     * @param-out string $newId
-     * @param-out string $newName
+     * @param-out null|string $newType
+     * @param-out null|string $newId
+     * @param-out null|string $newName
      */
     public function getDocumentPayeeLegalOrganisation(
         ?string &$newType,
@@ -7576,9 +7576,9 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newType = '';
-        $newId = '';
-        $newName = '';
+        $newType = null;
+        $newId = null;
+        $newName = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -7628,11 +7628,11 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newEmailAddress   E-Mail address of the contact point
      * @return static
      *
-     * @param-out string $newPersonName
-     * @param-out string $newDepartmentName
-     * @param-out string $newPhoneNumber
-     * @param-out string $newFaxNumber
-     * @param-out string $newEmailAddress
+     * @param-out null|string $newPersonName
+     * @param-out null|string $newDepartmentName
+     * @param-out null|string $newPhoneNumber
+     * @param-out null|string $newFaxNumber
+     * @param-out null|string $newEmailAddress
      */
     public function getDocumentPayeeContact(
         ?string &$newPersonName,
@@ -7644,11 +7644,11 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newPersonName = '';
-        $newDepartmentName = '';
-        $newPhoneNumber = '';
-        $newFaxNumber = '';
-        $newEmailAddress = '';
+        $newPersonName = null;
+        $newDepartmentName = null;
+        $newPhoneNumber = null;
+        $newFaxNumber = null;
+        $newEmailAddress = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -7695,8 +7695,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newUri  the party's electronic address
      * @return static
      *
-     * @param-out string $newType
-     * @param-out string $newUri
+     * @param-out null|string $newType
+     * @param-out null|string $newUri
      */
     public function getDocumentPayeeCommunication(
         ?string &$newType,
@@ -7705,8 +7705,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newType = '';
-        $newUri = '';
+        $newType = null;
+        $newUri = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -7720,7 +7720,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newName the full formal name under which the party is registered
      * @return static
      *
-     * @param-out string $newName
+     * @param-out null|string $newName
      */
     public function getDocumentPayerName(
         ?string &$newName
@@ -7728,7 +7728,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newName = '';
+        $newName = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -7742,7 +7742,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newDescription Additional information about the payer party
      * @return static
      *
-     * @param-out string $newDescription
+     * @param-out null|string $newDescription
      */
     public function getDocumentPayerDescription(
         ?string &$newDescription
@@ -7750,7 +7750,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newDescription = '';
+        $newDescription = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -7764,7 +7764,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newRoleCode The role code (UNTDID 3035)
      * @return static
      *
-     * @param-out string $newRoleCode
+     * @param-out null|string $newRoleCode
      */
     public function getDocumentPayerRoleCode(
         ?string &$newRoleCode
@@ -7772,7 +7772,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newRoleCode = '';
+        $newRoleCode = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -7818,7 +7818,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newId An identifier of the party. In many systems, identification is key information.
      * @return static
      *
-     * @param-out string $newId
+     * @param-out null|string $newId
      */
     public function getDocumentPayerId(
         ?string &$newId
@@ -7826,7 +7826,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newId = '';
+        $newId = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -7873,8 +7873,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newGlobalIdType type of the global identifier of the party
      * @return static
      *
-     * @param-out string $newGlobalId
-     * @param-out string $newGlobalIdType
+     * @param-out null|string $newGlobalId
+     * @param-out null|string $newGlobalIdType
      */
     public function getDocumentPayerGlobalId(
         ?string &$newGlobalId,
@@ -7883,8 +7883,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newGlobalId = '';
-        $newGlobalIdType = '';
+        $newGlobalId = null;
+        $newGlobalIdType = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -7931,8 +7931,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newTaxRegistrationId   tax identification number
      * @return static
      *
-     * @param-out string $newTaxRegistrationType
-     * @param-out string $newTaxRegistrationId
+     * @param-out null|string $newTaxRegistrationType
+     * @param-out null|string $newTaxRegistrationId
      */
     public function getDocumentPayerTaxRegistration(
         ?string &$newTaxRegistrationType,
@@ -7941,8 +7941,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newTaxRegistrationType = '';
-        $newTaxRegistrationId = '';
+        $newTaxRegistrationType = null;
+        $newTaxRegistrationId = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -7994,13 +7994,13 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newSubDivision  region or federal state in which the party's address is located
      * @return static
      *
-     * @param-out string $newAddressLine1
-     * @param-out string $newAddressLine2
-     * @param-out string $newAddressLine3
-     * @param-out string $newPostcode
-     * @param-out string $newCity
-     * @param-out string $newCountryId
-     * @param-out string $newSubDivision
+     * @param-out null|string $newAddressLine1
+     * @param-out null|string $newAddressLine2
+     * @param-out null|string $newAddressLine3
+     * @param-out null|string $newPostcode
+     * @param-out null|string $newCity
+     * @param-out null|string $newCountryId
+     * @param-out null|string $newSubDivision
      */
     public function getDocumentPayerAddress(
         ?string &$newAddressLine1,
@@ -8014,13 +8014,13 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newAddressLine1 = '';
-        $newAddressLine2 = '';
-        $newAddressLine3 = '';
-        $newPostcode = '';
-        $newCity = '';
-        $newCountryId = '';
-        $newSubDivision = '';
+        $newAddressLine1 = null;
+        $newAddressLine2 = null;
+        $newAddressLine3 = null;
+        $newPostcode = null;
+        $newCity = null;
+        $newCountryId = null;
+        $newSubDivision = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -8068,9 +8068,9 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newName name by which the party is known, if different from the party's name
      * @return static
      *
-     * @param-out string $newType
-     * @param-out string $newId
-     * @param-out string $newName
+     * @param-out null|string $newType
+     * @param-out null|string $newId
+     * @param-out null|string $newName
      */
     public function getDocumentPayerLegalOrganisation(
         ?string &$newType,
@@ -8080,9 +8080,9 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newType = '';
-        $newId = '';
-        $newName = '';
+        $newType = null;
+        $newId = null;
+        $newName = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -8132,11 +8132,11 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newEmailAddress   E-Mail address of the contact point
      * @return static
      *
-     * @param-out string $newPersonName
-     * @param-out string $newDepartmentName
-     * @param-out string $newPhoneNumber
-     * @param-out string $newFaxNumber
-     * @param-out string $newEmailAddress
+     * @param-out null|string $newPersonName
+     * @param-out null|string $newDepartmentName
+     * @param-out null|string $newPhoneNumber
+     * @param-out null|string $newFaxNumber
+     * @param-out null|string $newEmailAddress
      */
     public function getDocumentPayerContact(
         ?string &$newPersonName,
@@ -8148,11 +8148,11 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newPersonName = '';
-        $newDepartmentName = '';
-        $newPhoneNumber = '';
-        $newFaxNumber = '';
-        $newEmailAddress = '';
+        $newPersonName = null;
+        $newDepartmentName = null;
+        $newPhoneNumber = null;
+        $newFaxNumber = null;
+        $newEmailAddress = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -8199,8 +8199,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newUri  the party's electronic address
      * @return static
      *
-     * @param-out string $newType
-     * @param-out string $newUri
+     * @param-out null|string $newType
+     * @param-out null|string $newUri
      */
     public function getDocumentPayerCommunication(
         ?string &$newType,
@@ -8209,8 +8209,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newType = '';
-        $newUri = '';
+        $newType = null;
+        $newUri = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -8267,18 +8267,18 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newBuyerAccountName    Name of the account to be debited
      * @return static
      *
-     * @param-out string $newTypeCode
-     * @param-out string $newName
-     * @param-out string $newFinancialCardId
-     * @param-out string $newFinancialCardHolder
-     * @param-out string $newBuyerIban
-     * @param-out string $newPayeeIban
-     * @param-out string $newPayeeAccountName
-     * @param-out string $newPayeeProprietaryId
-     * @param-out string $newPayeeBic
-     * @param-out string $newPaymentReference
-     * @param-out string $newMandate
-     * @param-out string $newBuyerAccountName
+     * @param-out null|string $newTypeCode
+     * @param-out null|string $newName
+     * @param-out null|string $newFinancialCardId
+     * @param-out null|string $newFinancialCardHolder
+     * @param-out null|string $newBuyerIban
+     * @param-out null|string $newPayeeIban
+     * @param-out null|string $newPayeeAccountName
+     * @param-out null|string $newPayeeProprietaryId
+     * @param-out null|string $newPayeeBic
+     * @param-out null|string $newPaymentReference
+     * @param-out null|string $newMandate
+     * @param-out null|string $newBuyerAccountName
      */
     public function getDocumentPaymentMean(
         ?string &$newTypeCode,
@@ -8297,18 +8297,18 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newTypeCode = '';
-        $newName = '';
-        $newFinancialCardId = '';
-        $newFinancialCardHolder = '';
-        $newBuyerIban = '';
-        $newPayeeIban = '';
-        $newPayeeAccountName = '';
-        $newPayeeProprietaryId = '';
-        $newPayeeBic = '';
-        $newPaymentReference = '';
-        $newMandate = '';
-        $newBuyerAccountName = '';
+        $newTypeCode = null;
+        $newName = null;
+        $newFinancialCardId = null;
+        $newFinancialCardHolder = null;
+        $newBuyerIban = null;
+        $newPayeeIban = null;
+        $newPayeeAccountName = null;
+        $newPayeeProprietaryId = null;
+        $newPayeeBic = null;
+        $newPaymentReference = null;
+        $newMandate = null;
+        $newBuyerAccountName = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -8354,7 +8354,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newId Creditor identifier
      * @return static
      *
-     * @param-out string $newId
+     * @param-out null|string $newId
      */
     public function getDocumentPaymentCreditorReferenceID(
         ?string &$newId
@@ -8362,7 +8362,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newId = '';
+        $newId = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -8408,7 +8408,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newId Creditor identifier
      * @return static
      *
-     * @param-out string $newId
+     * @param-out null|string $newId
      */
     public function getDocumentPaymentReference(
         ?string &$newId
@@ -8416,7 +8416,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newId = '';
+        $newId = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -8463,9 +8463,9 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|DateTimeInterface $newDueDate     Date by which payment is due
      * @return static
      *
-     * @param-out string                 $newDescription
+     * @param-out null|string                 $newDescription
      * @param-out null|DateTimeInterface $newDueDate
-     * @param-out string                 $newMandate
+     * @param-out null|string                 $newMandate
      */
     public function getDocumentPaymentTerm(
         ?string &$newDescription,
@@ -8475,9 +8475,9 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newDescription = '';
+        $newDescription = null;
         $newDueDate = null;
-        $newMandate = '';
+        $newMandate = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -8528,12 +8528,12 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string            $newBasePeriodUnit  Maturity period (unit)
      * @return static
      *
-     * @param-out float                  $newBaseAmount
-     * @param-out float                  $newDiscountAmount
-     * @param-out float                  $newDiscountPercent
+     * @param-out null|float                  $newBaseAmount
+     * @param-out null|float                  $newDiscountAmount
+     * @param-out null|float                  $newDiscountPercent
      * @param-out null|DateTimeInterface $newBaseDate
-     * @param-out float                  $newBasePeriod
-     * @param-out string                 $newBasePeriodUnit
+     * @param-out null|float                  $newBasePeriod
+     * @param-out null|string                 $newBasePeriodUnit
      */
     public function getDocumentPaymentDiscountTermsInLastPaymentTerm(
         ?float &$newBaseAmount,
@@ -8546,12 +8546,12 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newBaseAmount = 0.0;
-        $newDiscountAmount = 0.0;
-        $newDiscountPercent = 0.0;
+        $newBaseAmount = null;
+        $newDiscountAmount = null;
+        $newDiscountPercent = null;
         $newBaseDate = null;
-        $newBasePeriod = 0.0;
-        $newBasePeriodUnit = '';
+        $newBasePeriod = null;
+        $newBasePeriodUnit = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -8602,12 +8602,12 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string            $newBasePeriodUnit Maturity period (unit)
      * @return static
      *
-     * @param-out float                  $newBaseAmount
-     * @param-out float                  $newPenaltyAmount
-     * @param-out float                  $newPenaltyPercent
+     * @param-out null|float                  $newBaseAmount
+     * @param-out null|float                  $newPenaltyAmount
+     * @param-out null|float                  $newPenaltyPercent
      * @param-out null|DateTimeInterface $newBaseDate
-     * @param-out float                  $newBasePeriod
-     * @param-out string                 $newBasePeriodUnit
+     * @param-out null|float                  $newBasePeriod
+     * @param-out null|string                 $newBasePeriodUnit
      */
     public function getDocumentPaymentPenaltyTermsInLastPaymentTerm(
         ?float &$newBaseAmount,
@@ -8620,12 +8620,12 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newBaseAmount = 0.0;
-        $newPenaltyAmount = 0.0;
-        $newPenaltyPercent = 0.0;
+        $newBaseAmount = null;
+        $newPenaltyAmount = null;
+        $newPenaltyPercent = null;
         $newBaseDate = null;
-        $newBasePeriod = 0.0;
-        $newBasePeriodUnit = '';
+        $newBasePeriod = null;
+        $newBasePeriodUnit = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -8679,15 +8679,15 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string            $newTaxDueCode          Code for the date on which tax is due
      * @return static
      *
-     * @param-out string                 $newTaxCategory
-     * @param-out string                 $newTaxType
-     * @param-out float                  $newBasisAmount
-     * @param-out float                  $newTaxAmount
-     * @param-out float                  $newTaxPercent
-     * @param-out string                 $newExemptionReason
-     * @param-out string                 $newExemptionReasonCode
+     * @param-out null|string                 $newTaxCategory
+     * @param-out null|string                 $newTaxType
+     * @param-out null|float                  $newBasisAmount
+     * @param-out null|float                  $newTaxAmount
+     * @param-out null|float                  $newTaxPercent
+     * @param-out null|string                 $newExemptionReason
+     * @param-out null|string                 $newExemptionReasonCode
      * @param-out null|DateTimeInterface $newTaxDueDate
-     * @param-out string                 $newTaxDueCode
+     * @param-out null|string                 $newTaxDueCode
      */
     public function getDocumentTax(
         ?string &$newTaxCategory,
@@ -8703,15 +8703,15 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newTaxCategory = '';
-        $newTaxType = '';
-        $newBasisAmount = 0.0;
-        $newTaxAmount = 0.0;
-        $newTaxPercent = 0.0;
-        $newExemptionReason = '';
-        $newExemptionReasonCode = '';
+        $newTaxCategory = null;
+        $newTaxType = null;
+        $newBasisAmount = null;
+        $newTaxAmount = null;
+        $newTaxPercent = null;
+        $newExemptionReason = null;
+        $newExemptionReasonCode = null;
         $newTaxDueDate = null;
-        $newTaxDueCode = '';
+        $newTaxDueCode = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -8765,15 +8765,15 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|float  $newAllowanceChargePercent    Percentage that may be used, in conjunction with the document level allowance base amount, to calculate the document level allowance or charge amount. To state 20%, use value 20
      * @return static
      *
-     * @param-out bool   $newChargeIndicator
-     * @param-out float  $newAllowanceChargeAmount
-     * @param-out float  $newAllowanceChargeBaseAmount
-     * @param-out string $newTaxCategory
-     * @param-out string $newTaxType
-     * @param-out float  $newTaxPercent
-     * @param-out string $newAllowanceChargeReason
-     * @param-out string $newAllowanceChargeReasonCode
-     * @param-out float  $newAllowanceChargePercent
+     * @param-out null|bool   $newChargeIndicator
+     * @param-out null|float  $newAllowanceChargeAmount
+     * @param-out null|float  $newAllowanceChargeBaseAmount
+     * @param-out null|string $newTaxCategory
+     * @param-out null|string $newTaxType
+     * @param-out null|float  $newTaxPercent
+     * @param-out null|string $newAllowanceChargeReason
+     * @param-out null|string $newAllowanceChargeReasonCode
+     * @param-out null|float  $newAllowanceChargePercent
      */
     public function getDocumentAllowanceCharge(
         ?bool &$newChargeIndicator,
@@ -8789,15 +8789,15 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newChargeIndicator = false;
-        $newAllowanceChargeAmount = 0.0;
-        $newAllowanceChargeBaseAmount = 0.0;
-        $newTaxCategory = '';
-        $newTaxType = '';
-        $newTaxPercent = 0.0;
-        $newAllowanceChargeReason = '';
-        $newAllowanceChargeReasonCode = '';
-        $newAllowanceChargePercent = 0.0;
+        $newChargeIndicator = null;
+        $newAllowanceChargeAmount = null;
+        $newAllowanceChargeBaseAmount = null;
+        $newTaxCategory = null;
+        $newTaxType = null;
+        $newTaxPercent = null;
+        $newAllowanceChargeReason = null;
+        $newAllowanceChargeReasonCode = null;
+        $newAllowanceChargePercent = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -8847,11 +8847,11 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|float  $newTaxPercent   Tax Rate (Percentage)
      * @return static
      *
-     * @param-out float  $newChargeAmount
-     * @param-out string $newDescription
-     * @param-out string $newTaxCategory
-     * @param-out string $newTaxType
-     * @param-out float  $newTaxPercent
+     * @param-out null|float  $newChargeAmount
+     * @param-out null|string $newDescription
+     * @param-out null|string $newTaxCategory
+     * @param-out null|string $newTaxType
+     * @param-out null|float  $newTaxPercent
      */
     public function getDocumentLogisticServiceCharge(
         ?float &$newChargeAmount,
@@ -8863,11 +8863,11 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newChargeAmount = 0.0;
-        $newDescription = '';
-        $newTaxCategory = '';
-        $newTaxType = '';
-        $newTaxPercent = 0.0;
+        $newChargeAmount = null;
+        $newDescription = null;
+        $newTaxCategory = null;
+        $newTaxType = null;
+        $newTaxPercent = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -8889,16 +8889,16 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|float $newRoungingAmount      Rounding amount
      * @return static
      *
-     * @param-out float $newNetAmount
-     * @param-out float $newChargeTotalAmount
-     * @param-out float $newDiscountTotalAmount
-     * @param-out float $newTaxBasisAmount
-     * @param-out float $newTaxTotalAmount
-     * @param-out float $newTaxTotalAmount2
-     * @param-out float $newGrossAmount
-     * @param-out float $newDueAmount
-     * @param-out float $newPrepaidAmount
-     * @param-out float $newRoungingAmount
+     * @param-out null|float $newNetAmount
+     * @param-out null|float $newChargeTotalAmount
+     * @param-out null|float $newDiscountTotalAmount
+     * @param-out null|float $newTaxBasisAmount
+     * @param-out null|float $newTaxTotalAmount
+     * @param-out null|float $newTaxTotalAmount2
+     * @param-out null|float $newGrossAmount
+     * @param-out null|float $newDueAmount
+     * @param-out null|float $newPrepaidAmount
+     * @param-out null|float $newRoungingAmount
      */
     public function getDocumentSummation(
         ?float &$newNetAmount,
@@ -8915,16 +8915,16 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newNetAmount = 0.0;
-        $newChargeTotalAmount = 0.0;
-        $newDiscountTotalAmount = 0.0;
-        $newTaxBasisAmount = 0.0;
-        $newTaxTotalAmount = 0.0;
-        $newTaxTotalAmount2 = 0.0;
-        $newGrossAmount = 0.0;
-        $newDueAmount = 0.0;
-        $newPrepaidAmount = 0.0;
-        $newRoungingAmount = 0.0;
+        $newNetAmount = null;
+        $newChargeTotalAmount = null;
+        $newDiscountTotalAmount = null;
+        $newTaxBasisAmount = null;
+        $newTaxTotalAmount = null;
+        $newTaxTotalAmount2 = null;
+        $newGrossAmount = null;
+        $newDueAmount = null;
+        $newPrepaidAmount = null;
+        $newRoungingAmount = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -8971,7 +8971,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|DateTimeInterface $newFormattedReceivedDateTime Date on which the advance payment was received
      * @return static
      *
-     * @param-out float                  $newPaidAmount
+     * @param-out null|float                  $newPaidAmount
      * @param-out null|DateTimeInterface $newFormattedReceivedDateTime
      */
     public function getDocumentSpecifiedAdvancePayment(
@@ -8981,7 +8981,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newPaidAmount = 0.0;
+        $newPaidAmount = null;
         $newFormattedReceivedDateTime = null;
         // TODO: Implement method.
 
@@ -9033,12 +9033,12 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newExemptionReasonCode Reason for tax exemption (code)
      * @return static
      *
-     * @param-out string $newTaxCategory
-     * @param-out string $newTaxType
-     * @param-out float  $newTaxAmount
-     * @param-out float  $newTaxPercent
-     * @param-out string $newExemptionReason
-     * @param-out string $newExemptionReasonCode
+     * @param-out null|string $newTaxCategory
+     * @param-out null|string $newTaxType
+     * @param-out null|float  $newTaxAmount
+     * @param-out null|float  $newTaxPercent
+     * @param-out null|string $newExemptionReason
+     * @param-out null|string $newExemptionReasonCode
      */
     public function getDocumentSpecifiedAdvancePaymentIncludedTradeTax(
         ?string &$newTaxCategory,
@@ -9051,12 +9051,12 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newTaxCategory = '';
-        $newTaxType = '';
-        $newTaxAmount = 0.0;
-        $newTaxPercent = 0.0;
-        $newExemptionReason = '';
-        $newExemptionReasonCode = '';
+        $newTaxCategory = null;
+        $newTaxType = null;
+        $newTaxAmount = null;
+        $newTaxPercent = null;
+        $newExemptionReason = null;
+        $newExemptionReasonCode = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -9072,9 +9072,9 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string            $newTypeCode        Type of the referenced document
      * @return static
      *
-     * @param-out string                 $newReferenceNumber
+     * @param-out null|string                 $newReferenceNumber
      * @param-out null|DateTimeInterface $newReferenceDate
-     * @param-out string                 $newTypeCode
+     * @param-out null|string                 $newTypeCode
      */
     public function getDocumentSpecifiedAdvancePaymentInvoiceSpecifiedReferencedDocument(
         ?string &$newReferenceNumber,
@@ -9084,9 +9084,9 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newReferenceNumber = '';
+        $newReferenceNumber = null;
         $newReferenceDate = null;
-        $newTypeCode = '';
+        $newTypeCode = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -9135,10 +9135,10 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newLineStatusReasonCode Type to specify whether the invoice line is
      * @return static
      *
-     * @param-out string $newPositionId
-     * @param-out string $newParentPositionId
-     * @param-out string $newLineStatusCode
-     * @param-out string $newLineStatusReasonCode
+     * @param-out null|string $newPositionId
+     * @param-out null|string $newParentPositionId
+     * @param-out null|string $newLineStatusCode
+     * @param-out null|string $newLineStatusReasonCode
      */
     public function getDocumentPosition(
         ?string &$newPositionId,
@@ -9149,10 +9149,10 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newPositionId = '';
-        $newParentPositionId = '';
-        $newLineStatusCode = '';
-        $newLineStatusReasonCode = '';
+        $newPositionId = null;
+        $newParentPositionId = null;
+        $newLineStatusCode = null;
+        $newLineStatusReasonCode = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -9200,9 +9200,9 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newSubjectCode Code for qualifying the free text for the invoice item
      * @return static
      *
-     * @param-out string $newContent
-     * @param-out string $newContentCode
-     * @param-out string $newSubjectCode
+     * @param-out null|string $newContent
+     * @param-out null|string $newContentCode
+     * @param-out null|string $newSubjectCode
      */
     public function getDocumentPositionNote(
         ?string &$newContent,
@@ -9212,9 +9212,9 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newContent = '';
-        $newContentCode = '';
-        $newSubjectCode = '';
+        $newContent = null;
+        $newContentCode = null;
+        $newSubjectCode = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -9240,19 +9240,19 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newProductOriginTradeCountry Code indicating the country the goods came from
      * @return static
      *
-     * @param-out string $newProductId
-     * @param-out string $newProductName
-     * @param-out string $newProductDescription
-     * @param-out string $newProductSellerId
-     * @param-out string $newProductBuyerId
-     * @param-out string $newProductGlobalId
-     * @param-out string $newProductGlobalIdType
-     * @param-out string $newProductIndustryId
-     * @param-out string $newProductModelId
-     * @param-out string $newProductBatchId
-     * @param-out string $newProductBrandName
-     * @param-out string $newProductModelName
-     * @param-out string $newProductOriginTradeCountry
+     * @param-out null|string $newProductId
+     * @param-out null|string $newProductName
+     * @param-out null|string $newProductDescription
+     * @param-out null|string $newProductSellerId
+     * @param-out null|string $newProductBuyerId
+     * @param-out null|string $newProductGlobalId
+     * @param-out null|string $newProductGlobalIdType
+     * @param-out null|string $newProductIndustryId
+     * @param-out null|string $newProductModelId
+     * @param-out null|string $newProductBatchId
+     * @param-out null|string $newProductBrandName
+     * @param-out null|string $newProductModelName
+     * @param-out null|string $newProductOriginTradeCountry
      */
     public function getDocumentPositionProductDetails(
         ?string &$newProductId,
@@ -9272,19 +9272,19 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newProductId = '';
-        $newProductName = '';
-        $newProductDescription = '';
-        $newProductSellerId = '';
-        $newProductBuyerId = '';
-        $newProductGlobalId = '';
-        $newProductGlobalIdType = '';
-        $newProductIndustryId = '';
-        $newProductModelId = '';
-        $newProductBatchId = '';
-        $newProductBrandName = '';
-        $newProductModelName = '';
-        $newProductOriginTradeCountry = '';
+        $newProductId = null;
+        $newProductName = null;
+        $newProductDescription = null;
+        $newProductSellerId = null;
+        $newProductBuyerId = null;
+        $newProductGlobalId = null;
+        $newProductGlobalIdType = null;
+        $newProductIndustryId = null;
+        $newProductModelId = null;
+        $newProductBatchId = null;
+        $newProductBrandName = null;
+        $newProductModelName = null;
+        $newProductOriginTradeCountry = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -9334,11 +9334,11 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newProductCharacteristicMeasureUnit  Unit of value of the characteristic
      * @return static
      *
-     * @param-out string $newProductCharacteristicDescription
-     * @param-out string $newProductCharacteristicValue
-     * @param-out string $newProductCharacteristicType
-     * @param-out float  $newProductCharacteristicMeasureValue
-     * @param-out string $newProductCharacteristicMeasureUnit
+     * @param-out null|string $newProductCharacteristicDescription
+     * @param-out null|string $newProductCharacteristicValue
+     * @param-out null|string $newProductCharacteristicType
+     * @param-out null|float  $newProductCharacteristicMeasureValue
+     * @param-out null|string $newProductCharacteristicMeasureUnit
      */
     public function getDocumentPositionProductCharacteristic(
         ?string &$newProductCharacteristicDescription,
@@ -9350,11 +9350,11 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newProductCharacteristicDescription = '';
-        $newProductCharacteristicValue = '';
-        $newProductCharacteristicType = '';
-        $newProductCharacteristicMeasureValue = 0.0;
-        $newProductCharacteristicMeasureUnit = '';
+        $newProductCharacteristicDescription = null;
+        $newProductCharacteristicValue = null;
+        $newProductCharacteristicType = null;
+        $newProductCharacteristicMeasureValue = null;
+        $newProductCharacteristicMeasureUnit = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -9403,10 +9403,10 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newProductClassificationCodeClassname Name with which an article can be classified according to type or quality
      * @return static
      *
-     * @param-out string $newProductClassificationCode
-     * @param-out string $newProductClassificationListId
-     * @param-out string $newProductClassificationListVersionId
-     * @param-out string $newProductClassificationCodeClassname
+     * @param-out null|string $newProductClassificationCode
+     * @param-out null|string $newProductClassificationListId
+     * @param-out null|string $newProductClassificationListVersionId
+     * @param-out null|string $newProductClassificationCodeClassname
      */
     public function getDocumentPositionProductClassification(
         ?string &$newProductClassificationCode,
@@ -9417,10 +9417,10 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newProductClassificationCode = '';
-        $newProductClassificationListId = '';
-        $newProductClassificationListVersionId = '';
-        $newProductClassificationCodeClassname = '';
+        $newProductClassificationCode = null;
+        $newProductClassificationListId = null;
+        $newProductClassificationListVersionId = null;
+        $newProductClassificationCodeClassname = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -9475,16 +9475,16 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newProductUnitQuantityUnit Unit code of the quantity of the referenced product contained
      * @return static
      *
-     * @param-out string $newProductId
-     * @param-out string $newProductName
-     * @param-out string $newProductDescription
-     * @param-out string $newProductSellerId
-     * @param-out string $newProductBuyerId
-     * @param-out string $newProductGlobalId
-     * @param-out string $newProductGlobalIdType
-     * @param-out string $newProductIndustryId
-     * @param-out float  $newProductUnitQuantity
-     * @param-out string $newProductUnitQuantityUnit
+     * @param-out null|string $newProductId
+     * @param-out null|string $newProductName
+     * @param-out null|string $newProductDescription
+     * @param-out null|string $newProductSellerId
+     * @param-out null|string $newProductBuyerId
+     * @param-out null|string $newProductGlobalId
+     * @param-out null|string $newProductGlobalIdType
+     * @param-out null|string $newProductIndustryId
+     * @param-out null|float  $newProductUnitQuantity
+     * @param-out null|string $newProductUnitQuantityUnit
      */
     public function getDocumentPositionReferencedProduct(
         ?string &$newProductId,
@@ -9501,16 +9501,16 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newProductId = '';
-        $newProductName = '';
-        $newProductDescription = '';
-        $newProductSellerId = '';
-        $newProductBuyerId = '';
-        $newProductGlobalId = '';
-        $newProductGlobalIdType = '';
-        $newProductIndustryId = '';
-        $newProductUnitQuantity = 0.0;
-        $newProductUnitQuantityUnit = '';
+        $newProductId = null;
+        $newProductName = null;
+        $newProductDescription = null;
+        $newProductSellerId = null;
+        $newProductBuyerId = null;
+        $newProductGlobalId = null;
+        $newProductGlobalIdType = null;
+        $newProductIndustryId = null;
+        $newProductUnitQuantity = null;
+        $newProductUnitQuantityUnit = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -9558,8 +9558,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|DateTimeInterface $newReferenceDate       Seller's order confirmation date
      * @return static
      *
-     * @param-out string                 $newReferenceNumber
-     * @param-out string                 $newReferenceLineNumber
+     * @param-out null|string                 $newReferenceNumber
+     * @param-out null|string                 $newReferenceLineNumber
      * @param-out null|DateTimeInterface $newReferenceDate
      */
     public function getDocumentPositionSellerOrderReference(
@@ -9570,8 +9570,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newReferenceNumber = '';
-        $newReferenceLineNumber = '';
+        $newReferenceNumber = null;
+        $newReferenceLineNumber = null;
         $newReferenceDate = null;
         // TODO: Implement method.
 
@@ -9620,8 +9620,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|DateTimeInterface $newReferenceDate       Buyer's order confirmation date
      * @return static
      *
-     * @param-out string                 $newReferenceNumber
-     * @param-out string                 $newReferenceLineNumber
+     * @param-out null|string                 $newReferenceNumber
+     * @param-out null|string                 $newReferenceLineNumber
      * @param-out null|DateTimeInterface $newReferenceDate
      */
     public function getDocumentPositionBuyerOrderReference(
@@ -9632,8 +9632,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newReferenceNumber = '';
-        $newReferenceLineNumber = '';
+        $newReferenceNumber = null;
+        $newReferenceLineNumber = null;
         $newReferenceDate = null;
         // TODO: Implement method.
 
@@ -9682,8 +9682,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|DateTimeInterface $newReferenceDate       Buyer's order confirmation date
      * @return static
      *
-     * @param-out string                 $newReferenceNumber
-     * @param-out string                 $newReferenceLineNumber
+     * @param-out null|string                 $newReferenceNumber
+     * @param-out null|string                 $newReferenceLineNumber
      * @param-out null|DateTimeInterface $newReferenceDate
      */
     public function getDocumentPositionQuotationReference(
@@ -9694,8 +9694,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newReferenceNumber = '';
-        $newReferenceLineNumber = '';
+        $newReferenceNumber = null;
+        $newReferenceLineNumber = null;
         $newReferenceDate = null;
         // TODO: Implement method.
 
@@ -9744,8 +9744,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|DateTimeInterface $newReferenceDate       Buyer's order confirmation date
      * @return static
      *
-     * @param-out string                 $newReferenceNumber
-     * @param-out string                 $newReferenceLineNumber
+     * @param-out null|string                 $newReferenceNumber
+     * @param-out null|string                 $newReferenceLineNumber
      * @param-out null|DateTimeInterface $newReferenceDate
      */
     public function getDocumentPositionContractReference(
@@ -9756,8 +9756,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newReferenceNumber = '';
-        $newReferenceLineNumber = '';
+        $newReferenceNumber = null;
+        $newReferenceLineNumber = null;
         $newReferenceDate = null;
         // TODO: Implement method.
 
@@ -9810,12 +9810,12 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|InvoiceSuiteAttachment &$newInvoiceSuiteAttachment Additional document attachment
      * @return static
      *
-     * @param-out string                      $newReferenceNumber
-     * @param-out string                      $newReferenceLineNumber
+     * @param-out null|string                      $newReferenceNumber
+     * @param-out null|string                      $newReferenceLineNumber
      * @param-out null|DateTimeInterface      $newReferenceDate
-     * @param-out string                      $newTypeCode
-     * @param-out string                      $newReferenceTypeCode
-     * @param-out string                      $newDescription
+     * @param-out null|string                      $newTypeCode
+     * @param-out null|string                      $newReferenceTypeCode
+     * @param-out null|string                      $newDescription
      * @param-out null|InvoiceSuiteAttachment $newInvoiceSuiteAttachment
      */
     public function getDocumentPositionAdditionalReference(
@@ -9830,12 +9830,12 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newReferenceNumber = '';
-        $newReferenceLineNumber = '';
+        $newReferenceNumber = null;
+        $newReferenceLineNumber = null;
         $newReferenceDate = null;
-        $newTypeCode = '';
-        $newReferenceTypeCode = '';
-        $newDescription = '';
+        $newTypeCode = null;
+        $newReferenceTypeCode = null;
+        $newDescription = null;
         $newInvoiceSuiteAttachment = null;
         // TODO: Implement method.
 
@@ -9884,8 +9884,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|DateTimeInterface $newReferenceDate       Ultimate customer order date
      * @return static
      *
-     * @param-out string                 $newReferenceNumber
-     * @param-out string                 $newReferenceLineNumber
+     * @param-out null|string                 $newReferenceNumber
+     * @param-out null|string                 $newReferenceLineNumber
      * @param-out null|DateTimeInterface $newReferenceDate
      */
     public function getDocumentPositionUltimateCustomerOrderReference(
@@ -9896,8 +9896,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newReferenceNumber = '';
-        $newReferenceLineNumber = '';
+        $newReferenceNumber = null;
+        $newReferenceLineNumber = null;
         $newReferenceDate = null;
         // TODO: Implement method.
 
@@ -9946,8 +9946,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|DateTimeInterface $newReferenceDate       Shipping notification date
      * @return static
      *
-     * @param-out string                 $newReferenceNumber
-     * @param-out string                 $newReferenceLineNumber
+     * @param-out null|string                 $newReferenceNumber
+     * @param-out null|string                 $newReferenceLineNumber
      * @param-out null|DateTimeInterface $newReferenceDate
      */
     public function getDocumentPositionDespatchAdviceReference(
@@ -9958,8 +9958,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newReferenceNumber = '';
-        $newReferenceLineNumber = '';
+        $newReferenceNumber = null;
+        $newReferenceLineNumber = null;
         $newReferenceDate = null;
         // TODO: Implement method.
 
@@ -10008,8 +10008,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|DateTimeInterface $newReferenceDate       Receipt notification date
      * @return static
      *
-     * @param-out string                 $newReferenceNumber
-     * @param-out string                 $newReferenceLineNumber
+     * @param-out null|string                 $newReferenceNumber
+     * @param-out null|string                 $newReferenceLineNumber
      * @param-out null|DateTimeInterface $newReferenceDate
      */
     public function getDocumentPositionReceivingAdviceReference(
@@ -10020,8 +10020,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newReferenceNumber = '';
-        $newReferenceLineNumber = '';
+        $newReferenceNumber = null;
+        $newReferenceLineNumber = null;
         $newReferenceDate = null;
         // TODO: Implement method.
 
@@ -10070,8 +10070,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|DateTimeInterface $newReferenceDate       Delivery slip date
      * @return static
      *
-     * @param-out string                 $newReferenceNumber
-     * @param-out string                 $newReferenceLineNumber
+     * @param-out null|string                 $newReferenceNumber
+     * @param-out null|string                 $newReferenceLineNumber
      * @param-out null|DateTimeInterface $newReferenceDate
      */
     public function getDocumentPositionDeliveryNoteReference(
@@ -10082,8 +10082,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newReferenceNumber = '';
-        $newReferenceLineNumber = '';
+        $newReferenceNumber = null;
+        $newReferenceLineNumber = null;
         $newReferenceDate = null;
         // TODO: Implement method.
 
@@ -10133,10 +10133,10 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string            $newTypeCode            Type code of previous invoice
      * @return static
      *
-     * @param-out string                 $newReferenceNumber
-     * @param-out string                 $newReferenceLineNumber
+     * @param-out null|string                 $newReferenceNumber
+     * @param-out null|string                 $newReferenceLineNumber
      * @param-out null|DateTimeInterface $newReferenceDate
-     * @param-out string                 $newTypeCode
+     * @param-out null|string                 $newTypeCode
      */
     public function getDocumentPositionInvoiceReference(
         ?string &$newReferenceNumber,
@@ -10147,10 +10147,10 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newReferenceNumber = '';
-        $newReferenceLineNumber = '';
+        $newReferenceNumber = null;
+        $newReferenceLineNumber = null;
         $newReferenceDate = null;
-        $newTypeCode = '';
+        $newTypeCode = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -10198,9 +10198,9 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newReferenceTypeCode Schema identifier, Type of identifier for an item on which the invoice item is based
      * @return static
      *
-     * @param-out string $newReferenceNumber
-     * @param-out string $newTypeCode
-     * @param-out string $newReferenceTypeCode
+     * @param-out null|string $newReferenceNumber
+     * @param-out null|string $newTypeCode
+     * @param-out null|string $newReferenceTypeCode
      */
     public function getDocumentPositionAdditionalObjectReference(
         ?string &$newReferenceNumber = null,
@@ -10210,9 +10210,9 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newReferenceNumber = '';
-        $newTypeCode = '';
-        $newReferenceTypeCode = '';
+        $newReferenceNumber = null;
+        $newTypeCode = null;
+        $newReferenceTypeCode = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -10244,9 +10244,9 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newGrossPriceBasisQuantityUnit Unit code of the number of item units for which the price applies
      * @return static
      *
-     * @param-out float  $newGrossPrice
-     * @param-out float  $newGrossPriceBasisQuantity
-     * @param-out string $newGrossPriceBasisQuantityUnit
+     * @param-out null|float  $newGrossPrice
+     * @param-out null|float  $newGrossPriceBasisQuantity
+     * @param-out null|string $newGrossPriceBasisQuantityUnit
      */
     public function getDocumentPositionGrossPrice(
         ?float &$newGrossPrice,
@@ -10256,9 +10256,9 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newGrossPrice = 0.0;
-        $newGrossPriceBasisQuantity = 0.0;
-        $newGrossPriceBasisQuantityUnit = '';
+        $newGrossPrice = null;
+        $newGrossPriceBasisQuantity = null;
+        $newGrossPriceBasisQuantityUnit = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -10309,12 +10309,12 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newGrossPriceAllowanceChargeReasonCode  Reason code for discount or charge (free text)
      * @return static
      *
-     * @param-out float  $newGrossPriceAllowanceChargeAmount
-     * @param-out bool   $newIsCharge
-     * @param-out float  $newGrossPriceAllowanceChargePercent
-     * @param-out float  $newGrossPriceAllowanceChargeBasisAmount
-     * @param-out string $newGrossPriceAllowanceChargeReason
-     * @param-out string $newGrossPriceAllowanceChargeReasonCode
+     * @param-out null|float  $newGrossPriceAllowanceChargeAmount
+     * @param-out null|bool   $newIsCharge
+     * @param-out null|float  $newGrossPriceAllowanceChargePercent
+     * @param-out null|float  $newGrossPriceAllowanceChargeBasisAmount
+     * @param-out null|string $newGrossPriceAllowanceChargeReason
+     * @param-out null|string $newGrossPriceAllowanceChargeReasonCode
      */
     public function getDocumentPositionGrossPriceAllowanceCharge(
         ?float &$newGrossPriceAllowanceChargeAmount,
@@ -10327,12 +10327,12 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newGrossPriceAllowanceChargeAmount = 0.0;
-        $newIsCharge = false;
-        $newGrossPriceAllowanceChargePercent = 0.0;
-        $newGrossPriceAllowanceChargeBasisAmount = 0.0;
-        $newGrossPriceAllowanceChargeReason = '';
-        $newGrossPriceAllowanceChargeReasonCode = '';
+        $newGrossPriceAllowanceChargeAmount = null;
+        $newIsCharge = null;
+        $newGrossPriceAllowanceChargePercent = null;
+        $newGrossPriceAllowanceChargeBasisAmount = null;
+        $newGrossPriceAllowanceChargeReason = null;
+        $newGrossPriceAllowanceChargeReasonCode = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -10364,9 +10364,9 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newNetPriceBasisQuantityUnit Unit code of the number of item units for which the price applies
      * @return static
      *
-     * @param-out float  $newNetPrice
-     * @param-out float  $newNetPriceBasisQuantity
-     * @param-out string $newNetPriceBasisQuantityUnit
+     * @param-out null|float  $newNetPrice
+     * @param-out null|float  $newNetPriceBasisQuantity
+     * @param-out null|string $newNetPriceBasisQuantityUnit
      */
     public function getDocumentPositionNetPrice(
         ?float &$newNetPrice,
@@ -10376,9 +10376,9 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newNetPrice = 0.0;
-        $newNetPriceBasisQuantity = 0.0;
-        $newNetPriceBasisQuantityUnit = '';
+        $newNetPrice = null;
+        $newNetPriceBasisQuantity = null;
+        $newNetPriceBasisQuantityUnit = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -10397,12 +10397,12 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newExemptionReasonCode Reason for tax exemption (Code)
      * @return static
      *
-     * @param-out string $newTaxCategory
-     * @param-out string $newTaxType
-     * @param-out float  $newTaxAmount
-     * @param-out float  $newTaxPercent
-     * @param-out string $newExemptionReason
-     * @param-out string $newExemptionReasonCode
+     * @param-out null|string $newTaxCategory
+     * @param-out null|string $newTaxType
+     * @param-out null|float  $newTaxAmount
+     * @param-out null|float  $newTaxPercent
+     * @param-out null|string $newExemptionReason
+     * @param-out null|string $newExemptionReasonCode
      */
     public function getDocumentPositionNetPriceTax(
         ?string &$newTaxCategory,
@@ -10415,12 +10415,12 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newTaxCategory = '';
-        $newTaxType = '';
-        $newTaxAmount = 0.0;
-        $newTaxPercent = 0.0;
-        $newExemptionReason = '';
-        $newExemptionReasonCode = '';
+        $newTaxCategory = null;
+        $newTaxType = null;
+        $newTaxAmount = null;
+        $newTaxPercent = null;
+        $newExemptionReason = null;
+        $newExemptionReasonCode = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -10441,14 +10441,14 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newPerPackageUnitQuantityUnit Per Package unit quantity unit
      * @return static
      *
-     * @param-out float  $newQuantity
-     * @param-out string $newQuantityUnit
-     * @param-out float  $newChargeFreeQuantity
-     * @param-out string $newChargeFreeQuantityUnit
-     * @param-out float  $newPackageQuantity
-     * @param-out string $newPackageQuantityUnit
-     * @param-out float  $newPerPackageUnitQuantity
-     * @param-out string $newPerPackageUnitQuantityUnit
+     * @param-out null|float  $newQuantity
+     * @param-out null|string $newQuantityUnit
+     * @param-out null|float  $newChargeFreeQuantity
+     * @param-out null|string $newChargeFreeQuantityUnit
+     * @param-out null|float  $newPackageQuantity
+     * @param-out null|string $newPackageQuantityUnit
+     * @param-out null|float  $newPerPackageUnitQuantity
+     * @param-out null|string $newPerPackageUnitQuantityUnit
      */
     public function getDocumentPositionQuantities(
         ?float &$newQuantity,
@@ -10463,14 +10463,14 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newQuantity = 0.0;
-        $newQuantityUnit = '';
-        $newChargeFreeQuantity = 0.0;
-        $newChargeFreeQuantityUnit = '';
-        $newPackageQuantity = 0.0;
-        $newPackageQuantityUnit = '';
-        $newPerPackageUnitQuantity = 0.0;
-        $newPerPackageUnitQuantityUnit = '';
+        $newQuantity = null;
+        $newQuantityUnit = null;
+        $newChargeFreeQuantity = null;
+        $newChargeFreeQuantityUnit = null;
+        $newPackageQuantity = null;
+        $newPackageQuantityUnit = null;
+        $newPerPackageUnitQuantity = null;
+        $newPerPackageUnitQuantityUnit = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -10484,7 +10484,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  string $newName the full formal name under which the party is registered
      * @return static
      *
-     * @param-out string $newName
+     * @param-out null|string $newName
      */
     public function getDocumentPositionShipToName(
         ?string &$newName
@@ -10492,7 +10492,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newName = '';
+        $newName = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -10506,7 +10506,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newDescription Additional information about the position-level ship-to party
      * @return static
      *
-     * @param-out string $newDescription
+     * @param-out null|string $newDescription
      */
     public function getDocumentPositionShipToDescription(
         ?string &$newDescription
@@ -10514,7 +10514,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newDescription = '';
+        $newDescription = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -10528,7 +10528,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newRoleCode The role code (UNTDID 3035)
      * @return static
      *
-     * @param-out string $newRoleCode
+     * @param-out null|string $newRoleCode
      */
     public function getDocumentPositionShipToRoleCode(
         ?string &$newRoleCode
@@ -10536,7 +10536,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newRoleCode = '';
+        $newRoleCode = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -10582,7 +10582,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newId An identifier of the party. In many systems, identification is key information.
      * @return static
      *
-     * @param-out string $newId
+     * @param-out null|string $newId
      */
     public function getDocumentPositionShipToId(
         ?string &$newId
@@ -10590,7 +10590,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newId = '';
+        $newId = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -10637,8 +10637,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newGlobalIdType type of the global identifier of the party
      * @return static
      *
-     * @param-out string $newGlobalId
-     * @param-out string $newGlobalIdType
+     * @param-out null|string $newGlobalId
+     * @param-out null|string $newGlobalIdType
      */
     public function getDocumentPositionShipToGlobalId(
         ?string &$newGlobalId,
@@ -10647,8 +10647,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newGlobalId = '';
-        $newGlobalIdType = '';
+        $newGlobalId = null;
+        $newGlobalIdType = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -10695,8 +10695,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newTaxRegistrationId   tax identification number
      * @return static
      *
-     * @param-out string $newTaxRegistrationType
-     * @param-out string $newTaxRegistrationId
+     * @param-out null|string $newTaxRegistrationType
+     * @param-out null|string $newTaxRegistrationId
      */
     public function getDocumentPositionShipToTaxRegistration(
         ?string &$newTaxRegistrationType,
@@ -10705,8 +10705,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newTaxRegistrationType = '';
-        $newTaxRegistrationId = '';
+        $newTaxRegistrationType = null;
+        $newTaxRegistrationId = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -10758,13 +10758,13 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newSubDivision  region or federal state in which the party's address is located
      * @return static
      *
-     * @param-out string $newAddressLine1
-     * @param-out string $newAddressLine2
-     * @param-out string $newAddressLine3
-     * @param-out string $newPostcode
-     * @param-out string $newCity
-     * @param-out string $newCountryId
-     * @param-out string $newSubDivision
+     * @param-out null|string $newAddressLine1
+     * @param-out null|string $newAddressLine2
+     * @param-out null|string $newAddressLine3
+     * @param-out null|string $newPostcode
+     * @param-out null|string $newCity
+     * @param-out null|string $newCountryId
+     * @param-out null|string $newSubDivision
      */
     public function getDocumentPositionShipToAddress(
         ?string &$newAddressLine1,
@@ -10778,13 +10778,13 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newAddressLine1 = '';
-        $newAddressLine2 = '';
-        $newAddressLine3 = '';
-        $newPostcode = '';
-        $newCity = '';
-        $newCountryId = '';
-        $newSubDivision = '';
+        $newAddressLine1 = null;
+        $newAddressLine2 = null;
+        $newAddressLine3 = null;
+        $newPostcode = null;
+        $newCity = null;
+        $newCountryId = null;
+        $newSubDivision = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -10832,9 +10832,9 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newName name by which the party is known, if different from the party's name
      * @return static
      *
-     * @param-out string $newType
-     * @param-out string $newId
-     * @param-out string $newName
+     * @param-out null|string $newType
+     * @param-out null|string $newId
+     * @param-out null|string $newName
      */
     public function getDocumentPositionShipToLegalOrganisation(
         ?string &$newType,
@@ -10844,9 +10844,9 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newType = '';
-        $newId = '';
-        $newName = '';
+        $newType = null;
+        $newId = null;
+        $newName = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -10896,11 +10896,11 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newEmailAddress   E-Mail address of the contact point
      * @return static
      *
-     * @param-out string $newPersonName
-     * @param-out string $newDepartmentName
-     * @param-out string $newPhoneNumber
-     * @param-out string $newFaxNumber
-     * @param-out string $newEmailAddress
+     * @param-out null|string $newPersonName
+     * @param-out null|string $newDepartmentName
+     * @param-out null|string $newPhoneNumber
+     * @param-out null|string $newFaxNumber
+     * @param-out null|string $newEmailAddress
      */
     public function getDocumentPositionShipToContact(
         ?string &$newPersonName,
@@ -10912,11 +10912,11 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newPersonName = '';
-        $newDepartmentName = '';
-        $newPhoneNumber = '';
-        $newFaxNumber = '';
-        $newEmailAddress = '';
+        $newPersonName = null;
+        $newDepartmentName = null;
+        $newPhoneNumber = null;
+        $newFaxNumber = null;
+        $newEmailAddress = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -10963,8 +10963,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newUri  the party's electronic address
      * @return static
      *
-     * @param-out string $newType
-     * @param-out string $newUri
+     * @param-out null|string $newType
+     * @param-out null|string $newUri
      */
     public function getDocumentPositionShipToCommunication(
         ?string &$newType,
@@ -10973,8 +10973,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newType = '';
-        $newUri = '';
+        $newType = null;
+        $newUri = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -10988,7 +10988,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  string $newName the full formal name under which the party is registered
      * @return static
      *
-     * @param-out string $newName
+     * @param-out null|string $newName
      */
     public function getDocumentPositionUltimateShipToName(
         ?string &$newName
@@ -10996,7 +10996,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newName = '';
+        $newName = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -11010,7 +11010,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newDescription Additional information about the position-level ultimate ship-to party
      * @return static
      *
-     * @param-out string $newDescription
+     * @param-out null|string $newDescription
      */
     public function getDocumentPositionUltimateShipToDescription(
         ?string &$newDescription
@@ -11018,7 +11018,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newDescription = '';
+        $newDescription = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -11032,7 +11032,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newRoleCode The role code (UNTDID 3035)
      * @return static
      *
-     * @param-out string $newRoleCode
+     * @param-out null|string $newRoleCode
      */
     public function getDocumentPositionUltimateShipToRoleCode(
         ?string &$newRoleCode
@@ -11040,7 +11040,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newRoleCode = '';
+        $newRoleCode = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -11086,7 +11086,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newId An identifier of the party. In many systems, identification is key information.
      * @return static
      *
-     * @param-out string $newId
+     * @param-out null|string $newId
      */
     public function getDocumentPositionUltimateShipToId(
         ?string &$newId
@@ -11094,7 +11094,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newId = '';
+        $newId = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -11141,8 +11141,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newGlobalIdType type of the global identifier of the party
      * @return static
      *
-     * @param-out string $newGlobalId
-     * @param-out string $newGlobalIdType
+     * @param-out null|string $newGlobalId
+     * @param-out null|string $newGlobalIdType
      */
     public function getDocumentPositionUltimateShipToGlobalId(
         ?string &$newGlobalId,
@@ -11151,8 +11151,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newGlobalId = '';
-        $newGlobalIdType = '';
+        $newGlobalId = null;
+        $newGlobalIdType = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -11199,8 +11199,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newTaxRegistrationId   tax identification number
      * @return static
      *
-     * @param-out string $newTaxRegistrationType
-     * @param-out string $newTaxRegistrationId
+     * @param-out null|string $newTaxRegistrationType
+     * @param-out null|string $newTaxRegistrationId
      */
     public function getDocumentPositionUltimateShipToTaxRegistration(
         ?string &$newTaxRegistrationType,
@@ -11209,8 +11209,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newTaxRegistrationType = '';
-        $newTaxRegistrationId = '';
+        $newTaxRegistrationType = null;
+        $newTaxRegistrationId = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -11262,13 +11262,13 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newSubDivision  region or federal state in which the party's address is located
      * @return static
      *
-     * @param-out string $newAddressLine1
-     * @param-out string $newAddressLine2
-     * @param-out string $newAddressLine3
-     * @param-out string $newPostcode
-     * @param-out string $newCity
-     * @param-out string $newCountryId
-     * @param-out string $newSubDivision
+     * @param-out null|string $newAddressLine1
+     * @param-out null|string $newAddressLine2
+     * @param-out null|string $newAddressLine3
+     * @param-out null|string $newPostcode
+     * @param-out null|string $newCity
+     * @param-out null|string $newCountryId
+     * @param-out null|string $newSubDivision
      */
     public function getDocumentPositionUltimateShipToAddress(
         ?string &$newAddressLine1,
@@ -11282,13 +11282,13 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newAddressLine1 = '';
-        $newAddressLine2 = '';
-        $newAddressLine3 = '';
-        $newPostcode = '';
-        $newCity = '';
-        $newCountryId = '';
-        $newSubDivision = '';
+        $newAddressLine1 = null;
+        $newAddressLine2 = null;
+        $newAddressLine3 = null;
+        $newPostcode = null;
+        $newCity = null;
+        $newCountryId = null;
+        $newSubDivision = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -11336,9 +11336,9 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newName name by which the party is known, if different from the party's name
      * @return static
      *
-     * @param-out string $newType
-     * @param-out string $newId
-     * @param-out string $newName
+     * @param-out null|string $newType
+     * @param-out null|string $newId
+     * @param-out null|string $newName
      */
     public function getDocumentPositionUltimateShipToLegalOrganisation(
         ?string &$newType,
@@ -11348,9 +11348,9 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newType = '';
-        $newId = '';
-        $newName = '';
+        $newType = null;
+        $newId = null;
+        $newName = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -11400,11 +11400,11 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newEmailAddress   E-Mail address of the contact point
      * @return static
      *
-     * @param-out string $newPersonName
-     * @param-out string $newDepartmentName
-     * @param-out string $newPhoneNumber
-     * @param-out string $newFaxNumber
-     * @param-out string $newEmailAddress
+     * @param-out null|string $newPersonName
+     * @param-out null|string $newDepartmentName
+     * @param-out null|string $newPhoneNumber
+     * @param-out null|string $newFaxNumber
+     * @param-out null|string $newEmailAddress
      */
     public function getDocumentPositionUltimateShipToContact(
         ?string &$newPersonName,
@@ -11416,11 +11416,11 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newPersonName = '';
-        $newDepartmentName = '';
-        $newPhoneNumber = '';
-        $newFaxNumber = '';
-        $newEmailAddress = '';
+        $newPersonName = null;
+        $newDepartmentName = null;
+        $newPhoneNumber = null;
+        $newFaxNumber = null;
+        $newEmailAddress = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -11467,8 +11467,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newUri  the party's electronic address
      * @return static
      *
-     * @param-out string $newType
-     * @param-out string $newUri
+     * @param-out null|string $newType
+     * @param-out null|string $newUri
      */
     public function getDocumentPositionUltimateShipToCommunication(
         ?string &$newType,
@@ -11477,8 +11477,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newType = '';
-        $newUri = '';
+        $newType = null;
+        $newUri = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -11550,7 +11550,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      *
      * @param-out null|DateTimeInterface $newStartDate
      * @param-out null|DateTimeInterface $newEndDate
-     * @param-out string                 $newDescription
+     * @param-out null|string                 $newDescription
      */
     public function getDocumentPositionBillingPeriod(
         ?DateTimeInterface &$newStartDate,
@@ -11562,7 +11562,7 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
 
         $newStartDate = null;
         $newEndDate = null;
-        $newDescription = '';
+        $newDescription = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -11613,12 +11613,12 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newExemptionReasonCode Reason for tax exemption (Code)
      * @return static
      *
-     * @param-out string $newTaxCategory
-     * @param-out string $newTaxType
-     * @param-out float  $newTaxAmount
-     * @param-out float  $newTaxPercent
-     * @param-out string $newExemptionReason
-     * @param-out string $newExemptionReasonCode
+     * @param-out null|string $newTaxCategory
+     * @param-out null|string $newTaxType
+     * @param-out null|float  $newTaxAmount
+     * @param-out null|float  $newTaxPercent
+     * @param-out null|string $newExemptionReason
+     * @param-out null|string $newExemptionReasonCode
      */
     public function getDocumentPositionTax(
         ?string &$newTaxCategory,
@@ -11631,12 +11631,12 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newTaxCategory = '';
-        $newTaxType = '';
-        $newTaxAmount = 0.0;
-        $newTaxPercent = 0.0;
-        $newExemptionReason = '';
-        $newExemptionReasonCode = '';
+        $newTaxCategory = null;
+        $newTaxType = null;
+        $newTaxAmount = null;
+        $newTaxPercent = null;
+        $newExemptionReason = null;
+        $newExemptionReasonCode = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -11687,12 +11687,12 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|float  $newAllowanceChargePercent    Percentage that may be used, in conjunction with the document level allowance base amount, to calculate the document level allowance or charge amount. To state 20%, use value 20
      * @return static
      *
-     * @param-out bool   $newChargeIndicator
-     * @param-out float  $newAllowanceChargeAmount
-     * @param-out float  $newAllowanceChargeBaseAmount
-     * @param-out string $newAllowanceChargeReason
-     * @param-out string $newAllowanceChargeReasonCode
-     * @param-out float  $newAllowanceChargePercent
+     * @param-out null|bool   $newChargeIndicator
+     * @param-out null|float  $newAllowanceChargeAmount
+     * @param-out null|float  $newAllowanceChargeBaseAmount
+     * @param-out null|string $newAllowanceChargeReason
+     * @param-out null|string $newAllowanceChargeReasonCode
+     * @param-out null|float  $newAllowanceChargePercent
      */
     public function getDocumentPositionAllowanceCharge(
         ?bool &$newChargeIndicator,
@@ -11705,12 +11705,12 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newChargeIndicator = false;
-        $newAllowanceChargeAmount = 0.0;
-        $newAllowanceChargeBaseAmount = 0.0;
-        $newAllowanceChargeReason = '';
-        $newAllowanceChargeReasonCode = '';
-        $newAllowanceChargePercent = 0.0;
+        $newChargeIndicator = null;
+        $newAllowanceChargeAmount = null;
+        $newAllowanceChargeBaseAmount = null;
+        $newAllowanceChargeReason = null;
+        $newAllowanceChargeReasonCode = null;
+        $newAllowanceChargePercent = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -11744,11 +11744,11 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|float $newGrossAmount         Total invoice line amount including sales tax
      * @return static
      *
-     * @param-out float $newNetAmount
-     * @param-out float $newChargeTotalAmount
-     * @param-out float $newDiscountTotalAmount
-     * @param-out float $newTaxTotalAmount
-     * @param-out float $newGrossAmount
+     * @param-out null|float $newNetAmount
+     * @param-out null|float $newChargeTotalAmount
+     * @param-out null|float $newDiscountTotalAmount
+     * @param-out null|float $newTaxTotalAmount
+     * @param-out null|float $newGrossAmount
      */
     public function getDocumentPositionSummation(
         ?float &$newNetAmount,
@@ -11760,11 +11760,11 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newNetAmount = 0.0;
-        $newChargeTotalAmount = 0.0;
-        $newDiscountTotalAmount = 0.0;
-        $newTaxTotalAmount = 0.0;
-        $newGrossAmount = 0.0;
+        $newNetAmount = null;
+        $newChargeTotalAmount = null;
+        $newDiscountTotalAmount = null;
+        $newTaxTotalAmount = null;
+        $newGrossAmount = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);
@@ -11811,8 +11811,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newAccountId Posting reference of the byuer
      * @return static
      *
-     * @param-out string $newType
-     * @param-out string $newAccountId
+     * @param-out null|string $newType
+     * @param-out null|string $newAccountId
      */
     public function getDocumentPositionPostingReference(
         ?string &$newType,
@@ -11821,8 +11821,8 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
     {
         $this->traceMethodEnter(__METHOD__);
 
-        $newType = '';
-        $newAccountId = '';
+        $newType = null;
+        $newAccountId = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);

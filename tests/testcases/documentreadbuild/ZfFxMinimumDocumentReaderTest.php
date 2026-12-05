@@ -5,7 +5,13 @@ declare(strict_types=1);
 namespace horstoeko\invoicesuite\tests\testcases\documentreadbuild;
 
 use DateTimeInterface;
+use horstoeko\invoicesuite\documents\dto\InvoiceSuiteAddressDTO;
 use horstoeko\invoicesuite\documents\dto\InvoiceSuiteDocumentHeaderDTO;
+use horstoeko\invoicesuite\documents\dto\InvoiceSuiteIdDTO;
+use horstoeko\invoicesuite\documents\dto\InvoiceSuiteOrganisationDTO;
+use horstoeko\invoicesuite\documents\dto\InvoiceSuitePartyDTO;
+use horstoeko\invoicesuite\documents\dto\InvoiceSuiteReferenceDocumentDTO;
+use horstoeko\invoicesuite\documents\dto\InvoiceSuiteSummationDTO;
 use horstoeko\invoicesuite\InvoiceSuiteDocumentBuilder;
 use horstoeko\invoicesuite\InvoiceSuiteDocumentReader;
 use horstoeko\invoicesuite\tests\TestCase;
@@ -55,14 +61,14 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
     {
         static::$document->getDocumentDescription($newDocumentDescription);
 
-        $this->assertSame('', $newDocumentDescription);
+        $this->assertNull($newDocumentDescription);
     }
 
     public function testGetDocumentLanguage(): void
     {
         static::$document->getDocumentLanguage($newDocumentLanguage);
 
-        $this->assertSame('', $newDocumentLanguage);
+        $this->assertNull($newDocumentLanguage);
     }
 
     public function testGetDocumentDate(): void
@@ -91,21 +97,21 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
     {
         static::$document->getDocumentTaxCurrency($newDocumentTaxCurrency);
 
-        $this->assertSame('', $newDocumentTaxCurrency);
+        $this->assertNull($newDocumentTaxCurrency);
     }
 
     public function testGetDocumentIsCopy(): void
     {
         static::$document->getDocumentIsCopy($newDocumentIsCopy);
 
-        $this->assertFalse($newDocumentIsCopy);
+        $this->assertNull($newDocumentIsCopy);
     }
 
     public function testGetDocumentIsTest(): void
     {
         static::$document->getDocumentIsTest($newDocumentIsTest);
 
-        $this->assertFalse($newDocumentIsTest);
+        $this->assertNull($newDocumentIsTest);
     }
 
     public function testFirstNextGetDocumentNote(): void
@@ -114,17 +120,17 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
 
         static::$document->getDocumentNote($newContent, $newContentCode, $newSubjectCode);
 
-        $this->assertSame('', $newContent);
-        $this->assertSame('', $newContentCode);
-        $this->assertSame('', $newSubjectCode);
+        $this->assertNull($newContent);
+        $this->assertNull($newContentCode);
+        $this->assertNull($newSubjectCode);
 
         $this->assertFalse(static::$document->nextDocumentNote());
 
         static::$document->getDocumentNote($newContent, $newContentCode, $newSubjectCode);
 
-        $this->assertSame('', $newContent);
-        $this->assertSame('', $newContentCode);
-        $this->assertSame('', $newSubjectCode);
+        $this->assertNull($newContent);
+        $this->assertNull($newContentCode);
+        $this->assertNull($newSubjectCode);
 
         $this->assertFalse(static::$document->nextDocumentNote());
     }
@@ -137,7 +143,7 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
 
         $this->assertNotInstanceOf(DateTimeInterface::class, $newStartDate);
         $this->assertNotInstanceOf(DateTimeInterface::class, $newEndDate);
-        $this->assertSame('', $newDescription);
+        $this->assertNull($newDescription);
 
         $this->assertFalse(static::$document->nextDocumentBillingPeriod());
     }
@@ -148,8 +154,8 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
 
         static::$document->getDocumentPostingReference($newType, $newAccountId);
 
-        $this->assertSame('', $newType);
-        $this->assertSame('', $newAccountId);
+        $this->assertNull($newType);
+        $this->assertNull($newAccountId);
 
         $this->assertFalse(static::$document->nextDocumentPostingReference());
     }
@@ -160,7 +166,7 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
 
         static::$document->getDocumentSellerOrderReference($newReferenceNumber, $newReferenceDate);
 
-        $this->assertSame('', $newReferenceNumber);
+        $this->assertNull($newReferenceNumber);
         $this->assertNotInstanceOf(DateTimeInterface::class, $newReferenceDate);
 
         $this->assertFalse(static::$document->nextDocumentSellerOrderReference());
@@ -188,7 +194,7 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
 
         static::$document->getDocumentQuotationReference($newReferenceNumber, $newReferenceDate);
 
-        $this->assertSame('', $newReferenceNumber);
+        $this->assertNull($newReferenceNumber);
         $this->assertNotInstanceOf(DateTimeInterface::class, $newReferenceDate);
 
         $this->assertFalse(static::$document->nextDocumentQuotationReference());
@@ -200,7 +206,7 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
 
         static::$document->getDocumentContractReference($newReferenceNumber, $newReferenceDate);
 
-        $this->assertSame('', $newReferenceNumber);
+        $this->assertNull($newReferenceNumber);
         $this->assertNotInstanceOf(DateTimeInterface::class, $newReferenceDate);
 
         $this->assertFalse(static::$document->nextDocumentContractReference());
@@ -219,11 +225,11 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
             $newInvoiceSuiteAttachment
         );
 
-        $this->assertSame('', $newReferenceNumber);
+        $this->assertNull($newReferenceNumber);
         $this->assertNotInstanceOf(DateTimeInterface::class, $newReferenceDate);
-        $this->assertSame('', $newTypeCode);
-        $this->assertSame('', $newReferenceTypeCode);
-        $this->assertSame('', $newDescription);
+        $this->assertNull($newTypeCode);
+        $this->assertNull($newReferenceTypeCode);
+        $this->assertNull($newDescription);
         $this->assertNotInstanceOf(InvoiceSuiteAttachment::class, $newInvoiceSuiteAttachment);
 
         $this->assertFalse(static::$document->nextDocumentAdditionalReference());
@@ -239,9 +245,9 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
             $newTypeCode
         );
 
-        $this->assertSame('', $newReferenceNumber);
+        $this->assertNull($newReferenceNumber);
         $this->assertNotInstanceOf(DateTimeInterface::class, $newReferenceDate);
-        $this->assertSame('', $newTypeCode);
+        $this->assertNull($newTypeCode);
 
         $this->assertFalse(static::$document->nextDocumentInvoiceReference());
     }
@@ -252,8 +258,8 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
 
         static::$document->getDocumentProjectReference($newReferenceNumber, $newName);
 
-        $this->assertSame('', $newReferenceNumber);
-        $this->assertSame('', $newName);
+        $this->assertNull($newReferenceNumber);
+        $this->assertNull($newName);
 
         $this->assertFalse(static::$document->nextDocumentProjectReference());
     }
@@ -264,14 +270,14 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
 
         static::$document->getDocumentUltimateCustomerOrderReference($newReferenceNumber, $newReferenceDate);
 
-        $this->assertSame('', $newReferenceNumber);
+        $this->assertNull($newReferenceNumber);
         $this->assertNotInstanceOf(DateTimeInterface::class, $newReferenceDate);
 
         $this->assertFalse(static::$document->nextDocumentUltimateCustomerOrderReference());
 
         static::$document->getDocumentUltimateCustomerOrderReference($newReferenceNumber, $newReferenceDate);
 
-        $this->assertSame('', $newReferenceNumber);
+        $this->assertNull($newReferenceNumber);
         $this->assertNotInstanceOf(DateTimeInterface::class, $newReferenceDate);
 
         $this->assertFalse(static::$document->nextDocumentUltimateCustomerOrderReference());
@@ -283,7 +289,7 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
 
         static::$document->getDocumentDespatchAdviceReference($newReferenceNumber, $newReferenceDate);
 
-        $this->assertSame('', $newReferenceNumber);
+        $this->assertNull($newReferenceNumber);
         $this->assertNotInstanceOf(DateTimeInterface::class, $newReferenceDate);
 
         $this->assertFalse(static::$document->nextDocumentDespatchAdviceReference());
@@ -295,7 +301,7 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
 
         static::$document->getDocumentReceivingAdviceReference($newReferenceNumber, $newReferenceDate);
 
-        $this->assertSame('', $newReferenceNumber);
+        $this->assertNull($newReferenceNumber);
         $this->assertNotInstanceOf(DateTimeInterface::class, $newReferenceDate);
 
         $this->assertFalse(static::$document->nextDocumentReceivingAdviceReference());
@@ -307,7 +313,7 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
 
         static::$document->getDocumentDeliveryNoteReference($newReferenceNumber, $newReferenceDate);
 
-        $this->assertSame('', $newReferenceNumber);
+        $this->assertNull($newReferenceNumber);
         $this->assertNotInstanceOf(DateTimeInterface::class, $newReferenceDate);
 
         $this->assertFalse(static::$document->nextDocumentDeliveryNoteReference());
@@ -331,7 +337,7 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
     {
         static::$document->getDocumentDeliveryTerms($newCode);
 
-        $this->assertSame('', $newCode);
+        $this->assertNull($newCode);
     }
 
     public function testDocumentSeller(): void
@@ -346,13 +352,13 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
 
         static::$document->getDocumentSellerDescription($newDescription);
 
-        $this->assertSame('', $newDescription);
+        $this->assertNull($newDescription);
 
         // Role code
 
         static::$document->getDocumentSellerRoleCode($newRoleCode);
 
-        $this->assertSame('', $newRoleCode);
+        $this->assertNull($newRoleCode);
 
         // ID
 
@@ -360,13 +366,13 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
 
         static::$document->getDocumentSellerId($newId);
 
-        $this->assertSame('', $newId);
+        $this->assertNull($newId);
 
         $this->assertFalse(static::$document->nextDocumentSellerId());
 
         static::$document->getDocumentSellerId($newId);
 
-        $this->assertSame('', $newId);
+        $this->assertNull($newId);
 
         $this->assertFalse(static::$document->nextDocumentSellerId());
 
@@ -376,15 +382,15 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
 
         static::$document->getDocumentSellerGlobalId($newGlobalId, $newGlobalIdType);
 
-        $this->assertSame('', $newGlobalId);
-        $this->assertSame('', $newGlobalIdType);
+        $this->assertNull($newGlobalId);
+        $this->assertNull($newGlobalIdType);
 
         $this->assertFalse(static::$document->nextDocumentSellerGlobalId());
 
         static::$document->getDocumentSellerGlobalId($newGlobalId, $newGlobalIdType);
 
-        $this->assertSame('', $newGlobalId);
-        $this->assertSame('', $newGlobalIdType);
+        $this->assertNull($newGlobalId);
+        $this->assertNull($newGlobalIdType);
 
         $this->assertFalse(static::$document->nextDocumentSellerGlobalId());
 
@@ -427,13 +433,13 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
             $newSubDivision
         );
 
-        $this->assertSame('', $newAddressLine1);
-        $this->assertSame('', $newAddressLine2);
-        $this->assertSame('', $newAddressLine3);
-        $this->assertSame('', $newPostcode);
-        $this->assertSame('', $newCity);
+        $this->assertNull($newAddressLine1);
+        $this->assertNull($newAddressLine2);
+        $this->assertNull($newAddressLine3);
+        $this->assertNull($newPostcode);
+        $this->assertNull($newCity);
         $this->assertSame('DE', $newCountryId);
-        $this->assertSame('', $newSubDivision);
+        $this->assertNull($newSubDivision);
 
         $this->assertFalse(static::$document->nextDocumentSellerAddress());
 
@@ -445,7 +451,7 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
 
         $this->assertSame('8884', $newType);
         $this->assertSame('3874837489237', $newId);
-        $this->assertSame('', $newName);
+        $this->assertNull($newName);
 
         $this->assertFalse(static::$document->nextDocumentSellerLegalOrganisation());
 
@@ -461,11 +467,11 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
             $newEmailAddress
         );
 
-        $this->assertSame('', $newPersonName);
-        $this->assertSame('', $newDepartmentName);
-        $this->assertSame('', $newPhoneNumber);
-        $this->assertSame('', $newFaxNumber);
-        $this->assertSame('', $newEmailAddress);
+        $this->assertNull($newPersonName);
+        $this->assertNull($newDepartmentName);
+        $this->assertNull($newPhoneNumber);
+        $this->assertNull($newFaxNumber);
+        $this->assertNull($newEmailAddress);
 
         $this->assertFalse(static::$document->nextDocumentSellerContact());
 
@@ -475,8 +481,8 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
 
         static::$document->getDocumentSellerCommunication($newType, $newUri);
 
-        $this->assertSame('', $newType);
-        $this->assertSame('', $newUri);
+        $this->assertNull($newType);
+        $this->assertNull($newUri);
 
         $this->assertFalse(static::$document->nextDocumentSellerCommunication());
 
@@ -537,13 +543,13 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
 
         static::$document->getDocumentBuyerDescription($newDescription);
 
-        $this->assertSame('', $newDescription);
+        $this->assertNull($newDescription);
 
         // Role code
 
         static::$document->getDocumentBuyerRoleCode($newRoleCode);
 
-        $this->assertSame('', $newRoleCode);
+        $this->assertNull($newRoleCode);
 
         // ID
 
@@ -551,7 +557,7 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
 
         static::$document->getDocumentBuyerId($newId);
 
-        $this->assertSame('', $newId);
+        $this->assertNull($newId);
 
         $this->assertFalse(static::$document->nextDocumentBuyerId());
 
@@ -561,15 +567,15 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
 
         static::$document->getDocumentBuyerGlobalId($newGlobalId, $newGlobalIdType);
 
-        $this->assertSame('', $newGlobalId);
-        $this->assertSame('', $newGlobalIdType);
+        $this->assertNull($newGlobalId);
+        $this->assertNull($newGlobalIdType);
 
         $this->assertFalse(static::$document->nextDocumentBuyerGlobalId());
 
         static::$document->getDocumentBuyerGlobalId($newGlobalId, $newGlobalIdType);
 
-        $this->assertSame('', $newGlobalId);
-        $this->assertSame('', $newGlobalIdType);
+        $this->assertNull($newGlobalId);
+        $this->assertNull($newGlobalIdType);
 
         $this->assertFalse(static::$document->nextDocumentBuyerGlobalId());
 
@@ -579,8 +585,8 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
 
         static::$document->getDocumentBuyerTaxRegistration($newTaxRegistrationType, $newTaxRegistrationId);
 
-        $this->assertSame('', $newTaxRegistrationId);
-        $this->assertSame('', $newTaxRegistrationType);
+        $this->assertNull($newTaxRegistrationId);
+        $this->assertNull($newTaxRegistrationType);
 
         $this->assertFalse(static::$document->nextDocumentBuyerTaxRegistration());
 
@@ -598,13 +604,13 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
             $newSubDivision
         );
 
-        $this->assertSame('', $newAddressLine1);
-        $this->assertSame('', $newAddressLine2);
-        $this->assertSame('', $newAddressLine3);
-        $this->assertSame('', $newPostcode);
-        $this->assertSame('', $newCity);
-        $this->assertSame('', $newCountryId);
-        $this->assertSame('', $newSubDivision);
+        $this->assertNull($newAddressLine1);
+        $this->assertNull($newAddressLine2);
+        $this->assertNull($newAddressLine3);
+        $this->assertNull($newPostcode);
+        $this->assertNull($newCity);
+        $this->assertNull($newCountryId);
+        $this->assertNull($newSubDivision);
 
         $this->assertFalse(static::$document->nextDocumentBuyerAddress());
 
@@ -616,7 +622,7 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
 
         $this->assertSame('8884', $newType);
         $this->assertSame('3874837489237', $newId);
-        $this->assertSame('', $newName);
+        $this->assertNull($newName);
 
         $this->assertFalse(static::$document->nextDocumentBuyerLegalOrganisation());
 
@@ -632,11 +638,11 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
             $newEmailAddress
         );
 
-        $this->assertSame('', $newPersonName);
-        $this->assertSame('', $newDepartmentName);
-        $this->assertSame('', $newPhoneNumber);
-        $this->assertSame('', $newFaxNumber);
-        $this->assertSame('', $newEmailAddress);
+        $this->assertNull($newPersonName);
+        $this->assertNull($newDepartmentName);
+        $this->assertNull($newPhoneNumber);
+        $this->assertNull($newFaxNumber);
+        $this->assertNull($newEmailAddress);
 
         $this->assertFalse(static::$document->nextDocumentBuyerContact());
 
@@ -646,8 +652,8 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
 
         static::$document->getDocumentBuyerCommunication($newType, $newUri);
 
-        $this->assertSame('', $newType);
-        $this->assertSame('', $newUri);
+        $this->assertNull($newType);
+        $this->assertNull($newUri);
 
         $this->assertFalse(static::$document->nextDocumentBuyerCommunication());
 
@@ -702,19 +708,19 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
 
         static::$document->getDocumentSellerTaxRepresentativeName($newName);
 
-        $this->assertSame('', $newName);
+        $this->assertNull($newName);
 
         // Description
 
         static::$document->getDocumentSellerTaxRepresentativeDescription($newDescription);
 
-        $this->assertSame('', $newDescription);
+        $this->assertNull($newDescription);
 
         // Role code
 
         static::$document->getDocumentSellerTaxRepresentativeRoleCode($newRoleCode);
 
-        $this->assertSame('', $newRoleCode);
+        $this->assertNull($newRoleCode);
 
         // ID
 
@@ -722,7 +728,7 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
 
         static::$document->getDocumentSellerTaxRepresentativeId($newId);
 
-        $this->assertSame('', $newId);
+        $this->assertNull($newId);
 
         $this->assertFalse(static::$document->nextDocumentSellerTaxRepresentativeId());
 
@@ -732,15 +738,15 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
 
         static::$document->getDocumentSellerTaxRepresentativeGlobalId($newGlobalId, $newGlobalIdType);
 
-        $this->assertSame('', $newGlobalId);
-        $this->assertSame('', $newGlobalIdType);
+        $this->assertNull($newGlobalId);
+        $this->assertNull($newGlobalIdType);
 
         $this->assertFalse(static::$document->nextDocumentSellerTaxRepresentativeGlobalId());
 
         static::$document->getDocumentSellerTaxRepresentativeGlobalId($newGlobalId, $newGlobalIdType);
 
-        $this->assertSame('', $newGlobalId);
-        $this->assertSame('', $newGlobalIdType);
+        $this->assertNull($newGlobalId);
+        $this->assertNull($newGlobalIdType);
 
         $this->assertFalse(static::$document->nextDocumentSellerTaxRepresentativeGlobalId());
 
@@ -750,8 +756,8 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
 
         static::$document->getDocumentSellerTaxRepresentativeTaxRegistration($newTaxRegistrationType, $newTaxRegistrationId);
 
-        $this->assertSame('', $newTaxRegistrationId);
-        $this->assertSame('', $newTaxRegistrationType);
+        $this->assertNull($newTaxRegistrationId);
+        $this->assertNull($newTaxRegistrationType);
 
         $this->assertFalse(static::$document->nextDocumentSellerTaxRepresentativeTaxRegistration());
 
@@ -769,13 +775,13 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
             $newSubDivision
         );
 
-        $this->assertSame('', $newAddressLine1);
-        $this->assertSame('', $newAddressLine2);
-        $this->assertSame('', $newAddressLine3);
-        $this->assertSame('', $newPostcode);
-        $this->assertSame('', $newCity);
-        $this->assertSame('', $newCountryId);
-        $this->assertSame('', $newSubDivision);
+        $this->assertNull($newAddressLine1);
+        $this->assertNull($newAddressLine2);
+        $this->assertNull($newAddressLine3);
+        $this->assertNull($newPostcode);
+        $this->assertNull($newCity);
+        $this->assertNull($newCountryId);
+        $this->assertNull($newSubDivision);
 
         $this->assertFalse(static::$document->nextDocumentSellerTaxRepresentativeAddress());
 
@@ -785,9 +791,9 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
 
         static::$document->getDocumentSellerTaxRepresentativeLegalOrganisation($newType, $newId, $newName);
 
-        $this->assertSame('', $newType);
-        $this->assertSame('', $newId);
-        $this->assertSame('', $newName);
+        $this->assertNull($newType);
+        $this->assertNull($newId);
+        $this->assertNull($newName);
 
         $this->assertFalse(static::$document->nextDocumentSellerTaxRepresentativeLegalOrganisation());
 
@@ -803,11 +809,11 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
             $newEmailAddress
         );
 
-        $this->assertSame('', $newPersonName);
-        $this->assertSame('', $newDepartmentName);
-        $this->assertSame('', $newPhoneNumber);
-        $this->assertSame('', $newFaxNumber);
-        $this->assertSame('', $newEmailAddress);
+        $this->assertNull($newPersonName);
+        $this->assertNull($newDepartmentName);
+        $this->assertNull($newPhoneNumber);
+        $this->assertNull($newFaxNumber);
+        $this->assertNull($newEmailAddress);
 
         $this->assertFalse(static::$document->nextDocumentSellerTaxRepresentativeContact());
 
@@ -817,8 +823,8 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
 
         static::$document->getDocumentSellerTaxRepresentativeCommunication($newType, $newUri);
 
-        $this->assertSame('', $newType);
-        $this->assertSame('', $newUri);
+        $this->assertNull($newType);
+        $this->assertNull($newUri);
 
         $this->assertFalse(static::$document->nextDocumentSellerTaxRepresentativeCommunication());
     }
@@ -829,19 +835,19 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
 
         static::$document->getDocumentBuyerTaxRepresentativeName($newName);
 
-        $this->assertSame('', $newName);
+        $this->assertNull($newName);
 
         // Description
 
         static::$document->getDocumentBuyerTaxRepresentativeDescription($newDescription);
 
-        $this->assertSame('', $newDescription);
+        $this->assertNull($newDescription);
 
         // Role code
 
         static::$document->getDocumentBuyerTaxRepresentativeRoleCode($newRoleCode);
 
-        $this->assertSame('', $newRoleCode);
+        $this->assertNull($newRoleCode);
 
         // ID
 
@@ -849,7 +855,7 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
 
         static::$document->getDocumentBuyerTaxRepresentativeId($newId);
 
-        $this->assertSame('', $newId);
+        $this->assertNull($newId);
 
         $this->assertFalse(static::$document->nextDocumentBuyerTaxRepresentativeId());
 
@@ -859,15 +865,15 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
 
         static::$document->getDocumentBuyerTaxRepresentativeGlobalId($newGlobalId, $newGlobalIdType);
 
-        $this->assertSame('', $newGlobalId);
-        $this->assertSame('', $newGlobalIdType);
+        $this->assertNull($newGlobalId);
+        $this->assertNull($newGlobalIdType);
 
         $this->assertFalse(static::$document->nextDocumentBuyerTaxRepresentativeGlobalId());
 
         static::$document->getDocumentBuyerTaxRepresentativeGlobalId($newGlobalId, $newGlobalIdType);
 
-        $this->assertSame('', $newGlobalId);
-        $this->assertSame('', $newGlobalIdType);
+        $this->assertNull($newGlobalId);
+        $this->assertNull($newGlobalIdType);
 
         $this->assertFalse(static::$document->nextDocumentBuyerTaxRepresentativeGlobalId());
 
@@ -877,8 +883,8 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
 
         static::$document->getDocumentBuyerTaxRepresentativeTaxRegistration($newTaxRegistrationType, $newTaxRegistrationId);
 
-        $this->assertSame('', $newTaxRegistrationId);
-        $this->assertSame('', $newTaxRegistrationType);
+        $this->assertNull($newTaxRegistrationId);
+        $this->assertNull($newTaxRegistrationType);
 
         $this->assertFalse(static::$document->nextDocumentBuyerTaxRepresentativeTaxRegistration());
 
@@ -896,13 +902,13 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
             $newSubDivision
         );
 
-        $this->assertSame('', $newAddressLine1);
-        $this->assertSame('', $newAddressLine2);
-        $this->assertSame('', $newAddressLine3);
-        $this->assertSame('', $newPostcode);
-        $this->assertSame('', $newCity);
-        $this->assertSame('', $newCountryId);
-        $this->assertSame('', $newSubDivision);
+        $this->assertNull($newAddressLine1);
+        $this->assertNull($newAddressLine2);
+        $this->assertNull($newAddressLine3);
+        $this->assertNull($newPostcode);
+        $this->assertNull($newCity);
+        $this->assertNull($newCountryId);
+        $this->assertNull($newSubDivision);
 
         $this->assertFalse(static::$document->nextDocumentBuyerTaxRepresentativeAddress());
 
@@ -912,9 +918,9 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
 
         static::$document->getDocumentBuyerTaxRepresentativeLegalOrganisation($newType, $newId, $newName);
 
-        $this->assertSame('', $newType);
-        $this->assertSame('', $newId);
-        $this->assertSame('', $newName);
+        $this->assertNull($newType);
+        $this->assertNull($newId);
+        $this->assertNull($newName);
 
         $this->assertFalse(static::$document->nextDocumentBuyerTaxRepresentativeLegalOrganisation());
 
@@ -930,11 +936,11 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
             $newEmailAddress
         );
 
-        $this->assertSame('', $newPersonName);
-        $this->assertSame('', $newDepartmentName);
-        $this->assertSame('', $newPhoneNumber);
-        $this->assertSame('', $newFaxNumber);
-        $this->assertSame('', $newEmailAddress);
+        $this->assertNull($newPersonName);
+        $this->assertNull($newDepartmentName);
+        $this->assertNull($newPhoneNumber);
+        $this->assertNull($newFaxNumber);
+        $this->assertNull($newEmailAddress);
 
         $this->assertFalse(static::$document->nextDocumentBuyerTaxRepresentativeContact());
 
@@ -944,8 +950,8 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
 
         static::$document->getDocumentBuyerTaxRepresentativeCommunication($newType, $newUri);
 
-        $this->assertSame('', $newType);
-        $this->assertSame('', $newUri);
+        $this->assertNull($newType);
+        $this->assertNull($newUri);
 
         $this->assertFalse(static::$document->nextDocumentBuyerTaxRepresentativeCommunication());
     }
@@ -956,19 +962,19 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
 
         static::$document->getDocumentSalesAgentName($newName);
 
-        $this->assertSame('', $newName);
+        $this->assertNull($newName);
 
         // Description
 
         static::$document->getDocumentSalesAgentDescription($newDescription);
 
-        $this->assertSame('', $newDescription);
+        $this->assertNull($newDescription);
 
         // Role code
 
         static::$document->getDocumentSalesAgentRoleCode($newRoleCode);
 
-        $this->assertSame('', $newRoleCode);
+        $this->assertNull($newRoleCode);
 
         // ID
 
@@ -976,7 +982,7 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
 
         static::$document->getDocumentSalesAgentId($newId);
 
-        $this->assertSame('', $newId);
+        $this->assertNull($newId);
 
         $this->assertFalse(static::$document->nextDocumentSalesAgentId());
 
@@ -986,15 +992,15 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
 
         static::$document->getDocumentSalesAgentGlobalId($newGlobalId, $newGlobalIdType);
 
-        $this->assertSame('', $newGlobalId);
-        $this->assertSame('', $newGlobalIdType);
+        $this->assertNull($newGlobalId);
+        $this->assertNull($newGlobalIdType);
 
         $this->assertFalse(static::$document->nextDocumentSalesAgentGlobalId());
 
         static::$document->getDocumentSalesAgentGlobalId($newGlobalId, $newGlobalIdType);
 
-        $this->assertSame('', $newGlobalId);
-        $this->assertSame('', $newGlobalIdType);
+        $this->assertNull($newGlobalId);
+        $this->assertNull($newGlobalIdType);
 
         $this->assertFalse(static::$document->nextDocumentSalesAgentGlobalId());
 
@@ -1004,8 +1010,8 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
 
         static::$document->getDocumentSalesAgentTaxRegistration($newTaxRegistrationType, $newTaxRegistrationId);
 
-        $this->assertSame('', $newTaxRegistrationId);
-        $this->assertSame('', $newTaxRegistrationType);
+        $this->assertNull($newTaxRegistrationId);
+        $this->assertNull($newTaxRegistrationType);
 
         $this->assertFalse(static::$document->nextDocumentSalesAgentTaxRegistration());
 
@@ -1023,13 +1029,13 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
             $newSubDivision
         );
 
-        $this->assertSame('', $newAddressLine1);
-        $this->assertSame('', $newAddressLine2);
-        $this->assertSame('', $newAddressLine3);
-        $this->assertSame('', $newPostcode);
-        $this->assertSame('', $newCity);
-        $this->assertSame('', $newCountryId);
-        $this->assertSame('', $newSubDivision);
+        $this->assertNull($newAddressLine1);
+        $this->assertNull($newAddressLine2);
+        $this->assertNull($newAddressLine3);
+        $this->assertNull($newPostcode);
+        $this->assertNull($newCity);
+        $this->assertNull($newCountryId);
+        $this->assertNull($newSubDivision);
 
         $this->assertFalse(static::$document->nextDocumentSalesAgentAddress());
 
@@ -1039,9 +1045,9 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
 
         static::$document->getDocumentSalesAgentLegalOrganisation($newType, $newId, $newName);
 
-        $this->assertSame('', $newType);
-        $this->assertSame('', $newId);
-        $this->assertSame('', $newName);
+        $this->assertNull($newType);
+        $this->assertNull($newId);
+        $this->assertNull($newName);
 
         $this->assertFalse(static::$document->nextDocumentSalesAgentLegalOrganisation());
 
@@ -1057,11 +1063,11 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
             $newEmailAddress
         );
 
-        $this->assertSame('', $newPersonName);
-        $this->assertSame('', $newDepartmentName);
-        $this->assertSame('', $newPhoneNumber);
-        $this->assertSame('', $newFaxNumber);
-        $this->assertSame('', $newEmailAddress);
+        $this->assertNull($newPersonName);
+        $this->assertNull($newDepartmentName);
+        $this->assertNull($newPhoneNumber);
+        $this->assertNull($newFaxNumber);
+        $this->assertNull($newEmailAddress);
 
         $this->assertFalse(static::$document->nextDocumentSalesAgentContact());
 
@@ -1071,8 +1077,8 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
 
         static::$document->getDocumentSalesAgentCommunication($newType, $newUri);
 
-        $this->assertSame('', $newType);
-        $this->assertSame('', $newUri);
+        $this->assertNull($newType);
+        $this->assertNull($newUri);
 
         $this->assertFalse(static::$document->nextDocumentSalesAgentCommunication());
     }
@@ -1083,19 +1089,19 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
 
         static::$document->getDocumentBuyerAgentName($newName);
 
-        $this->assertSame('', $newName);
+        $this->assertNull($newName);
 
         // Description
 
         static::$document->getDocumentBuyerAgentDescription($newDescription);
 
-        $this->assertSame('', $newDescription);
+        $this->assertNull($newDescription);
 
         // Role code
 
         static::$document->getDocumentBuyerAgentRoleCode($newRoleCode);
 
-        $this->assertSame('', $newRoleCode);
+        $this->assertNull($newRoleCode);
 
         // ID
 
@@ -1103,7 +1109,7 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
 
         static::$document->getDocumentBuyerAgentId($newId);
 
-        $this->assertSame('', $newId);
+        $this->assertNull($newId);
 
         $this->assertFalse(static::$document->nextDocumentBuyerAgentId());
 
@@ -1113,15 +1119,15 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
 
         static::$document->getDocumentBuyerAgentGlobalId($newGlobalId, $newGlobalIdType);
 
-        $this->assertSame('', $newGlobalId);
-        $this->assertSame('', $newGlobalIdType);
+        $this->assertNull($newGlobalId);
+        $this->assertNull($newGlobalIdType);
 
         $this->assertFalse(static::$document->nextDocumentBuyerAgentGlobalId());
 
         static::$document->getDocumentBuyerAgentGlobalId($newGlobalId, $newGlobalIdType);
 
-        $this->assertSame('', $newGlobalId);
-        $this->assertSame('', $newGlobalIdType);
+        $this->assertNull($newGlobalId);
+        $this->assertNull($newGlobalIdType);
 
         $this->assertFalse(static::$document->nextDocumentBuyerAgentGlobalId());
 
@@ -1131,8 +1137,8 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
 
         static::$document->getDocumentBuyerAgentTaxRegistration($newTaxRegistrationType, $newTaxRegistrationId);
 
-        $this->assertSame('', $newTaxRegistrationId);
-        $this->assertSame('', $newTaxRegistrationType);
+        $this->assertNull($newTaxRegistrationId);
+        $this->assertNull($newTaxRegistrationType);
 
         $this->assertFalse(static::$document->nextDocumentBuyerAgentTaxRegistration());
 
@@ -1150,13 +1156,13 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
             $newSubDivision
         );
 
-        $this->assertSame('', $newAddressLine1);
-        $this->assertSame('', $newAddressLine2);
-        $this->assertSame('', $newAddressLine3);
-        $this->assertSame('', $newPostcode);
-        $this->assertSame('', $newCity);
-        $this->assertSame('', $newCountryId);
-        $this->assertSame('', $newSubDivision);
+        $this->assertNull($newAddressLine1);
+        $this->assertNull($newAddressLine2);
+        $this->assertNull($newAddressLine3);
+        $this->assertNull($newPostcode);
+        $this->assertNull($newCity);
+        $this->assertNull($newCountryId);
+        $this->assertNull($newSubDivision);
 
         $this->assertFalse(static::$document->nextDocumentBuyerAgentAddress());
 
@@ -1166,9 +1172,9 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
 
         static::$document->getDocumentBuyerAgentLegalOrganisation($newType, $newId, $newName);
 
-        $this->assertSame('', $newType);
-        $this->assertSame('', $newId);
-        $this->assertSame('', $newName);
+        $this->assertNull($newType);
+        $this->assertNull($newId);
+        $this->assertNull($newName);
 
         $this->assertFalse(static::$document->nextDocumentBuyerAgentLegalOrganisation());
 
@@ -1184,11 +1190,11 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
             $newEmailAddress
         );
 
-        $this->assertSame('', $newPersonName);
-        $this->assertSame('', $newDepartmentName);
-        $this->assertSame('', $newPhoneNumber);
-        $this->assertSame('', $newFaxNumber);
-        $this->assertSame('', $newEmailAddress);
+        $this->assertNull($newPersonName);
+        $this->assertNull($newDepartmentName);
+        $this->assertNull($newPhoneNumber);
+        $this->assertNull($newFaxNumber);
+        $this->assertNull($newEmailAddress);
 
         $this->assertFalse(static::$document->nextDocumentBuyerAgentContact());
 
@@ -1198,8 +1204,8 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
 
         static::$document->getDocumentBuyerAgentCommunication($newType, $newUri);
 
-        $this->assertSame('', $newType);
-        $this->assertSame('', $newUri);
+        $this->assertNull($newType);
+        $this->assertNull($newUri);
 
         $this->assertFalse(static::$document->nextDocumentBuyerAgentCommunication());
     }
@@ -1210,19 +1216,19 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
 
         static::$document->getDocumentProductEndUserName($newName);
 
-        $this->assertSame('', $newName);
+        $this->assertNull($newName);
 
         // Description
 
         static::$document->getDocumentProductEndUserDescription($newDescription);
 
-        $this->assertSame('', $newDescription);
+        $this->assertNull($newDescription);
 
         // Role code
 
         static::$document->getDocumentProductEndUserRoleCode($newRoleCode);
 
-        $this->assertSame('', $newRoleCode);
+        $this->assertNull($newRoleCode);
 
         // ID
 
@@ -1230,7 +1236,7 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
 
         static::$document->getDocumentProductEndUserId($newId);
 
-        $this->assertSame('', $newId);
+        $this->assertNull($newId);
 
         $this->assertFalse(static::$document->nextDocumentProductEndUserId());
 
@@ -1240,15 +1246,15 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
 
         static::$document->getDocumentProductEndUserGlobalId($newGlobalId, $newGlobalIdType);
 
-        $this->assertSame('', $newGlobalId);
-        $this->assertSame('', $newGlobalIdType);
+        $this->assertNull($newGlobalId);
+        $this->assertNull($newGlobalIdType);
 
         $this->assertFalse(static::$document->nextDocumentProductEndUserGlobalId());
 
         static::$document->getDocumentProductEndUserGlobalId($newGlobalId, $newGlobalIdType);
 
-        $this->assertSame('', $newGlobalId);
-        $this->assertSame('', $newGlobalIdType);
+        $this->assertNull($newGlobalId);
+        $this->assertNull($newGlobalIdType);
 
         $this->assertFalse(static::$document->nextDocumentProductEndUserGlobalId());
 
@@ -1258,8 +1264,8 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
 
         static::$document->getDocumentProductEndUserTaxRegistration($newTaxRegistrationType, $newTaxRegistrationId);
 
-        $this->assertSame('', $newTaxRegistrationId);
-        $this->assertSame('', $newTaxRegistrationType);
+        $this->assertNull($newTaxRegistrationId);
+        $this->assertNull($newTaxRegistrationType);
 
         $this->assertFalse(static::$document->nextDocumentProductEndUserTaxRegistration());
 
@@ -1277,13 +1283,13 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
             $newSubDivision
         );
 
-        $this->assertSame('', $newAddressLine1);
-        $this->assertSame('', $newAddressLine2);
-        $this->assertSame('', $newAddressLine3);
-        $this->assertSame('', $newPostcode);
-        $this->assertSame('', $newCity);
-        $this->assertSame('', $newCountryId);
-        $this->assertSame('', $newSubDivision);
+        $this->assertNull($newAddressLine1);
+        $this->assertNull($newAddressLine2);
+        $this->assertNull($newAddressLine3);
+        $this->assertNull($newPostcode);
+        $this->assertNull($newCity);
+        $this->assertNull($newCountryId);
+        $this->assertNull($newSubDivision);
 
         $this->assertFalse(static::$document->nextDocumentProductEndUserAddress());
 
@@ -1293,9 +1299,9 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
 
         static::$document->getDocumentProductEndUserLegalOrganisation($newType, $newId, $newName);
 
-        $this->assertSame('', $newType);
-        $this->assertSame('', $newId);
-        $this->assertSame('', $newName);
+        $this->assertNull($newType);
+        $this->assertNull($newId);
+        $this->assertNull($newName);
 
         $this->assertFalse(static::$document->nextDocumentProductEndUserLegalOrganisation());
 
@@ -1311,11 +1317,11 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
             $newEmailAddress
         );
 
-        $this->assertSame('', $newPersonName);
-        $this->assertSame('', $newDepartmentName);
-        $this->assertSame('', $newPhoneNumber);
-        $this->assertSame('', $newFaxNumber);
-        $this->assertSame('', $newEmailAddress);
+        $this->assertNull($newPersonName);
+        $this->assertNull($newDepartmentName);
+        $this->assertNull($newPhoneNumber);
+        $this->assertNull($newFaxNumber);
+        $this->assertNull($newEmailAddress);
 
         $this->assertFalse(static::$document->nextDocumentProductEndUserContact());
 
@@ -1325,8 +1331,8 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
 
         static::$document->getDocumentProductEndUserCommunication($newType, $newUri);
 
-        $this->assertSame('', $newType);
-        $this->assertSame('', $newUri);
+        $this->assertNull($newType);
+        $this->assertNull($newUri);
 
         $this->assertFalse(static::$document->nextDocumentProductEndUserCommunication());
     }
@@ -1337,19 +1343,19 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
 
         static::$document->getDocumentShipToName($newName);
 
-        $this->assertSame('', $newName);
+        $this->assertNull($newName);
 
         // Description
 
         static::$document->getDocumentShipToDescription($newDescription);
 
-        $this->assertSame('', $newDescription);
+        $this->assertNull($newDescription);
 
         // Role code
 
         static::$document->getDocumentShipToRoleCode($newRoleCode);
 
-        $this->assertSame('', $newRoleCode);
+        $this->assertNull($newRoleCode);
 
         // ID
 
@@ -1357,7 +1363,7 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
 
         static::$document->getDocumentShipToId($newId);
 
-        $this->assertSame('', $newId);
+        $this->assertNull($newId);
 
         $this->assertFalse(static::$document->nextDocumentShipToId());
 
@@ -1367,15 +1373,15 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
 
         static::$document->getDocumentShipToGlobalId($newGlobalId, $newGlobalIdType);
 
-        $this->assertSame('', $newGlobalId);
-        $this->assertSame('', $newGlobalIdType);
+        $this->assertNull($newGlobalId);
+        $this->assertNull($newGlobalIdType);
 
         $this->assertFalse(static::$document->nextDocumentShipToGlobalId());
 
         static::$document->getDocumentShipToGlobalId($newGlobalId, $newGlobalIdType);
 
-        $this->assertSame('', $newGlobalId);
-        $this->assertSame('', $newGlobalIdType);
+        $this->assertNull($newGlobalId);
+        $this->assertNull($newGlobalIdType);
 
         $this->assertFalse(static::$document->nextDocumentShipToGlobalId());
 
@@ -1385,8 +1391,8 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
 
         static::$document->getDocumentShipToTaxRegistration($newTaxRegistrationType, $newTaxRegistrationId);
 
-        $this->assertSame('', $newTaxRegistrationId);
-        $this->assertSame('', $newTaxRegistrationType);
+        $this->assertNull($newTaxRegistrationId);
+        $this->assertNull($newTaxRegistrationType);
 
         $this->assertFalse(static::$document->nextDocumentShipToTaxRegistration());
 
@@ -1404,13 +1410,13 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
             $newSubDivision
         );
 
-        $this->assertSame('', $newAddressLine1);
-        $this->assertSame('', $newAddressLine2);
-        $this->assertSame('', $newAddressLine3);
-        $this->assertSame('', $newPostcode);
-        $this->assertSame('', $newCity);
-        $this->assertSame('', $newCountryId);
-        $this->assertSame('', $newSubDivision);
+        $this->assertNull($newAddressLine1);
+        $this->assertNull($newAddressLine2);
+        $this->assertNull($newAddressLine3);
+        $this->assertNull($newPostcode);
+        $this->assertNull($newCity);
+        $this->assertNull($newCountryId);
+        $this->assertNull($newSubDivision);
 
         $this->assertFalse(static::$document->nextDocumentShipToAddress());
 
@@ -1420,9 +1426,9 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
 
         static::$document->getDocumentShipToLegalOrganisation($newType, $newId, $newName);
 
-        $this->assertSame('', $newType);
-        $this->assertSame('', $newId);
-        $this->assertSame('', $newName);
+        $this->assertNull($newType);
+        $this->assertNull($newId);
+        $this->assertNull($newName);
 
         $this->assertFalse(static::$document->nextDocumentShipToLegalOrganisation());
 
@@ -1438,11 +1444,11 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
             $newEmailAddress
         );
 
-        $this->assertSame('', $newPersonName);
-        $this->assertSame('', $newDepartmentName);
-        $this->assertSame('', $newPhoneNumber);
-        $this->assertSame('', $newFaxNumber);
-        $this->assertSame('', $newEmailAddress);
+        $this->assertNull($newPersonName);
+        $this->assertNull($newDepartmentName);
+        $this->assertNull($newPhoneNumber);
+        $this->assertNull($newFaxNumber);
+        $this->assertNull($newEmailAddress);
 
         $this->assertFalse(static::$document->nextDocumentShipToContact());
 
@@ -1452,8 +1458,8 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
 
         static::$document->getDocumentShipToCommunication($newType, $newUri);
 
-        $this->assertSame('', $newType);
-        $this->assertSame('', $newUri);
+        $this->assertNull($newType);
+        $this->assertNull($newUri);
 
         $this->assertFalse(static::$document->nextDocumentShipToCommunication());
     }
@@ -1464,19 +1470,19 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
 
         static::$document->getDocumentUltimateShipToName($newName);
 
-        $this->assertSame('', $newName);
+        $this->assertNull($newName);
 
         // Description
 
         static::$document->getDocumentUltimateShipToDescription($newDescription);
 
-        $this->assertSame('', $newDescription);
+        $this->assertNull($newDescription);
 
         // Role code
 
         static::$document->getDocumentUltimateShipToRoleCode($newRoleCode);
 
-        $this->assertSame('', $newRoleCode);
+        $this->assertNull($newRoleCode);
 
         // ID
 
@@ -1484,7 +1490,7 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
 
         static::$document->getDocumentUltimateShipToId($newId);
 
-        $this->assertSame('', $newId);
+        $this->assertNull($newId);
 
         $this->assertFalse(static::$document->nextDocumentUltimateShipToId());
 
@@ -1494,15 +1500,15 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
 
         static::$document->getDocumentUltimateShipToGlobalId($newGlobalId, $newGlobalIdType);
 
-        $this->assertSame('', $newGlobalId);
-        $this->assertSame('', $newGlobalIdType);
+        $this->assertNull($newGlobalId);
+        $this->assertNull($newGlobalIdType);
 
         $this->assertFalse(static::$document->nextDocumentUltimateShipToGlobalId());
 
         static::$document->getDocumentUltimateShipToGlobalId($newGlobalId, $newGlobalIdType);
 
-        $this->assertSame('', $newGlobalId);
-        $this->assertSame('', $newGlobalIdType);
+        $this->assertNull($newGlobalId);
+        $this->assertNull($newGlobalIdType);
 
         $this->assertFalse(static::$document->nextDocumentUltimateShipToGlobalId());
 
@@ -1512,8 +1518,8 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
 
         static::$document->getDocumentUltimateShipToTaxRegistration($newTaxRegistrationType, $newTaxRegistrationId);
 
-        $this->assertSame('', $newTaxRegistrationId);
-        $this->assertSame('', $newTaxRegistrationType);
+        $this->assertNull($newTaxRegistrationId);
+        $this->assertNull($newTaxRegistrationType);
 
         $this->assertFalse(static::$document->nextDocumentUltimateShipToTaxRegistration());
 
@@ -1531,13 +1537,13 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
             $newSubDivision
         );
 
-        $this->assertSame('', $newAddressLine1);
-        $this->assertSame('', $newAddressLine2);
-        $this->assertSame('', $newAddressLine3);
-        $this->assertSame('', $newPostcode);
-        $this->assertSame('', $newCity);
-        $this->assertSame('', $newCountryId);
-        $this->assertSame('', $newSubDivision);
+        $this->assertNull($newAddressLine1);
+        $this->assertNull($newAddressLine2);
+        $this->assertNull($newAddressLine3);
+        $this->assertNull($newPostcode);
+        $this->assertNull($newCity);
+        $this->assertNull($newCountryId);
+        $this->assertNull($newSubDivision);
 
         $this->assertFalse(static::$document->nextDocumentUltimateShipToAddress());
 
@@ -1547,9 +1553,9 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
 
         static::$document->getDocumentUltimateShipToLegalOrganisation($newType, $newId, $newName);
 
-        $this->assertSame('', $newType);
-        $this->assertSame('', $newId);
-        $this->assertSame('', $newName);
+        $this->assertNull($newType);
+        $this->assertNull($newId);
+        $this->assertNull($newName);
 
         $this->assertFalse(static::$document->nextDocumentUltimateShipToLegalOrganisation());
 
@@ -1565,11 +1571,11 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
             $newEmailAddress
         );
 
-        $this->assertSame('', $newPersonName);
-        $this->assertSame('', $newDepartmentName);
-        $this->assertSame('', $newPhoneNumber);
-        $this->assertSame('', $newFaxNumber);
-        $this->assertSame('', $newEmailAddress);
+        $this->assertNull($newPersonName);
+        $this->assertNull($newDepartmentName);
+        $this->assertNull($newPhoneNumber);
+        $this->assertNull($newFaxNumber);
+        $this->assertNull($newEmailAddress);
 
         $this->assertFalse(static::$document->nextDocumentUltimateShipToContact());
 
@@ -1579,8 +1585,8 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
 
         static::$document->getDocumentUltimateShipToCommunication($newType, $newUri);
 
-        $this->assertSame('', $newType);
-        $this->assertSame('', $newUri);
+        $this->assertNull($newType);
+        $this->assertNull($newUri);
 
         $this->assertFalse(static::$document->nextDocumentUltimateShipToCommunication());
     }
@@ -1591,19 +1597,19 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
 
         static::$document->getDocumentShipFromName($newName);
 
-        $this->assertSame('', $newName);
+        $this->assertNull($newName);
 
         // Description
 
         static::$document->getDocumentShipFromDescription($newDescription);
 
-        $this->assertSame('', $newDescription);
+        $this->assertNull($newDescription);
 
         // Role code
 
         static::$document->getDocumentShipFromRoleCode($newRoleCode);
 
-        $this->assertSame('', $newRoleCode);
+        $this->assertNull($newRoleCode);
 
         // ID
 
@@ -1611,7 +1617,7 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
 
         static::$document->getDocumentShipFromId($newId);
 
-        $this->assertSame('', $newId);
+        $this->assertNull($newId);
 
         $this->assertFalse(static::$document->nextDocumentShipFromId());
 
@@ -1621,15 +1627,15 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
 
         static::$document->getDocumentShipFromGlobalId($newGlobalId, $newGlobalIdType);
 
-        $this->assertSame('', $newGlobalId);
-        $this->assertSame('', $newGlobalIdType);
+        $this->assertNull($newGlobalId);
+        $this->assertNull($newGlobalIdType);
 
         $this->assertFalse(static::$document->nextDocumentShipFromGlobalId());
 
         static::$document->getDocumentShipFromGlobalId($newGlobalId, $newGlobalIdType);
 
-        $this->assertSame('', $newGlobalId);
-        $this->assertSame('', $newGlobalIdType);
+        $this->assertNull($newGlobalId);
+        $this->assertNull($newGlobalIdType);
 
         $this->assertFalse(static::$document->nextDocumentShipFromGlobalId());
 
@@ -1639,8 +1645,8 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
 
         static::$document->getDocumentShipFromTaxRegistration($newTaxRegistrationType, $newTaxRegistrationId);
 
-        $this->assertSame('', $newTaxRegistrationId);
-        $this->assertSame('', $newTaxRegistrationType);
+        $this->assertNull($newTaxRegistrationId);
+        $this->assertNull($newTaxRegistrationType);
 
         $this->assertFalse(static::$document->nextDocumentShipFromTaxRegistration());
 
@@ -1658,13 +1664,13 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
             $newSubDivision
         );
 
-        $this->assertSame('', $newAddressLine1);
-        $this->assertSame('', $newAddressLine2);
-        $this->assertSame('', $newAddressLine3);
-        $this->assertSame('', $newPostcode);
-        $this->assertSame('', $newCity);
-        $this->assertSame('', $newCountryId);
-        $this->assertSame('', $newSubDivision);
+        $this->assertNull($newAddressLine1);
+        $this->assertNull($newAddressLine2);
+        $this->assertNull($newAddressLine3);
+        $this->assertNull($newPostcode);
+        $this->assertNull($newCity);
+        $this->assertNull($newCountryId);
+        $this->assertNull($newSubDivision);
 
         $this->assertFalse(static::$document->nextDocumentShipFromAddress());
 
@@ -1674,9 +1680,9 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
 
         static::$document->getDocumentShipFromLegalOrganisation($newType, $newId, $newName);
 
-        $this->assertSame('', $newType);
-        $this->assertSame('', $newId);
-        $this->assertSame('', $newName);
+        $this->assertNull($newType);
+        $this->assertNull($newId);
+        $this->assertNull($newName);
 
         $this->assertFalse(static::$document->nextDocumentShipFromLegalOrganisation());
 
@@ -1692,11 +1698,11 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
             $newEmailAddress
         );
 
-        $this->assertSame('', $newPersonName);
-        $this->assertSame('', $newDepartmentName);
-        $this->assertSame('', $newPhoneNumber);
-        $this->assertSame('', $newFaxNumber);
-        $this->assertSame('', $newEmailAddress);
+        $this->assertNull($newPersonName);
+        $this->assertNull($newDepartmentName);
+        $this->assertNull($newPhoneNumber);
+        $this->assertNull($newFaxNumber);
+        $this->assertNull($newEmailAddress);
 
         $this->assertFalse(static::$document->nextDocumentShipFromContact());
 
@@ -1706,8 +1712,8 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
 
         static::$document->getDocumentShipFromCommunication($newType, $newUri);
 
-        $this->assertSame('', $newType);
-        $this->assertSame('', $newUri);
+        $this->assertNull($newType);
+        $this->assertNull($newUri);
 
         $this->assertFalse(static::$document->nextDocumentShipFromCommunication());
     }
@@ -1718,19 +1724,19 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
 
         static::$document->getDocumentInvoicerName($newName);
 
-        $this->assertSame('', $newName);
+        $this->assertNull($newName);
 
         // Description
 
         static::$document->getDocumentInvoicerDescription($newDescription);
 
-        $this->assertSame('', $newDescription);
+        $this->assertNull($newDescription);
 
         // Role code
 
         static::$document->getDocumentInvoicerRoleCode($newRoleCode);
 
-        $this->assertSame('', $newRoleCode);
+        $this->assertNull($newRoleCode);
 
         // ID
 
@@ -1738,7 +1744,7 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
 
         static::$document->getDocumentInvoicerId($newId);
 
-        $this->assertSame('', $newId);
+        $this->assertNull($newId);
 
         $this->assertFalse(static::$document->nextDocumentInvoicerId());
 
@@ -1748,15 +1754,15 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
 
         static::$document->getDocumentInvoicerGlobalId($newGlobalId, $newGlobalIdType);
 
-        $this->assertSame('', $newGlobalId);
-        $this->assertSame('', $newGlobalIdType);
+        $this->assertNull($newGlobalId);
+        $this->assertNull($newGlobalIdType);
 
         $this->assertFalse(static::$document->nextDocumentInvoicerGlobalId());
 
         static::$document->getDocumentInvoicerGlobalId($newGlobalId, $newGlobalIdType);
 
-        $this->assertSame('', $newGlobalId);
-        $this->assertSame('', $newGlobalIdType);
+        $this->assertNull($newGlobalId);
+        $this->assertNull($newGlobalIdType);
 
         $this->assertFalse(static::$document->nextDocumentInvoicerGlobalId());
 
@@ -1766,8 +1772,8 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
 
         static::$document->getDocumentInvoicerTaxRegistration($newTaxRegistrationType, $newTaxRegistrationId);
 
-        $this->assertSame('', $newTaxRegistrationId);
-        $this->assertSame('', $newTaxRegistrationType);
+        $this->assertNull($newTaxRegistrationId);
+        $this->assertNull($newTaxRegistrationType);
 
         $this->assertFalse(static::$document->nextDocumentInvoicerTaxRegistration());
 
@@ -1785,13 +1791,13 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
             $newSubDivision
         );
 
-        $this->assertSame('', $newAddressLine1);
-        $this->assertSame('', $newAddressLine2);
-        $this->assertSame('', $newAddressLine3);
-        $this->assertSame('', $newPostcode);
-        $this->assertSame('', $newCity);
-        $this->assertSame('', $newCountryId);
-        $this->assertSame('', $newSubDivision);
+        $this->assertNull($newAddressLine1);
+        $this->assertNull($newAddressLine2);
+        $this->assertNull($newAddressLine3);
+        $this->assertNull($newPostcode);
+        $this->assertNull($newCity);
+        $this->assertNull($newCountryId);
+        $this->assertNull($newSubDivision);
 
         $this->assertFalse(static::$document->nextDocumentInvoicerAddress());
 
@@ -1801,9 +1807,9 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
 
         static::$document->getDocumentInvoicerLegalOrganisation($newType, $newId, $newName);
 
-        $this->assertSame('', $newType);
-        $this->assertSame('', $newId);
-        $this->assertSame('', $newName);
+        $this->assertNull($newType);
+        $this->assertNull($newId);
+        $this->assertNull($newName);
 
         $this->assertFalse(static::$document->nextDocumentInvoicerLegalOrganisation());
 
@@ -1819,11 +1825,11 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
             $newEmailAddress
         );
 
-        $this->assertSame('', $newPersonName);
-        $this->assertSame('', $newDepartmentName);
-        $this->assertSame('', $newPhoneNumber);
-        $this->assertSame('', $newFaxNumber);
-        $this->assertSame('', $newEmailAddress);
+        $this->assertNull($newPersonName);
+        $this->assertNull($newDepartmentName);
+        $this->assertNull($newPhoneNumber);
+        $this->assertNull($newFaxNumber);
+        $this->assertNull($newEmailAddress);
 
         $this->assertFalse(static::$document->nextDocumentInvoicerContact());
 
@@ -1833,8 +1839,8 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
 
         static::$document->getDocumentInvoicerCommunication($newType, $newUri);
 
-        $this->assertSame('', $newType);
-        $this->assertSame('', $newUri);
+        $this->assertNull($newType);
+        $this->assertNull($newUri);
 
         $this->assertFalse(static::$document->nextDocumentInvoicerCommunication());
     }
@@ -1845,19 +1851,19 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
 
         static::$document->getDocumentInvoiceeName($newName);
 
-        $this->assertSame('', $newName);
+        $this->assertNull($newName);
 
         // Description
 
         static::$document->getDocumentInvoiceeDescription($newDescription);
 
-        $this->assertSame('', $newDescription);
+        $this->assertNull($newDescription);
 
         // Role code
 
         static::$document->getDocumentInvoiceeRoleCode($newRoleCode);
 
-        $this->assertSame('', $newRoleCode);
+        $this->assertNull($newRoleCode);
 
         // ID
 
@@ -1865,7 +1871,7 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
 
         static::$document->getDocumentInvoiceeId($newId);
 
-        $this->assertSame('', $newId);
+        $this->assertNull($newId);
 
         $this->assertFalse(static::$document->nextDocumentInvoiceeId());
 
@@ -1875,15 +1881,15 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
 
         static::$document->getDocumentInvoiceeGlobalId($newGlobalId, $newGlobalIdType);
 
-        $this->assertSame('', $newGlobalId);
-        $this->assertSame('', $newGlobalIdType);
+        $this->assertNull($newGlobalId);
+        $this->assertNull($newGlobalIdType);
 
         $this->assertFalse(static::$document->nextDocumentInvoiceeGlobalId());
 
         static::$document->getDocumentInvoiceeGlobalId($newGlobalId, $newGlobalIdType);
 
-        $this->assertSame('', $newGlobalId);
-        $this->assertSame('', $newGlobalIdType);
+        $this->assertNull($newGlobalId);
+        $this->assertNull($newGlobalIdType);
 
         $this->assertFalse(static::$document->nextDocumentInvoiceeGlobalId());
 
@@ -1893,8 +1899,8 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
 
         static::$document->getDocumentInvoiceeTaxRegistration($newTaxRegistrationType, $newTaxRegistrationId);
 
-        $this->assertSame('', $newTaxRegistrationId);
-        $this->assertSame('', $newTaxRegistrationType);
+        $this->assertNull($newTaxRegistrationId);
+        $this->assertNull($newTaxRegistrationType);
 
         $this->assertFalse(static::$document->nextDocumentInvoiceeTaxRegistration());
 
@@ -1912,13 +1918,13 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
             $newSubDivision
         );
 
-        $this->assertSame('', $newAddressLine1);
-        $this->assertSame('', $newAddressLine2);
-        $this->assertSame('', $newAddressLine3);
-        $this->assertSame('', $newPostcode);
-        $this->assertSame('', $newCity);
-        $this->assertSame('', $newCountryId);
-        $this->assertSame('', $newSubDivision);
+        $this->assertNull($newAddressLine1);
+        $this->assertNull($newAddressLine2);
+        $this->assertNull($newAddressLine3);
+        $this->assertNull($newPostcode);
+        $this->assertNull($newCity);
+        $this->assertNull($newCountryId);
+        $this->assertNull($newSubDivision);
 
         $this->assertFalse(static::$document->nextDocumentInvoiceeAddress());
 
@@ -1928,9 +1934,9 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
 
         static::$document->getDocumentInvoiceeLegalOrganisation($newType, $newId, $newName);
 
-        $this->assertSame('', $newType);
-        $this->assertSame('', $newId);
-        $this->assertSame('', $newName);
+        $this->assertNull($newType);
+        $this->assertNull($newId);
+        $this->assertNull($newName);
 
         $this->assertFalse(static::$document->nextDocumentInvoiceeLegalOrganisation());
 
@@ -1946,11 +1952,11 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
             $newEmailAddress
         );
 
-        $this->assertSame('', $newPersonName);
-        $this->assertSame('', $newDepartmentName);
-        $this->assertSame('', $newPhoneNumber);
-        $this->assertSame('', $newFaxNumber);
-        $this->assertSame('', $newEmailAddress);
+        $this->assertNull($newPersonName);
+        $this->assertNull($newDepartmentName);
+        $this->assertNull($newPhoneNumber);
+        $this->assertNull($newFaxNumber);
+        $this->assertNull($newEmailAddress);
 
         $this->assertFalse(static::$document->nextDocumentInvoiceeContact());
 
@@ -1960,8 +1966,8 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
 
         static::$document->getDocumentInvoiceeCommunication($newType, $newUri);
 
-        $this->assertSame('', $newType);
-        $this->assertSame('', $newUri);
+        $this->assertNull($newType);
+        $this->assertNull($newUri);
 
         $this->assertFalse(static::$document->nextDocumentInvoiceeCommunication());
     }
@@ -1972,19 +1978,19 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
 
         static::$document->getDocumentPayeeName($newName);
 
-        $this->assertSame('', $newName);
+        $this->assertNull($newName);
 
         // Description
 
         static::$document->getDocumentPayeeDescription($newDescription);
 
-        $this->assertSame('', $newDescription);
+        $this->assertNull($newDescription);
 
         // Role code
 
         static::$document->getDocumentPayeeRoleCode($newRoleCode);
 
-        $this->assertSame('', $newRoleCode);
+        $this->assertNull($newRoleCode);
 
         // ID
 
@@ -1992,7 +1998,7 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
 
         static::$document->getDocumentPayeeId($newId);
 
-        $this->assertSame('', $newId);
+        $this->assertNull($newId);
 
         $this->assertFalse(static::$document->nextDocumentPayeeId());
 
@@ -2002,15 +2008,15 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
 
         static::$document->getDocumentPayeeGlobalId($newGlobalId, $newGlobalIdType);
 
-        $this->assertSame('', $newGlobalId);
-        $this->assertSame('', $newGlobalIdType);
+        $this->assertNull($newGlobalId);
+        $this->assertNull($newGlobalIdType);
 
         $this->assertFalse(static::$document->nextDocumentPayeeGlobalId());
 
         static::$document->getDocumentPayeeGlobalId($newGlobalId, $newGlobalIdType);
 
-        $this->assertSame('', $newGlobalId);
-        $this->assertSame('', $newGlobalIdType);
+        $this->assertNull($newGlobalId);
+        $this->assertNull($newGlobalIdType);
 
         $this->assertFalse(static::$document->nextDocumentPayeeGlobalId());
 
@@ -2020,8 +2026,8 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
 
         static::$document->getDocumentPayeeTaxRegistration($newTaxRegistrationType, $newTaxRegistrationId);
 
-        $this->assertSame('', $newTaxRegistrationId);
-        $this->assertSame('', $newTaxRegistrationType);
+        $this->assertNull($newTaxRegistrationId);
+        $this->assertNull($newTaxRegistrationType);
 
         $this->assertFalse(static::$document->nextDocumentPayeeTaxRegistration());
 
@@ -2039,13 +2045,13 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
             $newSubDivision
         );
 
-        $this->assertSame('', $newAddressLine1);
-        $this->assertSame('', $newAddressLine2);
-        $this->assertSame('', $newAddressLine3);
-        $this->assertSame('', $newPostcode);
-        $this->assertSame('', $newCity);
-        $this->assertSame('', $newCountryId);
-        $this->assertSame('', $newSubDivision);
+        $this->assertNull($newAddressLine1);
+        $this->assertNull($newAddressLine2);
+        $this->assertNull($newAddressLine3);
+        $this->assertNull($newPostcode);
+        $this->assertNull($newCity);
+        $this->assertNull($newCountryId);
+        $this->assertNull($newSubDivision);
 
         $this->assertFalse(static::$document->nextDocumentPayeeAddress());
 
@@ -2055,9 +2061,9 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
 
         static::$document->getDocumentPayeeLegalOrganisation($newType, $newId, $newName);
 
-        $this->assertSame('', $newType);
-        $this->assertSame('', $newId);
-        $this->assertSame('', $newName);
+        $this->assertNull($newType);
+        $this->assertNull($newId);
+        $this->assertNull($newName);
 
         $this->assertFalse(static::$document->nextDocumentPayeeLegalOrganisation());
 
@@ -2073,11 +2079,11 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
             $newEmailAddress
         );
 
-        $this->assertSame('', $newPersonName);
-        $this->assertSame('', $newDepartmentName);
-        $this->assertSame('', $newPhoneNumber);
-        $this->assertSame('', $newFaxNumber);
-        $this->assertSame('', $newEmailAddress);
+        $this->assertNull($newPersonName);
+        $this->assertNull($newDepartmentName);
+        $this->assertNull($newPhoneNumber);
+        $this->assertNull($newFaxNumber);
+        $this->assertNull($newEmailAddress);
 
         $this->assertFalse(static::$document->nextDocumentPayeeContact());
 
@@ -2087,8 +2093,8 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
 
         static::$document->getDocumentPayeeCommunication($newType, $newUri);
 
-        $this->assertSame('', $newType);
-        $this->assertSame('', $newUri);
+        $this->assertNull($newType);
+        $this->assertNull($newUri);
 
         $this->assertFalse(static::$document->nextDocumentPayeeCommunication());
     }
@@ -2099,19 +2105,19 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
 
         static::$document->getDocumentPayerName($newName);
 
-        $this->assertSame('', $newName);
+        $this->assertNull($newName);
 
         // Description
 
         static::$document->getDocumentPayerDescription($newDescription);
 
-        $this->assertSame('', $newDescription);
+        $this->assertNull($newDescription);
 
         // Role code
 
         static::$document->getDocumentPayerRoleCode($newRoleCode);
 
-        $this->assertSame('', $newRoleCode);
+        $this->assertNull($newRoleCode);
 
         // ID
 
@@ -2119,7 +2125,7 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
 
         static::$document->getDocumentPayerId($newId);
 
-        $this->assertSame('', $newId);
+        $this->assertNull($newId);
 
         $this->assertFalse(static::$document->nextDocumentPayerId());
 
@@ -2129,15 +2135,15 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
 
         static::$document->getDocumentPayerGlobalId($newGlobalId, $newGlobalIdType);
 
-        $this->assertSame('', $newGlobalId);
-        $this->assertSame('', $newGlobalIdType);
+        $this->assertNull($newGlobalId);
+        $this->assertNull($newGlobalIdType);
 
         $this->assertFalse(static::$document->nextDocumentPayerGlobalId());
 
         static::$document->getDocumentPayerGlobalId($newGlobalId, $newGlobalIdType);
 
-        $this->assertSame('', $newGlobalId);
-        $this->assertSame('', $newGlobalIdType);
+        $this->assertNull($newGlobalId);
+        $this->assertNull($newGlobalIdType);
 
         $this->assertFalse(static::$document->nextDocumentPayerGlobalId());
 
@@ -2147,8 +2153,8 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
 
         static::$document->getDocumentPayerTaxRegistration($newTaxRegistrationType, $newTaxRegistrationId);
 
-        $this->assertSame('', $newTaxRegistrationId);
-        $this->assertSame('', $newTaxRegistrationType);
+        $this->assertNull($newTaxRegistrationId);
+        $this->assertNull($newTaxRegistrationType);
 
         $this->assertFalse(static::$document->nextDocumentPayerTaxRegistration());
 
@@ -2166,13 +2172,13 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
             $newSubDivision
         );
 
-        $this->assertSame('', $newAddressLine1);
-        $this->assertSame('', $newAddressLine2);
-        $this->assertSame('', $newAddressLine3);
-        $this->assertSame('', $newPostcode);
-        $this->assertSame('', $newCity);
-        $this->assertSame('', $newCountryId);
-        $this->assertSame('', $newSubDivision);
+        $this->assertNull($newAddressLine1);
+        $this->assertNull($newAddressLine2);
+        $this->assertNull($newAddressLine3);
+        $this->assertNull($newPostcode);
+        $this->assertNull($newCity);
+        $this->assertNull($newCountryId);
+        $this->assertNull($newSubDivision);
 
         $this->assertFalse(static::$document->nextDocumentPayerAddress());
 
@@ -2182,9 +2188,9 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
 
         static::$document->getDocumentPayerLegalOrganisation($newType, $newId, $newName);
 
-        $this->assertSame('', $newType);
-        $this->assertSame('', $newId);
-        $this->assertSame('', $newName);
+        $this->assertNull($newType);
+        $this->assertNull($newId);
+        $this->assertNull($newName);
 
         $this->assertFalse(static::$document->nextDocumentPayerLegalOrganisation());
 
@@ -2200,11 +2206,11 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
             $newEmailAddress
         );
 
-        $this->assertSame('', $newPersonName);
-        $this->assertSame('', $newDepartmentName);
-        $this->assertSame('', $newPhoneNumber);
-        $this->assertSame('', $newFaxNumber);
-        $this->assertSame('', $newEmailAddress);
+        $this->assertNull($newPersonName);
+        $this->assertNull($newDepartmentName);
+        $this->assertNull($newPhoneNumber);
+        $this->assertNull($newFaxNumber);
+        $this->assertNull($newEmailAddress);
 
         $this->assertFalse(static::$document->nextDocumentPayerContact());
 
@@ -2214,8 +2220,8 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
 
         static::$document->getDocumentPayerCommunication($newType, $newUri);
 
-        $this->assertSame('', $newType);
-        $this->assertSame('', $newUri);
+        $this->assertNull($newType);
+        $this->assertNull($newUri);
 
         $this->assertFalse(static::$document->nextDocumentPayerCommunication());
     }
@@ -2268,11 +2274,11 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
             $newTaxPercent
         );
 
-        $this->assertEqualsWithDelta(0.0, $newChargeAmount, PHP_FLOAT_EPSILON);
-        $this->assertSame('', $newDescription);
-        $this->assertSame('', $newTaxCategory);
-        $this->assertSame('', $newTaxType);
-        $this->assertEqualsWithDelta(0.0, $newTaxPercent, PHP_FLOAT_EPSILON);
+        $this->assertNull($newChargeAmount);
+        $this->assertNull($newDescription);
+        $this->assertNull($newTaxCategory);
+        $this->assertNull($newTaxType);
+        $this->assertNull($newTaxPercent);
 
         $this->assertFalse(static::$document->nextDocumentLogisticServiceCharge());
     }
@@ -2292,16 +2298,16 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
             $newRoungingAmount
         );
 
-        $this->assertEqualsWithDelta(0.00, $newNetAmount, PHP_FLOAT_EPSILON);
-        $this->assertEqualsWithDelta(0.00, $newChargeTotalAmount, PHP_FLOAT_EPSILON);
-        $this->assertEqualsWithDelta(0.00, $newDiscountTotalAmount, PHP_FLOAT_EPSILON);
+        $this->assertNull($newNetAmount);
+        $this->assertNull($newChargeTotalAmount);
+        $this->assertNull($newDiscountTotalAmount);
         $this->assertEqualsWithDelta(4.00, $newTaxBasisAmount, PHP_FLOAT_EPSILON);
         $this->assertEqualsWithDelta(5.00, $newTaxTotalAmount, PHP_FLOAT_EPSILON);
-        $this->assertEqualsWithDelta(0.00, $newTaxTotalAmount2, PHP_FLOAT_EPSILON);
+        $this->assertNull($newTaxTotalAmount2);
         $this->assertEqualsWithDelta(7.00, $newGrossAmount, PHP_FLOAT_EPSILON);
         $this->assertEqualsWithDelta(8.00, $newDueAmount, PHP_FLOAT_EPSILON);
-        $this->assertEqualsWithDelta(0.00, $newPrepaidAmount, PHP_FLOAT_EPSILON);
-        $this->assertEqualsWithDelta(0.00, $newRoungingAmount, PHP_FLOAT_EPSILON);
+        $this->assertNull($newPrepaidAmount);
+        $this->assertNull($newRoungingAmount);
     }
 
     public function testFirstNextGetDocumentSpecifiedAdvancePayment(): void
@@ -2309,7 +2315,7 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
         $this->assertFalse(static::$document->firstDocumentSpecifiedAdvancePayment());
 
         static::$document->getDocumentSpecifiedAdvancePayment($newPaidAmount, $newReceivedDate);
-        $this->assertEqualsWithDelta(0.0, $newPaidAmount, PHP_FLOAT_EPSILON);
+        $this->assertNull($newPaidAmount);
         $this->assertNull($newReceivedDate);
 
         $this->assertFalse(static::$document->firstDocumentSpecifiedAdvancePaymentIncludedTradeTax());
@@ -2322,12 +2328,12 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
             $newExemptionReason,
             $newExemptionReasonCode
         );
-        $this->assertSame('', $newTaxCategory);
-        $this->assertSame('', $newTaxType);
-        $this->assertEqualsWithDelta(0.0, $newTaxAmount, PHP_FLOAT_EPSILON);
-        $this->assertEqualsWithDelta(0.0, $newTaxPercent, PHP_FLOAT_EPSILON);
-        $this->assertSame('', $newExemptionReason);
-        $this->assertSame('', $newExemptionReasonCode);
+        $this->assertNull($newTaxCategory);
+        $this->assertNull($newTaxType);
+        $this->assertNull($newTaxAmount);
+        $this->assertNull($newTaxPercent);
+        $this->assertNull($newExemptionReason);
+        $this->assertNull($newExemptionReasonCode);
 
         $this->assertFalse(static::$document->nextDocumentSpecifiedAdvancePaymentIncludedTradeTax());
 
@@ -2336,9 +2342,9 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
             $newReferenceDate,
             $newTypeCode
         );
-        $this->assertSame('', $newReferenceNumber);
+        $this->assertNull($newReferenceNumber);
         $this->assertNull($newReferenceDate);
-        $this->assertSame('', $newTypeCode);
+        $this->assertNull($newTypeCode);
 
         $this->assertFalse(static::$document->nextDocumentSpecifiedAdvancePayment());
     }
@@ -2356,10 +2362,10 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
             $newLineStatusReasonCode
         );
 
-        $this->assertSame('', $newPositionId);
-        $this->assertSame('', $newParentPositionId);
-        $this->assertSame('', $newLineStatusCode);
-        $this->assertSame('', $newLineStatusReasonCode);
+        $this->assertNull($newPositionId);
+        $this->assertNull($newParentPositionId);
+        $this->assertNull($newLineStatusCode);
+        $this->assertNull($newLineStatusReasonCode);
 
         $this->assertFalse(static::$document->firstDocumentPositionNote());
 
@@ -2369,9 +2375,9 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
             $newSubjectCode
         );
 
-        $this->assertSame('', $newContent);
-        $this->assertSame('', $newContentCode);
-        $this->assertSame('', $newSubjectCode);
+        $this->assertNull($newContent);
+        $this->assertNull($newContentCode);
+        $this->assertNull($newSubjectCode);
 
         $this->assertFalse(static::$document->nextDocumentPositionNote());
 
@@ -2402,19 +2408,19 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
             $newProductOriginTradeCountry
         );
 
-        $this->assertSame('', $newProductId);
-        $this->assertSame('', $newProductName);
-        $this->assertSame('', $newProductDescription);
-        $this->assertSame('', $newProductSellerId);
-        $this->assertSame('', $newProductBuyerId);
-        $this->assertSame('', $newProductGlobalId);
-        $this->assertSame('', $newProductGlobalIdType);
-        $this->assertSame('', $newProductIndustryId);
-        $this->assertSame('', $newProductModelId);
-        $this->assertSame('', $newProductBatchId);
-        $this->assertSame('', $newProductBrandName);
-        $this->assertSame('', $newProductModelName);
-        $this->assertSame('', $newProductOriginTradeCountry);
+        $this->assertNull($newProductId);
+        $this->assertNull($newProductName);
+        $this->assertNull($newProductDescription);
+        $this->assertNull($newProductSellerId);
+        $this->assertNull($newProductBuyerId);
+        $this->assertNull($newProductGlobalId);
+        $this->assertNull($newProductGlobalIdType);
+        $this->assertNull($newProductIndustryId);
+        $this->assertNull($newProductModelId);
+        $this->assertNull($newProductBatchId);
+        $this->assertNull($newProductBrandName);
+        $this->assertNull($newProductModelName);
+        $this->assertNull($newProductOriginTradeCountry);
 
         // Second position
 
@@ -2437,11 +2443,11 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
             $newProductCharacteristicMeasureUnit
         );
 
-        $this->assertSame('', $newProductCharacteristicDescription);
-        $this->assertSame('', $newProductCharacteristicValue);
-        $this->assertSame('', $newProductCharacteristicType);
-        $this->assertEqualsWithDelta(0.0, $newProductCharacteristicMeasureValue, PHP_FLOAT_EPSILON);
-        $this->assertSame('', $newProductCharacteristicMeasureUnit);
+        $this->assertNull($newProductCharacteristicDescription);
+        $this->assertNull($newProductCharacteristicValue);
+        $this->assertNull($newProductCharacteristicType);
+        $this->assertNull($newProductCharacteristicMeasureValue);
+        $this->assertNull($newProductCharacteristicMeasureUnit);
 
         $this->assertFalse(static::$document->nextDocumentPositionProductCharacteristic());
 
@@ -2465,10 +2471,10 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
             $newProductClassificationCodeClassname
         );
 
-        $this->assertSame('', $newProductClassificationCode);
-        $this->assertSame('', $newProductClassificationListId);
-        $this->assertSame('', $newProductClassificationListVersionId);
-        $this->assertSame('', $newProductClassificationCodeClassname);
+        $this->assertNull($newProductClassificationCode);
+        $this->assertNull($newProductClassificationListId);
+        $this->assertNull($newProductClassificationListVersionId);
+        $this->assertNull($newProductClassificationCodeClassname);
 
         $this->assertFalse(static::$document->nextDocumentPositionProductClassification());
 
@@ -2498,16 +2504,16 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
             $newProductUnitQuantityUnit
         );
 
-        $this->assertSame('', $newProductId);
-        $this->assertSame('', $newProductName);
-        $this->assertSame('', $newProductDescription);
-        $this->assertSame('', $newProductSellerId);
-        $this->assertSame('', $newProductBuyerId);
-        $this->assertSame('', $newProductGlobalId);
-        $this->assertSame('', $newProductGlobalIdType);
-        $this->assertSame('', $newProductIndustryId);
-        $this->assertEqualsWithDelta(0.0, $newProductUnitQuantity, PHP_FLOAT_EPSILON);
-        $this->assertSame('', $newProductUnitQuantityUnit);
+        $this->assertNull($newProductId);
+        $this->assertNull($newProductName);
+        $this->assertNull($newProductDescription);
+        $this->assertNull($newProductSellerId);
+        $this->assertNull($newProductBuyerId);
+        $this->assertNull($newProductGlobalId);
+        $this->assertNull($newProductGlobalIdType);
+        $this->assertNull($newProductIndustryId);
+        $this->assertNull($newProductUnitQuantity);
+        $this->assertNull($newProductUnitQuantityUnit);
 
         $this->assertFalse(static::$document->nextDocumentPositionReferencedProduct());
 
@@ -2524,16 +2530,16 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
             $newProductUnitQuantityUnit
         );
 
-        $this->assertSame('', $newProductId);
-        $this->assertSame('', $newProductName);
-        $this->assertSame('', $newProductDescription);
-        $this->assertSame('', $newProductSellerId);
-        $this->assertSame('', $newProductBuyerId);
-        $this->assertSame('', $newProductGlobalId);
-        $this->assertSame('', $newProductGlobalIdType);
-        $this->assertSame('', $newProductIndustryId);
-        $this->assertEqualsWithDelta(0.0, $newProductUnitQuantity, PHP_FLOAT_EPSILON);
-        $this->assertSame('', $newProductUnitQuantityUnit);
+        $this->assertNull($newProductId);
+        $this->assertNull($newProductName);
+        $this->assertNull($newProductDescription);
+        $this->assertNull($newProductSellerId);
+        $this->assertNull($newProductBuyerId);
+        $this->assertNull($newProductGlobalId);
+        $this->assertNull($newProductGlobalIdType);
+        $this->assertNull($newProductIndustryId);
+        $this->assertNull($newProductUnitQuantity);
+        $this->assertNull($newProductUnitQuantityUnit);
 
         $this->assertFalse(static::$document->nextDocumentPositionReferencedProduct());
 
@@ -2556,8 +2562,8 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
             $newReferenceDate
         );
 
-        $this->assertSame('', $newReferenceNumber);
-        $this->assertSame('', $newReferenceLineNumber);
+        $this->assertNull($newReferenceNumber);
+        $this->assertNull($newReferenceLineNumber);
         $this->assertNotInstanceOf(DateTimeInterface::class, $newReferenceDate);
 
         $this->assertFalse(static::$document->nextDocumentPositionSellerOrderReference());
@@ -2581,8 +2587,8 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
             $newReferenceDate
         );
 
-        $this->assertSame('', $newReferenceNumber);
-        $this->assertSame('', $newReferenceLineNumber);
+        $this->assertNull($newReferenceNumber);
+        $this->assertNull($newReferenceLineNumber);
         $this->assertNotInstanceOf(DateTimeInterface::class, $newReferenceDate);
 
         $this->assertFalse(static::$document->nextDocumentPositionBuyerOrderReference());
@@ -2606,8 +2612,8 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
             $newReferenceDate
         );
 
-        $this->assertSame('', $newReferenceNumber);
-        $this->assertSame('', $newReferenceLineNumber);
+        $this->assertNull($newReferenceNumber);
+        $this->assertNull($newReferenceLineNumber);
         $this->assertNotInstanceOf(DateTimeInterface::class, $newReferenceDate);
 
         $this->assertFalse(static::$document->nextDocumentPositionQuotationReference());
@@ -2631,8 +2637,8 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
             $newReferenceDate
         );
 
-        $this->assertSame('', $newReferenceNumber);
-        $this->assertSame('', $newReferenceLineNumber);
+        $this->assertNull($newReferenceNumber);
+        $this->assertNull($newReferenceLineNumber);
         $this->assertNotInstanceOf(DateTimeInterface::class, $newReferenceDate);
 
         $this->assertFalse(static::$document->nextDocumentPositionContractReference());
@@ -2660,12 +2666,12 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
             $newInvoiceSuiteAttachment
         );
 
-        $this->assertSame('', $newReferenceNumber);
-        $this->assertSame('', $newReferenceLineNumber);
+        $this->assertNull($newReferenceNumber);
+        $this->assertNull($newReferenceLineNumber);
         $this->assertNotInstanceOf(DateTimeInterface::class, $newReferenceDate);
-        $this->assertSame('', $newTypeCode);
-        $this->assertSame('', $newReferenceTypeCode);
-        $this->assertSame('', $newDescription);
+        $this->assertNull($newTypeCode);
+        $this->assertNull($newReferenceTypeCode);
+        $this->assertNull($newDescription);
         $this->assertNotInstanceOf(InvoiceSuiteAttachment::class, $newInvoiceSuiteAttachment);
 
         $this->assertFalse(static::$document->nextDocumentPositionAdditionalReference());
@@ -2689,8 +2695,8 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
             $newReferenceDate
         );
 
-        $this->assertSame('', $newReferenceNumber);
-        $this->assertSame('', $newReferenceLineNumber);
+        $this->assertNull($newReferenceNumber);
+        $this->assertNull($newReferenceLineNumber);
         $this->assertNotInstanceOf(DateTimeInterface::class, $newReferenceDate);
 
         $this->assertFalse(static::$document->nextDocumentPositionUltimateCustomerOrderReference());
@@ -2714,8 +2720,8 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
             $newReferenceDate
         );
 
-        $this->assertSame('', $newReferenceNumber);
-        $this->assertSame('', $newReferenceLineNumber);
+        $this->assertNull($newReferenceNumber);
+        $this->assertNull($newReferenceLineNumber);
         $this->assertNotInstanceOf(DateTimeInterface::class, $newReferenceDate);
 
         $this->assertFalse(static::$document->nextDocumentPositionDespatchAdviceReference());
@@ -2739,8 +2745,8 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
             $newReferenceDate
         );
 
-        $this->assertSame('', $newReferenceNumber);
-        $this->assertSame('', $newReferenceLineNumber);
+        $this->assertNull($newReferenceNumber);
+        $this->assertNull($newReferenceLineNumber);
         $this->assertNotInstanceOf(DateTimeInterface::class, $newReferenceDate);
 
         $this->assertFalse(static::$document->nextDocumentPositionReceivingAdviceReference());
@@ -2764,8 +2770,8 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
             $newReferenceDate
         );
 
-        $this->assertSame('', $newReferenceNumber);
-        $this->assertSame('', $newReferenceLineNumber);
+        $this->assertNull($newReferenceNumber);
+        $this->assertNull($newReferenceLineNumber);
         $this->assertNotInstanceOf(DateTimeInterface::class, $newReferenceDate);
 
         $this->assertFalse(static::$document->nextDocumentPositionDeliveryNoteReference());
@@ -2790,10 +2796,10 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
             $newTypeCode
         );
 
-        $this->assertSame('', $newReferenceNumber);
-        $this->assertSame('', $newReferenceLineNumber);
+        $this->assertNull($newReferenceNumber);
+        $this->assertNull($newReferenceLineNumber);
         $this->assertNotInstanceOf(DateTimeInterface::class, $newReferenceDate);
-        $this->assertSame('', $newTypeCode);
+        $this->assertNull($newTypeCode);
 
         $this->assertFalse(static::$document->nextDocumentPositionInvoiceReference());
 
@@ -2816,9 +2822,9 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
             $newReferenceTypeCode
         );
 
-        $this->assertSame('', $newReferenceNumber);
-        $this->assertSame('', $newTypeCode);
-        $this->assertSame('', $newReferenceTypeCode);
+        $this->assertNull($newReferenceNumber);
+        $this->assertNull($newTypeCode);
+        $this->assertNull($newReferenceTypeCode);
 
         $this->assertFalse(static::$document->nextDocumentPositionAdditionalObjectReference());
 
@@ -2841,9 +2847,9 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
             $newGrossPriceBasisQuantityUnit
         );
 
-        $this->assertEqualsWithDelta(0.0, $newGrossPrice, PHP_FLOAT_EPSILON);
-        $this->assertEqualsWithDelta(0.0, $newGrossPriceBasisQuantity, PHP_FLOAT_EPSILON);
-        $this->assertSame('', $newGrossPriceBasisQuantityUnit);
+        $this->assertNull($newGrossPrice);
+        $this->assertNull($newGrossPriceBasisQuantity);
+        $this->assertNull($newGrossPriceBasisQuantityUnit);
 
         $this->assertFalse(static::$document->firstDocumentPositionGrossPriceAllowanceCharge());
 
@@ -2856,12 +2862,12 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
             $newGrossPriceAllowanceChargeReasonCode
         );
 
-        $this->assertEqualsWithDelta(0.0, $newGrossPriceAllowanceChargeAmount, PHP_FLOAT_EPSILON);
-        $this->assertFalse($newIsCharge);
-        $this->assertEqualsWithDelta(0.0, $newGrossPriceAllowanceChargePercent, PHP_FLOAT_EPSILON);
-        $this->assertEqualsWithDelta(0.0, $newGrossPriceAllowanceChargeBasisAmount, PHP_FLOAT_EPSILON);
-        $this->assertSame('', $newGrossPriceAllowanceChargeReason);
-        $this->assertSame('', $newGrossPriceAllowanceChargeReasonCode);
+        $this->assertNull($newGrossPriceAllowanceChargeAmount);
+        $this->assertNull($newIsCharge);
+        $this->assertNull($newGrossPriceAllowanceChargePercent);
+        $this->assertNull($newGrossPriceAllowanceChargeBasisAmount);
+        $this->assertNull($newGrossPriceAllowanceChargeReason);
+        $this->assertNull($newGrossPriceAllowanceChargeReasonCode);
 
         $this->assertFalse(static::$document->nextDocumentPositionGrossPriceAllowanceCharge());
 
@@ -2884,9 +2890,9 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
             $newNetPriceBasisQuantityUnit
         );
 
-        $this->assertEqualsWithDelta(0.0, $newNetPrice, PHP_FLOAT_EPSILON);
-        $this->assertEqualsWithDelta(0.0, $newNetPriceBasisQuantity, PHP_FLOAT_EPSILON);
-        $this->assertSame('', $newNetPriceBasisQuantityUnit);
+        $this->assertNull($newNetPrice);
+        $this->assertNull($newNetPriceBasisQuantity);
+        $this->assertNull($newNetPriceBasisQuantityUnit);
 
         static::$document->getDocumentPositionNetPriceTax(
             $newTaxCategory,
@@ -2897,12 +2903,12 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
             $newExemptionReasonCode
         );
 
-        $this->assertSame('', $newTaxCategory);
-        $this->assertSame('', $newTaxType);
-        $this->assertEqualsWithDelta(0.0, $newTaxAmount, PHP_FLOAT_EPSILON);
-        $this->assertEqualsWithDelta(0.0, $newTaxPercent, PHP_FLOAT_EPSILON);
-        $this->assertSame('', $newExemptionReason);
-        $this->assertSame('', $newExemptionReasonCode);
+        $this->assertNull($newTaxCategory);
+        $this->assertNull($newTaxType);
+        $this->assertNull($newTaxAmount);
+        $this->assertNull($newTaxPercent);
+        $this->assertNull($newExemptionReason);
+        $this->assertNull($newExemptionReasonCode);
 
         // Second position
 
@@ -2926,14 +2932,14 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
             $newPerPackageUnitQuantityUnit
         );
 
-        $this->assertEqualsWithDelta(0.0, $newQuantity, PHP_FLOAT_EPSILON);
-        $this->assertSame('', $newQuantityUnit);
-        $this->assertEqualsWithDelta(0.0, $newChargeFreeQuantity, PHP_FLOAT_EPSILON);
-        $this->assertSame('', $newChargeFreeQuantityUnit);
-        $this->assertEqualsWithDelta(0.0, $newPackageQuantity, PHP_FLOAT_EPSILON);
-        $this->assertSame('', $newPackageQuantityUnit);
-        $this->assertEqualsWithDelta(0.0, $newPerPackageUnitQuantity, PHP_FLOAT_EPSILON);
-        $this->assertSame('', $newPerPackageUnitQuantityUnit);
+        $this->assertNull($newQuantity);
+        $this->assertNull($newQuantityUnit);
+        $this->assertNull($newChargeFreeQuantity);
+        $this->assertNull($newChargeFreeQuantityUnit);
+        $this->assertNull($newPackageQuantity);
+        $this->assertNull($newPackageQuantityUnit);
+        $this->assertNull($newPerPackageUnitQuantity);
+        $this->assertNull($newPerPackageUnitQuantityUnit);
 
         // Second position
 
@@ -2950,19 +2956,19 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
 
         static::$document->getDocumentPositionShipToName($newName);
 
-        $this->assertSame('', $newName);
+        $this->assertNull($newName);
 
         // Description
 
         static::$document->getDocumentPositionShipToDescription($newDescription);
 
-        $this->assertSame('', $newDescription);
+        $this->assertNull($newDescription);
 
         // Role code
 
         static::$document->getDocumentPositionShipToRoleCode($newRoleCode);
 
-        $this->assertSame('', $newRoleCode);
+        $this->assertNull($newRoleCode);
 
         // ID
 
@@ -2970,7 +2976,7 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
 
         static::$document->getDocumentPositionShipToId($newId);
 
-        $this->assertSame('', $newId);
+        $this->assertNull($newId);
 
         $this->assertFalse(static::$document->nextDocumentPositionShipToId());
 
@@ -2980,15 +2986,15 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
 
         static::$document->getDocumentPositionShipToGlobalId($newGlobalId, $newGlobalIdType);
 
-        $this->assertSame('', $newGlobalId);
-        $this->assertSame('', $newGlobalIdType);
+        $this->assertNull($newGlobalId);
+        $this->assertNull($newGlobalIdType);
 
         $this->assertFalse(static::$document->nextDocumentPositionShipToGlobalId());
 
         static::$document->getDocumentPositionShipToGlobalId($newGlobalId, $newGlobalIdType);
 
-        $this->assertSame('', $newGlobalId);
-        $this->assertSame('', $newGlobalIdType);
+        $this->assertNull($newGlobalId);
+        $this->assertNull($newGlobalIdType);
 
         $this->assertFalse(static::$document->nextDocumentPositionShipToGlobalId());
 
@@ -2998,8 +3004,8 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
 
         static::$document->getDocumentPositionShipToTaxRegistration($newTaxRegistrationType, $newTaxRegistrationId);
 
-        $this->assertSame('', $newTaxRegistrationId);
-        $this->assertSame('', $newTaxRegistrationType);
+        $this->assertNull($newTaxRegistrationId);
+        $this->assertNull($newTaxRegistrationType);
 
         $this->assertFalse(static::$document->nextDocumentPositionShipToTaxRegistration());
 
@@ -3017,13 +3023,13 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
             $newSubDivision
         );
 
-        $this->assertSame('', $newAddressLine1);
-        $this->assertSame('', $newAddressLine2);
-        $this->assertSame('', $newAddressLine3);
-        $this->assertSame('', $newPostcode);
-        $this->assertSame('', $newCity);
-        $this->assertSame('', $newCountryId);
-        $this->assertSame('', $newSubDivision);
+        $this->assertNull($newAddressLine1);
+        $this->assertNull($newAddressLine2);
+        $this->assertNull($newAddressLine3);
+        $this->assertNull($newPostcode);
+        $this->assertNull($newCity);
+        $this->assertNull($newCountryId);
+        $this->assertNull($newSubDivision);
 
         $this->assertFalse(static::$document->nextDocumentPositionShipToAddress());
 
@@ -3033,9 +3039,9 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
 
         static::$document->getDocumentPositionShipToLegalOrganisation($newType, $newId, $newName);
 
-        $this->assertSame('', $newType);
-        $this->assertSame('', $newId);
-        $this->assertSame('', $newName);
+        $this->assertNull($newType);
+        $this->assertNull($newId);
+        $this->assertNull($newName);
 
         $this->assertFalse(static::$document->nextDocumentPositionShipToLegalOrganisation());
 
@@ -3051,11 +3057,11 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
             $newEmailAddress
         );
 
-        $this->assertSame('', $newPersonName);
-        $this->assertSame('', $newDepartmentName);
-        $this->assertSame('', $newPhoneNumber);
-        $this->assertSame('', $newFaxNumber);
-        $this->assertSame('', $newEmailAddress);
+        $this->assertNull($newPersonName);
+        $this->assertNull($newDepartmentName);
+        $this->assertNull($newPhoneNumber);
+        $this->assertNull($newFaxNumber);
+        $this->assertNull($newEmailAddress);
 
         $this->assertFalse(static::$document->nextDocumentPositionShipToContact());
 
@@ -3065,8 +3071,8 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
 
         static::$document->getDocumentPositionShipToCommunication($newType, $newUri);
 
-        $this->assertSame('', $newType);
-        $this->assertSame('', $newUri);
+        $this->assertNull($newType);
+        $this->assertNull($newUri);
 
         $this->assertFalse(static::$document->nextDocumentPositionShipToCommunication());
 
@@ -3085,19 +3091,19 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
 
         static::$document->getDocumentPositionUltimateShipToName($newName);
 
-        $this->assertSame('', $newName);
+        $this->assertNull($newName);
 
         // Description
 
         static::$document->getDocumentPositionUltimateShipToDescription($newDescription);
 
-        $this->assertSame('', $newDescription);
+        $this->assertNull($newDescription);
 
         // Role code
 
         static::$document->getDocumentPositionUltimateShipToRoleCode($newRoleCode);
 
-        $this->assertSame('', $newRoleCode);
+        $this->assertNull($newRoleCode);
 
         // ID
 
@@ -3105,7 +3111,7 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
 
         static::$document->getDocumentPositionUltimateShipToId($newId);
 
-        $this->assertSame('', $newId);
+        $this->assertNull($newId);
 
         $this->assertFalse(static::$document->nextDocumentPositionUltimateShipToId());
 
@@ -3115,15 +3121,15 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
 
         static::$document->getDocumentPositionUltimateShipToGlobalId($newGlobalId, $newGlobalIdType);
 
-        $this->assertSame('', $newGlobalId);
-        $this->assertSame('', $newGlobalIdType);
+        $this->assertNull($newGlobalId);
+        $this->assertNull($newGlobalIdType);
 
         $this->assertFalse(static::$document->nextDocumentPositionUltimateShipToGlobalId());
 
         static::$document->getDocumentPositionUltimateShipToGlobalId($newGlobalId, $newGlobalIdType);
 
-        $this->assertSame('', $newGlobalId);
-        $this->assertSame('', $newGlobalIdType);
+        $this->assertNull($newGlobalId);
+        $this->assertNull($newGlobalIdType);
 
         $this->assertFalse(static::$document->nextDocumentPositionUltimateShipToGlobalId());
 
@@ -3133,8 +3139,8 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
 
         static::$document->getDocumentPositionUltimateShipToTaxRegistration($newTaxRegistrationType, $newTaxRegistrationId);
 
-        $this->assertSame('', $newTaxRegistrationId);
-        $this->assertSame('', $newTaxRegistrationType);
+        $this->assertNull($newTaxRegistrationId);
+        $this->assertNull($newTaxRegistrationType);
 
         $this->assertFalse(static::$document->nextDocumentPositionUltimateShipToTaxRegistration());
 
@@ -3152,13 +3158,13 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
             $newSubDivision
         );
 
-        $this->assertSame('', $newAddressLine1);
-        $this->assertSame('', $newAddressLine2);
-        $this->assertSame('', $newAddressLine3);
-        $this->assertSame('', $newPostcode);
-        $this->assertSame('', $newCity);
-        $this->assertSame('', $newCountryId);
-        $this->assertSame('', $newSubDivision);
+        $this->assertNull($newAddressLine1);
+        $this->assertNull($newAddressLine2);
+        $this->assertNull($newAddressLine3);
+        $this->assertNull($newPostcode);
+        $this->assertNull($newCity);
+        $this->assertNull($newCountryId);
+        $this->assertNull($newSubDivision);
 
         $this->assertFalse(static::$document->nextDocumentPositionUltimateShipToAddress());
 
@@ -3168,9 +3174,9 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
 
         static::$document->getDocumentPositionUltimateShipToLegalOrganisation($newType, $newId, $newName);
 
-        $this->assertSame('', $newType);
-        $this->assertSame('', $newId);
-        $this->assertSame('', $newName);
+        $this->assertNull($newType);
+        $this->assertNull($newId);
+        $this->assertNull($newName);
 
         $this->assertFalse(static::$document->nextDocumentPositionUltimateShipToLegalOrganisation());
 
@@ -3186,11 +3192,11 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
             $newEmailAddress
         );
 
-        $this->assertSame('', $newPersonName);
-        $this->assertSame('', $newDepartmentName);
-        $this->assertSame('', $newPhoneNumber);
-        $this->assertSame('', $newFaxNumber);
-        $this->assertSame('', $newEmailAddress);
+        $this->assertNull($newPersonName);
+        $this->assertNull($newDepartmentName);
+        $this->assertNull($newPhoneNumber);
+        $this->assertNull($newFaxNumber);
+        $this->assertNull($newEmailAddress);
 
         $this->assertFalse(static::$document->nextDocumentPositionUltimateShipToContact());
 
@@ -3200,8 +3206,8 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
 
         static::$document->getDocumentPositionUltimateShipToCommunication($newType, $newUri);
 
-        $this->assertSame('', $newType);
-        $this->assertSame('', $newUri);
+        $this->assertNull($newType);
+        $this->assertNull($newUri);
 
         $this->assertFalse(static::$document->nextDocumentPositionUltimateShipToCommunication());
 
@@ -3241,7 +3247,7 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
 
         $this->assertNotInstanceOf(DateTimeInterface::class, $newStartDate);
         $this->assertNotInstanceOf(DateTimeInterface::class, $newEndDate);
-        $this->assertSame('', $newDescription);
+        $this->assertNull($newDescription);
 
         $this->assertFalse(static::$document->nextDocumentPositionBillingPeriod());
 
@@ -3267,12 +3273,12 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
             $newExemptionReasonCode,
         );
 
-        $this->assertSame('', $newTaxCategory);
-        $this->assertSame('', $newTaxType);
-        $this->assertEqualsWithDelta(0.0, $newTaxAmount, PHP_FLOAT_EPSILON);
-        $this->assertEqualsWithDelta(0.0, $newTaxPercent, PHP_FLOAT_EPSILON);
-        $this->assertSame('', $newExemptionReason);
-        $this->assertSame('', $newExemptionReasonCode);
+        $this->assertNull($newTaxCategory);
+        $this->assertNull($newTaxType);
+        $this->assertNull($newTaxAmount);
+        $this->assertNull($newTaxPercent);
+        $this->assertNull($newExemptionReason);
+        $this->assertNull($newExemptionReasonCode);
 
         $this->assertFalse(static::$document->nextDocumentPositionTax());
 
@@ -3298,12 +3304,12 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
             $newAllowanceChargePercent
         );
 
-        $this->assertFalse($newChargeIndicator);
-        $this->assertEqualsWithDelta(0.00, $newAllowanceChargeAmount, PHP_FLOAT_EPSILON);
-        $this->assertEqualsWithDelta(0.00, $newAllowanceChargeBaseAmount, PHP_FLOAT_EPSILON);
-        $this->assertSame('', $newAllowanceChargeReason);
-        $this->assertSame('', $newAllowanceChargeReasonCode);
-        $this->assertEqualsWithDelta(0.00, $newAllowanceChargePercent, PHP_FLOAT_EPSILON);
+        $this->assertNull($newChargeIndicator);
+        $this->assertNull($newAllowanceChargeAmount);
+        $this->assertNull($newAllowanceChargeBaseAmount);
+        $this->assertNull($newAllowanceChargeReason);
+        $this->assertNull($newAllowanceChargeReasonCode);
+        $this->assertNull($newAllowanceChargePercent);
 
         $this->assertFalse(static::$document->nextDocumentPositionAllowanceCharge());
 
@@ -3328,11 +3334,11 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
             $newGrossAmount
         );
 
-        $this->assertEqualsWithDelta(0.0, $newNetAmount, PHP_FLOAT_EPSILON);
-        $this->assertEqualsWithDelta(0.0, $newChargeTotalAmount, PHP_FLOAT_EPSILON);
-        $this->assertEqualsWithDelta(0.0, $newDiscountTotalAmount, PHP_FLOAT_EPSILON);
-        $this->assertEqualsWithDelta(0.0, $newTaxTotalAmount, PHP_FLOAT_EPSILON);
-        $this->assertEqualsWithDelta(0.0, $newGrossAmount, PHP_FLOAT_EPSILON);
+        $this->assertNull($newNetAmount);
+        $this->assertNull($newChargeTotalAmount);
+        $this->assertNull($newDiscountTotalAmount);
+        $this->assertNull($newTaxTotalAmount);
+        $this->assertNull($newGrossAmount);
 
         // Second position
 
@@ -3349,8 +3355,8 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
 
         static::$document->getDocumentPositionPostingReference($newType, $newAccountId);
 
-        $this->assertSame('', $newType);
-        $this->assertSame('', $newAccountId);
+        $this->assertNull($newType);
+        $this->assertNull($newAccountId);
 
         $this->assertFalse(static::$document->nextDocumentPositionPostingReference());
 
@@ -3361,14 +3367,434 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
 
     public function testConvertToDTO(): void
     {
-        static::$document->convertToDTO($newDocmentDTO);
+        static::$document->convertToDTO($documentDTO);
 
-        $this->assertInstanceOf(InvoiceSuiteDocumentHeaderDTO::class, $newDocmentDTO);
+        $this->assertInstanceOf(InvoiceSuiteDocumentHeaderDTO::class, $documentDTO);
 
-        $this->assertSame('2025-04-000001', $newDocmentDTO?->getNumber());
+        // General information
 
-        $this->assertSame([], $newDocmentDTO?->getSellerParty()?->getRoleCodes());
-        $this->assertSame([], $newDocmentDTO?->getBuyerParty()?->getRoleCodes());
+        $this->assertSame('2025-04-000001', $documentDTO->getNumber());
+        $this->assertSame('380', $documentDTO->getType());
+        $this->assertNull($documentDTO->getDescription());
+        $this->assertNull($documentDTO->getLanguage());
+        $this->assertInstanceOf(DateTimeInterface::class, $documentDTO->getDate());
+        $this->assertSame('19700101', $documentDTO->getDate()->format('Ymd'));
+        $this->assertNull($documentDTO->getCompleteDate());
+        $this->assertSame('EUR', $documentDTO->getCurrency());
+        $this->assertNull($documentDTO->getTaxCurrency());
+        $this->assertNull($documentDTO->getIsCopy());
+        $this->assertNull($documentDTO->getIsTest());
+
+        // Supply chain events
+
+        $this->assertSame([], $documentDTO->getSupplyChainEvents());
+
+        // Notes
+
+        $this->assertSame([], $documentDTO->getNotes());
+
+        // Billing periods
+
+        $this->assertSame([], $documentDTO->getBillingPeriods());
+
+        // Posting references
+
+        $this->assertSame([], $documentDTO->getPostingReferences());
+
+        // Seller order references
+
+        $this->assertSame([], $documentDTO->getSellerOrderReferences());
+
+        // Buyer order references
+
+        $this->assertCount(1, $documentDTO->getBuyerOrderReferences());
+
+        $buyerOrderReference = $documentDTO->getBuyerOrderReferences()[0];
+
+        $this->assertInstanceOf(InvoiceSuiteReferenceDocumentDTO::class, $buyerOrderReference);
+        $this->assertSame('BO-1', $buyerOrderReference->getReferenceNumber());
+        $this->assertNull($buyerOrderReference->getReferenceDate());
+
+        // Quotation references
+
+        $this->assertSame([], $documentDTO->getQuotationReferences());
+
+        // Contract references
+
+        $this->assertSame([], $documentDTO->getContractReferences());
+
+        // Additional references
+
+        $this->assertSame([], $documentDTO->getAdditionalReferences());
+
+        // Invoice references
+
+        $this->assertSame([], $documentDTO->getInvoiceReferences());
+
+        // Project references
+
+        $this->assertSame([], $documentDTO->getProjectReferences());
+
+        // Ultimate customer order references
+
+        $this->assertSame([], $documentDTO->getUltimateCustomerOrderReferences());
+
+        // Despatch advice references
+
+        $this->assertSame([], $documentDTO->getDespatchAdviceReferences());
+
+        // Receiving advice references
+
+        $this->assertSame([], $documentDTO->getReceivingAdviceReferences());
+
+        // Delivery note references
+
+        $this->assertSame([], $documentDTO->getDeliveryNoteReferences());
+
+        // Seller party
+
+        $sellerParty = $documentDTO->getSellerParty();
+
+        $this->assertInstanceOf(InvoiceSuitePartyDTO::class, $sellerParty);
+        $this->assertSame(['Lieferant GmbH'], $sellerParty->getNames());
+        $this->assertSame([], $sellerParty->getDescriptions());
+        $this->assertSame([], $sellerParty->getRoleCodes());
+        $this->assertSame([], $sellerParty->getIds());
+        $this->assertSame([], $sellerParty->getGlobalIds());
+
+        $this->assertCount(3, $sellerParty->getTaxRegistrations());
+
+        $taxRegistration = $sellerParty->getTaxRegistrations()[0];
+
+        $this->assertInstanceOf(InvoiceSuiteIdDTO::class, $taxRegistration);
+        $this->assertSame('893489787987', $taxRegistration->getId());
+        $this->assertSame('VA', $taxRegistration->getIdType());
+
+        $taxRegistration = $sellerParty->getTaxRegistrations()[1];
+
+        $this->assertInstanceOf(InvoiceSuiteIdDTO::class, $taxRegistration);
+        $this->assertSame('893489787987-X', $taxRegistration->getId());
+        $this->assertSame('FC', $taxRegistration->getIdType());
+
+        $taxRegistration = $sellerParty->getTaxRegistrations()[2];
+
+        $this->assertInstanceOf(InvoiceSuiteIdDTO::class, $taxRegistration);
+        $this->assertSame('893489787987-AA', $taxRegistration->getId());
+        $this->assertSame('VA', $taxRegistration->getIdType());
+
+        $this->assertCount(1, $sellerParty->getAddresses());
+
+        $address = $sellerParty->getAddresses()[0];
+
+        $this->assertInstanceOf(InvoiceSuiteAddressDTO::class, $address);
+        $this->assertNull($address->getAddressLine1());
+        $this->assertNull($address->getAddressLine2());
+        $this->assertNull($address->getAddressLine3());
+        $this->assertNull($address->getPostcode());
+        $this->assertNull($address->getCity());
+        $this->assertSame('DE', $address->getCountry());
+        $this->assertNull($address->getSubDivision());
+
+        $this->assertCount(1, $sellerParty->getLegalOrganisations());
+
+        $legalOrganisation = $sellerParty->getLegalOrganisations()[0];
+
+        $this->assertInstanceOf(InvoiceSuiteOrganisationDTO::class, $legalOrganisation);
+        $this->assertSame('3874837489237', $legalOrganisation->getId());
+        $this->assertSame('8884', $legalOrganisation->getIdType());
+        $this->assertNull($legalOrganisation->getName());
+        $this->assertSame([], $sellerParty->getContacts());
+        $this->assertSame([], $sellerParty->getCommunications());
+
+        // Buyer party
+
+        $buyerParty = $documentDTO->getBuyerParty();
+
+        $this->assertInstanceOf(InvoiceSuitePartyDTO::class, $buyerParty);
+        $this->assertSame(['Kunde GmbH'], $buyerParty->getNames());
+        $this->assertSame([], $buyerParty->getDescriptions());
+        $this->assertSame([], $buyerParty->getRoleCodes());
+        $this->assertSame([], $buyerParty->getIds());
+        $this->assertSame([], $buyerParty->getGlobalIds());
+        $this->assertSame([], $buyerParty->getTaxRegistrations());
+        $this->assertSame([], $buyerParty->getAddresses());
+
+        $this->assertCount(1, $buyerParty->getLegalOrganisations());
+
+        $legalOrganisation = $buyerParty->getLegalOrganisations()[0];
+
+        $this->assertInstanceOf(InvoiceSuiteOrganisationDTO::class, $legalOrganisation);
+        $this->assertSame('3874837489237', $legalOrganisation->getId());
+        $this->assertSame('8884', $legalOrganisation->getIdType());
+        $this->assertNull($legalOrganisation->getName());
+        $this->assertSame([], $buyerParty->getContacts());
+        $this->assertSame([], $buyerParty->getCommunications());
+
+        // Seller tax representative party
+
+        $sellerTaxRepresentativeParty = $documentDTO->getSellerTaxRepresentativeParty();
+
+        $this->assertInstanceOf(InvoiceSuitePartyDTO::class, $sellerTaxRepresentativeParty);
+        $this->assertSame([], $sellerTaxRepresentativeParty->getNames());
+        $this->assertSame([], $sellerTaxRepresentativeParty->getDescriptions());
+        $this->assertSame([], $sellerTaxRepresentativeParty->getRoleCodes());
+        $this->assertSame([], $sellerTaxRepresentativeParty->getIds());
+        $this->assertSame([], $sellerTaxRepresentativeParty->getGlobalIds());
+        $this->assertSame([], $sellerTaxRepresentativeParty->getTaxRegistrations());
+        $this->assertSame([], $sellerTaxRepresentativeParty->getAddresses());
+        $this->assertSame([], $sellerTaxRepresentativeParty->getLegalOrganisations());
+        $this->assertSame([], $sellerTaxRepresentativeParty->getContacts());
+        $this->assertSame([], $sellerTaxRepresentativeParty->getCommunications());
+
+        // Buyer tax representative party
+
+        $buyerTaxRepresentativeParty = $documentDTO->getBuyerTaxRepresentativeParty();
+
+        $this->assertInstanceOf(InvoiceSuitePartyDTO::class, $buyerTaxRepresentativeParty);
+        $this->assertSame([], $buyerTaxRepresentativeParty->getNames());
+        $this->assertSame([], $buyerTaxRepresentativeParty->getDescriptions());
+        $this->assertSame([], $buyerTaxRepresentativeParty->getRoleCodes());
+        $this->assertSame([], $buyerTaxRepresentativeParty->getIds());
+        $this->assertSame([], $buyerTaxRepresentativeParty->getGlobalIds());
+        $this->assertSame([], $buyerTaxRepresentativeParty->getTaxRegistrations());
+        $this->assertSame([], $buyerTaxRepresentativeParty->getAddresses());
+        $this->assertSame([], $buyerTaxRepresentativeParty->getLegalOrganisations());
+        $this->assertSame([], $buyerTaxRepresentativeParty->getContacts());
+        $this->assertSame([], $buyerTaxRepresentativeParty->getCommunications());
+
+        // Sales agent party
+
+        $salesAgentParty = $documentDTO->getSalesAgentParty();
+
+        $this->assertInstanceOf(InvoiceSuitePartyDTO::class, $salesAgentParty);
+        $this->assertSame([], $salesAgentParty->getNames());
+        $this->assertSame([], $salesAgentParty->getDescriptions());
+        $this->assertSame([], $salesAgentParty->getRoleCodes());
+        $this->assertSame([], $salesAgentParty->getIds());
+        $this->assertSame([], $salesAgentParty->getGlobalIds());
+        $this->assertSame([], $salesAgentParty->getTaxRegistrations());
+        $this->assertSame([], $salesAgentParty->getAddresses());
+        $this->assertSame([], $salesAgentParty->getLegalOrganisations());
+        $this->assertSame([], $salesAgentParty->getContacts());
+        $this->assertSame([], $salesAgentParty->getCommunications());
+
+        // Buyer agent party
+
+        $buyerAgentParty = $documentDTO->getBuyerAgentParty();
+
+        $this->assertInstanceOf(InvoiceSuitePartyDTO::class, $buyerAgentParty);
+        $this->assertSame([], $buyerAgentParty->getNames());
+        $this->assertSame([], $buyerAgentParty->getDescriptions());
+        $this->assertSame([], $buyerAgentParty->getRoleCodes());
+        $this->assertSame([], $buyerAgentParty->getIds());
+        $this->assertSame([], $buyerAgentParty->getGlobalIds());
+        $this->assertSame([], $buyerAgentParty->getTaxRegistrations());
+        $this->assertSame([], $buyerAgentParty->getAddresses());
+        $this->assertSame([], $buyerAgentParty->getLegalOrganisations());
+        $this->assertSame([], $buyerAgentParty->getContacts());
+        $this->assertSame([], $buyerAgentParty->getCommunications());
+
+        // Product end user party
+
+        $productEndUserParty = $documentDTO->getProductEndUserParty();
+
+        $this->assertInstanceOf(InvoiceSuitePartyDTO::class, $productEndUserParty);
+        $this->assertSame([], $productEndUserParty->getNames());
+        $this->assertSame([], $productEndUserParty->getDescriptions());
+        $this->assertSame([], $productEndUserParty->getRoleCodes());
+        $this->assertSame([], $productEndUserParty->getIds());
+        $this->assertSame([], $productEndUserParty->getGlobalIds());
+        $this->assertSame([], $productEndUserParty->getTaxRegistrations());
+        $this->assertSame([], $productEndUserParty->getAddresses());
+        $this->assertSame([], $productEndUserParty->getLegalOrganisations());
+        $this->assertSame([], $productEndUserParty->getContacts());
+        $this->assertSame([], $productEndUserParty->getCommunications());
+
+        // Ship to party
+
+        $shipToParty = $documentDTO->getShipToParty();
+
+        $this->assertInstanceOf(InvoiceSuitePartyDTO::class, $shipToParty);
+        $this->assertSame([], $shipToParty->getNames());
+        $this->assertSame([], $shipToParty->getDescriptions());
+        $this->assertSame([], $shipToParty->getRoleCodes());
+        $this->assertSame([], $shipToParty->getIds());
+        $this->assertSame([], $shipToParty->getGlobalIds());
+        $this->assertSame([], $shipToParty->getTaxRegistrations());
+        $this->assertSame([], $shipToParty->getAddresses());
+        $this->assertSame([], $shipToParty->getLegalOrganisations());
+        $this->assertSame([], $shipToParty->getContacts());
+        $this->assertSame([], $shipToParty->getCommunications());
+
+        // Ultimate ship to party
+
+        $ultimateShipToParty = $documentDTO->getUltimateShipToParty();
+
+        $this->assertInstanceOf(InvoiceSuitePartyDTO::class, $ultimateShipToParty);
+        $this->assertSame([], $ultimateShipToParty->getNames());
+        $this->assertSame([], $ultimateShipToParty->getDescriptions());
+        $this->assertSame([], $ultimateShipToParty->getRoleCodes());
+        $this->assertSame([], $ultimateShipToParty->getIds());
+        $this->assertSame([], $ultimateShipToParty->getGlobalIds());
+        $this->assertSame([], $ultimateShipToParty->getTaxRegistrations());
+        $this->assertSame([], $ultimateShipToParty->getAddresses());
+        $this->assertSame([], $ultimateShipToParty->getLegalOrganisations());
+        $this->assertSame([], $ultimateShipToParty->getContacts());
+        $this->assertSame([], $ultimateShipToParty->getCommunications());
+
+        // Ship from party
+
+        $shipFromParty = $documentDTO->getShipFromParty();
+
+        $this->assertInstanceOf(InvoiceSuitePartyDTO::class, $shipFromParty);
+        $this->assertSame([], $shipFromParty->getNames());
+        $this->assertSame([], $shipFromParty->getDescriptions());
+        $this->assertSame([], $shipFromParty->getRoleCodes());
+        $this->assertSame([], $shipFromParty->getIds());
+        $this->assertSame([], $shipFromParty->getGlobalIds());
+        $this->assertSame([], $shipFromParty->getTaxRegistrations());
+        $this->assertSame([], $shipFromParty->getAddresses());
+        $this->assertSame([], $shipFromParty->getLegalOrganisations());
+        $this->assertSame([], $shipFromParty->getContacts());
+        $this->assertSame([], $shipFromParty->getCommunications());
+
+        // Invoicer party
+
+        $invoicerParty = $documentDTO->getInvoicerParty();
+
+        $this->assertInstanceOf(InvoiceSuitePartyDTO::class, $invoicerParty);
+        $this->assertSame([], $invoicerParty->getNames());
+        $this->assertSame([], $invoicerParty->getDescriptions());
+        $this->assertSame([], $invoicerParty->getRoleCodes());
+        $this->assertSame([], $invoicerParty->getIds());
+        $this->assertSame([], $invoicerParty->getGlobalIds());
+        $this->assertSame([], $invoicerParty->getTaxRegistrations());
+        $this->assertSame([], $invoicerParty->getAddresses());
+        $this->assertSame([], $invoicerParty->getLegalOrganisations());
+        $this->assertSame([], $invoicerParty->getContacts());
+        $this->assertSame([], $invoicerParty->getCommunications());
+
+        // Invoicee party
+
+        $invoiceeParty = $documentDTO->getInvoiceeParty();
+
+        $this->assertInstanceOf(InvoiceSuitePartyDTO::class, $invoiceeParty);
+        $this->assertSame([], $invoiceeParty->getNames());
+        $this->assertSame([], $invoiceeParty->getDescriptions());
+        $this->assertSame([], $invoiceeParty->getRoleCodes());
+        $this->assertSame([], $invoiceeParty->getIds());
+        $this->assertSame([], $invoiceeParty->getGlobalIds());
+        $this->assertSame([], $invoiceeParty->getTaxRegistrations());
+        $this->assertSame([], $invoiceeParty->getAddresses());
+        $this->assertSame([], $invoiceeParty->getLegalOrganisations());
+        $this->assertSame([], $invoiceeParty->getContacts());
+        $this->assertSame([], $invoiceeParty->getCommunications());
+
+        // Payee party
+
+        $payeeParty = $documentDTO->getPayeeParty();
+
+        $this->assertInstanceOf(InvoiceSuitePartyDTO::class, $payeeParty);
+        $this->assertSame([], $payeeParty->getNames());
+        $this->assertSame([], $payeeParty->getDescriptions());
+        $this->assertSame([], $payeeParty->getRoleCodes());
+        $this->assertSame([], $payeeParty->getIds());
+        $this->assertSame([], $payeeParty->getGlobalIds());
+        $this->assertSame([], $payeeParty->getTaxRegistrations());
+        $this->assertSame([], $payeeParty->getAddresses());
+        $this->assertSame([], $payeeParty->getLegalOrganisations());
+        $this->assertSame([], $payeeParty->getContacts());
+        $this->assertSame([], $payeeParty->getCommunications());
+
+        // Payer party
+
+        $payerParty = $documentDTO->getPayerParty();
+
+        $this->assertInstanceOf(InvoiceSuitePartyDTO::class, $payerParty);
+        $this->assertSame([], $payerParty->getNames());
+        $this->assertSame([], $payerParty->getDescriptions());
+        $this->assertSame([], $payerParty->getRoleCodes());
+        $this->assertSame([], $payerParty->getIds());
+        $this->assertSame([], $payerParty->getGlobalIds());
+        $this->assertSame([], $payerParty->getTaxRegistrations());
+        $this->assertSame([], $payerParty->getAddresses());
+        $this->assertSame([], $payerParty->getLegalOrganisations());
+        $this->assertSame([], $payerParty->getContacts());
+        $this->assertSame([], $payerParty->getCommunications());
+
+        // Payment means
+
+        $this->assertSame([], $documentDTO->getPaymentMeans());
+
+        // Payment terms
+
+        $this->assertSame([], $documentDTO->getPaymentTerms());
+
+        // Creditor references
+
+        $this->assertSame([], $documentDTO->getCreditorReferences());
+
+        // Payment references
+
+        $this->assertSame([], $documentDTO->getPaymentReferences());
+
+        // Buyer references
+
+        $this->assertCount(1, $documentDTO->getBuyerReferences());
+
+        $buyerReference = $documentDTO->getBuyerReferences()[0];
+
+        $this->assertInstanceOf(InvoiceSuiteIdDTO::class, $buyerReference);
+        $this->assertSame('LEITWEGID', $buyerReference->getId());
+        $this->assertNull($buyerReference->getIdType());
+
+        // Positions
+
+        $this->assertSame([], $documentDTO->getPositions());
+
+        // Delivery terms
+
+        $this->assertCount(1, $documentDTO->getDeliveryTerms());
+
+        $deliveryTerm = $documentDTO->getDeliveryTerms()[0];
+
+        $this->assertInstanceOf(InvoiceSuiteIdDTO::class, $deliveryTerm);
+        $this->assertNull($deliveryTerm->getId());
+        $this->assertNull($deliveryTerm->getIdType());
+
+        // Taxes
+
+        $this->assertSame([], $documentDTO->getTaxes());
+
+        // Allowance charges
+
+        $this->assertSame([], $documentDTO->getAllowanceCharges());
+
+        // Service charges
+
+        $this->assertSame([], $documentDTO->getServiceCharges());
+
+        // Summations
+
+        $this->assertCount(1, $documentDTO->getSummations());
+
+        $summation = $documentDTO->getSummations()[0];
+
+        $this->assertInstanceOf(InvoiceSuiteSummationDTO::class, $summation);
+        $this->assertNull($summation->getNetAmount());
+        $this->assertNull($summation->getChargeTotalAmount());
+        $this->assertNull($summation->getDiscountTotalAmount());
+        $this->assertEqualsWithDelta(4.0, $summation->getTaxBasisAmount(), PHP_FLOAT_EPSILON);
+        $this->assertEqualsWithDelta(5.0, $summation->getTaxTotalAmount(), PHP_FLOAT_EPSILON);
+        $this->assertNull($summation->getTaxTotalAmount2());
+        $this->assertEqualsWithDelta(7.0, $summation->getGrossAmount(), PHP_FLOAT_EPSILON);
+        $this->assertEqualsWithDelta(8.0, $summation->getDueAmount(), PHP_FLOAT_EPSILON);
+        $this->assertNull($summation->getPrepaidAmount());
+        $this->assertNull($summation->getRoungingAmount());
+
+        // Specified advance payments
+
+        $this->assertSame([], $documentDTO->getSpecifiedAdvancePayments());
     }
 
     public function testCopyToBuilder(): void

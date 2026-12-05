@@ -3218,20 +3218,20 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newDocumentNo __BT-1, From MINIMUM__ The document no issued by the seller
      * @return static
      *
-     * @param-out string $newDocumentNo
+     * @param-out null|string $newDocumentNo
      */
     public function getDocumentNo(
         ?string &$newDocumentNo
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newDocumentNo = '';
+        $newDocumentNo = null;
 
         if ($this->supportsNotAtLeastMinimumWithTrace(__METHOD__)) {
             return $this;
         }
 
-        $newDocumentNo = $this->getCrossIndustryRootObject()->getExchangedDocument()?->getID()?->getValue() ?? '';
+        $newDocumentNo = $this->getCrossIndustryRootObject()->getExchangedDocument()?->getID()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -3244,20 +3244,20 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newDocumentType __BT-3, From MINIMUM__ The type of the document
      * @return static
      *
-     * @param-out string $newDocumentType
+     * @param-out null|string $newDocumentType
      */
     public function getDocumentType(
         ?string &$newDocumentType
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newDocumentType = '';
+        $newDocumentType = null;
 
         if ($this->supportsNotAtLeastMinimumWithTrace(__METHOD__)) {
             return $this;
         }
 
-        $newDocumentType = $this->getCrossIndustryRootObject()->getExchangedDocument()?->getTypeCode()?->getValue() ?? '';
+        $newDocumentType = $this->getCrossIndustryRootObject()->getExchangedDocument()?->getTypeCode()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -3270,20 +3270,20 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newDocumentDescription __BT-X-2, From EXTENDED__ The documenttype as free text
      * @return static
      *
-     * @param-out string $newDocumentDescription
+     * @param-out null|string $newDocumentDescription
      */
     public function getDocumentDescription(
         ?string &$newDocumentDescription
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newDocumentDescription = '';
+        $newDocumentDescription = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
         }
 
-        $newDocumentDescription = $this->getCrossIndustryRootObject()->getExchangedDocument()?->getName()?->getValue() ?? '';
+        $newDocumentDescription = $this->getCrossIndustryRootObject()->getExchangedDocument()?->getName()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -3296,20 +3296,20 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newDocumentLanguage __BT-X-4, From EXTENDED__ Language indicator. The language code in which the document was written
      * @return static
      *
-     * @param-out string $newDocumentLanguage
+     * @param-out null|string $newDocumentLanguage
      */
     public function getDocumentLanguage(
         ?string &$newDocumentLanguage
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newDocumentLanguage = '';
+        $newDocumentLanguage = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
         }
 
-        $newDocumentLanguage = $this->getCrossIndustryRootObject()->getExchangedDocument()?->getLanguageID()?->getValue() ?? '';
+        $newDocumentLanguage = $this->getCrossIndustryRootObject()->getExchangedDocument()?->getLanguageID()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -3384,14 +3384,14 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newDocumentCurrency __BT-5, From MINIMUM__ Code for the invoice currency
      * @return static
      *
-     * @param-out string $newDocumentCurrency
+     * @param-out null|string $newDocumentCurrency
      */
     public function getDocumentCurrency(
         ?string &$newDocumentCurrency
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newDocumentCurrency = '';
+        $newDocumentCurrency = null;
 
         if ($this->supportsNotAtLeastMinimumWithTrace(__METHOD__)) {
             return $this;
@@ -3400,7 +3400,7 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
         $newDocumentCurrency = $this->getCrossIndustryRootObject()->getSupplyChainTradeTransaction()
             ?->getApplicableHeaderTradeSettlement()
             ?->getInvoiceCurrencyCode()
-            ?->getValue() ?? '';
+            ?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -3413,14 +3413,14 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newDocumentTaxCurrency __BT-6, From BASIC WL__ Code for the tax currency
      * @return static
      *
-     * @param-out string $newDocumentTaxCurrency
+     * @param-out null|string $newDocumentTaxCurrency
      */
     public function getDocumentTaxCurrency(
         ?string &$newDocumentTaxCurrency
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newDocumentTaxCurrency = '';
+        $newDocumentTaxCurrency = null;
 
         if ($this->supportsNotAtLeastBasicWlWithTrace(__METHOD__)) {
             return $this;
@@ -3429,7 +3429,7 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
         $newDocumentTaxCurrency = $this->getCrossIndustryRootObject()->getSupplyChainTradeTransaction()
             ?->getApplicableHeaderTradeSettlement()
             ?->getTaxCurrencyCode()
-            ?->getValue() ?? '';
+            ?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -3442,14 +3442,14 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|bool $newDocumentIsCopy __BT-X-1-00, From EXTENDED__ Indicates that the document is a copy
      * @return static
      *
-     * @param-out bool $newDocumentIsCopy
+     * @param-out null|bool $newDocumentIsCopy
      */
     public function getDocumentIsCopy(
         ?bool &$newDocumentIsCopy = null
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newDocumentIsCopy = false;
+        $newDocumentIsCopy = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
@@ -3457,7 +3457,7 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
 
         $newDocumentIsCopy = $this->getCrossIndustryRootObject()->getExchangedDocument()
             ?->getCopyIndicator()
-            ?->getIndicator() ?? false;
+            ?->getIndicator();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -3470,14 +3470,14 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|bool $newDocumentIsTest __BT-X-3-00, From EXTENDED__ Indicates that the document is a test
      * @return static
      *
-     * @param-out bool $newDocumentIsTest
+     * @param-out null|bool $newDocumentIsTest
      */
     public function getDocumentIsTest(
         ?bool &$newDocumentIsTest
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newDocumentIsTest = false;
+        $newDocumentIsTest = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
@@ -3485,7 +3485,7 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
 
         $newDocumentIsTest = $this->getCrossIndustryRootObject()->getExchangedDocumentContext()
             ?->getTestIndicator()
-            ?->getIndicator() ?? false;
+            ?->getIndicator();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -3538,9 +3538,9 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newSubjectCode __BT-21, From BASIC WL__ Qualification of the free text for the invoice
      * @return static
      *
-     * @param-out string $newContent
-     * @param-out string $newContentCode
-     * @param-out string $newSubjectCode
+     * @param-out null|string $newContent
+     * @param-out null|string $newContentCode
+     * @param-out null|string $newSubjectCode
      */
     public function getDocumentNote(
         ?string &$newContent,
@@ -3549,9 +3549,9 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newContent = '';
-        $newContentCode = '';
-        $newSubjectCode = '';
+        $newContent = null;
+        $newContentCode = null;
+        $newSubjectCode = null;
 
         if ($this->supportsNotAtLeastBasicWlWithTrace(__METHOD__)) {
             return $this;
@@ -3567,9 +3567,9 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentNote = $documentNotes[InvoiceSuitePointerUtils::getValue('documentnote')];
 
-        $newContent = $documentNote->getContent()?->getValue() ?? '';
-        $newContentCode = $this->supportsAtLeastExtended() ? ($documentNote->getContentCode()?->getValue() ?? '') : '';
-        $newSubjectCode = $documentNote->getSubjectCode()?->getValue() ?? '';
+        $newContent = $documentNote->getContent()?->getValue();
+        $newContentCode = $this->supportsAtLeastExtended() ? ($documentNote->getContentCode()?->getValue()) : null;
+        $newSubjectCode = $documentNote->getSubjectCode()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -3624,7 +3624,7 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      *
      * @param-out null|DateTimeInterface $newStartDate
      * @param-out null|DateTimeInterface $newEndDate
-     * @param-out string                 $newDescription
+     * @param-out null|string            $newDescription
      *
      * @throws ValueError
      */
@@ -3637,7 +3637,7 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
 
         $newStartDate = null;
         $newEndDate = null;
-        $newDescription = '';
+        $newDescription = null;
 
         if ($this->supportsNotAtLeastBasicWlWithTrace(__METHOD__)) {
             return $this;
@@ -3661,7 +3661,7 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
             $billingPeriod->getEndDateTime()?->getDateTimeString()->getValue(),
             $billingPeriod->getEndDateTime()?->getDateTimeString()->getFormat(),
         );
-        $newDescription = $this->supportsAtLeastExtended() ? ($billingPeriod->getDescription()?->getValue() ?? '') : '';
+        $newDescription = $this->supportsAtLeastExtended() ? ($billingPeriod->getDescription()?->getValue()) : null;
 
         $this->traceMethodExit(__METHOD__);
 
@@ -3719,8 +3719,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newAccountId __BT-19, From BASIC WL__ Posting reference of the byuer
      * @return static
      *
-     * @param-out string $newType
-     * @param-out string $newAccountId
+     * @param-out null|string $newType
+     * @param-out null|string $newAccountId
      */
     public function getDocumentPostingReference(
         ?string &$newType,
@@ -3728,8 +3728,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newType = '';
-        $newAccountId = '';
+        $newType = null;
+        $newAccountId = null;
 
         if ($this->supportsNotAtLeastBasicWlWithTrace(__METHOD__)) {
             return $this;
@@ -3750,8 +3750,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentPostingReference = $documentPostingReferences[InvoiceSuitePointerUtils::getValue('documentpostingreference')];
 
-        $newType = $this->supportsAtLeastExtended() ? ($documentPostingReference->getTypeCode()?->getValue() ?? '') : '';
-        $newAccountId = $documentPostingReference->getID()?->getValue() ?? '';
+        $newType = $this->supportsAtLeastExtended() ? ($documentPostingReference->getTypeCode()?->getValue()) : null;
+        $newAccountId = $documentPostingReference->getID()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -3803,7 +3803,7 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|DateTimeInterface $newReferenceDate   __BT-X-146, From EXTENDED__ Seller's order confirmation date
      * @return static
      *
-     * @param-out string                 $newReferenceNumber
+     * @param-out null|string            $newReferenceNumber
      * @param-out null|DateTimeInterface $newReferenceDate
      *
      * @throws ValueError
@@ -3814,7 +3814,7 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newReferenceNumber = '';
+        $newReferenceNumber = null;
         $newReferenceDate = null;
 
         if ($this->supportsNotAtLeastEn16931WithTrace(__METHOD__)) {
@@ -3831,7 +3831,7 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentSellerOrderReference = $documentSellerOrderReferences[InvoiceSuitePointerUtils::getValue('documentsellerorderreference')];
 
-        $newReferenceNumber = $documentSellerOrderReference->getIssuerAssignedID()?->getValue() ?? '';
+        $newReferenceNumber = $documentSellerOrderReference->getIssuerAssignedID()?->getValue();
         $newReferenceDate = $this->supportsAtLeastExtended() ? InvoiceSuiteDateTimeUtils::convertZfFxDateStringToDateTime(
             $documentSellerOrderReference->getFormattedIssueDateTime()?->getDateTimeString()?->getValue() ?? '',
             $documentSellerOrderReference->getFormattedIssueDateTime()?->getDateTimeString()?->getFormat() ?? '',
@@ -3887,7 +3887,7 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|DateTimeInterface $newReferenceDate   __BT-X-147, From EXTENDED__ Buyer's order date
      * @return static
      *
-     * @param-out string                 $newReferenceNumber
+     * @param-out null|string            $newReferenceNumber
      * @param-out null|DateTimeInterface $newReferenceDate
      *
      * @throws ValueError
@@ -3898,7 +3898,7 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newReferenceNumber = '';
+        $newReferenceNumber = null;
         $newReferenceDate = null;
 
         if ($this->supportsNotAtLeastMinimumWithTrace(__METHOD__)) {
@@ -3915,7 +3915,7 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentBuyerOrderReference = $documentBuyerOrderReferences[InvoiceSuitePointerUtils::getValue('documentbuyerorderreference')];
 
-        $newReferenceNumber = $documentBuyerOrderReference->getIssuerAssignedID()?->getValue() ?? '';
+        $newReferenceNumber = $documentBuyerOrderReference->getIssuerAssignedID()?->getValue();
         $newReferenceDate = $this->supportsAtLeastExtended() ? InvoiceSuiteDateTimeUtils::convertZfFxDateStringToDateTime(
             $documentBuyerOrderReference->getFormattedIssueDateTime()?->getDateTimeString()?->getValue() ?? '',
             $documentBuyerOrderReference->getFormattedIssueDateTime()?->getDateTimeString()?->getFormat() ?? '',
@@ -3971,7 +3971,7 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|DateTimeInterface $newReferenceDate   __BT-X-404, From EXTENDED__ Quotation date
      * @return static
      *
-     * @param-out string                 $newReferenceNumber
+     * @param-out null|string            $newReferenceNumber
      * @param-out null|DateTimeInterface $newReferenceDate
      *
      * @throws ValueError
@@ -3982,7 +3982,7 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newReferenceNumber = '';
+        $newReferenceNumber = null;
         $newReferenceDate = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
@@ -3999,7 +3999,7 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentQuotationReference = $documentQuotationReferences[InvoiceSuitePointerUtils::getValue('documentquotationreference')];
 
-        $newReferenceNumber = $documentQuotationReference->getIssuerAssignedID()?->getValue() ?? '';
+        $newReferenceNumber = $documentQuotationReference->getIssuerAssignedID()?->getValue();
         $newReferenceDate = InvoiceSuiteDateTimeUtils::convertZfFxDateStringToDateTime(
             $documentQuotationReference->getFormattedIssueDateTime()?->getDateTimeString()?->getValue() ?? '',
             $documentQuotationReference->getFormattedIssueDateTime()?->getDateTimeString()?->getFormat() ?? '',
@@ -4055,7 +4055,7 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|DateTimeInterface $newReferenceDate   __BT-X-26, From EXTENDED__ Contract date
      * @return static
      *
-     * @param-out string                 $newReferenceNumber
+     * @param-out null|string            $newReferenceNumber
      * @param-out null|DateTimeInterface $newReferenceDate
      *
      * @throws ValueError
@@ -4066,7 +4066,7 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newReferenceNumber = '';
+        $newReferenceNumber = null;
         $newReferenceDate = null;
 
         if ($this->supportsNotAtLeastBasicWlWithTrace(__METHOD__)) {
@@ -4083,7 +4083,7 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentContractReference = $documentContractReferences[InvoiceSuitePointerUtils::getValue('documentcontractreference')];
 
-        $newReferenceNumber = $documentContractReference->getIssuerAssignedID()?->getValue() ?? '';
+        $newReferenceNumber = $documentContractReference->getIssuerAssignedID()?->getValue();
         $newReferenceDate = $this->supportsAtLeastExtended() ? InvoiceSuiteDateTimeUtils::convertZfFxDateStringToDateTime(
             $documentContractReference->getFormattedIssueDateTime()?->getDateTimeString()?->getValue() ?? '',
             $documentContractReference->getFormattedIssueDateTime()?->getDateTimeString()?->getFormat() ?? '',
@@ -4143,11 +4143,11 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|InvoiceSuiteAttachment $newInvoiceSuiteAttachment __BT-125, From EN 16931__ Additional document attachment
      * @return static
      *
-     * @param-out string                      $newReferenceNumber
+     * @param-out null|string                 $newReferenceNumber
      * @param-out null|DateTimeInterface      $newReferenceDate
-     * @param-out string                      $newTypeCode
-     * @param-out string                      $newReferenceTypeCode
-     * @param-out string                      $newDescription
+     * @param-out null|string                 $newTypeCode
+     * @param-out null|string                 $newReferenceTypeCode
+     * @param-out null|string                 $newDescription
      * @param-out null|InvoiceSuiteAttachment $newInvoiceSuiteAttachment
      *
      * @throws InvoiceSuiteInvalidArgumentException
@@ -4163,11 +4163,11 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newReferenceNumber = '';
+        $newReferenceNumber = null;
         $newReferenceDate = null;
-        $newTypeCode = '';
-        $newReferenceTypeCode = '';
-        $newDescription = '';
+        $newTypeCode = null;
+        $newReferenceTypeCode = null;
+        $newDescription = null;
         $newInvoiceSuiteAttachment = null;
 
         if ($this->supportsNotAtLeastEn16931WithTrace(__METHOD__)) {
@@ -4184,14 +4184,14 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentAdditionalReference = $documentAdditionalReferences[InvoiceSuitePointerUtils::getValue('documentadditionalreference')];
 
-        $newReferenceNumber = $documentAdditionalReference->getIssuerAssignedID()?->getValue() ?? '';
+        $newReferenceNumber = $documentAdditionalReference->getIssuerAssignedID()?->getValue();
         $newReferenceDate = $this->supportsAtLeastExtended() ? InvoiceSuiteDateTimeUtils::convertZfFxDateStringToDateTime(
             $documentAdditionalReference->getFormattedIssueDateTime()?->getDateTimeString()?->getValue() ?? '',
             $documentAdditionalReference->getFormattedIssueDateTime()?->getDateTimeString()?->getFormat() ?? '',
         ) : null;
-        $newTypeCode = $documentAdditionalReference->getTypeCode()?->getValue() ?? '';
-        $newReferenceTypeCode = $documentAdditionalReference->getReferenceTypeCode()?->getValue() ?? '';
-        $newDescription = $documentAdditionalReference->getName()?->getValue() ?? '';
+        $newTypeCode = $documentAdditionalReference->getTypeCode()?->getValue();
+        $newReferenceTypeCode = $documentAdditionalReference->getReferenceTypeCode()?->getValue();
+        $newDescription = $documentAdditionalReference->getName()?->getValue();
 
         if (!is_null($documentAdditionalReference->getAttachmentBinaryObject())) {
             $newInvoiceSuiteAttachment = InvoiceSuiteAttachment::fromBase64String(
@@ -4255,9 +4255,9 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string            $newTypeCode        __BT-X-555, From EXTENDED__ Type code of previous invoice
      * @return static
      *
-     * @param-out string                 $newReferenceNumber
+     * @param-out null|string            $newReferenceNumber
      * @param-out null|DateTimeInterface $newReferenceDate
-     * @param-out string                 $newTypeCode
+     * @param-out null|string            $newTypeCode
      *
      * @throws ValueError
      */
@@ -4268,9 +4268,9 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newReferenceNumber = '';
+        $newReferenceNumber = null;
         $newReferenceDate = null;
-        $newTypeCode = '';
+        $newTypeCode = null;
 
         if ($this->supportsNotAtLeastBasicWlWithTrace(__METHOD__)) {
             return $this;
@@ -4286,12 +4286,12 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentInvoiceReference = $documentInvoiceReferences[InvoiceSuitePointerUtils::getValue('documentinvoicereference')];
 
-        $newReferenceNumber = $documentInvoiceReference->getIssuerAssignedID()?->getValue() ?? '';
+        $newReferenceNumber = $documentInvoiceReference->getIssuerAssignedID()?->getValue();
         $newReferenceDate = InvoiceSuiteDateTimeUtils::convertZfFxDateStringToDateTime(
             $documentInvoiceReference->getFormattedIssueDateTime()?->getDateTimeString()?->getValue() ?? '',
             $documentInvoiceReference->getFormattedIssueDateTime()?->getDateTimeString()?->getFormat() ?? '',
         );
-        $newTypeCode = $this->supportsAtLeastExtended() ? ($documentInvoiceReference->getTypeCode()?->getValue() ?? '') : '';
+        $newTypeCode = $this->supportsAtLeastExtended() ? ($documentInvoiceReference->getTypeCode()?->getValue()) : null;
 
         $this->traceMethodExit(__METHOD__);
 
@@ -4343,8 +4343,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newName            __BT-11-0, From EN 16931__ Project name
      * @return static
      *
-     * @param-out string $newReferenceNumber
-     * @param-out string $newName
+     * @param-out null|string $newReferenceNumber
+     * @param-out null|string $newName
      */
     public function getDocumentProjectReference(
         ?string &$newReferenceNumber,
@@ -4352,8 +4352,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newReferenceNumber = '';
-        $newName = '';
+        $newReferenceNumber = null;
+        $newName = null;
 
         if ($this->supportsNotAtLeastEn16931WithTrace(__METHOD__)) {
             return $this;
@@ -4369,8 +4369,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentProjectReference = $documentProjectReferences[InvoiceSuitePointerUtils::getValue('documentprojectreference')];
 
-        $newReferenceNumber = $documentProjectReference->getID()?->getValue() ?? '';
-        $newName = $documentProjectReference->getName()?->getValue() ?? '';
+        $newReferenceNumber = $documentProjectReference->getID()?->getValue();
+        $newName = $documentProjectReference->getName()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -4422,7 +4422,7 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|DateTimeInterface $newReferenceDate   __BT-X-151, From EXTENDED__
      * @return static
      *
-     * @param-out string                 $newReferenceNumber
+     * @param-out null|string            $newReferenceNumber
      * @param-out null|DateTimeInterface $newReferenceDate
      *
      * @throws ValueError
@@ -4433,7 +4433,7 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newReferenceNumber = '';
+        $newReferenceNumber = null;
         $newReferenceDate = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
@@ -4450,7 +4450,7 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentUltimateCustomerOrderReference = $documentUltimateCustomerOrderReferences[InvoiceSuitePointerUtils::getValue('documentultimatecustomerorderreference')];
 
-        $newReferenceNumber = $documentUltimateCustomerOrderReference->getIssuerAssignedID()?->getValue() ?? '';
+        $newReferenceNumber = $documentUltimateCustomerOrderReference->getIssuerAssignedID()?->getValue();
         $newReferenceDate = InvoiceSuiteDateTimeUtils::convertZfFxDateStringToDateTime(
             $documentUltimateCustomerOrderReference->getFormattedIssueDateTime()?->getDateTimeString()?->getValue(),
             $documentUltimateCustomerOrderReference->getFormattedIssueDateTime()?->getDateTimeString()?->getFormat()
@@ -4506,7 +4506,7 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|DateTimeInterface $newReferenceDate   __BT-X-200, From EXTENDED__ Shipping notification date
      * @return static
      *
-     * @param-out string                 $newReferenceNumber
+     * @param-out null|string            $newReferenceNumber
      * @param-out null|DateTimeInterface $newReferenceDate
      *
      * @throws ValueError
@@ -4517,7 +4517,7 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newReferenceNumber = '';
+        $newReferenceNumber = null;
         $newReferenceDate = null;
 
         if ($this->supportsNotAtLeastBasicWlWithTrace(__METHOD__)) {
@@ -4534,7 +4534,7 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentDespatchAdviceReference = $documentDespatchAdviceReferences[InvoiceSuitePointerUtils::getValue('documentdespatchadvicereference')];
 
-        $newReferenceNumber = $documentDespatchAdviceReference->getIssuerAssignedID()?->getValue() ?? '';
+        $newReferenceNumber = $documentDespatchAdviceReference->getIssuerAssignedID()?->getValue();
         $newReferenceDate = $this->supportsAtLeastExtended() ? InvoiceSuiteDateTimeUtils::convertZfFxDateStringToDateTime(
             $documentDespatchAdviceReference->getFormattedIssueDateTime()?->getDateTimeString()?->getValue(),
             $documentDespatchAdviceReference->getFormattedIssueDateTime()?->getDateTimeString()?->getFormat()
@@ -4590,7 +4590,7 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|DateTimeInterface $newReferenceDate   __BT-X-201, From EXTENDED__ Receipt notification date
      * @return static
      *
-     * @param-out string                 $newReferenceNumber
+     * @param-out null|string            $newReferenceNumber
      * @param-out null|DateTimeInterface $newReferenceDate
      *
      * @throws ValueError
@@ -4601,7 +4601,7 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newReferenceNumber = '';
+        $newReferenceNumber = null;
         $newReferenceDate = null;
 
         if ($this->supportsNotAtLeastEn16931WithTrace(__METHOD__)) {
@@ -4618,7 +4618,7 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentReceivingAdviceReference = $documentReceivingAdviceReferences[InvoiceSuitePointerUtils::getValue('documentreceivingadvicereference')];
 
-        $newReferenceNumber = $documentReceivingAdviceReference->getIssuerAssignedID()?->getValue() ?? '';
+        $newReferenceNumber = $documentReceivingAdviceReference->getIssuerAssignedID()?->getValue();
         $newReferenceDate = $this->supportsAtLeastExtended() ? InvoiceSuiteDateTimeUtils::convertZfFxDateStringToDateTime(
             $documentReceivingAdviceReference->getFormattedIssueDateTime()?->getDateTimeString()?->getValue(),
             $documentReceivingAdviceReference->getFormattedIssueDateTime()?->getDateTimeString()?->getFormat()
@@ -4674,7 +4674,7 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|DateTimeInterface $newReferenceDate   __BT-X-203, From EXTENDED__ Delivery slip date
      * @return static
      *
-     * @param-out string                 $newReferenceNumber
+     * @param-out null|string            $newReferenceNumber
      * @param-out null|DateTimeInterface $newReferenceDate
      *
      * @throws ValueError
@@ -4685,7 +4685,7 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newReferenceNumber = '';
+        $newReferenceNumber = null;
         $newReferenceDate = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
@@ -4702,7 +4702,7 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentDeliveryNoteReference = $documentDeliveryNoteReferences[InvoiceSuitePointerUtils::getValue('documentdeliverynotereference')];
 
-        $newReferenceNumber = $documentDeliveryNoteReference->getIssuerAssignedID()?->getValue() ?? '';
+        $newReferenceNumber = $documentDeliveryNoteReference->getIssuerAssignedID()?->getValue();
         $newReferenceDate = InvoiceSuiteDateTimeUtils::convertZfFxDateStringToDateTime(
             $documentDeliveryNoteReference->getFormattedIssueDateTime()?->getDateTimeString()?->getValue(),
             $documentDeliveryNoteReference->getFormattedIssueDateTime()?->getDateTimeString()?->getFormat()
@@ -4750,20 +4750,20 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newBuyerReference __BT-10, From MINIMUM__ An identifier assigned by the buyer and used for internal routing
      * @return static
      *
-     * @param-out string $newBuyerReference
+     * @param-out null|string $newBuyerReference
      */
     public function getDocumentBuyerReference(
         ?string &$newBuyerReference
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newBuyerReference = '';
+        $newBuyerReference = null;
 
         if ($this->supportsNotAtLeastMinimumWithTrace(__METHOD__)) {
             return $this;
         }
 
-        $newBuyerReference = $this->getCrossIndustryRootObject()->getSupplyChainTradeTransaction()?->getApplicableHeaderTradeAgreement()?->getBuyerReference()?->getValue() ?? '';
+        $newBuyerReference = $this->getCrossIndustryRootObject()->getSupplyChainTradeTransaction()?->getApplicableHeaderTradeAgreement()?->getBuyerReference()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -4776,20 +4776,20 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newCode __BT-X-145, From EXTENDED__ The code indicating the type of delivery for these commercial delivery terms. To be selected from the entries in the list UNTDID 4053 + INCOTERMS
      * @return static
      *
-     * @param-out string $newCode
+     * @param-out null|string $newCode
      */
     public function getDocumentDeliveryTerms(
         ?string &$newCode = null
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newCode = '';
+        $newCode = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
         }
 
-        $newCode = $this->getCrossIndustryRootObject()->getSupplyChainTradeTransaction()?->getApplicableHeaderTradeAgreement()?->getApplicableTradeDeliveryTerms()?->getDeliveryTypeCode()?->getValue() ?? '';
+        $newCode = $this->getCrossIndustryRootObject()->getSupplyChainTradeTransaction()?->getApplicableHeaderTradeAgreement()?->getApplicableTradeDeliveryTerms()?->getDeliveryTypeCode()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -4802,20 +4802,20 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newName __BT-27, From MINIMUM__ The full formal name under which the party is registered
      * @return static
      *
-     * @param-out string $newName
+     * @param-out null|string $newName
      */
     public function getDocumentSellerName(
         ?string &$newName
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newName = '';
+        $newName = null;
 
         if ($this->supportsNotAtLeastMinimumWithTrace(__METHOD__)) {
             return $this;
         }
 
-        $newName = $this->getCrossIndustryRootObject()->getSupplyChainTradeTransaction()?->getApplicableHeaderTradeAgreement()?->getSellerTradeParty()?->getName()?->getValue() ?? '';
+        $newName = $this->getCrossIndustryRootObject()->getSupplyChainTradeTransaction()?->getApplicableHeaderTradeAgreement()?->getSellerTradeParty()?->getName()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -4828,20 +4828,20 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newDescription __BT-33, From EN 16931__ Further legal information that is relevant for the seller
      * @return static
      *
-     * @param-out string $newDescription
+     * @param-out null|string $newDescription
      */
     public function getDocumentSellerDescription(
         ?string &$newDescription
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newDescription = '';
+        $newDescription = null;
 
         if ($this->supportsNotAtLeastEn16931WithTrace(__METHOD__)) {
             return $this;
         }
 
-        $newDescription = $this->getCrossIndustryRootObject()->getSupplyChainTradeTransaction()?->getApplicableHeaderTradeAgreement()?->getSellerTradeParty()?->getDescription()?->getValue() ?? '';
+        $newDescription = $this->getCrossIndustryRootObject()->getSupplyChainTradeTransaction()?->getApplicableHeaderTradeAgreement()?->getSellerTradeParty()?->getDescription()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -4854,20 +4854,20 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newRoleCode __BT-X-543, From EXTENDED__ Party role code (UNTDID 3035)
      * @return static
      *
-     * @param-out string $newRoleCode
+     * @param-out null|string $newRoleCode
      */
     public function getDocumentSellerRoleCode(
         ?string &$newRoleCode
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newRoleCode = '';
+        $newRoleCode = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
         }
 
-        $newRoleCode = $this->getCrossIndustryRootObject()->getSupplyChainTradeTransaction()?->getApplicableHeaderTradeAgreement()?->getSellerTradeParty()?->getRoleCode()?->getValue() ?? '';
+        $newRoleCode = $this->getCrossIndustryRootObject()->getSupplyChainTradeTransaction()?->getApplicableHeaderTradeAgreement()?->getSellerTradeParty()?->getRoleCode()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -4918,14 +4918,14 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newId __BT-29, From BASIC WL__ An identifier of the party. In many systems, identification is key information.
      * @return static
      *
-     * @param-out string $newId
+     * @param-out null|string $newId
      */
     public function getDocumentSellerId(
         ?string &$newId
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newId = '';
+        $newId = null;
 
         if ($this->supportsNotAtLeastBasicWlWithTrace(__METHOD__)) {
             return $this;
@@ -4941,7 +4941,7 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentSellerId = $documentSellerIds[InvoiceSuitePointerUtils::getValue('documentsellerid')];
 
-        $newId = $documentSellerId->getValue() ?? '';
+        $newId = $documentSellerId->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -4993,8 +4993,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newGlobalIdType __BT-29-1, From BASIC WL__ Type of the global identifier of the party
      * @return static
      *
-     * @param-out string $newGlobalId
-     * @param-out string $newGlobalIdType
+     * @param-out null|string $newGlobalId
+     * @param-out null|string $newGlobalIdType
      */
     public function getDocumentSellerGlobalId(
         ?string &$newGlobalId,
@@ -5002,8 +5002,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newGlobalId = '';
-        $newGlobalIdType = '';
+        $newGlobalId = null;
+        $newGlobalIdType = null;
 
         if ($this->supportsNotAtLeastBasicWlWithTrace(__METHOD__)) {
             return $this;
@@ -5019,8 +5019,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentSellerGlobalId = $documentSellerGlobalIds[InvoiceSuitePointerUtils::getValue('documentsellerglobalid')];
 
-        $newGlobalId = $documentSellerGlobalId->getValue() ?? '';
-        $newGlobalIdType = $documentSellerGlobalId->getSchemeID() ?? '';
+        $newGlobalId = $documentSellerGlobalId->getValue();
+        $newGlobalIdType = $documentSellerGlobalId->getSchemeID();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -5072,8 +5072,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newTaxRegistrationId   __BT-31/BT-32, From MINIMUM__ Tax identification number
      * @return static
      *
-     * @param-out string $newTaxRegistrationType
-     * @param-out string $newTaxRegistrationId
+     * @param-out null|string $newTaxRegistrationType
+     * @param-out null|string $newTaxRegistrationId
      */
     public function getDocumentSellerTaxRegistration(
         ?string &$newTaxRegistrationType,
@@ -5081,8 +5081,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newTaxRegistrationType = '';
-        $newTaxRegistrationId = '';
+        $newTaxRegistrationType = null;
+        $newTaxRegistrationId = null;
 
         if ($this->supportsNotAtLeastMinimumWithTrace(__METHOD__)) {
             return $this;
@@ -5098,8 +5098,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentSellerTaxRegistration = $documentSellerTaxRegistrations[InvoiceSuitePointerUtils::getValue('documentsellertaxregistration')];
 
-        $newTaxRegistrationType = $documentSellerTaxRegistration->getID()?->getSchemeID() ?? '';
-        $newTaxRegistrationId = $documentSellerTaxRegistration->getID()?->getValue() ?? '';
+        $newTaxRegistrationType = $documentSellerTaxRegistration->getID()?->getSchemeID();
+        $newTaxRegistrationId = $documentSellerTaxRegistration->getID()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -5156,13 +5156,13 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newSubDivision  __BT-39, From BASIC WL__ Region or federal state in which the party's address is located
      * @return static
      *
-     * @param-out string $newAddressLine1
-     * @param-out string $newAddressLine2
-     * @param-out string $newAddressLine3
-     * @param-out string $newPostcode
-     * @param-out string $newCity
-     * @param-out string $newCountryId
-     * @param-out string $newSubDivision
+     * @param-out null|string $newAddressLine1
+     * @param-out null|string $newAddressLine2
+     * @param-out null|string $newAddressLine3
+     * @param-out null|string $newPostcode
+     * @param-out null|string $newCity
+     * @param-out null|string $newCountryId
+     * @param-out null|string $newSubDivision
      */
     public function getDocumentSellerAddress(
         ?string &$newAddressLine1,
@@ -5175,13 +5175,13 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newAddressLine1 = '';
-        $newAddressLine2 = '';
-        $newAddressLine3 = '';
-        $newPostcode = '';
-        $newCity = '';
-        $newCountryId = '';
-        $newSubDivision = '';
+        $newAddressLine1 = null;
+        $newAddressLine2 = null;
+        $newAddressLine3 = null;
+        $newPostcode = null;
+        $newCity = null;
+        $newCountryId = null;
+        $newSubDivision = null;
 
         if ($this->supportsNotAtLeastMinimumWithTrace(__METHOD__)) {
             return $this;
@@ -5197,13 +5197,13 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentSellerAddress = $documentSellerAddresses[InvoiceSuitePointerUtils::getValue('documentselleraddress')];
 
-        $newAddressLine1 = $this->supportsAtLeastBasicWl() ? ($documentSellerAddress->getLineOne()?->getValue() ?? '') : '';
-        $newAddressLine2 = $this->supportsAtLeastBasicWl() ? ($documentSellerAddress->getLineTwo()?->getValue() ?? '') : '';
-        $newAddressLine3 = $this->supportsAtLeastBasicWl() ? ($documentSellerAddress->getLineThree()?->getValue() ?? '') : '';
-        $newPostcode = $this->supportsAtLeastBasicWl() ? ($documentSellerAddress->getPostcodeCode()?->getValue() ?? '') : '';
-        $newCity = $this->supportsAtLeastBasicWl() ? ($documentSellerAddress->getCityName()?->getValue() ?? '') : '';
-        $newCountryId = $documentSellerAddress->getCountryID()?->getValue() ?? '';
-        $newSubDivision = $this->supportsAtLeastBasicWl() ? ($documentSellerAddress->getCountrySubDivisionName()?->getValue() ?? '') : '';
+        $newAddressLine1 = $this->supportsAtLeastBasicWl() ? ($documentSellerAddress->getLineOne()?->getValue()) : null;
+        $newAddressLine2 = $this->supportsAtLeastBasicWl() ? ($documentSellerAddress->getLineTwo()?->getValue()) : null;
+        $newAddressLine3 = $this->supportsAtLeastBasicWl() ? ($documentSellerAddress->getLineThree()?->getValue()) : null;
+        $newPostcode = $this->supportsAtLeastBasicWl() ? ($documentSellerAddress->getPostcodeCode()?->getValue()) : null;
+        $newCity = $this->supportsAtLeastBasicWl() ? ($documentSellerAddress->getCityName()?->getValue()) : null;
+        $newCountryId = $documentSellerAddress->getCountryID()?->getValue();
+        $newSubDivision = $this->supportsAtLeastBasicWl() ? ($documentSellerAddress->getCountrySubDivisionName()?->getValue()) : null;
 
         $this->traceMethodExit(__METHOD__);
 
@@ -5256,9 +5256,9 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newName __BT-28, From BASIC WL__ Name by which the party is known, if different from the party's name
      * @return static
      *
-     * @param-out string $newType
-     * @param-out string $newId
-     * @param-out string $newName
+     * @param-out null|string $newType
+     * @param-out null|string $newId
+     * @param-out null|string $newName
      */
     public function getDocumentSellerLegalOrganisation(
         ?string &$newType,
@@ -5267,9 +5267,9 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newType = '';
-        $newId = '';
-        $newName = '';
+        $newType = null;
+        $newId = null;
+        $newName = null;
 
         if ($this->supportsNotAtLeastMinimumWithTrace(__METHOD__)) {
             return $this;
@@ -5285,9 +5285,9 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentSellerLegalOrganisation = $documentSellerLegalOrganisations[InvoiceSuitePointerUtils::getValue('documentsellerlegalorganisation')];
 
-        $newType = $documentSellerLegalOrganisation->getID()?->getSchemeID() ?? '';
-        $newId = $documentSellerLegalOrganisation->getID()?->getValue() ?? '';
-        $newName = $this->supportsAtLeastBasicWl() ? ($documentSellerLegalOrganisation->getTradingBusinessName()?->getValue() ?? '') : '';
+        $newType = $documentSellerLegalOrganisation->getID()?->getSchemeID();
+        $newId = $documentSellerLegalOrganisation->getID()?->getValue();
+        $newName = $this->supportsAtLeastBasicWl() ? ($documentSellerLegalOrganisation->getTradingBusinessName()?->getValue()) : null;
 
         $this->traceMethodExit(__METHOD__);
 
@@ -5348,11 +5348,11 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newEmailAddress   __BT-43, From EN 16931__ E-Mail address of the contact point
      * @return static
      *
-     * @param-out string $newPersonName
-     * @param-out string $newDepartmentName
-     * @param-out string $newPhoneNumber
-     * @param-out string $newFaxNumber
-     * @param-out string $newEmailAddress
+     * @param-out null|string $newPersonName
+     * @param-out null|string $newDepartmentName
+     * @param-out null|string $newPhoneNumber
+     * @param-out null|string $newFaxNumber
+     * @param-out null|string $newEmailAddress
      */
     public function getDocumentSellerContact(
         ?string &$newPersonName,
@@ -5363,11 +5363,11 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newPersonName = '';
-        $newDepartmentName = '';
-        $newPhoneNumber = '';
-        $newFaxNumber = '';
-        $newEmailAddress = '';
+        $newPersonName = null;
+        $newDepartmentName = null;
+        $newPhoneNumber = null;
+        $newFaxNumber = null;
+        $newEmailAddress = null;
 
         if ($this->supportsNotAtLeastEn16931WithTrace(__METHOD__)) {
             return $this;
@@ -5388,11 +5388,11 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentSellerContact = $documentSellerContacts[InvoiceSuitePointerUtils::getValue('documentsellercontact')];
 
-        $newPersonName = $documentSellerContact->getPersonName()?->getValue() ?? '';
-        $newDepartmentName = $documentSellerContact->getDepartmentName()?->getValue() ?? '';
-        $newPhoneNumber = $documentSellerContact->getTelephoneUniversalCommunication()?->getCompleteNumber()?->getValue() ?? '';
-        $newFaxNumber = $this->supportsAtLeastExtended() ? ($documentSellerContact->getFaxUniversalCommunication()?->getCompleteNumber()?->getValue() ?? '') : '';
-        $newEmailAddress = $documentSellerContact->getEmailURIUniversalCommunication()?->getURIID()?->getValue() ?? '';
+        $newPersonName = $documentSellerContact->getPersonName()?->getValue();
+        $newDepartmentName = $documentSellerContact->getDepartmentName()?->getValue();
+        $newPhoneNumber = $documentSellerContact->getTelephoneUniversalCommunication()?->getCompleteNumber()?->getValue();
+        $newFaxNumber = $this->supportsAtLeastExtended() ? ($documentSellerContact->getFaxUniversalCommunication()?->getCompleteNumber()?->getValue()) : null;
+        $newEmailAddress = $documentSellerContact->getEmailURIUniversalCommunication()?->getURIID()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -5444,8 +5444,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newUri  __BT-34, From BASIC WL__ The party's electronic address
      * @return static
      *
-     * @param-out string $newType
-     * @param-out string $newUri
+     * @param-out null|string $newType
+     * @param-out null|string $newUri
      */
     public function getDocumentSellerCommunication(
         ?string &$newType,
@@ -5453,8 +5453,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newType = '';
-        $newUri = '';
+        $newType = null;
+        $newUri = null;
 
         if ($this->supportsNotAtLeastBasicWlWithTrace(__METHOD__)) {
             return $this;
@@ -5470,8 +5470,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentSellerElectronicCommunication = $documentSellerElectronicCommunications[InvoiceSuitePointerUtils::getValue('documentsellerecommunication')];
 
-        $newType = $documentSellerElectronicCommunication->getURIID()?->getSchemeID() ?? '';
-        $newUri = $documentSellerElectronicCommunication->getURIID()?->getValue() ?? '';
+        $newType = $documentSellerElectronicCommunication->getURIID()?->getSchemeID();
+        $newUri = $documentSellerElectronicCommunication->getURIID()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -5484,20 +5484,20 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newName __BT-44, From MINIMUM__ The full formal name under which the party is registered
      * @return static
      *
-     * @param-out string $newName
+     * @param-out null|string $newName
      */
     public function getDocumentBuyerName(
         ?string &$newName
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newName = '';
+        $newName = null;
 
         if ($this->supportsNotAtLeastMinimumWithTrace(__METHOD__)) {
             return $this;
         }
 
-        $newName = $this->getCrossIndustryRootObject()->getSupplyChainTradeTransaction()?->getApplicableHeaderTradeAgreement()?->getBuyerTradeParty()?->getName()?->getValue() ?? '';
+        $newName = $this->getCrossIndustryRootObject()->getSupplyChainTradeTransaction()?->getApplicableHeaderTradeAgreement()?->getBuyerTradeParty()?->getName()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -5510,20 +5510,20 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newDescription __BT-X-334, From EXTENDED__ Additional information about the buyer/customer party
      * @return static
      *
-     * @param-out string $newDescription
+     * @param-out null|string $newDescription
      */
     public function getDocumentBuyerDescription(
         ?string &$newDescription
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newDescription = '';
+        $newDescription = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
         }
 
-        $newDescription = $this->getCrossIndustryRootObject()->getSupplyChainTradeTransaction()?->getApplicableHeaderTradeAgreement()?->getBuyerTradeParty()?->getDescription()?->getValue() ?? '';
+        $newDescription = $this->getCrossIndustryRootObject()->getSupplyChainTradeTransaction()?->getApplicableHeaderTradeAgreement()?->getBuyerTradeParty()?->getDescription()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -5536,20 +5536,20 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newRoleCode __BT-X-544, From EXTENDED__ Party role code (UNTDID 3035)
      * @return static
      *
-     * @param-out string $newRoleCode
+     * @param-out null|string $newRoleCode
      */
     public function getDocumentBuyerRoleCode(
         ?string &$newRoleCode
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newRoleCode = '';
+        $newRoleCode = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
         }
 
-        $newRoleCode = $this->getCrossIndustryRootObject()->getSupplyChainTradeTransaction()?->getApplicableHeaderTradeAgreement()?->getBuyerTradeParty()?->getRoleCode()?->getValue() ?? '';
+        $newRoleCode = $this->getCrossIndustryRootObject()->getSupplyChainTradeTransaction()?->getApplicableHeaderTradeAgreement()?->getBuyerTradeParty()?->getRoleCode()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -5600,14 +5600,14 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newId __BT-46, From BASIC WL__ An identifier of the party. In many systems, identification is key information.
      * @return static
      *
-     * @param-out string $newId
+     * @param-out null|string $newId
      */
     public function getDocumentBuyerId(
         ?string &$newId
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newId = '';
+        $newId = null;
 
         if ($this->supportsNotAtLeastBasicWlWithTrace(__METHOD__)) {
             return $this;
@@ -5623,7 +5623,7 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentBuyerId = $documentBuyerIds[InvoiceSuitePointerUtils::getValue('documentbuyerid')];
 
-        $newId = $documentBuyerId->getValue() ?? '';
+        $newId = $documentBuyerId->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -5675,8 +5675,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newGlobalIdType __BT-46-1, From BASIC WL__ Type of the global identifier of the party
      * @return static
      *
-     * @param-out string $newGlobalId
-     * @param-out string $newGlobalIdType
+     * @param-out null|string $newGlobalId
+     * @param-out null|string $newGlobalIdType
      */
     public function getDocumentBuyerGlobalId(
         ?string &$newGlobalId,
@@ -5684,8 +5684,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newGlobalId = '';
-        $newGlobalIdType = '';
+        $newGlobalId = null;
+        $newGlobalIdType = null;
 
         if ($this->supportsNotAtLeastBasicWlWithTrace(__METHOD__)) {
             return $this;
@@ -5701,8 +5701,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentBuyerGlobalId = $documentBuyerGlobalIds[InvoiceSuitePointerUtils::getValue('documentbuyerglobalid')];
 
-        $newGlobalId = $documentBuyerGlobalId->getValue() ?? '';
-        $newGlobalIdType = $documentBuyerGlobalId->getSchemeID() ?? '';
+        $newGlobalId = $documentBuyerGlobalId->getValue();
+        $newGlobalIdType = $documentBuyerGlobalId->getSchemeID();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -5754,8 +5754,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newTaxRegistrationId   __BT-48, From BASIC WL__ Tax identification number
      * @return static
      *
-     * @param-out string $newTaxRegistrationType
-     * @param-out string $newTaxRegistrationId
+     * @param-out null|string $newTaxRegistrationType
+     * @param-out null|string $newTaxRegistrationId
      */
     public function getDocumentBuyerTaxRegistration(
         ?string &$newTaxRegistrationType,
@@ -5763,8 +5763,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newTaxRegistrationType = '';
-        $newTaxRegistrationId = '';
+        $newTaxRegistrationType = null;
+        $newTaxRegistrationId = null;
 
         if ($this->supportsNotAtLeastBasicWlWithTrace(__METHOD__)) {
             return $this;
@@ -5780,8 +5780,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentBuyerTaxRegistration = $documentBuyerTaxRegistrations[InvoiceSuitePointerUtils::getValue('documentbuyertaxregistration')];
 
-        $newTaxRegistrationType = $documentBuyerTaxRegistration->getID()?->getSchemeID() ?? '';
-        $newTaxRegistrationId = $documentBuyerTaxRegistration->getID()?->getValue() ?? '';
+        $newTaxRegistrationType = $documentBuyerTaxRegistration->getID()?->getSchemeID();
+        $newTaxRegistrationId = $documentBuyerTaxRegistration->getID()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -5838,13 +5838,13 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newSubDivision  __BT-54, From BASIC WL__ Region or federal state in which the party's address is located
      * @return static
      *
-     * @param-out string $newAddressLine1
-     * @param-out string $newAddressLine2
-     * @param-out string $newAddressLine3
-     * @param-out string $newPostcode
-     * @param-out string $newCity
-     * @param-out string $newCountryId
-     * @param-out string $newSubDivision
+     * @param-out null|string $newAddressLine1
+     * @param-out null|string $newAddressLine2
+     * @param-out null|string $newAddressLine3
+     * @param-out null|string $newPostcode
+     * @param-out null|string $newCity
+     * @param-out null|string $newCountryId
+     * @param-out null|string $newSubDivision
      */
     public function getDocumentBuyerAddress(
         ?string &$newAddressLine1,
@@ -5857,13 +5857,13 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newAddressLine1 = '';
-        $newAddressLine2 = '';
-        $newAddressLine3 = '';
-        $newPostcode = '';
-        $newCity = '';
-        $newCountryId = '';
-        $newSubDivision = '';
+        $newAddressLine1 = null;
+        $newAddressLine2 = null;
+        $newAddressLine3 = null;
+        $newPostcode = null;
+        $newCity = null;
+        $newCountryId = null;
+        $newSubDivision = null;
 
         if ($this->supportsNotAtLeastBasicWlWithTrace(__METHOD__)) {
             return $this;
@@ -5879,13 +5879,13 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentBuyerAddress = $documentBuyerAddresses[InvoiceSuitePointerUtils::getValue('documentbuyeraddress')];
 
-        $newAddressLine1 = $documentBuyerAddress->getLineOne()?->getValue() ?? '';
-        $newAddressLine2 = $documentBuyerAddress->getLineTwo()?->getValue() ?? '';
-        $newAddressLine3 = $documentBuyerAddress->getLineThree()?->getValue() ?? '';
-        $newPostcode = $documentBuyerAddress->getPostcodeCode()?->getValue() ?? '';
-        $newCity = $documentBuyerAddress->getCityName()?->getValue() ?? '';
-        $newCountryId = $documentBuyerAddress->getCountryID()?->getValue() ?? '';
-        $newSubDivision = $documentBuyerAddress->getCountrySubDivisionName()?->getValue() ?? '';
+        $newAddressLine1 = $documentBuyerAddress->getLineOne()?->getValue();
+        $newAddressLine2 = $documentBuyerAddress->getLineTwo()?->getValue();
+        $newAddressLine3 = $documentBuyerAddress->getLineThree()?->getValue();
+        $newPostcode = $documentBuyerAddress->getPostcodeCode()?->getValue();
+        $newCity = $documentBuyerAddress->getCityName()?->getValue();
+        $newCountryId = $documentBuyerAddress->getCountryID()?->getValue();
+        $newSubDivision = $documentBuyerAddress->getCountrySubDivisionName()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -5938,9 +5938,9 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newName __BT-45, From EN 16931__ Name by which the party is known, if different from the party's name
      * @return static
      *
-     * @param-out string $newType
-     * @param-out string $newId
-     * @param-out string $newName
+     * @param-out null|string $newType
+     * @param-out null|string $newId
+     * @param-out null|string $newName
      */
     public function getDocumentBuyerLegalOrganisation(
         ?string &$newType,
@@ -5949,9 +5949,9 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newType = '';
-        $newId = '';
-        $newName = '';
+        $newType = null;
+        $newId = null;
+        $newName = null;
 
         if ($this->supportsNotAtLeastMinimumWithTrace(__METHOD__)) {
             return $this;
@@ -5967,9 +5967,9 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentBuyerLegalOrganisation = $documentBuyerLegalOrganisations[InvoiceSuitePointerUtils::getValue('documentbuyerlegalorganisation')];
 
-        $newType = $documentBuyerLegalOrganisation->getID()?->getSchemeID() ?? '';
-        $newId = $documentBuyerLegalOrganisation->getID()?->getValue() ?? '';
-        $newName = $this->supportsAtLeastEn16931() ? ($documentBuyerLegalOrganisation->getTradingBusinessName()?->getValue() ?? '') : '';
+        $newType = $documentBuyerLegalOrganisation->getID()?->getSchemeID();
+        $newId = $documentBuyerLegalOrganisation->getID()?->getValue();
+        $newName = $this->supportsAtLeastEn16931() ? ($documentBuyerLegalOrganisation->getTradingBusinessName()?->getValue()) : null;
 
         $this->traceMethodExit(__METHOD__);
 
@@ -6030,11 +6030,11 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newEmailAddress   __BT-58, From EN 16931__ E-Mail address of the contact point
      * @return static
      *
-     * @param-out string $newPersonName
-     * @param-out string $newDepartmentName
-     * @param-out string $newPhoneNumber
-     * @param-out string $newFaxNumber
-     * @param-out string $newEmailAddress
+     * @param-out null|string $newPersonName
+     * @param-out null|string $newDepartmentName
+     * @param-out null|string $newPhoneNumber
+     * @param-out null|string $newFaxNumber
+     * @param-out null|string $newEmailAddress
      */
     public function getDocumentBuyerContact(
         ?string &$newPersonName,
@@ -6045,11 +6045,11 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newPersonName = '';
-        $newDepartmentName = '';
-        $newPhoneNumber = '';
-        $newFaxNumber = '';
-        $newEmailAddress = '';
+        $newPersonName = null;
+        $newDepartmentName = null;
+        $newPhoneNumber = null;
+        $newFaxNumber = null;
+        $newEmailAddress = null;
 
         if ($this->supportsNotAtLeastEn16931WithTrace(__METHOD__)) {
             return $this;
@@ -6070,11 +6070,11 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentBuyerContact = $documentBuyerContacts[InvoiceSuitePointerUtils::getValue('documentbuyercontact')];
 
-        $newPersonName = $documentBuyerContact->getPersonName()?->getValue() ?? '';
-        $newDepartmentName = $documentBuyerContact->getDepartmentName()?->getValue() ?? '';
-        $newPhoneNumber = $documentBuyerContact->getTelephoneUniversalCommunication()?->getCompleteNumber()?->getValue() ?? '';
-        $newFaxNumber = $this->supportsAtLeastExtended() ? ($documentBuyerContact->getFaxUniversalCommunication()?->getCompleteNumber()?->getValue() ?? '') : '';
-        $newEmailAddress = $documentBuyerContact->getEmailURIUniversalCommunication()?->getURIID()?->getValue() ?? '';
+        $newPersonName = $documentBuyerContact->getPersonName()?->getValue();
+        $newDepartmentName = $documentBuyerContact->getDepartmentName()?->getValue();
+        $newPhoneNumber = $documentBuyerContact->getTelephoneUniversalCommunication()?->getCompleteNumber()?->getValue();
+        $newFaxNumber = $this->supportsAtLeastExtended() ? ($documentBuyerContact->getFaxUniversalCommunication()?->getCompleteNumber()?->getValue()) : null;
+        $newEmailAddress = $documentBuyerContact->getEmailURIUniversalCommunication()?->getURIID()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -6126,8 +6126,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newUri  __BT-49, From BASIC WL__ The party's electronic address
      * @return static
      *
-     * @param-out string $newType
-     * @param-out string $newUri
+     * @param-out null|string $newType
+     * @param-out null|string $newUri
      */
     public function getDocumentBuyerCommunication(
         ?string &$newType,
@@ -6135,8 +6135,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newType = '';
-        $newUri = '';
+        $newType = null;
+        $newUri = null;
 
         if ($this->supportsNotAtLeastBasicWlWithTrace(__METHOD__)) {
             return $this;
@@ -6152,8 +6152,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentBuyerElectronicCommunication = $documentBuyerElectronicCommunications[InvoiceSuitePointerUtils::getValue('documentbuyerecommunication')];
 
-        $newType = $documentBuyerElectronicCommunication->getURIID()?->getSchemeID() ?? '';
-        $newUri = $documentBuyerElectronicCommunication->getURIID()?->getValue() ?? '';
+        $newType = $documentBuyerElectronicCommunication->getURIID()?->getSchemeID();
+        $newUri = $documentBuyerElectronicCommunication->getURIID()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -6166,20 +6166,20 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newName __BT-62, From BASIC WL__ The full formal name under which the party is registered
      * @return static
      *
-     * @param-out string $newName
+     * @param-out null|string $newName
      */
     public function getDocumentSellerTaxRepresentativeName(
         ?string &$newName
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newName = '';
+        $newName = null;
 
         if ($this->supportsNotAtLeastBasicWlWithTrace(__METHOD__)) {
             return $this;
         }
 
-        $newName = $this->getCrossIndustryRootObject()->getSupplyChainTradeTransaction()?->getApplicableHeaderTradeAgreement()?->getSellerTaxRepresentativeTradeParty()?->getName()?->getValue() ?? '';
+        $newName = $this->getCrossIndustryRootObject()->getSupplyChainTradeTransaction()?->getApplicableHeaderTradeAgreement()?->getSellerTaxRepresentativeTradeParty()?->getName()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -6192,14 +6192,14 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newDescription Additional information about the seller's tax representative party
      * @return static
      *
-     * @param-out string $newDescription
+     * @param-out null|string $newDescription
      */
     public function getDocumentSellerTaxRepresentativeDescription(
         ?string &$newDescription
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newDescription = '';
+        $newDescription = null;
 
         $this->traceMethodExit(__METHOD__);
 
@@ -6212,20 +6212,20 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newRoleCode __BT-X-547, From EXTENDED__ Party role code (UNTDID 3035)
      * @return static
      *
-     * @param-out string $newRoleCode
+     * @param-out null|string $newRoleCode
      */
     public function getDocumentSellerTaxRepresentativeRoleCode(
         ?string &$newRoleCode
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newRoleCode = '';
+        $newRoleCode = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
         }
 
-        $newRoleCode = $this->getCrossIndustryRootObject()->getSupplyChainTradeTransaction()?->getApplicableHeaderTradeAgreement()?->getSellerTaxRepresentativeTradeParty()?->getRoleCode()?->getValue() ?? '';
+        $newRoleCode = $this->getCrossIndustryRootObject()->getSupplyChainTradeTransaction()?->getApplicableHeaderTradeAgreement()?->getSellerTaxRepresentativeTradeParty()?->getRoleCode()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -6276,14 +6276,14 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newId __BT-X-116, From EXTENDED__ An identifier of the party. In many systems, identification is key information.
      * @return static
      *
-     * @param-out string $newId
+     * @param-out null|string $newId
      */
     public function getDocumentSellerTaxRepresentativeId(
         ?string &$newId
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newId = '';
+        $newId = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
@@ -6299,7 +6299,7 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentSellerTaxRepresentativeId = $documentSellerTaxRepresentativeIds[InvoiceSuitePointerUtils::getValue('documentsellertaxrepresentativeid')];
 
-        $newId = $documentSellerTaxRepresentativeId->getValue() ?? '';
+        $newId = $documentSellerTaxRepresentativeId->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -6351,8 +6351,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newGlobalIdType __BT-X-117-1, From EXTENDED__ Type of the global identifier of the party
      * @return static
      *
-     * @param-out string $newGlobalId
-     * @param-out string $newGlobalIdType
+     * @param-out null|string $newGlobalId
+     * @param-out null|string $newGlobalIdType
      */
     public function getDocumentSellerTaxRepresentativeGlobalId(
         ?string &$newGlobalId,
@@ -6360,8 +6360,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newGlobalId = '';
-        $newGlobalIdType = '';
+        $newGlobalId = null;
+        $newGlobalIdType = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
@@ -6377,8 +6377,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentSellerTaxRepresentativeGlobalId = $documentSellerTaxRepresentativeGlobalIds[InvoiceSuitePointerUtils::getValue('documentsellertaxrepresentativeglobalid')];
 
-        $newGlobalId = $documentSellerTaxRepresentativeGlobalId->getValue() ?? '';
-        $newGlobalIdType = $documentSellerTaxRepresentativeGlobalId->getSchemeID() ?? '';
+        $newGlobalId = $documentSellerTaxRepresentativeGlobalId->getValue();
+        $newGlobalIdType = $documentSellerTaxRepresentativeGlobalId->getSchemeID();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -6430,8 +6430,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newTaxRegistrationId   __BT-63, From BASIC WL__ Tax identification number
      * @return static
      *
-     * @param-out string $newTaxRegistrationType
-     * @param-out string $newTaxRegistrationId
+     * @param-out null|string $newTaxRegistrationType
+     * @param-out null|string $newTaxRegistrationId
      */
     public function getDocumentSellerTaxRepresentativeTaxRegistration(
         ?string &$newTaxRegistrationType,
@@ -6439,8 +6439,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newTaxRegistrationType = '';
-        $newTaxRegistrationId = '';
+        $newTaxRegistrationType = null;
+        $newTaxRegistrationId = null;
 
         if ($this->supportsNotAtLeastBasicWlWithTrace(__METHOD__)) {
             return $this;
@@ -6456,8 +6456,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentSellerTaxRepresentativeTaxRegistration = $documentSellerTaxRepresentativeTaxRegistrations[InvoiceSuitePointerUtils::getValue('documentsellertaxrepresentativetaxregistration')];
 
-        $newTaxRegistrationType = $documentSellerTaxRepresentativeTaxRegistration->getID()?->getSchemeID() ?? '';
-        $newTaxRegistrationId = $documentSellerTaxRepresentativeTaxRegistration->getID()?->getValue() ?? '';
+        $newTaxRegistrationType = $documentSellerTaxRepresentativeTaxRegistration->getID()?->getSchemeID();
+        $newTaxRegistrationId = $documentSellerTaxRepresentativeTaxRegistration->getID()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -6514,13 +6514,13 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newSubDivision  __BT-68, From BASIC WL__ Region or federal state in which the party's address is located
      * @return static
      *
-     * @param-out string $newAddressLine1
-     * @param-out string $newAddressLine2
-     * @param-out string $newAddressLine3
-     * @param-out string $newPostcode
-     * @param-out string $newCity
-     * @param-out string $newCountryId
-     * @param-out string $newSubDivision
+     * @param-out null|string $newAddressLine1
+     * @param-out null|string $newAddressLine2
+     * @param-out null|string $newAddressLine3
+     * @param-out null|string $newPostcode
+     * @param-out null|string $newCity
+     * @param-out null|string $newCountryId
+     * @param-out null|string $newSubDivision
      */
     public function getDocumentSellerTaxRepresentativeAddress(
         ?string &$newAddressLine1,
@@ -6533,13 +6533,13 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newAddressLine1 = '';
-        $newAddressLine2 = '';
-        $newAddressLine3 = '';
-        $newPostcode = '';
-        $newCity = '';
-        $newCountryId = '';
-        $newSubDivision = '';
+        $newAddressLine1 = null;
+        $newAddressLine2 = null;
+        $newAddressLine3 = null;
+        $newPostcode = null;
+        $newCity = null;
+        $newCountryId = null;
+        $newSubDivision = null;
 
         if ($this->supportsNotAtLeastBasicWlWithTrace(__METHOD__)) {
             return $this;
@@ -6555,13 +6555,13 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentSellerTaxRepresentativeAddress = $documentSellerTaxRepresentativeAddresses[InvoiceSuitePointerUtils::getValue('documentsellertaxrepresentativeaddress')];
 
-        $newAddressLine1 = $documentSellerTaxRepresentativeAddress->getLineOne()?->getValue() ?? '';
-        $newAddressLine2 = $documentSellerTaxRepresentativeAddress->getLineTwo()?->getValue() ?? '';
-        $newAddressLine3 = $documentSellerTaxRepresentativeAddress->getLineThree()?->getValue() ?? '';
-        $newPostcode = $documentSellerTaxRepresentativeAddress->getPostcodeCode()?->getValue() ?? '';
-        $newCity = $documentSellerTaxRepresentativeAddress->getCityName()?->getValue() ?? '';
-        $newCountryId = $documentSellerTaxRepresentativeAddress->getCountryID()?->getValue() ?? '';
-        $newSubDivision = $documentSellerTaxRepresentativeAddress->getCountrySubDivisionName()?->getValue() ?? '';
+        $newAddressLine1 = $documentSellerTaxRepresentativeAddress->getLineOne()?->getValue();
+        $newAddressLine2 = $documentSellerTaxRepresentativeAddress->getLineTwo()?->getValue();
+        $newAddressLine3 = $documentSellerTaxRepresentativeAddress->getLineThree()?->getValue();
+        $newPostcode = $documentSellerTaxRepresentativeAddress->getPostcodeCode()?->getValue();
+        $newCity = $documentSellerTaxRepresentativeAddress->getCityName()?->getValue();
+        $newCountryId = $documentSellerTaxRepresentativeAddress->getCountryID()?->getValue();
+        $newSubDivision = $documentSellerTaxRepresentativeAddress->getCountrySubDivisionName()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -6614,9 +6614,9 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newName __BT-X-119, From EXTENDED__ Name by which the party is known, if different from the party's name
      * @return static
      *
-     * @param-out string $newType
-     * @param-out string $newId
-     * @param-out string $newName
+     * @param-out null|string $newType
+     * @param-out null|string $newId
+     * @param-out null|string $newName
      */
     public function getDocumentSellerTaxRepresentativeLegalOrganisation(
         ?string &$newType,
@@ -6625,9 +6625,9 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newType = '';
-        $newId = '';
-        $newName = '';
+        $newType = null;
+        $newId = null;
+        $newName = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
@@ -6643,9 +6643,9 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentSellerTaxRepresentativeLegalOrganisation = $documentSellerTaxRepresentativeLegalOrganisations[InvoiceSuitePointerUtils::getValue('documentsellertaxrepresentativelegalorganisation')];
 
-        $newType = $documentSellerTaxRepresentativeLegalOrganisation->getID()?->getSchemeID() ?? '';
-        $newId = $documentSellerTaxRepresentativeLegalOrganisation->getID()?->getValue() ?? '';
-        $newName = $documentSellerTaxRepresentativeLegalOrganisation->getTradingBusinessName()?->getValue() ?? '';
+        $newType = $documentSellerTaxRepresentativeLegalOrganisation->getID()?->getSchemeID();
+        $newId = $documentSellerTaxRepresentativeLegalOrganisation->getID()?->getValue();
+        $newName = $documentSellerTaxRepresentativeLegalOrganisation->getTradingBusinessName()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -6700,11 +6700,11 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newEmailAddress   __BT-X-124, From EXTENDED__ E-Mail address of the contact point
      * @return static
      *
-     * @param-out string $newPersonName
-     * @param-out string $newDepartmentName
-     * @param-out string $newPhoneNumber
-     * @param-out string $newFaxNumber
-     * @param-out string $newEmailAddress
+     * @param-out null|string $newPersonName
+     * @param-out null|string $newDepartmentName
+     * @param-out null|string $newPhoneNumber
+     * @param-out null|string $newFaxNumber
+     * @param-out null|string $newEmailAddress
      */
     public function getDocumentSellerTaxRepresentativeContact(
         ?string &$newPersonName,
@@ -6715,11 +6715,11 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newPersonName = '';
-        $newDepartmentName = '';
-        $newPhoneNumber = '';
-        $newFaxNumber = '';
-        $newEmailAddress = '';
+        $newPersonName = null;
+        $newDepartmentName = null;
+        $newPhoneNumber = null;
+        $newFaxNumber = null;
+        $newEmailAddress = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
@@ -6735,11 +6735,11 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentSellerTaxRepresentativeContact = $documentSellerTaxRepresentativeContacts[InvoiceSuitePointerUtils::getValue('documentsellertaxrepresentativecontact')];
 
-        $newPersonName = $documentSellerTaxRepresentativeContact->getPersonName()?->getValue() ?? '';
-        $newDepartmentName = $documentSellerTaxRepresentativeContact->getDepartmentName()?->getValue() ?? '';
-        $newPhoneNumber = $documentSellerTaxRepresentativeContact->getTelephoneUniversalCommunication()?->getCompleteNumber()?->getValue() ?? '';
-        $newFaxNumber = $documentSellerTaxRepresentativeContact->getFaxUniversalCommunication()?->getCompleteNumber()?->getValue() ?? '';
-        $newEmailAddress = $documentSellerTaxRepresentativeContact->getEmailURIUniversalCommunication()?->getURIID()?->getValue() ?? '';
+        $newPersonName = $documentSellerTaxRepresentativeContact->getPersonName()?->getValue();
+        $newDepartmentName = $documentSellerTaxRepresentativeContact->getDepartmentName()?->getValue();
+        $newPhoneNumber = $documentSellerTaxRepresentativeContact->getTelephoneUniversalCommunication()?->getCompleteNumber()?->getValue();
+        $newFaxNumber = $documentSellerTaxRepresentativeContact->getFaxUniversalCommunication()?->getCompleteNumber()?->getValue();
+        $newEmailAddress = $documentSellerTaxRepresentativeContact->getEmailURIUniversalCommunication()?->getURIID()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -6791,8 +6791,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newUri  __BT-X-125, From EXTENDED__ The party's electronic address
      * @return static
      *
-     * @param-out string $newType
-     * @param-out string $newUri
+     * @param-out null|string $newType
+     * @param-out null|string $newUri
      */
     public function getDocumentSellerTaxRepresentativeCommunication(
         ?string &$newType,
@@ -6800,8 +6800,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newType = '';
-        $newUri = '';
+        $newType = null;
+        $newUri = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
@@ -6817,8 +6817,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentSellerTaxRepresentativeElectronicCommunication = $documentSellerTaxRepresentativeElectronicCommunications[InvoiceSuitePointerUtils::getValue('documentsellertaxrepresentativeecommunication')];
 
-        $newType = $documentSellerTaxRepresentativeElectronicCommunication->getURIID()?->getSchemeID() ?? '';
-        $newUri = $documentSellerTaxRepresentativeElectronicCommunication->getURIID()?->getValue() ?? '';
+        $newType = $documentSellerTaxRepresentativeElectronicCommunication->getURIID()?->getSchemeID();
+        $newUri = $documentSellerTaxRepresentativeElectronicCommunication->getURIID()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -6831,20 +6831,20 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newName __BT-X-362, From EXTENDED__ The full formal name under which the party is registered
      * @return static
      *
-     * @param-out string $newName
+     * @param-out null|string $newName
      */
     public function getDocumentBuyerTaxRepresentativeName(
         ?string &$newName
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newName = '';
+        $newName = null;
 
         if ($this->supportsNotAtLeastBasicWlWithTrace(__METHOD__)) {
             return $this;
         }
 
-        $newName = $this->getCrossIndustryRootObject()->getSupplyChainTradeTransaction()?->getApplicableHeaderTradeAgreement()?->getBuyerTaxRepresentativeTradeParty()?->getName()?->getValue() ?? '';
+        $newName = $this->getCrossIndustryRootObject()->getSupplyChainTradeTransaction()?->getApplicableHeaderTradeAgreement()?->getBuyerTaxRepresentativeTradeParty()?->getName()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -6857,14 +6857,14 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newDescription Additional information about the buyer's tax representative party
      * @return static
      *
-     * @param-out string $newDescription
+     * @param-out null|string $newDescription
      */
     public function getDocumentBuyerTaxRepresentativeDescription(
         ?string &$newDescription
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newDescription = '';
+        $newDescription = null;
 
         $this->traceMethodExit(__METHOD__);
 
@@ -6877,20 +6877,20 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newRoleCode __BT-X-546, From EXTENDED__ Party role code (UNTDID 3035)
      * @return static
      *
-     * @param-out string $newRoleCode
+     * @param-out null|string $newRoleCode
      */
     public function getDocumentBuyerTaxRepresentativeRoleCode(
         ?string &$newRoleCode
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newRoleCode = '';
+        $newRoleCode = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
         }
 
-        $newRoleCode = $this->getCrossIndustryRootObject()->getSupplyChainTradeTransaction()?->getApplicableHeaderTradeAgreement()?->getBuyerTaxRepresentativeTradeParty()?->getRoleCode()?->getValue() ?? '';
+        $newRoleCode = $this->getCrossIndustryRootObject()->getSupplyChainTradeTransaction()?->getApplicableHeaderTradeAgreement()?->getBuyerTaxRepresentativeTradeParty()?->getRoleCode()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -6941,14 +6941,14 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newId __BT-X-364, From EXTENDED__ An identifier of the party. In many systems, identification is key information.
      * @return static
      *
-     * @param-out string $newId
+     * @param-out null|string $newId
      */
     public function getDocumentBuyerTaxRepresentativeId(
         ?string &$newId
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newId = '';
+        $newId = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
@@ -6964,7 +6964,7 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentBuyerTaxRepresentativeId = $documentBuyerTaxRepresentativeIds[InvoiceSuitePointerUtils::getValue('documentbuyertaxrepresentativeid')];
 
-        $newId = $documentBuyerTaxRepresentativeId->getValue() ?? '';
+        $newId = $documentBuyerTaxRepresentativeId->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -7016,8 +7016,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newGlobalIdType __BT-X-365-0, From EXTENDED__ Type of the global identifier of the party
      * @return static
      *
-     * @param-out string $newGlobalId
-     * @param-out string $newGlobalIdType
+     * @param-out null|string $newGlobalId
+     * @param-out null|string $newGlobalIdType
      */
     public function getDocumentBuyerTaxRepresentativeGlobalId(
         ?string &$newGlobalId,
@@ -7025,8 +7025,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newGlobalId = '';
-        $newGlobalIdType = '';
+        $newGlobalId = null;
+        $newGlobalIdType = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
@@ -7042,8 +7042,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentBuyerTaxRepresentativeGlobalId = $documentBuyerTaxRepresentativeGlobalIds[InvoiceSuitePointerUtils::getValue('documentbuyertaxrepresentativeglobalid')];
 
-        $newGlobalId = $documentBuyerTaxRepresentativeGlobalId->getValue() ?? '';
-        $newGlobalIdType = $documentBuyerTaxRepresentativeGlobalId->getSchemeID() ?? '';
+        $newGlobalId = $documentBuyerTaxRepresentativeGlobalId->getValue();
+        $newGlobalIdType = $documentBuyerTaxRepresentativeGlobalId->getSchemeID();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -7095,8 +7095,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newTaxRegistrationId   __BT-367, From EXTENDED__ Tax identification number
      * @return static
      *
-     * @param-out string $newTaxRegistrationType
-     * @param-out string $newTaxRegistrationId
+     * @param-out null|string $newTaxRegistrationType
+     * @param-out null|string $newTaxRegistrationId
      */
     public function getDocumentBuyerTaxRepresentativeTaxRegistration(
         ?string &$newTaxRegistrationType,
@@ -7104,8 +7104,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newTaxRegistrationType = '';
-        $newTaxRegistrationId = '';
+        $newTaxRegistrationType = null;
+        $newTaxRegistrationId = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
@@ -7121,8 +7121,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentBuyerTaxRepresentativeTaxRegistration = $documentBuyerTaxRepresentativeTaxRegistrations[InvoiceSuitePointerUtils::getValue('documentbuyertaxrepresentativetaxregistration')];
 
-        $newTaxRegistrationType = $documentBuyerTaxRepresentativeTaxRegistration->getID()?->getSchemeID() ?? '';
-        $newTaxRegistrationId = $documentBuyerTaxRepresentativeTaxRegistration->getID()?->getValue() ?? '';
+        $newTaxRegistrationType = $documentBuyerTaxRepresentativeTaxRegistration->getID()?->getSchemeID();
+        $newTaxRegistrationId = $documentBuyerTaxRepresentativeTaxRegistration->getID()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -7179,13 +7179,13 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newSubDivision  __BT-381, From EXTENDED__ Region or federal state in which the party's address is located
      * @return static
      *
-     * @param-out string $newAddressLine1
-     * @param-out string $newAddressLine2
-     * @param-out string $newAddressLine3
-     * @param-out string $newPostcode
-     * @param-out string $newCity
-     * @param-out string $newCountryId
-     * @param-out string $newSubDivision
+     * @param-out null|string $newAddressLine1
+     * @param-out null|string $newAddressLine2
+     * @param-out null|string $newAddressLine3
+     * @param-out null|string $newPostcode
+     * @param-out null|string $newCity
+     * @param-out null|string $newCountryId
+     * @param-out null|string $newSubDivision
      */
     public function getDocumentBuyerTaxRepresentativeAddress(
         ?string &$newAddressLine1,
@@ -7198,13 +7198,13 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newAddressLine1 = '';
-        $newAddressLine2 = '';
-        $newAddressLine3 = '';
-        $newPostcode = '';
-        $newCity = '';
-        $newCountryId = '';
-        $newSubDivision = '';
+        $newAddressLine1 = null;
+        $newAddressLine2 = null;
+        $newAddressLine3 = null;
+        $newPostcode = null;
+        $newCity = null;
+        $newCountryId = null;
+        $newSubDivision = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
@@ -7220,13 +7220,13 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentBuyerTaxRepresentativeAddress = $documentBuyerTaxRepresentativeAddresses[InvoiceSuitePointerUtils::getValue('documentbuyertaxrepresentativeaddress')];
 
-        $newAddressLine1 = $documentBuyerTaxRepresentativeAddress->getLineOne()?->getValue() ?? '';
-        $newAddressLine2 = $documentBuyerTaxRepresentativeAddress->getLineTwo()?->getValue() ?? '';
-        $newAddressLine3 = $documentBuyerTaxRepresentativeAddress->getLineThree()?->getValue() ?? '';
-        $newPostcode = $documentBuyerTaxRepresentativeAddress->getPostcodeCode()?->getValue() ?? '';
-        $newCity = $documentBuyerTaxRepresentativeAddress->getCityName()?->getValue() ?? '';
-        $newCountryId = $documentBuyerTaxRepresentativeAddress->getCountryID()?->getValue() ?? '';
-        $newSubDivision = $documentBuyerTaxRepresentativeAddress->getCountrySubDivisionName()?->getValue() ?? '';
+        $newAddressLine1 = $documentBuyerTaxRepresentativeAddress->getLineOne()?->getValue();
+        $newAddressLine2 = $documentBuyerTaxRepresentativeAddress->getLineTwo()?->getValue();
+        $newAddressLine3 = $documentBuyerTaxRepresentativeAddress->getLineThree()?->getValue();
+        $newPostcode = $documentBuyerTaxRepresentativeAddress->getPostcodeCode()?->getValue();
+        $newCity = $documentBuyerTaxRepresentativeAddress->getCityName()?->getValue();
+        $newCountryId = $documentBuyerTaxRepresentativeAddress->getCountryID()?->getValue();
+        $newSubDivision = $documentBuyerTaxRepresentativeAddress->getCountrySubDivisionName()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -7279,9 +7279,9 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newName __BT-X-363, From EXTENDED__ Name by which the party is known, if different from the party's name
      * @return static
      *
-     * @param-out string $newType
-     * @param-out string $newId
-     * @param-out string $newName
+     * @param-out null|string $newType
+     * @param-out null|string $newId
+     * @param-out null|string $newName
      */
     public function getDocumentBuyerTaxRepresentativeLegalOrganisation(
         ?string &$newType,
@@ -7290,9 +7290,9 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newType = '';
-        $newId = '';
-        $newName = '';
+        $newType = null;
+        $newId = null;
+        $newName = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
@@ -7308,9 +7308,9 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentBuyerTaxRepresentativeLegalOrganisation = $documentBuyerTaxRepresentativeLegalOrganisations[InvoiceSuitePointerUtils::getValue('documentbuyertaxrepresentativelegalorganisation')];
 
-        $newType = $documentBuyerTaxRepresentativeLegalOrganisation->getID()?->getSchemeID() ?? '';
-        $newId = $documentBuyerTaxRepresentativeLegalOrganisation->getID()?->getValue() ?? '';
-        $newName = $documentBuyerTaxRepresentativeLegalOrganisation->getTradingBusinessName()?->getValue() ?? '';
+        $newType = $documentBuyerTaxRepresentativeLegalOrganisation->getID()?->getSchemeID();
+        $newId = $documentBuyerTaxRepresentativeLegalOrganisation->getID()?->getValue();
+        $newName = $documentBuyerTaxRepresentativeLegalOrganisation->getTradingBusinessName()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -7365,11 +7365,11 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newEmailAddress   __BT-X-374, From EXTENDED__ E-Mail address of the contact point
      * @return static
      *
-     * @param-out string $newPersonName
-     * @param-out string $newDepartmentName
-     * @param-out string $newPhoneNumber
-     * @param-out string $newFaxNumber
-     * @param-out string $newEmailAddress
+     * @param-out null|string $newPersonName
+     * @param-out null|string $newDepartmentName
+     * @param-out null|string $newPhoneNumber
+     * @param-out null|string $newFaxNumber
+     * @param-out null|string $newEmailAddress
      */
     public function getDocumentBuyerTaxRepresentativeContact(
         ?string &$newPersonName,
@@ -7380,11 +7380,11 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newPersonName = '';
-        $newDepartmentName = '';
-        $newPhoneNumber = '';
-        $newFaxNumber = '';
-        $newEmailAddress = '';
+        $newPersonName = null;
+        $newDepartmentName = null;
+        $newPhoneNumber = null;
+        $newFaxNumber = null;
+        $newEmailAddress = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
@@ -7400,11 +7400,11 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentBuyerTaxRepresentativeContact = $documentBuyerTaxRepresentativeContacts[InvoiceSuitePointerUtils::getValue('documentbuyertaxrepresentativecontact')];
 
-        $newPersonName = $documentBuyerTaxRepresentativeContact->getPersonName()?->getValue() ?? '';
-        $newDepartmentName = $documentBuyerTaxRepresentativeContact->getDepartmentName()?->getValue() ?? '';
-        $newPhoneNumber = $documentBuyerTaxRepresentativeContact->getTelephoneUniversalCommunication()?->getCompleteNumber()?->getValue() ?? '';
-        $newFaxNumber = $documentBuyerTaxRepresentativeContact->getFaxUniversalCommunication()?->getCompleteNumber()?->getValue() ?? '';
-        $newEmailAddress = $documentBuyerTaxRepresentativeContact->getEmailURIUniversalCommunication()?->getURIID()?->getValue() ?? '';
+        $newPersonName = $documentBuyerTaxRepresentativeContact->getPersonName()?->getValue();
+        $newDepartmentName = $documentBuyerTaxRepresentativeContact->getDepartmentName()?->getValue();
+        $newPhoneNumber = $documentBuyerTaxRepresentativeContact->getTelephoneUniversalCommunication()?->getCompleteNumber()?->getValue();
+        $newFaxNumber = $documentBuyerTaxRepresentativeContact->getFaxUniversalCommunication()?->getCompleteNumber()?->getValue();
+        $newEmailAddress = $documentBuyerTaxRepresentativeContact->getEmailURIUniversalCommunication()?->getURIID()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -7456,8 +7456,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newUri  __BT-X-368, From EXTENDED__ The party's electronic address
      * @return static
      *
-     * @param-out string $newType
-     * @param-out string $newUri
+     * @param-out null|string $newType
+     * @param-out null|string $newUri
      */
     public function getDocumentBuyerTaxRepresentativeCommunication(
         ?string &$newType,
@@ -7465,8 +7465,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newType = '';
-        $newUri = '';
+        $newType = null;
+        $newUri = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
@@ -7482,8 +7482,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentBuyerTaxRepresentativeElectronicCommunication = $documentBuyerTaxRepresentativeElectronicCommunications[InvoiceSuitePointerUtils::getValue('documentbuyertaxrepresentativeecommunication')];
 
-        $newType = $documentBuyerTaxRepresentativeElectronicCommunication->getURIID()?->getSchemeID() ?? '';
-        $newUri = $documentBuyerTaxRepresentativeElectronicCommunication->getURIID()?->getValue() ?? '';
+        $newType = $documentBuyerTaxRepresentativeElectronicCommunication->getURIID()?->getSchemeID();
+        $newUri = $documentBuyerTaxRepresentativeElectronicCommunication->getURIID()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -7496,20 +7496,20 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newName __BT-X-335, From EXTENDED__ The full formal name under which the party is registered
      * @return static
      *
-     * @param-out string $newName
+     * @param-out null|string $newName
      */
     public function getDocumentSalesAgentName(
         ?string &$newName
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newName = '';
+        $newName = null;
 
         if ($this->supportsNotAtLeastBasicWlWithTrace(__METHOD__)) {
             return $this;
         }
 
-        $newName = $this->getCrossIndustryRootObject()->getSupplyChainTradeTransaction()?->getApplicableHeaderTradeAgreement()?->getSalesAgentTradeParty()?->getName()?->getValue() ?? '';
+        $newName = $this->getCrossIndustryRootObject()->getSupplyChainTradeTransaction()?->getApplicableHeaderTradeAgreement()?->getSalesAgentTradeParty()?->getName()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -7522,14 +7522,14 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newDescription Additional information about the sales agent party
      * @return static
      *
-     * @param-out string $newDescription
+     * @param-out null|string $newDescription
      */
     public function getDocumentSalesAgentDescription(
         ?string &$newDescription
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newDescription = '';
+        $newDescription = null;
 
         $this->traceMethodExit(__METHOD__);
 
@@ -7542,20 +7542,20 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newRoleCode __BT-X-545, From EXTENDED__ Party role code (UNTDID 3035)
      * @return static
      *
-     * @param-out string $newRoleCode
+     * @param-out null|string $newRoleCode
      */
     public function getDocumentSalesAgentRoleCode(
         ?string &$newRoleCode
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newRoleCode = '';
+        $newRoleCode = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
         }
 
-        $newRoleCode = $this->getCrossIndustryRootObject()->getSupplyChainTradeTransaction()?->getApplicableHeaderTradeAgreement()?->getSalesAgentTradeParty()?->getRoleCode()?->getValue() ?? '';
+        $newRoleCode = $this->getCrossIndustryRootObject()->getSupplyChainTradeTransaction()?->getApplicableHeaderTradeAgreement()?->getSalesAgentTradeParty()?->getRoleCode()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -7606,14 +7606,14 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newId __BT-X-337, From EXTENDED__ An identifier of the party. In many systems, identification is key information.
      * @return static
      *
-     * @param-out string $newId
+     * @param-out null|string $newId
      */
     public function getDocumentSalesAgentId(
         ?string &$newId
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newId = '';
+        $newId = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
@@ -7629,7 +7629,7 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentSalesAgentId = $documentSalesAgentIds[InvoiceSuitePointerUtils::getValue('documentsalesagentid')];
 
-        $newId = $documentSalesAgentId->getValue() ?? '';
+        $newId = $documentSalesAgentId->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -7681,8 +7681,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newGlobalIdType __BT-X-338-0, From EXTENDED__ Type of the global identifier of the party
      * @return static
      *
-     * @param-out string $newGlobalId
-     * @param-out string $newGlobalIdType
+     * @param-out null|string $newGlobalId
+     * @param-out null|string $newGlobalIdType
      */
     public function getDocumentSalesAgentGlobalId(
         ?string &$newGlobalId,
@@ -7690,8 +7690,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newGlobalId = '';
-        $newGlobalIdType = '';
+        $newGlobalId = null;
+        $newGlobalIdType = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
@@ -7707,8 +7707,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentSalesAgentGlobalId = $documentSalesAgentGlobalIds[InvoiceSuitePointerUtils::getValue('documentsalesagentglobalid')];
 
-        $newGlobalId = $documentSalesAgentGlobalId->getValue() ?? '';
-        $newGlobalIdType = $documentSalesAgentGlobalId->getSchemeID() ?? '';
+        $newGlobalId = $documentSalesAgentGlobalId->getValue();
+        $newGlobalIdType = $documentSalesAgentGlobalId->getSchemeID();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -7760,8 +7760,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newTaxRegistrationId   __BT-340, From EXTENDED__ Tax identification number
      * @return static
      *
-     * @param-out string $newTaxRegistrationType
-     * @param-out string $newTaxRegistrationId
+     * @param-out null|string $newTaxRegistrationType
+     * @param-out null|string $newTaxRegistrationId
      */
     public function getDocumentSalesAgentTaxRegistration(
         ?string &$newTaxRegistrationType,
@@ -7769,8 +7769,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newTaxRegistrationType = '';
-        $newTaxRegistrationId = '';
+        $newTaxRegistrationType = null;
+        $newTaxRegistrationId = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
@@ -7786,8 +7786,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentSalesAgentTaxRegistration = $documentSalesAgentTaxRegistrations[InvoiceSuitePointerUtils::getValue('documentsalesagenttaxregistration')];
 
-        $newTaxRegistrationType = $documentSalesAgentTaxRegistration->getID()?->getSchemeID() ?? '';
-        $newTaxRegistrationId = $documentSalesAgentTaxRegistration->getID()?->getValue() ?? '';
+        $newTaxRegistrationType = $documentSalesAgentTaxRegistration->getID()?->getSchemeID();
+        $newTaxRegistrationId = $documentSalesAgentTaxRegistration->getID()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -7844,13 +7844,13 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newSubDivision  __BT-354, From EXTENDED__ Region or federal state in which the party's address is located
      * @return static
      *
-     * @param-out string $newAddressLine1
-     * @param-out string $newAddressLine2
-     * @param-out string $newAddressLine3
-     * @param-out string $newPostcode
-     * @param-out string $newCity
-     * @param-out string $newCountryId
-     * @param-out string $newSubDivision
+     * @param-out null|string $newAddressLine1
+     * @param-out null|string $newAddressLine2
+     * @param-out null|string $newAddressLine3
+     * @param-out null|string $newPostcode
+     * @param-out null|string $newCity
+     * @param-out null|string $newCountryId
+     * @param-out null|string $newSubDivision
      */
     public function getDocumentSalesAgentAddress(
         ?string &$newAddressLine1,
@@ -7863,13 +7863,13 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newAddressLine1 = '';
-        $newAddressLine2 = '';
-        $newAddressLine3 = '';
-        $newPostcode = '';
-        $newCity = '';
-        $newCountryId = '';
-        $newSubDivision = '';
+        $newAddressLine1 = null;
+        $newAddressLine2 = null;
+        $newAddressLine3 = null;
+        $newPostcode = null;
+        $newCity = null;
+        $newCountryId = null;
+        $newSubDivision = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
@@ -7885,13 +7885,13 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentSalesAgentAddress = $documentSalesAgentAddresses[InvoiceSuitePointerUtils::getValue('documentsalesagentaddress')];
 
-        $newAddressLine1 = $documentSalesAgentAddress->getLineOne()?->getValue() ?? '';
-        $newAddressLine2 = $documentSalesAgentAddress->getLineTwo()?->getValue() ?? '';
-        $newAddressLine3 = $documentSalesAgentAddress->getLineThree()?->getValue() ?? '';
-        $newPostcode = $documentSalesAgentAddress->getPostcodeCode()?->getValue() ?? '';
-        $newCity = $documentSalesAgentAddress->getCityName()?->getValue() ?? '';
-        $newCountryId = $documentSalesAgentAddress->getCountryID()?->getValue() ?? '';
-        $newSubDivision = $documentSalesAgentAddress->getCountrySubDivisionName()?->getValue() ?? '';
+        $newAddressLine1 = $documentSalesAgentAddress->getLineOne()?->getValue();
+        $newAddressLine2 = $documentSalesAgentAddress->getLineTwo()?->getValue();
+        $newAddressLine3 = $documentSalesAgentAddress->getLineThree()?->getValue();
+        $newPostcode = $documentSalesAgentAddress->getPostcodeCode()?->getValue();
+        $newCity = $documentSalesAgentAddress->getCityName()?->getValue();
+        $newCountryId = $documentSalesAgentAddress->getCountryID()?->getValue();
+        $newSubDivision = $documentSalesAgentAddress->getCountrySubDivisionName()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -7944,9 +7944,9 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newName __BT-X-336, From EXTENDED__ Name by which the party is known, if different from the party's name
      * @return static
      *
-     * @param-out string $newType
-     * @param-out string $newId
-     * @param-out string $newName
+     * @param-out null|string $newType
+     * @param-out null|string $newId
+     * @param-out null|string $newName
      */
     public function getDocumentSalesAgentLegalOrganisation(
         ?string &$newType,
@@ -7955,9 +7955,9 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newType = '';
-        $newId = '';
-        $newName = '';
+        $newType = null;
+        $newId = null;
+        $newName = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
@@ -7973,9 +7973,9 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentSalesAgentLegalOrganisation = $documentSalesAgentLegalOrganisations[InvoiceSuitePointerUtils::getValue('documentsalesagentlegalorganisation')];
 
-        $newType = $documentSalesAgentLegalOrganisation->getID()?->getSchemeID() ?? '';
-        $newId = $documentSalesAgentLegalOrganisation->getID()?->getValue() ?? '';
-        $newName = $documentSalesAgentLegalOrganisation->getTradingBusinessName()?->getValue() ?? '';
+        $newType = $documentSalesAgentLegalOrganisation->getID()?->getSchemeID();
+        $newId = $documentSalesAgentLegalOrganisation->getID()?->getValue();
+        $newName = $documentSalesAgentLegalOrganisation->getTradingBusinessName()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -8030,11 +8030,11 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newEmailAddress   __BT-X-346, From EXTENDED__ E-Mail address of the contact point
      * @return static
      *
-     * @param-out string $newPersonName
-     * @param-out string $newDepartmentName
-     * @param-out string $newPhoneNumber
-     * @param-out string $newFaxNumber
-     * @param-out string $newEmailAddress
+     * @param-out null|string $newPersonName
+     * @param-out null|string $newDepartmentName
+     * @param-out null|string $newPhoneNumber
+     * @param-out null|string $newFaxNumber
+     * @param-out null|string $newEmailAddress
      */
     public function getDocumentSalesAgentContact(
         ?string &$newPersonName,
@@ -8045,11 +8045,11 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newPersonName = '';
-        $newDepartmentName = '';
-        $newPhoneNumber = '';
-        $newFaxNumber = '';
-        $newEmailAddress = '';
+        $newPersonName = null;
+        $newDepartmentName = null;
+        $newPhoneNumber = null;
+        $newFaxNumber = null;
+        $newEmailAddress = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
@@ -8065,11 +8065,11 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentSalesAgentContact = $documentSalesAgentContacts[InvoiceSuitePointerUtils::getValue('documentsalesagentcontact')];
 
-        $newPersonName = $documentSalesAgentContact->getPersonName()?->getValue() ?? '';
-        $newDepartmentName = $documentSalesAgentContact->getDepartmentName()?->getValue() ?? '';
-        $newPhoneNumber = $documentSalesAgentContact->getTelephoneUniversalCommunication()?->getCompleteNumber()?->getValue() ?? '';
-        $newFaxNumber = $documentSalesAgentContact->getFaxUniversalCommunication()?->getCompleteNumber()?->getValue() ?? '';
-        $newEmailAddress = $documentSalesAgentContact->getEmailURIUniversalCommunication()?->getURIID()?->getValue() ?? '';
+        $newPersonName = $documentSalesAgentContact->getPersonName()?->getValue();
+        $newDepartmentName = $documentSalesAgentContact->getDepartmentName()?->getValue();
+        $newPhoneNumber = $documentSalesAgentContact->getTelephoneUniversalCommunication()?->getCompleteNumber()?->getValue();
+        $newFaxNumber = $documentSalesAgentContact->getFaxUniversalCommunication()?->getCompleteNumber()?->getValue();
+        $newEmailAddress = $documentSalesAgentContact->getEmailURIUniversalCommunication()?->getURIID()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -8121,8 +8121,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newUri  __BT-X-341, From EXTENDED__ The party's electronic address
      * @return static
      *
-     * @param-out string $newType
-     * @param-out string $newUri
+     * @param-out null|string $newType
+     * @param-out null|string $newUri
      */
     public function getDocumentSalesAgentCommunication(
         ?string &$newType,
@@ -8130,8 +8130,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newType = '';
-        $newUri = '';
+        $newType = null;
+        $newUri = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
@@ -8147,8 +8147,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentsalesagentlectronicCommunication = $documentsalesagentlectronicCommunications[InvoiceSuitePointerUtils::getValue('documentsalesagentcommunication')];
 
-        $newType = $documentsalesagentlectronicCommunication->getURIID()?->getSchemeID() ?? '';
-        $newUri = $documentsalesagentlectronicCommunication->getURIID()?->getValue() ?? '';
+        $newType = $documentsalesagentlectronicCommunication->getURIID()?->getSchemeID();
+        $newUri = $documentsalesagentlectronicCommunication->getURIID()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -8161,20 +8161,20 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newName __BT-X-406, From EXTENDED__ The full formal name under which the party is registered
      * @return static
      *
-     * @param-out string $newName
+     * @param-out null|string $newName
      */
     public function getDocumentBuyerAgentName(
         ?string &$newName
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newName = '';
+        $newName = null;
 
         if ($this->supportsNotAtLeastBasicWlWithTrace(__METHOD__)) {
             return $this;
         }
 
-        $newName = $this->getCrossIndustryRootObject()->getSupplyChainTradeTransaction()?->getApplicableHeaderTradeAgreement()?->getBuyerAgentTradeParty()?->getName()?->getValue() ?? '';
+        $newName = $this->getCrossIndustryRootObject()->getSupplyChainTradeTransaction()?->getApplicableHeaderTradeAgreement()?->getBuyerAgentTradeParty()?->getName()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -8187,14 +8187,14 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newDescription Additional information about the buyer agent party
      * @return static
      *
-     * @param-out string $newDescription
+     * @param-out null|string $newDescription
      */
     public function getDocumentBuyerAgentDescription(
         ?string &$newDescription
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newDescription = '';
+        $newDescription = null;
 
         $this->traceMethodExit(__METHOD__);
 
@@ -8207,20 +8207,20 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newRoleCode __BT-X-549, From EXTENDED__ Party role code (UNTDID 3035)
      * @return static
      *
-     * @param-out string $newRoleCode
+     * @param-out null|string $newRoleCode
      */
     public function getDocumentBuyerAgentRoleCode(
         ?string &$newRoleCode
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newRoleCode = '';
+        $newRoleCode = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
         }
 
-        $newRoleCode = $this->getCrossIndustryRootObject()->getSupplyChainTradeTransaction()?->getApplicableHeaderTradeAgreement()?->getBuyerAgentTradeParty()?->getRoleCode()?->getValue() ?? '';
+        $newRoleCode = $this->getCrossIndustryRootObject()->getSupplyChainTradeTransaction()?->getApplicableHeaderTradeAgreement()?->getBuyerAgentTradeParty()?->getRoleCode()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -8271,14 +8271,14 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newId __BT-X-408, From EXTENDED__ An identifier of the party. In many systems, identification is key information.
      * @return static
      *
-     * @param-out string $newId
+     * @param-out null|string $newId
      */
     public function getDocumentBuyerAgentId(
         ?string &$newId
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newId = '';
+        $newId = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
@@ -8294,7 +8294,7 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentBuyerAgentId = $documentBuyerAgentIds[InvoiceSuitePointerUtils::getValue('documentbuyeragentid')];
 
-        $newId = $documentBuyerAgentId->getValue() ?? '';
+        $newId = $documentBuyerAgentId->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -8346,8 +8346,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newGlobalIdType __BT-X-409-0, From EXTENDED__ Type of the global identifier of the party
      * @return static
      *
-     * @param-out string $newGlobalId
-     * @param-out string $newGlobalIdType
+     * @param-out null|string $newGlobalId
+     * @param-out null|string $newGlobalIdType
      */
     public function getDocumentBuyerAgentGlobalId(
         ?string &$newGlobalId,
@@ -8355,8 +8355,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newGlobalId = '';
-        $newGlobalIdType = '';
+        $newGlobalId = null;
+        $newGlobalIdType = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
@@ -8372,8 +8372,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentBuyerAgentGlobalId = $documentBuyerAgentGlobalIds[InvoiceSuitePointerUtils::getValue('documentbuyeragentglobalid')];
 
-        $newGlobalId = $documentBuyerAgentGlobalId->getValue() ?? '';
-        $newGlobalIdType = $documentBuyerAgentGlobalId->getSchemeID() ?? '';
+        $newGlobalId = $documentBuyerAgentGlobalId->getValue();
+        $newGlobalIdType = $documentBuyerAgentGlobalId->getSchemeID();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -8425,8 +8425,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newTaxRegistrationId   __BT-X-411, From EXTENDED__ Tax identification number
      * @return static
      *
-     * @param-out string $newTaxRegistrationType
-     * @param-out string $newTaxRegistrationId
+     * @param-out null|string $newTaxRegistrationType
+     * @param-out null|string $newTaxRegistrationId
      */
     public function getDocumentBuyerAgentTaxRegistration(
         ?string &$newTaxRegistrationType,
@@ -8434,8 +8434,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newTaxRegistrationType = '';
-        $newTaxRegistrationId = '';
+        $newTaxRegistrationType = null;
+        $newTaxRegistrationId = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
@@ -8451,8 +8451,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentBuyerAgentTaxRegistration = $documentBuyerAgentTaxRegistrations[InvoiceSuitePointerUtils::getValue('documentbuyeragenttaxregistration')];
 
-        $newTaxRegistrationType = $documentBuyerAgentTaxRegistration->getID()?->getSchemeID() ?? '';
-        $newTaxRegistrationId = $documentBuyerAgentTaxRegistration->getID()?->getValue() ?? '';
+        $newTaxRegistrationType = $documentBuyerAgentTaxRegistration->getID()?->getSchemeID();
+        $newTaxRegistrationId = $documentBuyerAgentTaxRegistration->getID()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -8509,13 +8509,13 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newSubDivision  __BT-X-425, From EXTENDED__ Region or federal state in which the party's address is located
      * @return static
      *
-     * @param-out string $newAddressLine1
-     * @param-out string $newAddressLine2
-     * @param-out string $newAddressLine3
-     * @param-out string $newPostcode
-     * @param-out string $newCity
-     * @param-out string $newCountryId
-     * @param-out string $newSubDivision
+     * @param-out null|string $newAddressLine1
+     * @param-out null|string $newAddressLine2
+     * @param-out null|string $newAddressLine3
+     * @param-out null|string $newPostcode
+     * @param-out null|string $newCity
+     * @param-out null|string $newCountryId
+     * @param-out null|string $newSubDivision
      */
     public function getDocumentBuyerAgentAddress(
         ?string &$newAddressLine1,
@@ -8528,13 +8528,13 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newAddressLine1 = '';
-        $newAddressLine2 = '';
-        $newAddressLine3 = '';
-        $newPostcode = '';
-        $newCity = '';
-        $newCountryId = '';
-        $newSubDivision = '';
+        $newAddressLine1 = null;
+        $newAddressLine2 = null;
+        $newAddressLine3 = null;
+        $newPostcode = null;
+        $newCity = null;
+        $newCountryId = null;
+        $newSubDivision = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
@@ -8550,13 +8550,13 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentBuyerAgentAddress = $documentBuyerAgentAddresses[InvoiceSuitePointerUtils::getValue('documentbuyeragentaddress')];
 
-        $newAddressLine1 = $documentBuyerAgentAddress->getLineOne()?->getValue() ?? '';
-        $newAddressLine2 = $documentBuyerAgentAddress->getLineTwo()?->getValue() ?? '';
-        $newAddressLine3 = $documentBuyerAgentAddress->getLineThree()?->getValue() ?? '';
-        $newPostcode = $documentBuyerAgentAddress->getPostcodeCode()?->getValue() ?? '';
-        $newCity = $documentBuyerAgentAddress->getCityName()?->getValue() ?? '';
-        $newCountryId = $documentBuyerAgentAddress->getCountryID()?->getValue() ?? '';
-        $newSubDivision = $documentBuyerAgentAddress->getCountrySubDivisionName()?->getValue() ?? '';
+        $newAddressLine1 = $documentBuyerAgentAddress->getLineOne()?->getValue();
+        $newAddressLine2 = $documentBuyerAgentAddress->getLineTwo()?->getValue();
+        $newAddressLine3 = $documentBuyerAgentAddress->getLineThree()?->getValue();
+        $newPostcode = $documentBuyerAgentAddress->getPostcodeCode()?->getValue();
+        $newCity = $documentBuyerAgentAddress->getCityName()?->getValue();
+        $newCountryId = $documentBuyerAgentAddress->getCountryID()?->getValue();
+        $newSubDivision = $documentBuyerAgentAddress->getCountrySubDivisionName()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -8609,9 +8609,9 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newName __BT-X-407, From EXTENDED__ Name by which the party is known, if different from the party's name
      * @return static
      *
-     * @param-out string $newType
-     * @param-out string $newId
-     * @param-out string $newName
+     * @param-out null|string $newType
+     * @param-out null|string $newId
+     * @param-out null|string $newName
      */
     public function getDocumentBuyerAgentLegalOrganisation(
         ?string &$newType,
@@ -8620,9 +8620,9 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newType = '';
-        $newId = '';
-        $newName = '';
+        $newType = null;
+        $newId = null;
+        $newName = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
@@ -8638,9 +8638,9 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentBuyerAgentLegalOrganisation = $documentBuyerAgentLegalOrganisations[InvoiceSuitePointerUtils::getValue('documentbuyeragentlegalorganisation')];
 
-        $newType = $documentBuyerAgentLegalOrganisation->getID()?->getSchemeID() ?? '';
-        $newId = $documentBuyerAgentLegalOrganisation->getID()?->getValue() ?? '';
-        $newName = $documentBuyerAgentLegalOrganisation->getTradingBusinessName()?->getValue() ?? '';
+        $newType = $documentBuyerAgentLegalOrganisation->getID()?->getSchemeID();
+        $newId = $documentBuyerAgentLegalOrganisation->getID()?->getValue();
+        $newName = $documentBuyerAgentLegalOrganisation->getTradingBusinessName()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -8695,11 +8695,11 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newEmailAddress   __BT-X-418, From EXTENDED__ E-Mail address of the contact point
      * @return static
      *
-     * @param-out string $newPersonName
-     * @param-out string $newDepartmentName
-     * @param-out string $newPhoneNumber
-     * @param-out string $newFaxNumber
-     * @param-out string $newEmailAddress
+     * @param-out null|string $newPersonName
+     * @param-out null|string $newDepartmentName
+     * @param-out null|string $newPhoneNumber
+     * @param-out null|string $newFaxNumber
+     * @param-out null|string $newEmailAddress
      */
     public function getDocumentBuyerAgentContact(
         ?string &$newPersonName,
@@ -8710,11 +8710,11 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newPersonName = '';
-        $newDepartmentName = '';
-        $newPhoneNumber = '';
-        $newFaxNumber = '';
-        $newEmailAddress = '';
+        $newPersonName = null;
+        $newDepartmentName = null;
+        $newPhoneNumber = null;
+        $newFaxNumber = null;
+        $newEmailAddress = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
@@ -8730,11 +8730,11 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentBuyerAgentContact = $documentBuyerAgentContacts[InvoiceSuitePointerUtils::getValue('documentbuyeragentcontact')];
 
-        $newPersonName = $documentBuyerAgentContact->getPersonName()?->getValue() ?? '';
-        $newDepartmentName = $documentBuyerAgentContact->getDepartmentName()?->getValue() ?? '';
-        $newPhoneNumber = $documentBuyerAgentContact->getTelephoneUniversalCommunication()?->getCompleteNumber()?->getValue() ?? '';
-        $newFaxNumber = $documentBuyerAgentContact->getFaxUniversalCommunication()?->getCompleteNumber()?->getValue() ?? '';
-        $newEmailAddress = $documentBuyerAgentContact->getEmailURIUniversalCommunication()?->getURIID()?->getValue() ?? '';
+        $newPersonName = $documentBuyerAgentContact->getPersonName()?->getValue();
+        $newDepartmentName = $documentBuyerAgentContact->getDepartmentName()?->getValue();
+        $newPhoneNumber = $documentBuyerAgentContact->getTelephoneUniversalCommunication()?->getCompleteNumber()?->getValue();
+        $newFaxNumber = $documentBuyerAgentContact->getFaxUniversalCommunication()?->getCompleteNumber()?->getValue();
+        $newEmailAddress = $documentBuyerAgentContact->getEmailURIUniversalCommunication()?->getURIID()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -8786,8 +8786,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newUri  __BT-X-412, From EXTENDED__ The party's electronic address
      * @return static
      *
-     * @param-out string $newType
-     * @param-out string $newUri
+     * @param-out null|string $newType
+     * @param-out null|string $newUri
      */
     public function getDocumentBuyerAgentCommunication(
         ?string &$newType,
@@ -8795,8 +8795,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newType = '';
-        $newUri = '';
+        $newType = null;
+        $newUri = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
@@ -8812,8 +8812,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentBuyerAgentElectronicCommunication = $documentBuyerAgentElectronicCommunications[InvoiceSuitePointerUtils::getValue('documentbuyeragentcommunication')];
 
-        $newType = $documentBuyerAgentElectronicCommunication->getURIID()?->getSchemeID() ?? '';
-        $newUri = $documentBuyerAgentElectronicCommunication->getURIID()?->getValue() ?? '';
+        $newType = $documentBuyerAgentElectronicCommunication->getURIID()?->getSchemeID();
+        $newUri = $documentBuyerAgentElectronicCommunication->getURIID()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -8826,20 +8826,20 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newName __BT-X-128, From EXTENDED__ The full formal name under which the party is registered
      * @return static
      *
-     * @param-out string $newName
+     * @param-out null|string $newName
      */
     public function getDocumentProductEndUserName(
         ?string &$newName
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newName = '';
+        $newName = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
         }
 
-        $newName = $this->getCrossIndustryRootObject()->getSupplyChainTradeTransaction()?->getApplicableHeaderTradeAgreement()?->getProductEndUserTradeParty()?->getName()?->getValue() ?? '';
+        $newName = $this->getCrossIndustryRootObject()->getSupplyChainTradeTransaction()?->getApplicableHeaderTradeAgreement()?->getProductEndUserTradeParty()?->getName()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -8852,14 +8852,14 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newDescription Additional information about the product end user party
      * @return static
      *
-     * @param-out string $newDescription
+     * @param-out null|string $newDescription
      */
     public function getDocumentProductEndUserDescription(
         ?string &$newDescription
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newDescription = '';
+        $newDescription = null;
 
         $this->traceMethodExit(__METHOD__);
 
@@ -8872,20 +8872,20 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newRoleCode __BT-X-548, From EXTENDED__ Party role code (UNTDID 3035)
      * @return static
      *
-     * @param-out string $newRoleCode
+     * @param-out null|string $newRoleCode
      */
     public function getDocumentProductEndUserRoleCode(
         ?string &$newRoleCode
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newRoleCode = '';
+        $newRoleCode = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
         }
 
-        $newRoleCode = $this->getCrossIndustryRootObject()->getSupplyChainTradeTransaction()?->getApplicableHeaderTradeAgreement()?->getProductEndUserTradeParty()?->getRoleCode()?->getValue() ?? '';
+        $newRoleCode = $this->getCrossIndustryRootObject()->getSupplyChainTradeTransaction()?->getApplicableHeaderTradeAgreement()?->getProductEndUserTradeParty()?->getRoleCode()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -8936,14 +8936,14 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newId __BT-X-126, From EXTENDED__ An identifier of the party. In many systems, identification is key information.
      * @return static
      *
-     * @param-out string $newId
+     * @param-out null|string $newId
      */
     public function getDocumentProductEndUserId(
         ?string &$newId
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newId = '';
+        $newId = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
@@ -8959,7 +8959,7 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentProductEndUserId = $documentProductEndUserIds[InvoiceSuitePointerUtils::getValue('documentproductenduserid')];
 
-        $newId = $documentProductEndUserId->getValue() ?? '';
+        $newId = $documentProductEndUserId->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -9011,8 +9011,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newGlobalIdType __BT-X-127-0, From EXTENDED__ Type of the global identifier of the party
      * @return static
      *
-     * @param-out string $newGlobalId
-     * @param-out string $newGlobalIdType
+     * @param-out null|string $newGlobalId
+     * @param-out null|string $newGlobalIdType
      */
     public function getDocumentProductEndUserGlobalId(
         ?string &$newGlobalId,
@@ -9020,8 +9020,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newGlobalId = '';
-        $newGlobalIdType = '';
+        $newGlobalId = null;
+        $newGlobalIdType = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
@@ -9037,8 +9037,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentProductEndUserGlobalId = $documentProductEndUserGlobalIds[InvoiceSuitePointerUtils::getValue('documentproductenduserglobalid')];
 
-        $newGlobalId = $documentProductEndUserGlobalId->getValue() ?? '';
-        $newGlobalIdType = $documentProductEndUserGlobalId->getSchemeID() ?? '';
+        $newGlobalId = $documentProductEndUserGlobalId->getValue();
+        $newGlobalIdType = $documentProductEndUserGlobalId->getSchemeID();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -9090,8 +9090,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newTaxRegistrationId   __BT-, From __ Tax identification number
      * @return static
      *
-     * @param-out string $newTaxRegistrationType
-     * @param-out string $newTaxRegistrationId
+     * @param-out null|string $newTaxRegistrationType
+     * @param-out null|string $newTaxRegistrationId
      */
     public function getDocumentProductEndUserTaxRegistration(
         ?string &$newTaxRegistrationType,
@@ -9099,8 +9099,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newTaxRegistrationType = '';
-        $newTaxRegistrationId = '';
+        $newTaxRegistrationType = null;
+        $newTaxRegistrationId = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
@@ -9116,8 +9116,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentProductEndUserTaxRegistration = $documentProductEndUserTaxRegistrations[InvoiceSuitePointerUtils::getValue('documentproductendusertaxregistration')];
 
-        $newTaxRegistrationType = $documentProductEndUserTaxRegistration->getID()?->getSchemeID() ?? '';
-        $newTaxRegistrationId = $documentProductEndUserTaxRegistration->getID()?->getValue() ?? '';
+        $newTaxRegistrationType = $documentProductEndUserTaxRegistration->getID()?->getSchemeID();
+        $newTaxRegistrationId = $documentProductEndUserTaxRegistration->getID()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -9174,13 +9174,13 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newSubDivision  __BT-X-402, From EXTENDED__ Region or federal state in which the party's address is located
      * @return static
      *
-     * @param-out string $newAddressLine1
-     * @param-out string $newAddressLine2
-     * @param-out string $newAddressLine3
-     * @param-out string $newPostcode
-     * @param-out string $newCity
-     * @param-out string $newCountryId
-     * @param-out string $newSubDivision
+     * @param-out null|string $newAddressLine1
+     * @param-out null|string $newAddressLine2
+     * @param-out null|string $newAddressLine3
+     * @param-out null|string $newPostcode
+     * @param-out null|string $newCity
+     * @param-out null|string $newCountryId
+     * @param-out null|string $newSubDivision
      */
     public function getDocumentProductEndUserAddress(
         ?string &$newAddressLine1,
@@ -9193,13 +9193,13 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newAddressLine1 = '';
-        $newAddressLine2 = '';
-        $newAddressLine3 = '';
-        $newPostcode = '';
-        $newCity = '';
-        $newCountryId = '';
-        $newSubDivision = '';
+        $newAddressLine1 = null;
+        $newAddressLine2 = null;
+        $newAddressLine3 = null;
+        $newPostcode = null;
+        $newCity = null;
+        $newCountryId = null;
+        $newSubDivision = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
@@ -9215,13 +9215,13 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentProductEndUserAddress = $documentProductEndUserAddresses[InvoiceSuitePointerUtils::getValue('documentproductenduseraddress')];
 
-        $newAddressLine1 = $documentProductEndUserAddress->getLineOne()?->getValue() ?? '';
-        $newAddressLine2 = $documentProductEndUserAddress->getLineTwo()?->getValue() ?? '';
-        $newAddressLine3 = $documentProductEndUserAddress->getLineThree()?->getValue() ?? '';
-        $newPostcode = $documentProductEndUserAddress->getPostcodeCode()?->getValue() ?? '';
-        $newCity = $documentProductEndUserAddress->getCityName()?->getValue() ?? '';
-        $newCountryId = $documentProductEndUserAddress->getCountryID()?->getValue() ?? '';
-        $newSubDivision = $documentProductEndUserAddress->getCountrySubDivisionName()?->getValue() ?? '';
+        $newAddressLine1 = $documentProductEndUserAddress->getLineOne()?->getValue();
+        $newAddressLine2 = $documentProductEndUserAddress->getLineTwo()?->getValue();
+        $newAddressLine3 = $documentProductEndUserAddress->getLineThree()?->getValue();
+        $newPostcode = $documentProductEndUserAddress->getPostcodeCode()?->getValue();
+        $newCity = $documentProductEndUserAddress->getCityName()?->getValue();
+        $newCountryId = $documentProductEndUserAddress->getCountryID()?->getValue();
+        $newSubDivision = $documentProductEndUserAddress->getCountrySubDivisionName()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -9274,9 +9274,9 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newName __BT-X-130, From EXTENDED__ Name by which the party is known, if different from the party's name
      * @return static
      *
-     * @param-out string $newType
-     * @param-out string $newId
-     * @param-out string $newName
+     * @param-out null|string $newType
+     * @param-out null|string $newId
+     * @param-out null|string $newName
      */
     public function getDocumentProductEndUserLegalOrganisation(
         ?string &$newType,
@@ -9285,9 +9285,9 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newType = '';
-        $newId = '';
-        $newName = '';
+        $newType = null;
+        $newId = null;
+        $newName = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
@@ -9303,9 +9303,9 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentProductEndUserLegalOrganisation = $documentProductEndUserLegalOrganisations[InvoiceSuitePointerUtils::getValue('documentproductenduserlegalorganisation')];
 
-        $newType = $documentProductEndUserLegalOrganisation->getID()?->getSchemeID() ?? '';
-        $newId = $documentProductEndUserLegalOrganisation->getID()?->getValue() ?? '';
-        $newName = $documentProductEndUserLegalOrganisation->getTradingBusinessName()?->getValue() ?? '';
+        $newType = $documentProductEndUserLegalOrganisation->getID()?->getSchemeID();
+        $newId = $documentProductEndUserLegalOrganisation->getID()?->getValue();
+        $newName = $documentProductEndUserLegalOrganisation->getTradingBusinessName()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -9360,11 +9360,11 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newEmailAddress   __BT-X-135, From EXTENDED__ E-Mail address of the contact point
      * @return static
      *
-     * @param-out string $newPersonName
-     * @param-out string $newDepartmentName
-     * @param-out string $newPhoneNumber
-     * @param-out string $newFaxNumber
-     * @param-out string $newEmailAddress
+     * @param-out null|string $newPersonName
+     * @param-out null|string $newDepartmentName
+     * @param-out null|string $newPhoneNumber
+     * @param-out null|string $newFaxNumber
+     * @param-out null|string $newEmailAddress
      */
     public function getDocumentProductEndUserContact(
         ?string &$newPersonName,
@@ -9375,11 +9375,11 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newPersonName = '';
-        $newDepartmentName = '';
-        $newPhoneNumber = '';
-        $newFaxNumber = '';
-        $newEmailAddress = '';
+        $newPersonName = null;
+        $newDepartmentName = null;
+        $newPhoneNumber = null;
+        $newFaxNumber = null;
+        $newEmailAddress = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
@@ -9395,11 +9395,11 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentProductEndUserContact = $documentProductEndUserContacts[InvoiceSuitePointerUtils::getValue('documentproductendusercontact')];
 
-        $newPersonName = $documentProductEndUserContact->getPersonName()?->getValue() ?? '';
-        $newDepartmentName = $documentProductEndUserContact->getDepartmentName()?->getValue() ?? '';
-        $newPhoneNumber = $documentProductEndUserContact->getTelephoneUniversalCommunication()?->getCompleteNumber()?->getValue() ?? '';
-        $newFaxNumber = $documentProductEndUserContact->getFaxUniversalCommunication()?->getCompleteNumber()?->getValue() ?? '';
-        $newEmailAddress = $documentProductEndUserContact->getEmailURIUniversalCommunication()?->getURIID()?->getValue() ?? '';
+        $newPersonName = $documentProductEndUserContact->getPersonName()?->getValue();
+        $newDepartmentName = $documentProductEndUserContact->getDepartmentName()?->getValue();
+        $newPhoneNumber = $documentProductEndUserContact->getTelephoneUniversalCommunication()?->getCompleteNumber()?->getValue();
+        $newFaxNumber = $documentProductEndUserContact->getFaxUniversalCommunication()?->getCompleteNumber()?->getValue();
+        $newEmailAddress = $documentProductEndUserContact->getEmailURIUniversalCommunication()?->getURIID()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -9451,8 +9451,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newUri  __BT-X-143, From EXTENDED__ The party's electronic address
      * @return static
      *
-     * @param-out string $newType
-     * @param-out string $newUri
+     * @param-out null|string $newType
+     * @param-out null|string $newUri
      */
     public function getDocumentProductEndUserCommunication(
         ?string &$newType,
@@ -9460,8 +9460,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newType = '';
-        $newUri = '';
+        $newType = null;
+        $newUri = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
@@ -9477,8 +9477,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentProductEndUserElectronicCommunication = $documentProductEndUserElectronicCommunications[InvoiceSuitePointerUtils::getValue('documentproductenduserecommunication')];
 
-        $newType = $documentProductEndUserElectronicCommunication->getURIID()?->getSchemeID() ?? '';
-        $newUri = $documentProductEndUserElectronicCommunication->getURIID()?->getValue() ?? '';
+        $newType = $documentProductEndUserElectronicCommunication->getURIID()?->getSchemeID();
+        $newUri = $documentProductEndUserElectronicCommunication->getURIID()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -9491,20 +9491,20 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newName __BT-70, From BASIC WL__ The full formal name under which the party is registered
      * @return static
      *
-     * @param-out string $newName
+     * @param-out null|string $newName
      */
     public function getDocumentShipToName(
         ?string &$newName
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newName = '';
+        $newName = null;
 
         if ($this->supportsNotAtLeastBasicWlWithTrace(__METHOD__)) {
             return $this;
         }
 
-        $newName = $this->getCrossIndustryRootObject()->getSupplyChainTradeTransaction()?->getApplicableHeaderTradeDelivery()?->getShipToTradeParty()?->getName()?->getValue() ?? '';
+        $newName = $this->getCrossIndustryRootObject()->getSupplyChainTradeTransaction()?->getApplicableHeaderTradeDelivery()?->getShipToTradeParty()?->getName()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -9517,14 +9517,14 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newDescription Additional information about the ship-to party
      * @return static
      *
-     * @param-out string $newDescription
+     * @param-out null|string $newDescription
      */
     public function getDocumentShipToDescription(
         ?string &$newDescription
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newDescription = '';
+        $newDescription = null;
 
         $this->traceMethodExit(__METHOD__);
 
@@ -9537,20 +9537,20 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newRoleCode __BT-X-550, From EXTENDED__ Party role code (UNTDID 3035)
      * @return static
      *
-     * @param-out string $newRoleCode
+     * @param-out null|string $newRoleCode
      */
     public function getDocumentShipToRoleCode(
         ?string &$newRoleCode
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newRoleCode = '';
+        $newRoleCode = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
         }
 
-        $newRoleCode = $this->getCrossIndustryRootObject()->getSupplyChainTradeTransaction()?->getApplicableHeaderTradeDelivery()?->getShipToTradeParty()?->getRoleCode()?->getValue() ?? '';
+        $newRoleCode = $this->getCrossIndustryRootObject()->getSupplyChainTradeTransaction()?->getApplicableHeaderTradeDelivery()?->getShipToTradeParty()?->getRoleCode()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -9601,14 +9601,14 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newId __BT-71, From BASIC WL__ An identifier of the party. In many systems, identification is key information.
      * @return static
      *
-     * @param-out string $newId
+     * @param-out null|string $newId
      */
     public function getDocumentShipToId(
         ?string &$newId
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newId = '';
+        $newId = null;
 
         if ($this->supportsNotAtLeastBasicWlWithTrace(__METHOD__)) {
             return $this;
@@ -9624,7 +9624,7 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentShipToId = $documentShipToIds[InvoiceSuitePointerUtils::getValue('documentshiptoid')];
 
-        $newId = $documentShipToId->getValue() ?? '';
+        $newId = $documentShipToId->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -9676,8 +9676,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newGlobalIdType __BT-71-1, From BASIC WL__ Type of the global identifier of the party
      * @return static
      *
-     * @param-out string $newGlobalId
-     * @param-out string $newGlobalIdType
+     * @param-out null|string $newGlobalId
+     * @param-out null|string $newGlobalIdType
      */
     public function getDocumentShipToGlobalId(
         ?string &$newGlobalId,
@@ -9685,8 +9685,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newGlobalId = '';
-        $newGlobalIdType = '';
+        $newGlobalId = null;
+        $newGlobalIdType = null;
 
         if ($this->supportsNotAtLeastBasicWlWithTrace(__METHOD__)) {
             return $this;
@@ -9702,8 +9702,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentShipToGlobalId = $documentShipToGlobalIds[InvoiceSuitePointerUtils::getValue('documentshiptoglobalid')];
 
-        $newGlobalId = $documentShipToGlobalId->getValue() ?? '';
-        $newGlobalIdType = $documentShipToGlobalId->getSchemeID() ?? '';
+        $newGlobalId = $documentShipToGlobalId->getValue();
+        $newGlobalIdType = $documentShipToGlobalId->getSchemeID();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -9755,8 +9755,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newTaxRegistrationId   __BT-X-161, From EXTENDED__ Tax identification number
      * @return static
      *
-     * @param-out string $newTaxRegistrationType
-     * @param-out string $newTaxRegistrationId
+     * @param-out null|string $newTaxRegistrationType
+     * @param-out null|string $newTaxRegistrationId
      */
     public function getDocumentShipToTaxRegistration(
         ?string &$newTaxRegistrationType,
@@ -9764,8 +9764,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newTaxRegistrationType = '';
-        $newTaxRegistrationId = '';
+        $newTaxRegistrationType = null;
+        $newTaxRegistrationId = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
@@ -9781,8 +9781,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentShipToTaxRegistration = $documentShipToTaxRegistrations[InvoiceSuitePointerUtils::getValue('documentshiptotaxregistration')];
 
-        $newTaxRegistrationType = $documentShipToTaxRegistration->getID()?->getSchemeID() ?? '';
-        $newTaxRegistrationId = $documentShipToTaxRegistration->getID()?->getValue() ?? '';
+        $newTaxRegistrationType = $documentShipToTaxRegistration->getID()?->getSchemeID();
+        $newTaxRegistrationId = $documentShipToTaxRegistration->getID()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -9839,13 +9839,13 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newSubDivision  __BT-79, From BASIC WL__ Region or federal state in which the party's address is located
      * @return static
      *
-     * @param-out string $newAddressLine1
-     * @param-out string $newAddressLine2
-     * @param-out string $newAddressLine3
-     * @param-out string $newPostcode
-     * @param-out string $newCity
-     * @param-out string $newCountryId
-     * @param-out string $newSubDivision
+     * @param-out null|string $newAddressLine1
+     * @param-out null|string $newAddressLine2
+     * @param-out null|string $newAddressLine3
+     * @param-out null|string $newPostcode
+     * @param-out null|string $newCity
+     * @param-out null|string $newCountryId
+     * @param-out null|string $newSubDivision
      */
     public function getDocumentShipToAddress(
         ?string &$newAddressLine1,
@@ -9858,13 +9858,13 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newAddressLine1 = '';
-        $newAddressLine2 = '';
-        $newAddressLine3 = '';
-        $newPostcode = '';
-        $newCity = '';
-        $newCountryId = '';
-        $newSubDivision = '';
+        $newAddressLine1 = null;
+        $newAddressLine2 = null;
+        $newAddressLine3 = null;
+        $newPostcode = null;
+        $newCity = null;
+        $newCountryId = null;
+        $newSubDivision = null;
 
         if ($this->supportsNotAtLeastBasicWlWithTrace(__METHOD__)) {
             return $this;
@@ -9880,13 +9880,13 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentShipToAddress = $documentShipToAddresses[InvoiceSuitePointerUtils::getValue('documentshiptoaddress')];
 
-        $newAddressLine1 = $documentShipToAddress->getLineOne()?->getValue() ?? '';
-        $newAddressLine2 = $documentShipToAddress->getLineTwo()?->getValue() ?? '';
-        $newAddressLine3 = $documentShipToAddress->getLineThree()?->getValue() ?? '';
-        $newPostcode = $documentShipToAddress->getPostcodeCode()?->getValue() ?? '';
-        $newCity = $documentShipToAddress->getCityName()?->getValue() ?? '';
-        $newCountryId = $documentShipToAddress->getCountryID()?->getValue() ?? '';
-        $newSubDivision = $documentShipToAddress->getCountrySubDivisionName()?->getValue() ?? '';
+        $newAddressLine1 = $documentShipToAddress->getLineOne()?->getValue();
+        $newAddressLine2 = $documentShipToAddress->getLineTwo()?->getValue();
+        $newAddressLine3 = $documentShipToAddress->getLineThree()?->getValue();
+        $newPostcode = $documentShipToAddress->getPostcodeCode()?->getValue();
+        $newCity = $documentShipToAddress->getCityName()?->getValue();
+        $newCountryId = $documentShipToAddress->getCountryID()?->getValue();
+        $newSubDivision = $documentShipToAddress->getCountrySubDivisionName()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -9939,9 +9939,9 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newName __BT-X-154, From EXTENDED__ Name by which the party is known, if different from the party's name
      * @return static
      *
-     * @param-out string $newType
-     * @param-out string $newId
-     * @param-out string $newName
+     * @param-out null|string $newType
+     * @param-out null|string $newId
+     * @param-out null|string $newName
      */
     public function getDocumentShipToLegalOrganisation(
         ?string &$newType,
@@ -9950,9 +9950,9 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newType = '';
-        $newId = '';
-        $newName = '';
+        $newType = null;
+        $newId = null;
+        $newName = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
@@ -9968,9 +9968,9 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentShipToLegalOrganisation = $documentShipToLegalOrganisations[InvoiceSuitePointerUtils::getValue('documentshiptolegalorganisation')];
 
-        $newType = $documentShipToLegalOrganisation->getID()?->getSchemeID() ?? '';
-        $newId = $documentShipToLegalOrganisation->getID()?->getValue() ?? '';
-        $newName = $documentShipToLegalOrganisation->getTradingBusinessName()?->getValue() ?? '';
+        $newType = $documentShipToLegalOrganisation->getID()?->getSchemeID();
+        $newId = $documentShipToLegalOrganisation->getID()?->getValue();
+        $newName = $documentShipToLegalOrganisation->getTradingBusinessName()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -10025,11 +10025,11 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newEmailAddress   __BT-X-159, From EXTENDED__ E-Mail address of the contact point
      * @return static
      *
-     * @param-out string $newPersonName
-     * @param-out string $newDepartmentName
-     * @param-out string $newPhoneNumber
-     * @param-out string $newFaxNumber
-     * @param-out string $newEmailAddress
+     * @param-out null|string $newPersonName
+     * @param-out null|string $newDepartmentName
+     * @param-out null|string $newPhoneNumber
+     * @param-out null|string $newFaxNumber
+     * @param-out null|string $newEmailAddress
      */
     public function getDocumentShipToContact(
         ?string &$newPersonName,
@@ -10040,11 +10040,11 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newPersonName = '';
-        $newDepartmentName = '';
-        $newPhoneNumber = '';
-        $newFaxNumber = '';
-        $newEmailAddress = '';
+        $newPersonName = null;
+        $newDepartmentName = null;
+        $newPhoneNumber = null;
+        $newFaxNumber = null;
+        $newEmailAddress = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
@@ -10060,11 +10060,11 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentShipToContact = $documentShipToContacts[InvoiceSuitePointerUtils::getValue('documentshiptocontact')];
 
-        $newPersonName = $documentShipToContact->getPersonName()?->getValue() ?? '';
-        $newDepartmentName = $documentShipToContact->getDepartmentName()?->getValue() ?? '';
-        $newPhoneNumber = $documentShipToContact->getTelephoneUniversalCommunication()?->getCompleteNumber()?->getValue() ?? '';
-        $newFaxNumber = $documentShipToContact->getFaxUniversalCommunication()?->getCompleteNumber()?->getValue() ?? '';
-        $newEmailAddress = $documentShipToContact->getEmailURIUniversalCommunication()?->getURIID()?->getValue() ?? '';
+        $newPersonName = $documentShipToContact->getPersonName()?->getValue();
+        $newDepartmentName = $documentShipToContact->getDepartmentName()?->getValue();
+        $newPhoneNumber = $documentShipToContact->getTelephoneUniversalCommunication()?->getCompleteNumber()?->getValue();
+        $newFaxNumber = $documentShipToContact->getFaxUniversalCommunication()?->getCompleteNumber()?->getValue();
+        $newEmailAddress = $documentShipToContact->getEmailURIUniversalCommunication()?->getURIID()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -10116,8 +10116,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newUri  __BT-X-160-0, From EXTENDED__ The party's electronic address
      * @return static
      *
-     * @param-out string $newType
-     * @param-out string $newUri
+     * @param-out null|string $newType
+     * @param-out null|string $newUri
      */
     public function getDocumentShipToCommunication(
         ?string &$newType,
@@ -10125,8 +10125,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newType = '';
-        $newUri = '';
+        $newType = null;
+        $newUri = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
@@ -10142,8 +10142,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentShipToElectronicCommunication = $documentShipToElectronicCommunications[InvoiceSuitePointerUtils::getValue('documentshiptoecommunication')];
 
-        $newType = $documentShipToElectronicCommunication->getURIID()?->getSchemeID() ?? '';
-        $newUri = $documentShipToElectronicCommunication->getURIID()?->getValue() ?? '';
+        $newType = $documentShipToElectronicCommunication->getURIID()?->getSchemeID();
+        $newUri = $documentShipToElectronicCommunication->getURIID()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -10156,20 +10156,20 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newName __BT-X-164, From EXTENDED__ The full formal name under which the party is registered
      * @return static
      *
-     * @param-out string $newName
+     * @param-out null|string $newName
      */
     public function getDocumentUltimateShipToName(
         ?string &$newName
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newName = '';
+        $newName = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
         }
 
-        $newName = $this->getCrossIndustryRootObject()->getSupplyChainTradeTransaction()?->getApplicableHeaderTradeDelivery()?->getUltimateShipToTradeParty()?->getName()?->getValue() ?? '';
+        $newName = $this->getCrossIndustryRootObject()->getSupplyChainTradeTransaction()?->getApplicableHeaderTradeDelivery()?->getUltimateShipToTradeParty()?->getName()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -10182,14 +10182,14 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newDescription Additional information about the ultimate ship-to party
      * @return static
      *
-     * @param-out string $newDescription
+     * @param-out null|string $newDescription
      */
     public function getDocumentUltimateShipToDescription(
         ?string &$newDescription
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newDescription = '';
+        $newDescription = null;
 
         $this->traceMethodExit(__METHOD__);
 
@@ -10202,20 +10202,20 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newRoleCode __BT-X-551, From EXTENDED__ Party role code (UNTDID 3035)
      * @return static
      *
-     * @param-out string $newRoleCode
+     * @param-out null|string $newRoleCode
      */
     public function getDocumentUltimateShipToRoleCode(
         ?string &$newRoleCode
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newRoleCode = '';
+        $newRoleCode = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
         }
 
-        $newRoleCode = $this->getCrossIndustryRootObject()->getSupplyChainTradeTransaction()?->getApplicableHeaderTradeDelivery()?->getUltimateShipToTradeParty()?->getRoleCode()?->getValue() ?? '';
+        $newRoleCode = $this->getCrossIndustryRootObject()->getSupplyChainTradeTransaction()?->getApplicableHeaderTradeDelivery()?->getUltimateShipToTradeParty()?->getRoleCode()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -10266,14 +10266,14 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newId __BT-X-162, From EXTENDED__ An identifier of the party. In many systems, identification is key information.
      * @return static
      *
-     * @param-out string $newId
+     * @param-out null|string $newId
      */
     public function getDocumentUltimateShipToId(
         ?string &$newId
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newId = '';
+        $newId = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
@@ -10289,7 +10289,7 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentUltimateShipToId = $documentUltimateShipToIds[InvoiceSuitePointerUtils::getValue('documentultimateshiptoid')];
 
-        $newId = $documentUltimateShipToId->getValue() ?? '';
+        $newId = $documentUltimateShipToId->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -10341,8 +10341,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newGlobalIdType __BT-X-163-0, From EXTENDED__ Type of the global identifier of the party
      * @return static
      *
-     * @param-out string $newGlobalId
-     * @param-out string $newGlobalIdType
+     * @param-out null|string $newGlobalId
+     * @param-out null|string $newGlobalIdType
      */
     public function getDocumentUltimateShipToGlobalId(
         ?string &$newGlobalId,
@@ -10350,8 +10350,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newGlobalId = '';
-        $newGlobalIdType = '';
+        $newGlobalId = null;
+        $newGlobalIdType = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
@@ -10367,8 +10367,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentUltimateShipToGlobalId = $documentUltimateShipToGlobalIds[InvoiceSuitePointerUtils::getValue('documentultimateshiptoglobalid')];
 
-        $newGlobalId = $documentUltimateShipToGlobalId->getValue() ?? '';
-        $newGlobalIdType = $documentUltimateShipToGlobalId->getSchemeID() ?? '';
+        $newGlobalId = $documentUltimateShipToGlobalId->getValue();
+        $newGlobalIdType = $documentUltimateShipToGlobalId->getSchemeID();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -10420,8 +10420,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newTaxRegistrationId   __BT-X-180, From EXTENDED__ Tax identification number
      * @return static
      *
-     * @param-out string $newTaxRegistrationType
-     * @param-out string $newTaxRegistrationId
+     * @param-out null|string $newTaxRegistrationType
+     * @param-out null|string $newTaxRegistrationId
      */
     public function getDocumentUltimateShipToTaxRegistration(
         ?string &$newTaxRegistrationType,
@@ -10429,8 +10429,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newTaxRegistrationType = '';
-        $newTaxRegistrationId = '';
+        $newTaxRegistrationType = null;
+        $newTaxRegistrationId = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
@@ -10446,8 +10446,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentUltimateShipToTaxRegistration = $documentUltimateShipToTaxRegistrations[InvoiceSuitePointerUtils::getValue('documentultimateshiptotaxregistration')];
 
-        $newTaxRegistrationType = $documentUltimateShipToTaxRegistration->getID()?->getSchemeID() ?? '';
-        $newTaxRegistrationId = $documentUltimateShipToTaxRegistration->getID()?->getValue() ?? '';
+        $newTaxRegistrationType = $documentUltimateShipToTaxRegistration->getID()?->getSchemeID();
+        $newTaxRegistrationId = $documentUltimateShipToTaxRegistration->getID()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -10504,13 +10504,13 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newSubDivision  __BT-X-178, From EXTENDED__ Region or federal state in which the party's address is located
      * @return static
      *
-     * @param-out string $newAddressLine1
-     * @param-out string $newAddressLine2
-     * @param-out string $newAddressLine3
-     * @param-out string $newPostcode
-     * @param-out string $newCity
-     * @param-out string $newCountryId
-     * @param-out string $newSubDivision
+     * @param-out null|string $newAddressLine1
+     * @param-out null|string $newAddressLine2
+     * @param-out null|string $newAddressLine3
+     * @param-out null|string $newPostcode
+     * @param-out null|string $newCity
+     * @param-out null|string $newCountryId
+     * @param-out null|string $newSubDivision
      */
     public function getDocumentUltimateShipToAddress(
         ?string &$newAddressLine1,
@@ -10523,13 +10523,13 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newAddressLine1 = '';
-        $newAddressLine2 = '';
-        $newAddressLine3 = '';
-        $newPostcode = '';
-        $newCity = '';
-        $newCountryId = '';
-        $newSubDivision = '';
+        $newAddressLine1 = null;
+        $newAddressLine2 = null;
+        $newAddressLine3 = null;
+        $newPostcode = null;
+        $newCity = null;
+        $newCountryId = null;
+        $newSubDivision = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
@@ -10545,13 +10545,13 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentUltimateShipToAddress = $documentUltimateShipToAddresses[InvoiceSuitePointerUtils::getValue('documentultimateshiptoaddress')];
 
-        $newAddressLine1 = $documentUltimateShipToAddress->getLineOne()?->getValue() ?? '';
-        $newAddressLine2 = $documentUltimateShipToAddress->getLineTwo()?->getValue() ?? '';
-        $newAddressLine3 = $documentUltimateShipToAddress->getLineThree()?->getValue() ?? '';
-        $newPostcode = $documentUltimateShipToAddress->getPostcodeCode()?->getValue() ?? '';
-        $newCity = $documentUltimateShipToAddress->getCityName()?->getValue() ?? '';
-        $newCountryId = $documentUltimateShipToAddress->getCountryID()?->getValue() ?? '';
-        $newSubDivision = $documentUltimateShipToAddress->getCountrySubDivisionName()?->getValue() ?? '';
+        $newAddressLine1 = $documentUltimateShipToAddress->getLineOne()?->getValue();
+        $newAddressLine2 = $documentUltimateShipToAddress->getLineTwo()?->getValue();
+        $newAddressLine3 = $documentUltimateShipToAddress->getLineThree()?->getValue();
+        $newPostcode = $documentUltimateShipToAddress->getPostcodeCode()?->getValue();
+        $newCity = $documentUltimateShipToAddress->getCityName()?->getValue();
+        $newCountryId = $documentUltimateShipToAddress->getCountryID()?->getValue();
+        $newSubDivision = $documentUltimateShipToAddress->getCountrySubDivisionName()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -10604,9 +10604,9 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newName __BT-X-166, From EXTENDED__ Name by which the party is known, if different from the party's name
      * @return static
      *
-     * @param-out string $newType
-     * @param-out string $newId
-     * @param-out string $newName
+     * @param-out null|string $newType
+     * @param-out null|string $newId
+     * @param-out null|string $newName
      */
     public function getDocumentUltimateShipToLegalOrganisation(
         ?string &$newType,
@@ -10615,9 +10615,9 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newType = '';
-        $newId = '';
-        $newName = '';
+        $newType = null;
+        $newId = null;
+        $newName = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
@@ -10633,9 +10633,9 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentUltimateShipToLegalOrganisation = $documentUltimateShipToLegalOrganisations[InvoiceSuitePointerUtils::getValue('documentultimateshiptolegalorganisation')];
 
-        $newType = $documentUltimateShipToLegalOrganisation->getID()?->getSchemeID() ?? '';
-        $newId = $documentUltimateShipToLegalOrganisation->getID()?->getValue() ?? '';
-        $newName = $documentUltimateShipToLegalOrganisation->getTradingBusinessName()?->getValue() ?? '';
+        $newType = $documentUltimateShipToLegalOrganisation->getID()?->getSchemeID();
+        $newId = $documentUltimateShipToLegalOrganisation->getID()?->getValue();
+        $newName = $documentUltimateShipToLegalOrganisation->getTradingBusinessName()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -10690,11 +10690,11 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newEmailAddress   __BT-X-171, From EXTENDED__ E-Mail address of the contact point
      * @return static
      *
-     * @param-out string $newPersonName
-     * @param-out string $newDepartmentName
-     * @param-out string $newPhoneNumber
-     * @param-out string $newFaxNumber
-     * @param-out string $newEmailAddress
+     * @param-out null|string $newPersonName
+     * @param-out null|string $newDepartmentName
+     * @param-out null|string $newPhoneNumber
+     * @param-out null|string $newFaxNumber
+     * @param-out null|string $newEmailAddress
      */
     public function getDocumentUltimateShipToContact(
         ?string &$newPersonName,
@@ -10705,11 +10705,11 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newPersonName = '';
-        $newDepartmentName = '';
-        $newPhoneNumber = '';
-        $newFaxNumber = '';
-        $newEmailAddress = '';
+        $newPersonName = null;
+        $newDepartmentName = null;
+        $newPhoneNumber = null;
+        $newFaxNumber = null;
+        $newEmailAddress = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
@@ -10725,11 +10725,11 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentUltimateShipToContact = $documentUltimateShipToContacts[InvoiceSuitePointerUtils::getValue('documentultimateshiptocontact')];
 
-        $newPersonName = $documentUltimateShipToContact->getPersonName()?->getValue() ?? '';
-        $newDepartmentName = $documentUltimateShipToContact->getDepartmentName()?->getValue() ?? '';
-        $newPhoneNumber = $documentUltimateShipToContact->getTelephoneUniversalCommunication()?->getCompleteNumber()?->getValue() ?? '';
-        $newFaxNumber = $documentUltimateShipToContact->getFaxUniversalCommunication()?->getCompleteNumber()?->getValue() ?? '';
-        $newEmailAddress = $documentUltimateShipToContact->getEmailURIUniversalCommunication()?->getURIID()?->getValue() ?? '';
+        $newPersonName = $documentUltimateShipToContact->getPersonName()?->getValue();
+        $newDepartmentName = $documentUltimateShipToContact->getDepartmentName()?->getValue();
+        $newPhoneNumber = $documentUltimateShipToContact->getTelephoneUniversalCommunication()?->getCompleteNumber()?->getValue();
+        $newFaxNumber = $documentUltimateShipToContact->getFaxUniversalCommunication()?->getCompleteNumber()?->getValue();
+        $newEmailAddress = $documentUltimateShipToContact->getEmailURIUniversalCommunication()?->getURIID()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -10781,8 +10781,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newUri  __BT-X-83-0, From EXTENDED__ The party's electronic address
      * @return static
      *
-     * @param-out string $newType
-     * @param-out string $newUri
+     * @param-out null|string $newType
+     * @param-out null|string $newUri
      */
     public function getDocumentUltimateShipToCommunication(
         ?string &$newType,
@@ -10790,8 +10790,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newType = '';
-        $newUri = '';
+        $newType = null;
+        $newUri = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
@@ -10807,8 +10807,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentUltimateShipToElectronicCommunication = $documentUltimateShipToElectronicCommunications[InvoiceSuitePointerUtils::getValue('documentultimateshiptoecommunication')];
 
-        $newType = $documentUltimateShipToElectronicCommunication->getURIID()?->getSchemeID() ?? '';
-        $newUri = $documentUltimateShipToElectronicCommunication->getURIID()?->getValue() ?? '';
+        $newType = $documentUltimateShipToElectronicCommunication->getURIID()?->getSchemeID();
+        $newUri = $documentUltimateShipToElectronicCommunication->getURIID()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -10821,20 +10821,20 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newName __BT-X-183, From EXTENDED__ The full formal name under which the party is registered
      * @return static
      *
-     * @param-out string $newName
+     * @param-out null|string $newName
      */
     public function getDocumentShipFromName(
         ?string &$newName
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newName = '';
+        $newName = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
         }
 
-        $newName = $this->getCrossIndustryRootObject()->getSupplyChainTradeTransaction()?->getApplicableHeaderTradeDelivery()?->getShipFromTradeParty()?->getName()?->getValue() ?? '';
+        $newName = $this->getCrossIndustryRootObject()->getSupplyChainTradeTransaction()?->getApplicableHeaderTradeDelivery()?->getShipFromTradeParty()?->getName()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -10847,14 +10847,14 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newDescription Additional information about the ship-from party
      * @return static
      *
-     * @param-out string $newDescription
+     * @param-out null|string $newDescription
      */
     public function getDocumentShipFromDescription(
         ?string &$newDescription
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newDescription = '';
+        $newDescription = null;
 
         $this->traceMethodExit(__METHOD__);
 
@@ -10867,20 +10867,20 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newRoleCode __BT-X-552, From EXTENDED__ Party role code (UNTDID 3035)
      * @return static
      *
-     * @param-out string $newRoleCode
+     * @param-out null|string $newRoleCode
      */
     public function getDocumentShipFromRoleCode(
         ?string &$newRoleCode
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newRoleCode = '';
+        $newRoleCode = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
         }
 
-        $newRoleCode = $this->getCrossIndustryRootObject()->getSupplyChainTradeTransaction()?->getApplicableHeaderTradeDelivery()?->getShipFromTradeParty()?->getRoleCode()?->getValue() ?? '';
+        $newRoleCode = $this->getCrossIndustryRootObject()->getSupplyChainTradeTransaction()?->getApplicableHeaderTradeDelivery()?->getShipFromTradeParty()?->getRoleCode()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -10931,14 +10931,14 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newId __BT-X-181, From EXTENDED__ An identifier of the party. In many systems, identification is key information.
      * @return static
      *
-     * @param-out string $newId
+     * @param-out null|string $newId
      */
     public function getDocumentShipFromId(
         ?string &$newId
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newId = '';
+        $newId = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
@@ -10954,7 +10954,7 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentShipFromId = $documentShipFromIds[InvoiceSuitePointerUtils::getValue('documentshipfromid')];
 
-        $newId = $documentShipFromId->getValue() ?? '';
+        $newId = $documentShipFromId->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -11006,8 +11006,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newGlobalIdType __BT-X-182-0, From EXTENDED__ Type of the global identifier of the party
      * @return static
      *
-     * @param-out string $newGlobalId
-     * @param-out string $newGlobalIdType
+     * @param-out null|string $newGlobalId
+     * @param-out null|string $newGlobalIdType
      */
     public function getDocumentShipFromGlobalId(
         ?string &$newGlobalId,
@@ -11015,8 +11015,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newGlobalId = '';
-        $newGlobalIdType = '';
+        $newGlobalId = null;
+        $newGlobalIdType = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
@@ -11032,8 +11032,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentShipFromGlobalId = $documentShipFromGlobalIds[InvoiceSuitePointerUtils::getValue('documentshipfromglobalid')];
 
-        $newGlobalId = $documentShipFromGlobalId->getValue() ?? '';
-        $newGlobalIdType = $documentShipFromGlobalId->getSchemeID() ?? '';
+        $newGlobalId = $documentShipFromGlobalId->getValue();
+        $newGlobalIdType = $documentShipFromGlobalId->getSchemeID();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -11085,8 +11085,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newTaxRegistrationId   __BT-X-199, From EXTENDED__ Tax identification number
      * @return static
      *
-     * @param-out string $newTaxRegistrationType
-     * @param-out string $newTaxRegistrationId
+     * @param-out null|string $newTaxRegistrationType
+     * @param-out null|string $newTaxRegistrationId
      */
     public function getDocumentShipFromTaxRegistration(
         ?string &$newTaxRegistrationType,
@@ -11094,8 +11094,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newTaxRegistrationType = '';
-        $newTaxRegistrationId = '';
+        $newTaxRegistrationType = null;
+        $newTaxRegistrationId = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
@@ -11111,8 +11111,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentShipFromTaxRegistration = $documentShipFromTaxRegistrations[InvoiceSuitePointerUtils::getValue('documentshipfromtaxregistration')];
 
-        $newTaxRegistrationType = $documentShipFromTaxRegistration->getID()?->getSchemeID() ?? '';
-        $newTaxRegistrationId = $documentShipFromTaxRegistration->getID()?->getValue() ?? '';
+        $newTaxRegistrationType = $documentShipFromTaxRegistration->getID()?->getSchemeID();
+        $newTaxRegistrationId = $documentShipFromTaxRegistration->getID()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -11169,13 +11169,13 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newSubDivision  __BT-X-197, From EXTENDED__ Region or federal state in which the party's address is located
      * @return static
      *
-     * @param-out string $newAddressLine1
-     * @param-out string $newAddressLine2
-     * @param-out string $newAddressLine3
-     * @param-out string $newPostcode
-     * @param-out string $newCity
-     * @param-out string $newCountryId
-     * @param-out string $newSubDivision
+     * @param-out null|string $newAddressLine1
+     * @param-out null|string $newAddressLine2
+     * @param-out null|string $newAddressLine3
+     * @param-out null|string $newPostcode
+     * @param-out null|string $newCity
+     * @param-out null|string $newCountryId
+     * @param-out null|string $newSubDivision
      */
     public function getDocumentShipFromAddress(
         ?string &$newAddressLine1,
@@ -11188,13 +11188,13 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newAddressLine1 = '';
-        $newAddressLine2 = '';
-        $newAddressLine3 = '';
-        $newPostcode = '';
-        $newCity = '';
-        $newCountryId = '';
-        $newSubDivision = '';
+        $newAddressLine1 = null;
+        $newAddressLine2 = null;
+        $newAddressLine3 = null;
+        $newPostcode = null;
+        $newCity = null;
+        $newCountryId = null;
+        $newSubDivision = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
@@ -11210,13 +11210,13 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentShipFromAddress = $documentShipFromAddresses[InvoiceSuitePointerUtils::getValue('documentshipfromaddress')];
 
-        $newAddressLine1 = $documentShipFromAddress->getLineOne()?->getValue() ?? '';
-        $newAddressLine2 = $documentShipFromAddress->getLineTwo()?->getValue() ?? '';
-        $newAddressLine3 = $documentShipFromAddress->getLineThree()?->getValue() ?? '';
-        $newPostcode = $documentShipFromAddress->getPostcodeCode()?->getValue() ?? '';
-        $newCity = $documentShipFromAddress->getCityName()?->getValue() ?? '';
-        $newCountryId = $documentShipFromAddress->getCountryID()?->getValue() ?? '';
-        $newSubDivision = $documentShipFromAddress->getCountrySubDivisionName()?->getValue() ?? '';
+        $newAddressLine1 = $documentShipFromAddress->getLineOne()?->getValue();
+        $newAddressLine2 = $documentShipFromAddress->getLineTwo()?->getValue();
+        $newAddressLine3 = $documentShipFromAddress->getLineThree()?->getValue();
+        $newPostcode = $documentShipFromAddress->getPostcodeCode()?->getValue();
+        $newCity = $documentShipFromAddress->getCityName()?->getValue();
+        $newCountryId = $documentShipFromAddress->getCountryID()?->getValue();
+        $newSubDivision = $documentShipFromAddress->getCountrySubDivisionName()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -11269,9 +11269,9 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newName __BT-X-185, From EXTENDED__ Name by which the party is known, if different from the party's name
      * @return static
      *
-     * @param-out string $newType
-     * @param-out string $newId
-     * @param-out string $newName
+     * @param-out null|string $newType
+     * @param-out null|string $newId
+     * @param-out null|string $newName
      */
     public function getDocumentShipFromLegalOrganisation(
         ?string &$newType,
@@ -11280,9 +11280,9 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newType = '';
-        $newId = '';
-        $newName = '';
+        $newType = null;
+        $newId = null;
+        $newName = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
@@ -11298,9 +11298,9 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentShipFromLegalOrganisation = $documentShipFromLegalOrganisations[InvoiceSuitePointerUtils::getValue('documentshipfromlegalorganisation')];
 
-        $newType = $documentShipFromLegalOrganisation->getID()?->getSchemeID() ?? '';
-        $newId = $documentShipFromLegalOrganisation->getID()?->getValue() ?? '';
-        $newName = $documentShipFromLegalOrganisation->getTradingBusinessName()?->getValue() ?? '';
+        $newType = $documentShipFromLegalOrganisation->getID()?->getSchemeID();
+        $newId = $documentShipFromLegalOrganisation->getID()?->getValue();
+        $newName = $documentShipFromLegalOrganisation->getTradingBusinessName()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -11355,11 +11355,11 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newEmailAddress   __BT-X-190, From EXTENDED__ E-Mail address of the contact point
      * @return static
      *
-     * @param-out string $newPersonName
-     * @param-out string $newDepartmentName
-     * @param-out string $newPhoneNumber
-     * @param-out string $newFaxNumber
-     * @param-out string $newEmailAddress
+     * @param-out null|string $newPersonName
+     * @param-out null|string $newDepartmentName
+     * @param-out null|string $newPhoneNumber
+     * @param-out null|string $newFaxNumber
+     * @param-out null|string $newEmailAddress
      */
     public function getDocumentShipFromContact(
         ?string &$newPersonName,
@@ -11370,11 +11370,11 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newPersonName = '';
-        $newDepartmentName = '';
-        $newPhoneNumber = '';
-        $newFaxNumber = '';
-        $newEmailAddress = '';
+        $newPersonName = null;
+        $newDepartmentName = null;
+        $newPhoneNumber = null;
+        $newFaxNumber = null;
+        $newEmailAddress = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
@@ -11390,11 +11390,11 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentShipFromContact = $documentShipFromContacts[InvoiceSuitePointerUtils::getValue('documentshipfromcontact')];
 
-        $newPersonName = $documentShipFromContact->getPersonName()?->getValue() ?? '';
-        $newDepartmentName = $documentShipFromContact->getDepartmentName()?->getValue() ?? '';
-        $newPhoneNumber = $documentShipFromContact->getTelephoneUniversalCommunication()?->getCompleteNumber()?->getValue() ?? '';
-        $newFaxNumber = $documentShipFromContact->getFaxUniversalCommunication()?->getCompleteNumber()?->getValue() ?? '';
-        $newEmailAddress = $documentShipFromContact->getEmailURIUniversalCommunication()?->getURIID()?->getValue() ?? '';
+        $newPersonName = $documentShipFromContact->getPersonName()?->getValue();
+        $newDepartmentName = $documentShipFromContact->getDepartmentName()?->getValue();
+        $newPhoneNumber = $documentShipFromContact->getTelephoneUniversalCommunication()?->getCompleteNumber()?->getValue();
+        $newFaxNumber = $documentShipFromContact->getFaxUniversalCommunication()?->getCompleteNumber()?->getValue();
+        $newEmailAddress = $documentShipFromContact->getEmailURIUniversalCommunication()?->getURIID()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -11446,8 +11446,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newUri  __BT-X-199-0, From EXTENDED__ The party's electronic address
      * @return static
      *
-     * @param-out string $newType
-     * @param-out string $newUri
+     * @param-out null|string $newType
+     * @param-out null|string $newUri
      */
     public function getDocumentShipFromCommunication(
         ?string &$newType,
@@ -11455,8 +11455,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newType = '';
-        $newUri = '';
+        $newType = null;
+        $newUri = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
@@ -11472,8 +11472,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentShipFromElectronicCommunication = $documentShipFromElectronicCommunications[InvoiceSuitePointerUtils::getValue('documentshipfromecommunication')];
 
-        $newType = $documentShipFromElectronicCommunication->getURIID()?->getSchemeID() ?? '';
-        $newUri = $documentShipFromElectronicCommunication->getURIID()?->getValue() ?? '';
+        $newType = $documentShipFromElectronicCommunication->getURIID()?->getSchemeID();
+        $newUri = $documentShipFromElectronicCommunication->getURIID()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -11486,20 +11486,20 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newName __BT-X-207, From EXTENDED__ The full formal name under which the party is registered
      * @return static
      *
-     * @param-out string $newName
+     * @param-out null|string $newName
      */
     public function getDocumentInvoicerName(
         ?string &$newName
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newName = '';
+        $newName = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
         }
 
-        $newName = $this->getCrossIndustryRootObject()->getSupplyChainTradeTransaction()?->getApplicableHeaderTradeSettlement()?->getInvoicerTradeParty()?->getName()?->getValue() ?? '';
+        $newName = $this->getCrossIndustryRootObject()->getSupplyChainTradeTransaction()?->getApplicableHeaderTradeSettlement()?->getInvoicerTradeParty()?->getName()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -11512,14 +11512,14 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newDescription Additional information about the invoicer party
      * @return static
      *
-     * @param-out string $newDescription
+     * @param-out null|string $newDescription
      */
     public function getDocumentInvoicerDescription(
         ?string &$newDescription
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newDescription = '';
+        $newDescription = null;
 
         $this->traceMethodExit(__METHOD__);
 
@@ -11532,20 +11532,20 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newRoleCode __BT-X-553, From EXTENDED__ Party role code (UNTDID 3035)
      * @return static
      *
-     * @param-out string $newRoleCode
+     * @param-out null|string $newRoleCode
      */
     public function getDocumentInvoicerRoleCode(
         ?string &$newRoleCode
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newRoleCode = '';
+        $newRoleCode = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
         }
 
-        $newRoleCode = $this->getCrossIndustryRootObject()->getSupplyChainTradeTransaction()?->getApplicableHeaderTradeSettlement()?->getInvoicerTradeParty()?->getRoleCode()?->getValue() ?? '';
+        $newRoleCode = $this->getCrossIndustryRootObject()->getSupplyChainTradeTransaction()?->getApplicableHeaderTradeSettlement()?->getInvoicerTradeParty()?->getRoleCode()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -11596,14 +11596,14 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newId __BT-X-205, From EXTENDED__ An identifier of the party. In many systems, identification is key information.
      * @return static
      *
-     * @param-out string $newId
+     * @param-out null|string $newId
      */
     public function getDocumentInvoicerId(
         ?string &$newId
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newId = '';
+        $newId = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
@@ -11619,7 +11619,7 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentInvoicerId = $documentInvoicerIds[InvoiceSuitePointerUtils::getValue('documentinvoicerid')];
 
-        $newId = $documentInvoicerId->getValue() ?? '';
+        $newId = $documentInvoicerId->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -11671,8 +11671,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newGlobalIdType __BT-X-206-0, From EXTENDED__ Type of the global identifier of the party
      * @return static
      *
-     * @param-out string $newGlobalId
-     * @param-out string $newGlobalIdType
+     * @param-out null|string $newGlobalId
+     * @param-out null|string $newGlobalIdType
      */
     public function getDocumentInvoicerGlobalId(
         ?string &$newGlobalId,
@@ -11680,8 +11680,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newGlobalId = '';
-        $newGlobalIdType = '';
+        $newGlobalId = null;
+        $newGlobalIdType = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
@@ -11697,8 +11697,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentInvoicerGlobalId = $documentInvoicerGlobalIds[InvoiceSuitePointerUtils::getValue('documentinvoicerglobalid')];
 
-        $newGlobalId = $documentInvoicerGlobalId->getValue() ?? '';
-        $newGlobalIdType = $documentInvoicerGlobalId->getSchemeID() ?? '';
+        $newGlobalId = $documentInvoicerGlobalId->getValue();
+        $newGlobalIdType = $documentInvoicerGlobalId->getSchemeID();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -11750,8 +11750,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newTaxRegistrationId   __BT-X-223, From EXTENDED__ Tax identification number
      * @return static
      *
-     * @param-out string $newTaxRegistrationType
-     * @param-out string $newTaxRegistrationId
+     * @param-out null|string $newTaxRegistrationType
+     * @param-out null|string $newTaxRegistrationId
      */
     public function getDocumentInvoicerTaxRegistration(
         ?string &$newTaxRegistrationType,
@@ -11759,8 +11759,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newTaxRegistrationType = '';
-        $newTaxRegistrationId = '';
+        $newTaxRegistrationType = null;
+        $newTaxRegistrationId = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
@@ -11776,8 +11776,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentInvoicerTaxRegistration = $documentInvoicerTaxRegistrations[InvoiceSuitePointerUtils::getValue('documentinvoicertaxregistration')];
 
-        $newTaxRegistrationType = $documentInvoicerTaxRegistration->getID()?->getSchemeID() ?? '';
-        $newTaxRegistrationId = $documentInvoicerTaxRegistration->getID()?->getValue() ?? '';
+        $newTaxRegistrationType = $documentInvoicerTaxRegistration->getID()?->getSchemeID();
+        $newTaxRegistrationId = $documentInvoicerTaxRegistration->getID()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -11834,13 +11834,13 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newSubDivision  __BT-X-221, From EXTENDED__ Region or federal state in which the party's address is located
      * @return static
      *
-     * @param-out string $newAddressLine1
-     * @param-out string $newAddressLine2
-     * @param-out string $newAddressLine3
-     * @param-out string $newPostcode
-     * @param-out string $newCity
-     * @param-out string $newCountryId
-     * @param-out string $newSubDivision
+     * @param-out null|string $newAddressLine1
+     * @param-out null|string $newAddressLine2
+     * @param-out null|string $newAddressLine3
+     * @param-out null|string $newPostcode
+     * @param-out null|string $newCity
+     * @param-out null|string $newCountryId
+     * @param-out null|string $newSubDivision
      */
     public function getDocumentInvoicerAddress(
         ?string &$newAddressLine1,
@@ -11853,13 +11853,13 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newAddressLine1 = '';
-        $newAddressLine2 = '';
-        $newAddressLine3 = '';
-        $newPostcode = '';
-        $newCity = '';
-        $newCountryId = '';
-        $newSubDivision = '';
+        $newAddressLine1 = null;
+        $newAddressLine2 = null;
+        $newAddressLine3 = null;
+        $newPostcode = null;
+        $newCity = null;
+        $newCountryId = null;
+        $newSubDivision = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
@@ -11875,13 +11875,13 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentInvoicerAddress = $documentInvoicerAddresses[InvoiceSuitePointerUtils::getValue('documentinvoiceraddress')];
 
-        $newAddressLine1 = $documentInvoicerAddress->getLineOne()?->getValue() ?? '';
-        $newAddressLine2 = $documentInvoicerAddress->getLineTwo()?->getValue() ?? '';
-        $newAddressLine3 = $documentInvoicerAddress->getLineThree()?->getValue() ?? '';
-        $newPostcode = $documentInvoicerAddress->getPostcodeCode()?->getValue() ?? '';
-        $newCity = $documentInvoicerAddress->getCityName()?->getValue() ?? '';
-        $newCountryId = $documentInvoicerAddress->getCountryID()?->getValue() ?? '';
-        $newSubDivision = $documentInvoicerAddress->getCountrySubDivisionName()?->getValue() ?? '';
+        $newAddressLine1 = $documentInvoicerAddress->getLineOne()?->getValue();
+        $newAddressLine2 = $documentInvoicerAddress->getLineTwo()?->getValue();
+        $newAddressLine3 = $documentInvoicerAddress->getLineThree()?->getValue();
+        $newPostcode = $documentInvoicerAddress->getPostcodeCode()?->getValue();
+        $newCity = $documentInvoicerAddress->getCityName()?->getValue();
+        $newCountryId = $documentInvoicerAddress->getCountryID()?->getValue();
+        $newSubDivision = $documentInvoicerAddress->getCountrySubDivisionName()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -11934,9 +11934,9 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newName __BT-X-209, From EXTENDED__ Name by which the party is known, if different from the party's name
      * @return static
      *
-     * @param-out string $newType
-     * @param-out string $newId
-     * @param-out string $newName
+     * @param-out null|string $newType
+     * @param-out null|string $newId
+     * @param-out null|string $newName
      */
     public function getDocumentInvoicerLegalOrganisation(
         ?string &$newType,
@@ -11945,9 +11945,9 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newType = '';
-        $newId = '';
-        $newName = '';
+        $newType = null;
+        $newId = null;
+        $newName = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
@@ -11963,9 +11963,9 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentInvoicerLegalOrganisation = $documentInvoicerLegalOrganisations[InvoiceSuitePointerUtils::getValue('documentinvoicerlegalorganisation')];
 
-        $newType = $documentInvoicerLegalOrganisation->getID()?->getSchemeID() ?? '';
-        $newId = $documentInvoicerLegalOrganisation->getID()?->getValue() ?? '';
-        $newName = $documentInvoicerLegalOrganisation->getTradingBusinessName()?->getValue() ?? '';
+        $newType = $documentInvoicerLegalOrganisation->getID()?->getSchemeID();
+        $newId = $documentInvoicerLegalOrganisation->getID()?->getValue();
+        $newName = $documentInvoicerLegalOrganisation->getTradingBusinessName()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -12020,11 +12020,11 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newEmailAddress   __BT-X-214, From EXTENDED__ E-Mail address of the contact point
      * @return static
      *
-     * @param-out string $newPersonName
-     * @param-out string $newDepartmentName
-     * @param-out string $newPhoneNumber
-     * @param-out string $newFaxNumber
-     * @param-out string $newEmailAddress
+     * @param-out null|string $newPersonName
+     * @param-out null|string $newDepartmentName
+     * @param-out null|string $newPhoneNumber
+     * @param-out null|string $newFaxNumber
+     * @param-out null|string $newEmailAddress
      */
     public function getDocumentInvoicerContact(
         ?string &$newPersonName,
@@ -12035,11 +12035,11 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newPersonName = '';
-        $newDepartmentName = '';
-        $newPhoneNumber = '';
-        $newFaxNumber = '';
-        $newEmailAddress = '';
+        $newPersonName = null;
+        $newDepartmentName = null;
+        $newPhoneNumber = null;
+        $newFaxNumber = null;
+        $newEmailAddress = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
@@ -12055,11 +12055,11 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentInvoicerContact = $documentInvoicerContacts[InvoiceSuitePointerUtils::getValue('documentinvoicercontact')];
 
-        $newPersonName = $documentInvoicerContact->getPersonName()?->getValue() ?? '';
-        $newDepartmentName = $documentInvoicerContact->getDepartmentName()?->getValue() ?? '';
-        $newPhoneNumber = $documentInvoicerContact->getTelephoneUniversalCommunication()?->getCompleteNumber()?->getValue() ?? '';
-        $newFaxNumber = $documentInvoicerContact->getFaxUniversalCommunication()?->getCompleteNumber()?->getValue() ?? '';
-        $newEmailAddress = $documentInvoicerContact->getEmailURIUniversalCommunication()?->getURIID()?->getValue() ?? '';
+        $newPersonName = $documentInvoicerContact->getPersonName()?->getValue();
+        $newDepartmentName = $documentInvoicerContact->getDepartmentName()?->getValue();
+        $newPhoneNumber = $documentInvoicerContact->getTelephoneUniversalCommunication()?->getCompleteNumber()?->getValue();
+        $newFaxNumber = $documentInvoicerContact->getFaxUniversalCommunication()?->getCompleteNumber()?->getValue();
+        $newEmailAddress = $documentInvoicerContact->getEmailURIUniversalCommunication()?->getURIID()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -12111,8 +12111,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newUri  __BT-X-222, From EXTENDED__ The party's electronic address
      * @return static
      *
-     * @param-out string $newType
-     * @param-out string $newUri
+     * @param-out null|string $newType
+     * @param-out null|string $newUri
      */
     public function getDocumentInvoicerCommunication(
         ?string &$newType,
@@ -12120,8 +12120,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newType = '';
-        $newUri = '';
+        $newType = null;
+        $newUri = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
@@ -12137,8 +12137,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentInvoicerElectronicCommunication = $documentInvoicerElectronicCommunications[InvoiceSuitePointerUtils::getValue('documentinvoicerecommunication')];
 
-        $newType = $documentInvoicerElectronicCommunication->getURIID()?->getSchemeID() ?? '';
-        $newUri = $documentInvoicerElectronicCommunication->getURIID()?->getValue() ?? '';
+        $newType = $documentInvoicerElectronicCommunication->getURIID()?->getSchemeID();
+        $newUri = $documentInvoicerElectronicCommunication->getURIID()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -12151,20 +12151,20 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newName __BT-X-226, From EXTENDED__ The full formal name under which the party is registered
      * @return static
      *
-     * @param-out string $newName
+     * @param-out null|string $newName
      */
     public function getDocumentInvoiceeName(
         ?string &$newName
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newName = '';
+        $newName = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
         }
 
-        $newName = $this->getCrossIndustryRootObject()->getSupplyChainTradeTransaction()?->getApplicableHeaderTradeSettlement()?->getInvoiceeTradeParty()?->getName()?->getValue() ?? '';
+        $newName = $this->getCrossIndustryRootObject()->getSupplyChainTradeTransaction()?->getApplicableHeaderTradeSettlement()?->getInvoiceeTradeParty()?->getName()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -12177,14 +12177,14 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newDescription Additional information about the invoicee party
      * @return static
      *
-     * @param-out string $newDescription
+     * @param-out null|string $newDescription
      */
     public function getDocumentInvoiceeDescription(
         ?string &$newDescription
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newDescription = '';
+        $newDescription = null;
 
         $this->traceMethodExit(__METHOD__);
 
@@ -12197,20 +12197,20 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newRoleCode __BT-X-554, From EXTENDED__ Party role code (UNTDID 3035)
      * @return static
      *
-     * @param-out string $newRoleCode
+     * @param-out null|string $newRoleCode
      */
     public function getDocumentInvoiceeRoleCode(
         ?string &$newRoleCode
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newRoleCode = '';
+        $newRoleCode = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
         }
 
-        $newRoleCode = $this->getCrossIndustryRootObject()->getSupplyChainTradeTransaction()?->getApplicableHeaderTradeSettlement()?->getInvoiceeTradeParty()?->getRoleCode()?->getValue() ?? '';
+        $newRoleCode = $this->getCrossIndustryRootObject()->getSupplyChainTradeTransaction()?->getApplicableHeaderTradeSettlement()?->getInvoiceeTradeParty()?->getRoleCode()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -12261,14 +12261,14 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newId __BT-X-224, From EXTENDED__ An identifier of the party. In many systems, identification is key information.
      * @return static
      *
-     * @param-out string $newId
+     * @param-out null|string $newId
      */
     public function getDocumentInvoiceeId(
         ?string &$newId
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newId = '';
+        $newId = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
@@ -12284,7 +12284,7 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentInvoiceeId = $documentInvoiceeIds[InvoiceSuitePointerUtils::getValue('documentinvoiceeid')];
 
-        $newId = $documentInvoiceeId->getValue() ?? '';
+        $newId = $documentInvoiceeId->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -12336,8 +12336,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newGlobalIdType __BT-X-225-0, From EXTENDED__ Type of the global identifier of the party
      * @return static
      *
-     * @param-out string $newGlobalId
-     * @param-out string $newGlobalIdType
+     * @param-out null|string $newGlobalId
+     * @param-out null|string $newGlobalIdType
      */
     public function getDocumentInvoiceeGlobalId(
         ?string &$newGlobalId,
@@ -12345,8 +12345,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newGlobalId = '';
-        $newGlobalIdType = '';
+        $newGlobalId = null;
+        $newGlobalIdType = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
@@ -12362,8 +12362,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentInvoiceeGlobalId = $documentInvoiceeGlobalIds[InvoiceSuitePointerUtils::getValue('documentinvoiceeglobalid')];
 
-        $newGlobalId = $documentInvoiceeGlobalId->getValue() ?? '';
-        $newGlobalIdType = $documentInvoiceeGlobalId->getSchemeID() ?? '';
+        $newGlobalId = $documentInvoiceeGlobalId->getValue();
+        $newGlobalIdType = $documentInvoiceeGlobalId->getSchemeID();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -12415,8 +12415,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newTaxRegistrationId   __BT-X-242, From EXTENDED__ Tax identification number
      * @return static
      *
-     * @param-out string $newTaxRegistrationType
-     * @param-out string $newTaxRegistrationId
+     * @param-out null|string $newTaxRegistrationType
+     * @param-out null|string $newTaxRegistrationId
      */
     public function getDocumentInvoiceeTaxRegistration(
         ?string &$newTaxRegistrationType,
@@ -12424,8 +12424,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newTaxRegistrationType = '';
-        $newTaxRegistrationId = '';
+        $newTaxRegistrationType = null;
+        $newTaxRegistrationId = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
@@ -12441,8 +12441,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentInvoiceeTaxRegistration = $documentInvoiceeTaxRegistrations[InvoiceSuitePointerUtils::getValue('documentinvoiceetaxregistration')];
 
-        $newTaxRegistrationType = $documentInvoiceeTaxRegistration->getID()?->getSchemeID() ?? '';
-        $newTaxRegistrationId = $documentInvoiceeTaxRegistration->getID()?->getValue() ?? '';
+        $newTaxRegistrationType = $documentInvoiceeTaxRegistration->getID()?->getSchemeID();
+        $newTaxRegistrationId = $documentInvoiceeTaxRegistration->getID()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -12499,13 +12499,13 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newSubDivision  __BT-X-240, From EXTENDED__ Region or federal state in which the party's address is located
      * @return static
      *
-     * @param-out string $newAddressLine1
-     * @param-out string $newAddressLine2
-     * @param-out string $newAddressLine3
-     * @param-out string $newPostcode
-     * @param-out string $newCity
-     * @param-out string $newCountryId
-     * @param-out string $newSubDivision
+     * @param-out null|string $newAddressLine1
+     * @param-out null|string $newAddressLine2
+     * @param-out null|string $newAddressLine3
+     * @param-out null|string $newPostcode
+     * @param-out null|string $newCity
+     * @param-out null|string $newCountryId
+     * @param-out null|string $newSubDivision
      */
     public function getDocumentInvoiceeAddress(
         ?string &$newAddressLine1,
@@ -12518,13 +12518,13 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newAddressLine1 = '';
-        $newAddressLine2 = '';
-        $newAddressLine3 = '';
-        $newPostcode = '';
-        $newCity = '';
-        $newCountryId = '';
-        $newSubDivision = '';
+        $newAddressLine1 = null;
+        $newAddressLine2 = null;
+        $newAddressLine3 = null;
+        $newPostcode = null;
+        $newCity = null;
+        $newCountryId = null;
+        $newSubDivision = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
@@ -12540,13 +12540,13 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentInvoiceeAddress = $documentInvoiceeAddresses[InvoiceSuitePointerUtils::getValue('documentinvoiceeaddress')];
 
-        $newAddressLine1 = $documentInvoiceeAddress->getLineOne()?->getValue() ?? '';
-        $newAddressLine2 = $documentInvoiceeAddress->getLineTwo()?->getValue() ?? '';
-        $newAddressLine3 = $documentInvoiceeAddress->getLineThree()?->getValue() ?? '';
-        $newPostcode = $documentInvoiceeAddress->getPostcodeCode()?->getValue() ?? '';
-        $newCity = $documentInvoiceeAddress->getCityName()?->getValue() ?? '';
-        $newCountryId = $documentInvoiceeAddress->getCountryID()?->getValue() ?? '';
-        $newSubDivision = $documentInvoiceeAddress->getCountrySubDivisionName()?->getValue() ?? '';
+        $newAddressLine1 = $documentInvoiceeAddress->getLineOne()?->getValue();
+        $newAddressLine2 = $documentInvoiceeAddress->getLineTwo()?->getValue();
+        $newAddressLine3 = $documentInvoiceeAddress->getLineThree()?->getValue();
+        $newPostcode = $documentInvoiceeAddress->getPostcodeCode()?->getValue();
+        $newCity = $documentInvoiceeAddress->getCityName()?->getValue();
+        $newCountryId = $documentInvoiceeAddress->getCountryID()?->getValue();
+        $newSubDivision = $documentInvoiceeAddress->getCountrySubDivisionName()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -12599,9 +12599,9 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newName __BT-X-228, From EXTENDED__ Name by which the party is known, if different from the party's name
      * @return static
      *
-     * @param-out string $newType
-     * @param-out string $newId
-     * @param-out string $newName
+     * @param-out null|string $newType
+     * @param-out null|string $newId
+     * @param-out null|string $newName
      */
     public function getDocumentInvoiceeLegalOrganisation(
         ?string &$newType,
@@ -12610,9 +12610,9 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newType = '';
-        $newId = '';
-        $newName = '';
+        $newType = null;
+        $newId = null;
+        $newName = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
@@ -12628,9 +12628,9 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentInvoiceeLegalOrganisation = $documentInvoiceeLegalOrganisations[InvoiceSuitePointerUtils::getValue('documentinvoiceelegalorganisation')];
 
-        $newType = $documentInvoiceeLegalOrganisation->getID()?->getSchemeID() ?? '';
-        $newId = $documentInvoiceeLegalOrganisation->getID()?->getValue() ?? '';
-        $newName = $documentInvoiceeLegalOrganisation->getTradingBusinessName()?->getValue() ?? '';
+        $newType = $documentInvoiceeLegalOrganisation->getID()?->getSchemeID();
+        $newId = $documentInvoiceeLegalOrganisation->getID()?->getValue();
+        $newName = $documentInvoiceeLegalOrganisation->getTradingBusinessName()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -12685,11 +12685,11 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newEmailAddress   __BT-X-233, From EXTENDED__ E-Mail address of the contact point
      * @return static
      *
-     * @param-out string $newPersonName
-     * @param-out string $newDepartmentName
-     * @param-out string $newPhoneNumber
-     * @param-out string $newFaxNumber
-     * @param-out string $newEmailAddress
+     * @param-out null|string $newPersonName
+     * @param-out null|string $newDepartmentName
+     * @param-out null|string $newPhoneNumber
+     * @param-out null|string $newFaxNumber
+     * @param-out null|string $newEmailAddress
      */
     public function getDocumentInvoiceeContact(
         ?string &$newPersonName,
@@ -12700,11 +12700,11 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newPersonName = '';
-        $newDepartmentName = '';
-        $newPhoneNumber = '';
-        $newFaxNumber = '';
-        $newEmailAddress = '';
+        $newPersonName = null;
+        $newDepartmentName = null;
+        $newPhoneNumber = null;
+        $newFaxNumber = null;
+        $newEmailAddress = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
@@ -12720,11 +12720,11 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentInvoiceeContact = $documentInvoiceeContacts[InvoiceSuitePointerUtils::getValue('documentinvoiceecontact')];
 
-        $newPersonName = $documentInvoiceeContact->getPersonName()?->getValue() ?? '';
-        $newDepartmentName = $documentInvoiceeContact->getDepartmentName()?->getValue() ?? '';
-        $newPhoneNumber = $documentInvoiceeContact->getTelephoneUniversalCommunication()?->getCompleteNumber()?->getValue() ?? '';
-        $newFaxNumber = $documentInvoiceeContact->getFaxUniversalCommunication()?->getCompleteNumber()?->getValue() ?? '';
-        $newEmailAddress = $documentInvoiceeContact->getEmailURIUniversalCommunication()?->getURIID()?->getValue() ?? '';
+        $newPersonName = $documentInvoiceeContact->getPersonName()?->getValue();
+        $newDepartmentName = $documentInvoiceeContact->getDepartmentName()?->getValue();
+        $newPhoneNumber = $documentInvoiceeContact->getTelephoneUniversalCommunication()?->getCompleteNumber()?->getValue();
+        $newFaxNumber = $documentInvoiceeContact->getFaxUniversalCommunication()?->getCompleteNumber()?->getValue();
+        $newEmailAddress = $documentInvoiceeContact->getEmailURIUniversalCommunication()?->getURIID()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -12776,8 +12776,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newUri  __BT-X-241, From EXTENDED__ The party's electronic address
      * @return static
      *
-     * @param-out string $newType
-     * @param-out string $newUri
+     * @param-out null|string $newType
+     * @param-out null|string $newUri
      */
     public function getDocumentInvoiceeCommunication(
         ?string &$newType,
@@ -12785,8 +12785,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newType = '';
-        $newUri = '';
+        $newType = null;
+        $newUri = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
@@ -12802,8 +12802,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentInvoiceeElectronicCommunication = $documentInvoiceeElectronicCommunications[InvoiceSuitePointerUtils::getValue('documentinvoiceeecommunication')];
 
-        $newType = $documentInvoiceeElectronicCommunication->getURIID()?->getSchemeID() ?? '';
-        $newUri = $documentInvoiceeElectronicCommunication->getURIID()?->getValue() ?? '';
+        $newType = $documentInvoiceeElectronicCommunication->getURIID()?->getSchemeID();
+        $newUri = $documentInvoiceeElectronicCommunication->getURIID()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -12816,20 +12816,20 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newName __BT-59, From BASIC WL__ The full formal name under which the party is registered
      * @return static
      *
-     * @param-out string $newName
+     * @param-out null|string $newName
      */
     public function getDocumentPayeeName(
         ?string &$newName
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newName = '';
+        $newName = null;
 
         if ($this->supportsNotAtLeastBasicWlWithTrace(__METHOD__)) {
             return $this;
         }
 
-        $newName = $this->getCrossIndustryRootObject()->getSupplyChainTradeTransaction()?->getApplicableHeaderTradeSettlement()?->getPayeeTradeParty()?->getName()?->getValue() ?? '';
+        $newName = $this->getCrossIndustryRootObject()->getSupplyChainTradeTransaction()?->getApplicableHeaderTradeSettlement()?->getPayeeTradeParty()?->getName()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -12842,14 +12842,14 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newDescription Additional information about the payee party
      * @return static
      *
-     * @param-out string $newDescription
+     * @param-out null|string $newDescription
      */
     public function getDocumentPayeeDescription(
         ?string &$newDescription
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newDescription = '';
+        $newDescription = null;
 
         $this->traceMethodExit(__METHOD__);
 
@@ -12862,20 +12862,20 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newRoleCode __BT-X-468, From EXTENDED__ Party role code (UNTDID 3035)
      * @return static
      *
-     * @param-out string $newRoleCode
+     * @param-out null|string $newRoleCode
      */
     public function getDocumentPayeeRoleCode(
         ?string &$newRoleCode
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newRoleCode = '';
+        $newRoleCode = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
         }
 
-        $newRoleCode = $this->getCrossIndustryRootObject()->getSupplyChainTradeTransaction()?->getApplicableHeaderTradeSettlement()?->getPayeeTradeParty()?->getRoleCode()?->getValue() ?? '';
+        $newRoleCode = $this->getCrossIndustryRootObject()->getSupplyChainTradeTransaction()?->getApplicableHeaderTradeSettlement()?->getPayeeTradeParty()?->getRoleCode()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -12926,14 +12926,14 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newId __BT-60, From BASIC WL__ An identifier of the party. In many systems, identification is key information.
      * @return static
      *
-     * @param-out string $newId
+     * @param-out null|string $newId
      */
     public function getDocumentPayeeId(
         ?string &$newId
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newId = '';
+        $newId = null;
 
         if ($this->supportsNotAtLeastBasicWlWithTrace(__METHOD__)) {
             return $this;
@@ -12949,7 +12949,7 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentPayeeId = $documentPayeeIds[InvoiceSuitePointerUtils::getValue('documentpayeeid')];
 
-        $newId = $documentPayeeId->getValue() ?? '';
+        $newId = $documentPayeeId->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -13001,8 +13001,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newGlobalIdType __BT-60-1, From BASIC WL__ Type of the global identifier of the party
      * @return static
      *
-     * @param-out string $newGlobalId
-     * @param-out string $newGlobalIdType
+     * @param-out null|string $newGlobalId
+     * @param-out null|string $newGlobalIdType
      */
     public function getDocumentPayeeGlobalId(
         ?string &$newGlobalId,
@@ -13010,8 +13010,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newGlobalId = '';
-        $newGlobalIdType = '';
+        $newGlobalId = null;
+        $newGlobalIdType = null;
 
         if ($this->supportsNotAtLeastBasicWlWithTrace(__METHOD__)) {
             return $this;
@@ -13027,8 +13027,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentPayeeGlobalId = $documentPayeeGlobalIds[InvoiceSuitePointerUtils::getValue('documentpayeeglobalid')];
 
-        $newGlobalId = $documentPayeeGlobalId->getValue() ?? '';
-        $newGlobalIdType = $documentPayeeGlobalId->getSchemeID() ?? '';
+        $newGlobalId = $documentPayeeGlobalId->getValue();
+        $newGlobalIdType = $documentPayeeGlobalId->getSchemeID();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -13080,8 +13080,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newTaxRegistrationId   __BT-X-257, From EXTENDED__ Tax identification number
      * @return static
      *
-     * @param-out string $newTaxRegistrationType
-     * @param-out string $newTaxRegistrationId
+     * @param-out null|string $newTaxRegistrationType
+     * @param-out null|string $newTaxRegistrationId
      */
     public function getDocumentPayeeTaxRegistration(
         ?string &$newTaxRegistrationType,
@@ -13089,8 +13089,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newTaxRegistrationType = '';
-        $newTaxRegistrationId = '';
+        $newTaxRegistrationType = null;
+        $newTaxRegistrationId = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
@@ -13106,8 +13106,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentPayeeTaxRegistration = $documentPayeeTaxRegistrations[InvoiceSuitePointerUtils::getValue('documentpayeetaxregistration')];
 
-        $newTaxRegistrationType = $documentPayeeTaxRegistration->getID()?->getSchemeID() ?? '';
-        $newTaxRegistrationId = $documentPayeeTaxRegistration->getID()?->getValue() ?? '';
+        $newTaxRegistrationType = $documentPayeeTaxRegistration->getID()?->getSchemeID();
+        $newTaxRegistrationId = $documentPayeeTaxRegistration->getID()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -13164,13 +13164,13 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newSubDivision  __BT-X-255, From EXTENDED__ Region or federal state in which the party's address is located
      * @return static
      *
-     * @param-out string $newAddressLine1
-     * @param-out string $newAddressLine2
-     * @param-out string $newAddressLine3
-     * @param-out string $newPostcode
-     * @param-out string $newCity
-     * @param-out string $newCountryId
-     * @param-out string $newSubDivision
+     * @param-out null|string $newAddressLine1
+     * @param-out null|string $newAddressLine2
+     * @param-out null|string $newAddressLine3
+     * @param-out null|string $newPostcode
+     * @param-out null|string $newCity
+     * @param-out null|string $newCountryId
+     * @param-out null|string $newSubDivision
      */
     public function getDocumentPayeeAddress(
         ?string &$newAddressLine1,
@@ -13183,13 +13183,13 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newAddressLine1 = '';
-        $newAddressLine2 = '';
-        $newAddressLine3 = '';
-        $newPostcode = '';
-        $newCity = '';
-        $newCountryId = '';
-        $newSubDivision = '';
+        $newAddressLine1 = null;
+        $newAddressLine2 = null;
+        $newAddressLine3 = null;
+        $newPostcode = null;
+        $newCity = null;
+        $newCountryId = null;
+        $newSubDivision = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
@@ -13205,13 +13205,13 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentPayeeAddress = $documentPayeeAddresses[InvoiceSuitePointerUtils::getValue('documentpayeeaddress')];
 
-        $newAddressLine1 = $documentPayeeAddress->getLineOne()?->getValue() ?? '';
-        $newAddressLine2 = $documentPayeeAddress->getLineTwo()?->getValue() ?? '';
-        $newAddressLine3 = $documentPayeeAddress->getLineThree()?->getValue() ?? '';
-        $newPostcode = $documentPayeeAddress->getPostcodeCode()?->getValue() ?? '';
-        $newCity = $documentPayeeAddress->getCityName()?->getValue() ?? '';
-        $newCountryId = $documentPayeeAddress->getCountryID()?->getValue() ?? '';
-        $newSubDivision = $documentPayeeAddress->getCountrySubDivisionName()?->getValue() ?? '';
+        $newAddressLine1 = $documentPayeeAddress->getLineOne()?->getValue();
+        $newAddressLine2 = $documentPayeeAddress->getLineTwo()?->getValue();
+        $newAddressLine3 = $documentPayeeAddress->getLineThree()?->getValue();
+        $newPostcode = $documentPayeeAddress->getPostcodeCode()?->getValue();
+        $newCity = $documentPayeeAddress->getCityName()?->getValue();
+        $newCountryId = $documentPayeeAddress->getCountryID()?->getValue();
+        $newSubDivision = $documentPayeeAddress->getCountrySubDivisionName()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -13264,9 +13264,9 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newName __BT-X-243, From EXTENDED__ Name by which the party is known, if different from the party's name
      * @return static
      *
-     * @param-out string $newType
-     * @param-out string $newId
-     * @param-out string $newName
+     * @param-out null|string $newType
+     * @param-out null|string $newId
+     * @param-out null|string $newName
      */
     public function getDocumentPayeeLegalOrganisation(
         ?string &$newType,
@@ -13275,9 +13275,9 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newType = '';
-        $newId = '';
-        $newName = '';
+        $newType = null;
+        $newId = null;
+        $newName = null;
 
         if ($this->supportsNotAtLeastBasicWlWithTrace(__METHOD__)) {
             return $this;
@@ -13293,9 +13293,9 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentPayeeLegalOrganisation = $documentPayeeLegalOrganisations[InvoiceSuitePointerUtils::getValue('documentpayeelegalorganisation')];
 
-        $newType = $documentPayeeLegalOrganisation->getID()?->getSchemeID() ?? '';
-        $newId = $documentPayeeLegalOrganisation->getID()?->getValue() ?? '';
-        $newName = $this->supportsAtLeastExtended() ? ($documentPayeeLegalOrganisation->getTradingBusinessName()?->getValue() ?? '') : '';
+        $newType = $documentPayeeLegalOrganisation->getID()?->getSchemeID();
+        $newId = $documentPayeeLegalOrganisation->getID()?->getValue();
+        $newName = $this->supportsAtLeastExtended() ? ($documentPayeeLegalOrganisation->getTradingBusinessName()?->getValue()) : null;
 
         $this->traceMethodExit(__METHOD__);
 
@@ -13350,11 +13350,11 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newEmailAddress   __BT-X-248, From EXTENDED__ E-Mail address of the contact point
      * @return static
      *
-     * @param-out string $newPersonName
-     * @param-out string $newDepartmentName
-     * @param-out string $newPhoneNumber
-     * @param-out string $newFaxNumber
-     * @param-out string $newEmailAddress
+     * @param-out null|string $newPersonName
+     * @param-out null|string $newDepartmentName
+     * @param-out null|string $newPhoneNumber
+     * @param-out null|string $newFaxNumber
+     * @param-out null|string $newEmailAddress
      */
     public function getDocumentPayeeContact(
         ?string &$newPersonName,
@@ -13365,11 +13365,11 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newPersonName = '';
-        $newDepartmentName = '';
-        $newPhoneNumber = '';
-        $newFaxNumber = '';
-        $newEmailAddress = '';
+        $newPersonName = null;
+        $newDepartmentName = null;
+        $newPhoneNumber = null;
+        $newFaxNumber = null;
+        $newEmailAddress = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
@@ -13385,11 +13385,11 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentPayeeContact = $documentPayeeContacts[InvoiceSuitePointerUtils::getValue('documentpayeecontact')];
 
-        $newPersonName = $documentPayeeContact->getPersonName()?->getValue() ?? '';
-        $newDepartmentName = $documentPayeeContact->getDepartmentName()?->getValue() ?? '';
-        $newPhoneNumber = $documentPayeeContact->getTelephoneUniversalCommunication()?->getCompleteNumber()?->getValue() ?? '';
-        $newFaxNumber = $documentPayeeContact->getFaxUniversalCommunication()?->getCompleteNumber()?->getValue() ?? '';
-        $newEmailAddress = $documentPayeeContact->getEmailURIUniversalCommunication()?->getURIID()?->getValue() ?? '';
+        $newPersonName = $documentPayeeContact->getPersonName()?->getValue();
+        $newDepartmentName = $documentPayeeContact->getDepartmentName()?->getValue();
+        $newPhoneNumber = $documentPayeeContact->getTelephoneUniversalCommunication()?->getCompleteNumber()?->getValue();
+        $newFaxNumber = $documentPayeeContact->getFaxUniversalCommunication()?->getCompleteNumber()?->getValue();
+        $newEmailAddress = $documentPayeeContact->getEmailURIUniversalCommunication()?->getURIID()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -13441,8 +13441,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newUri  __BT-X-256, From EXTENDED__ The party's electronic address
      * @return static
      *
-     * @param-out string $newType
-     * @param-out string $newUri
+     * @param-out null|string $newType
+     * @param-out null|string $newUri
      */
     public function getDocumentPayeeCommunication(
         ?string &$newType,
@@ -13450,8 +13450,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newType = '';
-        $newUri = '';
+        $newType = null;
+        $newUri = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
@@ -13467,8 +13467,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentPayeeElectronicCommunication = $documentPayeeElectronicCommunications[InvoiceSuitePointerUtils::getValue('documentpayeecommunication')];
 
-        $newType = $documentPayeeElectronicCommunication->getURIID()?->getSchemeID() ?? '';
-        $newUri = $documentPayeeElectronicCommunication->getURIID()?->getValue() ?? '';
+        $newType = $documentPayeeElectronicCommunication->getURIID()?->getSchemeID();
+        $newUri = $documentPayeeElectronicCommunication->getURIID()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -13481,20 +13481,20 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newName __BT-X-476, From EXTENDED__ The full formal name under which the party is registered
      * @return static
      *
-     * @param-out string $newName
+     * @param-out null|string $newName
      */
     public function getDocumentPayerName(
         ?string &$newName
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newName = '';
+        $newName = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
         }
 
-        $newName = $this->getCrossIndustryRootObject()->getSupplyChainTradeTransaction()?->getApplicableHeaderTradeSettlement()?->getPayerTradeParty()?->getName()?->getValue() ?? '';
+        $newName = $this->getCrossIndustryRootObject()->getSupplyChainTradeTransaction()?->getApplicableHeaderTradeSettlement()?->getPayerTradeParty()?->getName()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -13507,14 +13507,14 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newDescription Additional information about the payer party
      * @return static
      *
-     * @param-out string $newDescription
+     * @param-out null|string $newDescription
      */
     public function getDocumentPayerDescription(
         ?string &$newDescription
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newDescription = '';
+        $newDescription = null;
 
         $this->traceMethodExit(__METHOD__);
 
@@ -13527,20 +13527,20 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newRoleCode __BT-X-483, From EXTENDED__ Party role code (UNTDID 3035)
      * @return static
      *
-     * @param-out string $newRoleCode
+     * @param-out null|string $newRoleCode
      */
     public function getDocumentPayerRoleCode(
         ?string &$newRoleCode
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newRoleCode = '';
+        $newRoleCode = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
         }
 
-        $newRoleCode = $this->getCrossIndustryRootObject()->getSupplyChainTradeTransaction()?->getApplicableHeaderTradeSettlement()?->getPayerTradeParty()?->getRoleCode()?->getValue() ?? '';
+        $newRoleCode = $this->getCrossIndustryRootObject()->getSupplyChainTradeTransaction()?->getApplicableHeaderTradeSettlement()?->getPayerTradeParty()?->getRoleCode()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -13591,14 +13591,14 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newId __BT-X-478, From EXTENDED__ An identifier of the party. In many systems, identification is key information.
      * @return static
      *
-     * @param-out string $newId
+     * @param-out null|string $newId
      */
     public function getDocumentPayerId(
         ?string &$newId
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newId = '';
+        $newId = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
@@ -13614,7 +13614,7 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentPayerId = $documentPayerIds[InvoiceSuitePointerUtils::getValue('documentpayerid')];
 
-        $newId = $documentPayerId->getValue() ?? '';
+        $newId = $documentPayerId->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -13666,8 +13666,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newGlobalIdType __BT-X-479-0, From EXTENDED__  Type of the global identifier of the party
      * @return static
      *
-     * @param-out string $newGlobalId
-     * @param-out string $newGlobalIdType
+     * @param-out null|string $newGlobalId
+     * @param-out null|string $newGlobalIdType
      */
     public function getDocumentPayerGlobalId(
         ?string &$newGlobalId,
@@ -13675,8 +13675,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newGlobalId = '';
-        $newGlobalIdType = '';
+        $newGlobalId = null;
+        $newGlobalIdType = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
@@ -13692,8 +13692,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentPayerGlobalId = $documentPayerGlobalIds[InvoiceSuitePointerUtils::getValue('documentpayerglobalid')];
 
-        $newGlobalId = $documentPayerGlobalId->getValue() ?? '';
-        $newGlobalIdType = $documentPayerGlobalId->getSchemeID() ?? '';
+        $newGlobalId = $documentPayerGlobalId->getValue();
+        $newGlobalIdType = $documentPayerGlobalId->getSchemeID();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -13745,8 +13745,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newTaxRegistrationId   __BT-, From EXTENDED__ Tax identification number
      * @return static
      *
-     * @param-out string $newTaxRegistrationType
-     * @param-out string $newTaxRegistrationId
+     * @param-out null|string $newTaxRegistrationType
+     * @param-out null|string $newTaxRegistrationId
      */
     public function getDocumentPayerTaxRegistration(
         ?string &$newTaxRegistrationType,
@@ -13754,8 +13754,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newTaxRegistrationType = '';
-        $newTaxRegistrationId = '';
+        $newTaxRegistrationType = null;
+        $newTaxRegistrationId = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
@@ -13771,8 +13771,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentPayerTaxRegistration = $documentPayerTaxRegistrations[InvoiceSuitePointerUtils::getValue('documentpayertaxregistration')];
 
-        $newTaxRegistrationType = $documentPayerTaxRegistration->getID()?->getSchemeID() ?? '';
-        $newTaxRegistrationId = $documentPayerTaxRegistration->getID()?->getValue() ?? '';
+        $newTaxRegistrationType = $documentPayerTaxRegistration->getID()?->getSchemeID();
+        $newTaxRegistrationId = $documentPayerTaxRegistration->getID()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -13829,13 +13829,13 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newSubDivision  __BT-X-503, From EXTENDED__ Region or federal state in which the party's address is located
      * @return static
      *
-     * @param-out string $newAddressLine1
-     * @param-out string $newAddressLine2
-     * @param-out string $newAddressLine3
-     * @param-out string $newPostcode
-     * @param-out string $newCity
-     * @param-out string $newCountryId
-     * @param-out string $newSubDivision
+     * @param-out null|string $newAddressLine1
+     * @param-out null|string $newAddressLine2
+     * @param-out null|string $newAddressLine3
+     * @param-out null|string $newPostcode
+     * @param-out null|string $newCity
+     * @param-out null|string $newCountryId
+     * @param-out null|string $newSubDivision
      */
     public function getDocumentPayerAddress(
         ?string &$newAddressLine1,
@@ -13848,13 +13848,13 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newAddressLine1 = '';
-        $newAddressLine2 = '';
-        $newAddressLine3 = '';
-        $newPostcode = '';
-        $newCity = '';
-        $newCountryId = '';
-        $newSubDivision = '';
+        $newAddressLine1 = null;
+        $newAddressLine2 = null;
+        $newAddressLine3 = null;
+        $newPostcode = null;
+        $newCity = null;
+        $newCountryId = null;
+        $newSubDivision = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
@@ -13870,13 +13870,13 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentPayerAddress = $documentPayerAddresses[InvoiceSuitePointerUtils::getValue('documentpayeraddress')];
 
-        $newAddressLine1 = $documentPayerAddress->getLineOne()?->getValue() ?? '';
-        $newAddressLine2 = $documentPayerAddress->getLineTwo()?->getValue() ?? '';
-        $newAddressLine3 = $documentPayerAddress->getLineThree()?->getValue() ?? '';
-        $newPostcode = $documentPayerAddress->getPostcodeCode()?->getValue() ?? '';
-        $newCity = $documentPayerAddress->getCityName()?->getValue() ?? '';
-        $newCountryId = $documentPayerAddress->getCountryID()?->getValue() ?? '';
-        $newSubDivision = $documentPayerAddress->getCountrySubDivisionName()?->getValue() ?? '';
+        $newAddressLine1 = $documentPayerAddress->getLineOne()?->getValue();
+        $newAddressLine2 = $documentPayerAddress->getLineTwo()?->getValue();
+        $newAddressLine3 = $documentPayerAddress->getLineThree()?->getValue();
+        $newPostcode = $documentPayerAddress->getPostcodeCode()?->getValue();
+        $newCity = $documentPayerAddress->getCityName()?->getValue();
+        $newCountryId = $documentPayerAddress->getCountryID()?->getValue();
+        $newSubDivision = $documentPayerAddress->getCountrySubDivisionName()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -13929,9 +13929,9 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newName __BT-X-477, From EXTENDED__ Name by which the party is known, if different from the party's name
      * @return static
      *
-     * @param-out string $newType
-     * @param-out string $newId
-     * @param-out string $newName
+     * @param-out null|string $newType
+     * @param-out null|string $newId
+     * @param-out null|string $newName
      */
     public function getDocumentPayerLegalOrganisation(
         ?string &$newType,
@@ -13940,9 +13940,9 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newType = '';
-        $newId = '';
-        $newName = '';
+        $newType = null;
+        $newId = null;
+        $newName = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
@@ -13958,9 +13958,9 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentPayerLegalOrganisation = $documentPayerLegalOrganisations[InvoiceSuitePointerUtils::getValue('documentpayerlegalorganisation')];
 
-        $newType = $documentPayerLegalOrganisation->getID()?->getSchemeID() ?? '';
-        $newId = $documentPayerLegalOrganisation->getID()?->getValue() ?? '';
-        $newName = $documentPayerLegalOrganisation->getTradingBusinessName()?->getValue() ?? '';
+        $newType = $documentPayerLegalOrganisation->getID()?->getSchemeID();
+        $newId = $documentPayerLegalOrganisation->getID()?->getValue();
+        $newName = $documentPayerLegalOrganisation->getTradingBusinessName()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -14015,11 +14015,11 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newEmailAddress   __BT-X-489, From EXTENDED__ E-Mail address of the contact point
      * @return static
      *
-     * @param-out string $newPersonName
-     * @param-out string $newDepartmentName
-     * @param-out string $newPhoneNumber
-     * @param-out string $newFaxNumber
-     * @param-out string $newEmailAddress
+     * @param-out null|string $newPersonName
+     * @param-out null|string $newDepartmentName
+     * @param-out null|string $newPhoneNumber
+     * @param-out null|string $newFaxNumber
+     * @param-out null|string $newEmailAddress
      */
     public function getDocumentPayerContact(
         ?string &$newPersonName,
@@ -14030,11 +14030,11 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newPersonName = '';
-        $newDepartmentName = '';
-        $newPhoneNumber = '';
-        $newFaxNumber = '';
-        $newEmailAddress = '';
+        $newPersonName = null;
+        $newDepartmentName = null;
+        $newPhoneNumber = null;
+        $newFaxNumber = null;
+        $newEmailAddress = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
@@ -14050,11 +14050,11 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentPayerContact = $documentPayerContacts[InvoiceSuitePointerUtils::getValue('documentpayercontact')];
 
-        $newPersonName = $documentPayerContact->getPersonName()?->getValue() ?? '';
-        $newDepartmentName = $documentPayerContact->getDepartmentName()?->getValue() ?? '';
-        $newPhoneNumber = $documentPayerContact->getTelephoneUniversalCommunication()?->getCompleteNumber()?->getValue() ?? '';
-        $newFaxNumber = $documentPayerContact->getFaxUniversalCommunication()?->getCompleteNumber()?->getValue() ?? '';
-        $newEmailAddress = $documentPayerContact->getEmailURIUniversalCommunication()?->getURIID()?->getValue() ?? '';
+        $newPersonName = $documentPayerContact->getPersonName()?->getValue();
+        $newDepartmentName = $documentPayerContact->getDepartmentName()?->getValue();
+        $newPhoneNumber = $documentPayerContact->getTelephoneUniversalCommunication()?->getCompleteNumber()?->getValue();
+        $newFaxNumber = $documentPayerContact->getFaxUniversalCommunication()?->getCompleteNumber()?->getValue();
+        $newEmailAddress = $documentPayerContact->getEmailURIUniversalCommunication()?->getURIID()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -14106,8 +14106,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newUri
      * @return static
      *
-     * @param-out string $newType
-     * @param-out string $newUri
+     * @param-out null|string $newType
+     * @param-out null|string $newUri
      */
     public function getDocumentPayerCommunication(
         ?string &$newType,
@@ -14115,8 +14115,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newType = '';
-        $newUri = '';
+        $newType = null;
+        $newUri = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
@@ -14132,8 +14132,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentPayerElectronicCommunication = $documentPayerElectronicCommunications[InvoiceSuitePointerUtils::getValue('documentpayercommunication')];
 
-        $newType = $documentPayerElectronicCommunication->getURIID()?->getSchemeID() ?? '';
-        $newUri = $documentPayerElectronicCommunication->getURIID()?->getValue() ?? '';
+        $newType = $documentPayerElectronicCommunication->getURIID()?->getSchemeID();
+        $newUri = $documentPayerElectronicCommunication->getURIID()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -14195,18 +14195,18 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newBuyerAccountName    __BT-216, From EXTENDED__ Name of the account to be debited
      * @return static
      *
-     * @param-out string $newTypeCode
-     * @param-out string $newName
-     * @param-out string $newFinancialCardId
-     * @param-out string $newFinancialCardHolder
-     * @param-out string $newBuyerIban
-     * @param-out string $newPayeeIban
-     * @param-out string $newPayeeAccountName
-     * @param-out string $newPayeeProprietaryId
-     * @param-out string $newPayeeBic
-     * @param-out string $newPaymentReference
-     * @param-out string $newMandate
-     * @param-out string $newBuyerAccountName
+     * @param-out null|string $newTypeCode
+     * @param-out null|string $newName
+     * @param-out null|string $newFinancialCardId
+     * @param-out null|string $newFinancialCardHolder
+     * @param-out null|string $newBuyerIban
+     * @param-out null|string $newPayeeIban
+     * @param-out null|string $newPayeeAccountName
+     * @param-out null|string $newPayeeProprietaryId
+     * @param-out null|string $newPayeeBic
+     * @param-out null|string $newPaymentReference
+     * @param-out null|string $newMandate
+     * @param-out null|string $newBuyerAccountName
      */
     public function getDocumentPaymentMean(
         ?string &$newTypeCode,
@@ -14224,18 +14224,18 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newTypeCode = '';
-        $newName = '';
-        $newFinancialCardId = '';
-        $newFinancialCardHolder = '';
-        $newBuyerIban = '';
-        $newPayeeIban = '';
-        $newPayeeAccountName = '';
-        $newPayeeProprietaryId = '';
-        $newPayeeBic = '';
-        $newPaymentReference = '';
-        $newMandate = '';
-        $newBuyerAccountName = '';
+        $newTypeCode = null;
+        $newName = null;
+        $newFinancialCardId = null;
+        $newFinancialCardHolder = null;
+        $newBuyerIban = null;
+        $newPayeeIban = null;
+        $newPayeeAccountName = null;
+        $newPayeeProprietaryId = null;
+        $newPayeeBic = null;
+        $newPaymentReference = null;
+        $newMandate = null;
+        $newBuyerAccountName = null;
 
         if ($this->supportsNotAtLeastBasicWlWithTrace(__METHOD__)) {
             return $this;
@@ -14251,24 +14251,24 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentPaymentMean = $documentPaymentMeans[InvoiceSuitePointerUtils::getValue('documentpaymentmean')];
 
-        $newTypeCode = $documentPaymentMean->getTypeCode()?->getValue() ?? '';
-        $newName = $this->supportsAtLeastEn16931() ? ($documentPaymentMean->getInformation()?->getValue() ?? '') : '';
-        $newFinancialCardId = $this->supportsAtLeastEn16931() ? ($documentPaymentMean->getApplicableTradeSettlementFinancialCard()?->getID()?->getValue() ?? '') : '';
-        $newFinancialCardHolder = $this->supportsAtLeastEn16931() ? ($documentPaymentMean->getApplicableTradeSettlementFinancialCard()?->getCardholderName()?->getValue() ?? '') : '';
-        $newBuyerIban = $documentPaymentMean->getPayerPartyDebtorFinancialAccount()?->getIBANID()?->getValue() ?? '';
-        $newBuyerAccountName = $documentPaymentMean->getPayerPartyDebtorFinancialAccount()?->getAccountName()?->getValue() ?? '';
-        $newPayeeIban = $documentPaymentMean->getPayeePartyCreditorFinancialAccount()?->getIBANID()?->getValue() ?? '';
-        $newPayeeAccountName = $this->supportsAtLeastEn16931() ? ($documentPaymentMean->getPayeePartyCreditorFinancialAccount()?->getAccountName()?->getValue() ?? '') : '';
-        $newPayeeProprietaryId = $documentPaymentMean->getPayeePartyCreditorFinancialAccount()?->getProprietaryID()?->getValue() ?? '';
-        $newPayeeBic = $this->supportsAtLeastEn16931() ? ($documentPaymentMean->getPayeeSpecifiedCreditorFinancialInstitution()?->getBICID()?->getValue() ?? '') : '';
-        $newPaymentReference = $this->getCrossIndustryRootObject()->getSupplyChainTradeTransaction()?->getApplicableHeaderTradeSettlement()?->getPaymentReference()?->getValue() ?? '';
+        $newTypeCode = $documentPaymentMean->getTypeCode()?->getValue();
+        $newName = $this->supportsAtLeastEn16931() ? ($documentPaymentMean->getInformation()?->getValue()) : null;
+        $newFinancialCardId = $this->supportsAtLeastEn16931() ? ($documentPaymentMean->getApplicableTradeSettlementFinancialCard()?->getID()?->getValue()) : null;
+        $newFinancialCardHolder = $this->supportsAtLeastEn16931() ? ($documentPaymentMean->getApplicableTradeSettlementFinancialCard()?->getCardholderName()?->getValue()) : null;
+        $newBuyerIban = $documentPaymentMean->getPayerPartyDebtorFinancialAccount()?->getIBANID()?->getValue();
+        $newBuyerAccountName = $documentPaymentMean->getPayerPartyDebtorFinancialAccount()?->getAccountName()?->getValue();
+        $newPayeeIban = $documentPaymentMean->getPayeePartyCreditorFinancialAccount()?->getIBANID()?->getValue();
+        $newPayeeAccountName = $this->supportsAtLeastEn16931() ? ($documentPaymentMean->getPayeePartyCreditorFinancialAccount()?->getAccountName()?->getValue()) : null;
+        $newPayeeProprietaryId = $documentPaymentMean->getPayeePartyCreditorFinancialAccount()?->getProprietaryID()?->getValue();
+        $newPayeeBic = $this->supportsAtLeastEn16931() ? ($documentPaymentMean->getPayeeSpecifiedCreditorFinancialInstitution()?->getBICID()?->getValue()) : null;
+        $newPaymentReference = $this->getCrossIndustryRootObject()->getSupplyChainTradeTransaction()?->getApplicableHeaderTradeSettlement()?->getPaymentReference()?->getValue();
 
         $paymentTerms = InvoiceSuiteArrayUtils::ensure($this->getCrossIndustryRootObject()->getSupplyChainTradeTransaction()?->getApplicableHeaderTradeSettlement()?->getSpecifiedTradePaymentTerms() ?? []);
         $paymentTerms = InvoiceSuiteArrayUtils::filter($paymentTerms, static fn (TradePaymentTermsType $paymentTerm): bool => ($paymentTerm->getDirectDebitMandateID()?->getValue() ?? '') !== '');
 
         $paymentTerm = InvoiceSuiteArrayUtils::first($paymentTerms);
 
-        $newMandate = false !== $paymentTerm ? ($paymentTerm->getDirectDebitMandateID()?->getValue() ?? '') : '';
+        $newMandate = false !== $paymentTerm ? ($paymentTerm->getDirectDebitMandateID()?->getValue()) : null;
 
         $this->traceMethodExit(__METHOD__);
 
@@ -14319,14 +14319,14 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newId __BT-90, From BASIC WL__ Creditor identifier
      * @return static
      *
-     * @param-out string $newId
+     * @param-out null|string $newId
      */
     public function getDocumentPaymentCreditorReferenceID(
         ?string &$newId
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newId = '';
+        $newId = null;
 
         if ($this->supportsNotAtLeastBasicWlWithTrace(__METHOD__)) {
             return $this;
@@ -14342,7 +14342,7 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentCreditorReference = $documentCreditorReferences[InvoiceSuitePointerUtils::getValue('documentcreditorreference')];
 
-        $newId = $documentCreditorReference->getValue() ?? '';
+        $newId = $documentCreditorReference->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -14393,14 +14393,14 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newId __BT-83, From BASIC WL__ A text value used to link the payment to the invoice issued by the seller
      * @return static
      *
-     * @param-out string $newId
+     * @param-out null|string $newId
      */
     public function getDocumentPaymentReference(
         ?string &$newId
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newId = '';
+        $newId = null;
 
         if ($this->supportsNotAtLeastBasicWlWithTrace(__METHOD__)) {
             return $this;
@@ -14416,7 +14416,7 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentPaymentReference = $documentPaymentReferences[InvoiceSuitePointerUtils::getValue('documentpaymentreference')];
 
-        $newId = $documentPaymentReference->getValue() ?? '';
+        $newId = $documentPaymentReference->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -14481,9 +14481,9 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string            $newMandate     __BT-89, From BASIC WL__ Identification of the mandate reference
      * @return static
      *
-     * @param-out string                 $newDescription
+     * @param-out null|string            $newDescription
      * @param-out null|DateTimeInterface $newDueDate
-     * @param-out string                 $newMandate
+     * @param-out null|string            $newMandate
      *
      * @throws ValueError
      */
@@ -14497,9 +14497,9 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
         InvoiceSuitePointerUtils::resetSingle('documentpaymenttermpaymentdiscount');
         InvoiceSuitePointerUtils::resetSingle('documentpaymenttermpaymentpenalty');
 
-        $newDescription = '';
+        $newDescription = null;
         $newDueDate = null;
-        $newMandate = '';
+        $newMandate = null;
 
         if ($this->supportsNotAtLeastBasicWlWithTrace(__METHOD__)) {
             return $this;
@@ -14520,12 +14520,12 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentPaymentTerm = $documentPaymentTerms[InvoiceSuitePointerUtils::getValue('documentpaymentterm')];
 
-        $newDescription = $documentPaymentTerm->getDescription()?->getValue() ?? '';
+        $newDescription = $documentPaymentTerm->getDescription()?->getValue();
         $newDueDate = InvoiceSuiteDateTimeUtils::convertZfFxDateStringToDateTime(
             $documentPaymentTerm->getDueDateDateTime()?->getDateTimeString()?->getValue() ?? '',
             $documentPaymentTerm->getDueDateDateTime()?->getDateTimeString()?->getFormat() ?? '',
         );
-        $newMandate = $documentPaymentTerm->getDirectDebitMandateID()?->getValue() ?? '';
+        $newMandate = $documentPaymentTerm->getDirectDebitMandateID()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -14601,12 +14601,12 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string            $newBasePeriodUnit  __BT-X-284, From EXTENDED__ Maturity period (unit)
      * @return static
      *
-     * @param-out float                  $newBaseAmount
-     * @param-out float                  $newDiscountAmount
-     * @param-out float                  $newDiscountPercent
+     * @param-out null|float             $newBaseAmount
+     * @param-out null|float             $newDiscountAmount
+     * @param-out null|float             $newDiscountPercent
      * @param-out null|DateTimeInterface $newBaseDate
-     * @param-out float                  $newBasePeriod
-     * @param-out string                 $newBasePeriodUnit
+     * @param-out null|float             $newBasePeriod
+     * @param-out null|string            $newBasePeriodUnit
      *
      * @throws ValueError
      */
@@ -14620,12 +14620,12 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newBaseAmount = 0.0;
-        $newDiscountAmount = 0.0;
-        $newDiscountPercent = 0.0;
+        $newBaseAmount = null;
+        $newDiscountAmount = null;
+        $newDiscountPercent = null;
         $newBaseDate = null;
-        $newBasePeriod = 0.0;
-        $newBasePeriodUnit = '';
+        $newBasePeriod = null;
+        $newBasePeriodUnit = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
@@ -14651,15 +14651,15 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentPaymentTermsPaymentDiscountTerm = $documentPaymentTermsPaymentDiscountTerms[InvoiceSuitePointerUtils::getValue('documentpaymenttermpaymentdiscount')];
 
-        $newBaseAmount = $documentPaymentTermsPaymentDiscountTerm->getBasisAmount()?->getValue() ?? 0.0;
-        $newDiscountAmount = $documentPaymentTermsPaymentDiscountTerm->getActualDiscountAmount()?->getValue() ?? 0.0;
-        $newDiscountPercent = $documentPaymentTermsPaymentDiscountTerm->getCalculationPercent()?->getValue() ?? 0.0;
+        $newBaseAmount = $documentPaymentTermsPaymentDiscountTerm->getBasisAmount()?->getValue();
+        $newDiscountAmount = $documentPaymentTermsPaymentDiscountTerm->getActualDiscountAmount()?->getValue();
+        $newDiscountPercent = $documentPaymentTermsPaymentDiscountTerm->getCalculationPercent()?->getValue();
         $newBaseDate = InvoiceSuiteDateTimeUtils::convertZfFxDateStringToDateTime(
             $documentPaymentTermsPaymentDiscountTerm->getBasisDateTime()?->getDateTimeString()?->getValue(),
             $documentPaymentTermsPaymentDiscountTerm->getBasisDateTime()?->getDateTimeString()?->getFormat(),
         );
-        $newBasePeriod = $documentPaymentTermsPaymentDiscountTerm->getBasisPeriodMeasure()?->getValue() ?? 0.0;
-        $newBasePeriodUnit = $documentPaymentTermsPaymentDiscountTerm->getBasisPeriodMeasure()?->getUnitCode() ?? '';
+        $newBasePeriod = $documentPaymentTermsPaymentDiscountTerm->getBasisPeriodMeasure()?->getValue();
+        $newBasePeriodUnit = $documentPaymentTermsPaymentDiscountTerm->getBasisPeriodMeasure()?->getUnitCode();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -14735,12 +14735,12 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string            $newBasePeriodUnit __BT-X-284, From EXTENDED__ Maturity period (unit)
      * @return static
      *
-     * @param-out float                  $newBaseAmount
-     * @param-out float                  $newPenaltyAmount
-     * @param-out float                  $newPenaltyPercent
+     * @param-out null|float             $newBaseAmount
+     * @param-out null|float             $newPenaltyAmount
+     * @param-out null|float             $newPenaltyPercent
      * @param-out null|DateTimeInterface $newBaseDate
-     * @param-out float                  $newBasePeriod
-     * @param-out string                 $newBasePeriodUnit
+     * @param-out null|float             $newBasePeriod
+     * @param-out null|string            $newBasePeriodUnit
      *
      * @throws ValueError
      */
@@ -14754,12 +14754,12 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newBaseAmount = 0.0;
-        $newPenaltyAmount = 0.0;
-        $newPenaltyPercent = 0.0;
+        $newBaseAmount = null;
+        $newPenaltyAmount = null;
+        $newPenaltyPercent = null;
         $newBaseDate = null;
-        $newBasePeriod = 0.0;
-        $newBasePeriodUnit = '';
+        $newBasePeriod = null;
+        $newBasePeriodUnit = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
@@ -14785,15 +14785,15 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentPaymentTermsPaymentPenaltyTerm = $documentPaymentTermsPaymentPenaltyTerms[InvoiceSuitePointerUtils::getValue('documentpaymenttermpaymentpenalty')];
 
-        $newBaseAmount = $documentPaymentTermsPaymentPenaltyTerm->getBasisAmount()?->getValue() ?? 0.0;
-        $newPenaltyAmount = $documentPaymentTermsPaymentPenaltyTerm->getActualPenaltyAmount()?->getValue() ?? 0.0;
-        $newPenaltyPercent = $documentPaymentTermsPaymentPenaltyTerm->getCalculationPercent()?->getValue() ?? 0.0;
+        $newBaseAmount = $documentPaymentTermsPaymentPenaltyTerm->getBasisAmount()?->getValue();
+        $newPenaltyAmount = $documentPaymentTermsPaymentPenaltyTerm->getActualPenaltyAmount()?->getValue();
+        $newPenaltyPercent = $documentPaymentTermsPaymentPenaltyTerm->getCalculationPercent()?->getValue();
         $newBaseDate = InvoiceSuiteDateTimeUtils::convertZfFxDateStringToDateTime(
             $documentPaymentTermsPaymentPenaltyTerm->getBasisDateTime()?->getDateTimeString()?->getValue(),
             $documentPaymentTermsPaymentPenaltyTerm->getBasisDateTime()?->getDateTimeString()?->getFormat(),
         );
-        $newBasePeriod = $documentPaymentTermsPaymentPenaltyTerm->getBasisPeriodMeasure()?->getValue() ?? 0.0;
-        $newBasePeriodUnit = $documentPaymentTermsPaymentPenaltyTerm->getBasisPeriodMeasure()?->getUnitCode() ?? '';
+        $newBasePeriod = $documentPaymentTermsPaymentPenaltyTerm->getBasisPeriodMeasure()?->getValue();
+        $newBasePeriodUnit = $documentPaymentTermsPaymentPenaltyTerm->getBasisPeriodMeasure()?->getUnitCode();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -14852,15 +14852,15 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string            $newTaxDueCode          __BT-8, From BASIC WL__ Code for the date on which tax is due
      * @return static
      *
-     * @param-out string                 $newTaxCategory
-     * @param-out string                 $newTaxType
-     * @param-out float                  $newBasisAmount
-     * @param-out float                  $newTaxAmount
-     * @param-out float                  $newTaxPercent
-     * @param-out string                 $newExemptionReason
-     * @param-out string                 $newExemptionReasonCode
+     * @param-out null|string            $newTaxCategory
+     * @param-out null|string            $newTaxType
+     * @param-out null|float             $newBasisAmount
+     * @param-out null|float             $newTaxAmount
+     * @param-out null|float             $newTaxPercent
+     * @param-out null|string            $newExemptionReason
+     * @param-out null|string            $newExemptionReasonCode
      * @param-out null|DateTimeInterface $newTaxDueDate
-     * @param-out string                 $newTaxDueCode
+     * @param-out null|string            $newTaxDueCode
      *
      * @throws ValueError
      */
@@ -14877,15 +14877,15 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newTaxCategory = '';
-        $newTaxType = '';
-        $newBasisAmount = 0.0;
-        $newTaxAmount = 0.0;
-        $newTaxPercent = 0.0;
-        $newExemptionReason = '';
-        $newExemptionReasonCode = '';
+        $newTaxCategory = null;
+        $newTaxType = null;
+        $newBasisAmount = null;
+        $newTaxAmount = null;
+        $newTaxPercent = null;
+        $newExemptionReason = null;
+        $newExemptionReasonCode = null;
         $newTaxDueDate = null;
-        $newTaxDueCode = '';
+        $newTaxDueCode = null;
 
         if ($this->supportsNotAtLeastBasicWlWithTrace(__METHOD__)) {
             return $this;
@@ -14901,18 +14901,18 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentTax = $documentTaxes[InvoiceSuitePointerUtils::getValue('documenttax')];
 
-        $newTaxCategory = $documentTax->getCategoryCode()?->getValue() ?? '';
-        $newTaxType = $documentTax->getTypeCode()?->getValue() ?? '';
-        $newBasisAmount = $documentTax->getBasisAmount()?->getValue() ?? 0.0;
-        $newTaxAmount = $documentTax->getCalculatedAmount()?->getValue() ?? 0.0;
-        $newTaxPercent = $documentTax->getRateApplicablePercent()?->getValue() ?? 0.0;
-        $newExemptionReason = $documentTax->getExemptionReason()?->getValue() ?? '';
-        $newExemptionReasonCode = $documentTax->getExemptionReasonCode()?->getValue() ?? '';
+        $newTaxCategory = $documentTax->getCategoryCode()?->getValue();
+        $newTaxType = $documentTax->getTypeCode()?->getValue();
+        $newBasisAmount = $documentTax->getBasisAmount()?->getValue();
+        $newTaxAmount = $documentTax->getCalculatedAmount()?->getValue();
+        $newTaxPercent = $documentTax->getRateApplicablePercent()?->getValue();
+        $newExemptionReason = $documentTax->getExemptionReason()?->getValue();
+        $newExemptionReasonCode = $documentTax->getExemptionReasonCode()?->getValue();
         $newTaxDueDate = $this->supportsAtLeastEn16931() ? InvoiceSuiteDateTimeUtils::convertZfFxDateStringToDateTime(
             $documentTax->getTaxPointDate()?->getDateString()?->getValue(),
             $documentTax->getTaxPointDate()?->getDateString()?->getFormat()
         ) : null;
-        $newTaxDueCode = $documentTax->getDueDateTypeCode()?->getValue() ?? '';
+        $newTaxDueCode = $documentTax->getDueDateTypeCode()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -14971,15 +14971,15 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|float  $newAllowanceChargePercent    __BT-94/BT-101, From BASIC WL__ Percentage that may be used, in conjunction with the document level allowance base amount, to calculate the document level allowance or charge amount. To state 20%, use value 20
      * @return static
      *
-     * @param-out bool   $newChargeIndicator
-     * @param-out float  $newAllowanceChargeAmount
-     * @param-out float  $newAllowanceChargeBaseAmount
-     * @param-out string $newTaxCategory
-     * @param-out string $newTaxType
-     * @param-out float  $newTaxPercent
-     * @param-out string $newAllowanceChargeReason
-     * @param-out string $newAllowanceChargeReasonCode
-     * @param-out float  $newAllowanceChargePercent
+     * @param-out null|bool   $newChargeIndicator
+     * @param-out null|float  $newAllowanceChargeAmount
+     * @param-out null|float  $newAllowanceChargeBaseAmount
+     * @param-out null|string $newTaxCategory
+     * @param-out null|string $newTaxType
+     * @param-out null|float  $newTaxPercent
+     * @param-out null|string $newAllowanceChargeReason
+     * @param-out null|string $newAllowanceChargeReasonCode
+     * @param-out null|float  $newAllowanceChargePercent
      */
     public function getDocumentAllowanceCharge(
         ?bool &$newChargeIndicator,
@@ -14994,15 +14994,15 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newChargeIndicator = false;
-        $newAllowanceChargeAmount = 0.0;
-        $newAllowanceChargeBaseAmount = 0.0;
-        $newTaxCategory = '';
-        $newTaxType = '';
-        $newTaxPercent = 0.0;
-        $newAllowanceChargeReason = '';
-        $newAllowanceChargeReasonCode = '';
-        $newAllowanceChargePercent = 0.0;
+        $newChargeIndicator = null;
+        $newAllowanceChargeAmount = null;
+        $newAllowanceChargeBaseAmount = null;
+        $newTaxCategory = null;
+        $newTaxType = null;
+        $newTaxPercent = null;
+        $newAllowanceChargeReason = null;
+        $newAllowanceChargeReasonCode = null;
+        $newAllowanceChargePercent = null;
 
         if ($this->supportsNotAtLeastBasicWlWithTrace(__METHOD__)) {
             return $this;
@@ -15018,15 +15018,15 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentAllowanceCharge = $documentAllowanceCharges[InvoiceSuitePointerUtils::getValue('documentallowancecharge')];
 
-        $newChargeIndicator = $documentAllowanceCharge->getChargeIndicator()?->getIndicator() ?? false;
-        $newAllowanceChargeAmount = $documentAllowanceCharge->getActualAmount()?->getValue() ?? 0.0;
-        $newAllowanceChargeBaseAmount = $documentAllowanceCharge->getBasisAmount()?->getValue() ?? 0.0;
-        $newTaxCategory = $documentAllowanceCharge->getCategoryTradeTax()?->getCategoryCode()?->getValue() ?? '';
-        $newTaxType = $documentAllowanceCharge->getCategoryTradeTax()?->getTypeCode()?->getValue() ?? '';
-        $newTaxPercent = $documentAllowanceCharge->getCategoryTradeTax()?->getRateApplicablePercent()?->getValue() ?? 0.0;
-        $newAllowanceChargeReason = $documentAllowanceCharge->getReason()?->getValue() ?? '';
-        $newAllowanceChargeReasonCode = $documentAllowanceCharge->getReasonCode()?->getValue() ?? '';
-        $newAllowanceChargePercent = $documentAllowanceCharge->getCalculationPercent()?->getValue() ?? 0.0;
+        $newChargeIndicator = $documentAllowanceCharge->getChargeIndicator()?->getIndicator();
+        $newAllowanceChargeAmount = $documentAllowanceCharge->getActualAmount()?->getValue();
+        $newAllowanceChargeBaseAmount = $documentAllowanceCharge->getBasisAmount()?->getValue();
+        $newTaxCategory = $documentAllowanceCharge->getCategoryTradeTax()?->getCategoryCode()?->getValue();
+        $newTaxType = $documentAllowanceCharge->getCategoryTradeTax()?->getTypeCode()?->getValue();
+        $newTaxPercent = $documentAllowanceCharge->getCategoryTradeTax()?->getRateApplicablePercent()?->getValue();
+        $newAllowanceChargeReason = $documentAllowanceCharge->getReason()?->getValue();
+        $newAllowanceChargeReasonCode = $documentAllowanceCharge->getReasonCode()?->getValue();
+        $newAllowanceChargePercent = $documentAllowanceCharge->getCalculationPercent()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -15081,11 +15081,11 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|float  $newTaxPercent   __BT-X-274, From EXTENDED__ Tax Rate (Percentage)
      * @return static
      *
-     * @param-out float  $newChargeAmount
-     * @param-out string $newDescription
-     * @param-out string $newTaxCategory
-     * @param-out string $newTaxType
-     * @param-out float  $newTaxPercent
+     * @param-out null|float  $newChargeAmount
+     * @param-out null|string $newDescription
+     * @param-out null|string $newTaxCategory
+     * @param-out null|string $newTaxType
+     * @param-out null|float  $newTaxPercent
      */
     public function getDocumentLogisticServiceCharge(
         ?float &$newChargeAmount,
@@ -15096,11 +15096,11 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newChargeAmount = 0.0;
-        $newDescription = '';
-        $newTaxCategory = '';
-        $newTaxType = '';
-        $newTaxPercent = 0.0;
+        $newChargeAmount = null;
+        $newDescription = null;
+        $newTaxCategory = null;
+        $newTaxType = null;
+        $newTaxPercent = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
@@ -15119,11 +15119,11 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
         $documentLogisticServiceChargeTaxes = $documentLogisticServiceCharge->getAppliedTradeTax() ?? [];
         $documentLogisticServiceChargeTax = InvoiceSuiteArrayUtils::first($documentLogisticServiceChargeTaxes);
 
-        $newChargeAmount = $documentLogisticServiceCharge->getAppliedAmount()?->getValue() ?? 0.0;
-        $newDescription = $documentLogisticServiceCharge->getDescription()?->getValue() ?? '';
-        $newTaxCategory = false !== $documentLogisticServiceChargeTax ? ($documentLogisticServiceChargeTax->getCategoryCode()?->getValue() ?? '') : '';
-        $newTaxType = false !== $documentLogisticServiceChargeTax ? ($documentLogisticServiceChargeTax->getTypeCode()?->getValue() ?? '') : '';
-        $newTaxPercent = false !== $documentLogisticServiceChargeTax ? ($documentLogisticServiceChargeTax->getRateApplicablePercent()?->getValue() ?? 0.0) : 0.0;
+        $newChargeAmount = $documentLogisticServiceCharge->getAppliedAmount()?->getValue();
+        $newDescription = $documentLogisticServiceCharge->getDescription()?->getValue();
+        $newTaxCategory = false !== $documentLogisticServiceChargeTax ? ($documentLogisticServiceChargeTax->getCategoryCode()?->getValue()) : null;
+        $newTaxType = false !== $documentLogisticServiceChargeTax ? ($documentLogisticServiceChargeTax->getTypeCode()?->getValue()) : null;
+        $newTaxPercent = false !== $documentLogisticServiceChargeTax ? ($documentLogisticServiceChargeTax->getRateApplicablePercent()?->getValue()) : null;
 
         $this->traceMethodExit(__METHOD__);
 
@@ -15145,16 +15145,16 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|float $newRoungingAmount      __BT-114, From EN16931__ Rounding amount
      * @return static
      *
-     * @param-out float $newNetAmount
-     * @param-out float $newChargeTotalAmount
-     * @param-out float $newDiscountTotalAmount
-     * @param-out float $newTaxBasisAmount
-     * @param-out float $newTaxTotalAmount
-     * @param-out float $newTaxTotalAmount2
-     * @param-out float $newGrossAmount
-     * @param-out float $newDueAmount
-     * @param-out float $newPrepaidAmount
-     * @param-out float $newRoungingAmount
+     * @param-out null|float $newNetAmount
+     * @param-out null|float $newChargeTotalAmount
+     * @param-out null|float $newDiscountTotalAmount
+     * @param-out null|float $newTaxBasisAmount
+     * @param-out null|float $newTaxTotalAmount
+     * @param-out null|float $newTaxTotalAmount2
+     * @param-out null|float $newGrossAmount
+     * @param-out null|float $newDueAmount
+     * @param-out null|float $newPrepaidAmount
+     * @param-out null|float $newRoungingAmount
      */
     public function getDocumentSummation(
         ?float &$newNetAmount,
@@ -15170,16 +15170,16 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newNetAmount = 0.0;
-        $newChargeTotalAmount = 0.0;
-        $newDiscountTotalAmount = 0.0;
-        $newTaxBasisAmount = 0.0;
-        $newTaxTotalAmount = 0.0;
-        $newTaxTotalAmount2 = 0.0;
-        $newGrossAmount = 0.0;
-        $newDueAmount = 0.0;
-        $newPrepaidAmount = 0.0;
-        $newRoungingAmount = 0.0;
+        $newNetAmount = null;
+        $newChargeTotalAmount = null;
+        $newDiscountTotalAmount = null;
+        $newTaxBasisAmount = null;
+        $newTaxTotalAmount = null;
+        $newTaxTotalAmount2 = null;
+        $newGrossAmount = null;
+        $newDueAmount = null;
+        $newPrepaidAmount = null;
+        $newRoungingAmount = null;
 
         if ($this->supportsNotAtLeastMinimumWithTrace(__METHOD__)) {
             return $this;
@@ -15191,16 +15191,16 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
         $taxTotalAmount = InvoiceSuiteArrayUtils::first($taxTotalAmounts);
         $taxTotalAmount2 = InvoiceSuiteArrayUtils::next($taxTotalAmounts);
 
-        $newNetAmount = $this->supportsAtLeastBasicWl() ? ($documentSummation?->getLineTotalAmount()?->getValue() ?? 0.0) : 0.0;
-        $newChargeTotalAmount = $this->supportsAtLeastBasicWl() ? ($documentSummation?->getChargeTotalAmount()?->getValue() ?? 0.0) : 0.0;
-        $newDiscountTotalAmount = $this->supportsAtLeastBasicWl() ? ($documentSummation?->getAllowanceTotalAmount()?->getValue() ?? 0.0) : 0.0;
-        $newTaxBasisAmount = $documentSummation?->getTaxBasisTotalAmount()?->getValue() ?? 0.0;
-        $newTaxTotalAmount = false !== $taxTotalAmount ? ($taxTotalAmount->getValue() ?? 0.0) : 0.0;
-        $newTaxTotalAmount2 = $this->supportsAtLeastBasicWl() ? (false !== $taxTotalAmount2 ? ($taxTotalAmount2->getValue() ?? 0.0) : 0.0) : 0.0;
-        $newGrossAmount = $documentSummation?->getGrandTotalAmount()?->getValue() ?? 0.0;
-        $newDueAmount = $documentSummation?->getDuePayableAmount()?->getValue() ?? 0.0;
-        $newPrepaidAmount = $this->supportsAtLeastBasicWl() ? ($documentSummation?->getTotalPrepaidAmount()?->getValue() ?? 0.0) : 0.0;
-        $newRoungingAmount = $documentSummation?->getRoundingAmount()?->getValue() ?? 0.0;
+        $newNetAmount = $this->supportsAtLeastBasicWl() ? ($documentSummation?->getLineTotalAmount()?->getValue()) : null;
+        $newChargeTotalAmount = $this->supportsAtLeastBasicWl() ? ($documentSummation?->getChargeTotalAmount()?->getValue()) : null;
+        $newDiscountTotalAmount = $this->supportsAtLeastBasicWl() ? ($documentSummation?->getAllowanceTotalAmount()?->getValue()) : null;
+        $newTaxBasisAmount = $documentSummation?->getTaxBasisTotalAmount()?->getValue();
+        $newTaxTotalAmount = false !== $taxTotalAmount ? ($taxTotalAmount->getValue()) : null;
+        $newTaxTotalAmount2 = $this->supportsAtLeastBasicWl() ? (false !== $taxTotalAmount2 ? ($taxTotalAmount2->getValue()) : null) : null;
+        $newGrossAmount = $documentSummation?->getGrandTotalAmount()?->getValue();
+        $newDueAmount = $documentSummation?->getDuePayableAmount()?->getValue();
+        $newPrepaidAmount = $this->supportsAtLeastBasicWl() ? ($documentSummation?->getTotalPrepaidAmount()?->getValue()) : null;
+        $newRoungingAmount = $documentSummation?->getRoundingAmount()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -15256,7 +15256,7 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|DateTimeInterface $newFormattedReceivedDateTime __BT-X-292, From EXTENDED__ Date on which the advance payment was received
      * @return static
      *
-     * @param-out float                  $newPaidAmount
+     * @param-out null|float             $newPaidAmount
      * @param-out null|DateTimeInterface $newFormattedReceivedDateTime
      *
      * @throws ValueError
@@ -15269,7 +15269,7 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
 
         InvoiceSuitePointerUtils::resetSingle('documentspecifiedadvancepaymentincludedtradetax');
 
-        $newPaidAmount = 0.0;
+        $newPaidAmount = null;
         $newFormattedReceivedDateTime = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
@@ -15288,7 +15288,7 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $specifiedAdvancePayment = $specifiedAdvancePayments[InvoiceSuitePointerUtils::getValue('documentspecifiedadvancepayment')];
 
-        $newPaidAmount = $specifiedAdvancePayment->getPaidAmount()?->getValue() ?? 0.0;
+        $newPaidAmount = $specifiedAdvancePayment->getPaidAmount()?->getValue();
         $newFormattedReceivedDateTime = InvoiceSuiteDateTimeUtils::convertZfFxDateStringToDateTime(
             $specifiedAdvancePayment->getFormattedReceivedDateTime()?->getDateTimeString()?->getValue() ?? '',
             $specifiedAdvancePayment->getFormattedReceivedDateTime()?->getDateTimeString()?->getFormat() ?? ''
@@ -15368,12 +15368,12 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newExemptionReasonCode __BT-X-297, From EXTENDED__ Reason for tax exemption (code)
      * @return static
      *
-     * @param-out string $newTaxCategory
-     * @param-out string $newTaxType
-     * @param-out float  $newTaxAmount
-     * @param-out float  $newTaxPercent
-     * @param-out string $newExemptionReason
-     * @param-out string $newExemptionReasonCode
+     * @param-out null|string $newTaxCategory
+     * @param-out null|string $newTaxType
+     * @param-out null|float  $newTaxAmount
+     * @param-out null|float  $newTaxPercent
+     * @param-out null|string $newExemptionReason
+     * @param-out null|string $newExemptionReasonCode
      */
     public function getDocumentSpecifiedAdvancePaymentIncludedTradeTax(
         ?string &$newTaxCategory,
@@ -15385,12 +15385,12 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newTaxCategory = '';
-        $newTaxType = '';
-        $newTaxAmount = 0.0;
-        $newTaxPercent = 0.0;
-        $newExemptionReason = '';
-        $newExemptionReasonCode = '';
+        $newTaxCategory = null;
+        $newTaxType = null;
+        $newTaxAmount = null;
+        $newTaxPercent = null;
+        $newExemptionReason = null;
+        $newExemptionReasonCode = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
@@ -15418,12 +15418,12 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $includedTradeTax = $includedTradeTaxes[InvoiceSuitePointerUtils::getValue('documentspecifiedadvancepaymentincludedtradetax')];
 
-        $newTaxCategory = $includedTradeTax->getCategoryCode()?->getValue() ?? '';
-        $newTaxType = $includedTradeTax->getTypeCode()?->getValue() ?? '';
-        $newTaxAmount = $includedTradeTax->getCalculatedAmount()?->getValue() ?? 0.0;
-        $newTaxPercent = $includedTradeTax->getRateApplicablePercent()?->getValue() ?? 0.0;
-        $newExemptionReason = $includedTradeTax->getExemptionReason()?->getValue() ?? '';
-        $newExemptionReasonCode = $includedTradeTax->getExemptionReasonCode()?->getValue() ?? '';
+        $newTaxCategory = $includedTradeTax->getCategoryCode()?->getValue();
+        $newTaxType = $includedTradeTax->getTypeCode()?->getValue();
+        $newTaxAmount = $includedTradeTax->getCalculatedAmount()?->getValue();
+        $newTaxPercent = $includedTradeTax->getRateApplicablePercent()?->getValue();
+        $newExemptionReason = $includedTradeTax->getExemptionReason()?->getValue();
+        $newExemptionReasonCode = $includedTradeTax->getExemptionReasonCode()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -15438,9 +15438,9 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string            $newTypeCode        __BT-X-559, From EXTENDED__ Type of the referenced document
      * @return static
      *
-     * @param-out string                 $newReferenceNumber
+     * @param-out null|string            $newReferenceNumber
      * @param-out null|DateTimeInterface $newReferenceDate
-     * @param-out string                 $newTypeCode
+     * @param-out null|string            $newTypeCode
      *
      * @throws ValueError
      */
@@ -15451,9 +15451,9 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newReferenceNumber = '';
+        $newReferenceNumber = null;
         $newReferenceDate = null;
-        $newTypeCode = '';
+        $newTypeCode = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
@@ -15472,12 +15472,12 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
         $specifiedAdvancePayment = $specifiedAdvancePayments[InvoiceSuitePointerUtils::getValue('documentspecifiedadvancepayment')];
         $invoiceReference = $specifiedAdvancePayment->getInvoiceSpecifiedReferencedDocument();
 
-        $newReferenceNumber = $invoiceReference?->getIssuerAssignedID()?->getValue() ?? '';
+        $newReferenceNumber = $invoiceReference?->getIssuerAssignedID()?->getValue();
         $newReferenceDate = InvoiceSuiteDateTimeUtils::convertZfFxDateStringToDateTime(
             $invoiceReference?->getFormattedIssueDateTime()?->getDateTimeString()?->getValue() ?? '',
             $invoiceReference?->getFormattedIssueDateTime()?->getDateTimeString()?->getFormat() ?? ''
         );
-        $newTypeCode = $invoiceReference?->getTypeCode()?->getValue() ?? '';
+        $newTypeCode = $invoiceReference?->getTypeCode()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -15535,10 +15535,10 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newLineStatusReasonCode __BT-X-8, From EXTENDED__ Type to specify whether the invoice line is
      * @return static
      *
-     * @param-out string $newPositionId
-     * @param-out string $newParentPositionId
-     * @param-out string $newLineStatusCode
-     * @param-out string $newLineStatusReasonCode
+     * @param-out null|string $newPositionId
+     * @param-out null|string $newParentPositionId
+     * @param-out null|string $newLineStatusCode
+     * @param-out null|string $newLineStatusReasonCode
      */
     public function getDocumentPosition(
         ?string &$newPositionId,
@@ -15548,10 +15548,10 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newPositionId = '';
-        $newParentPositionId = '';
-        $newLineStatusCode = '';
-        $newLineStatusReasonCode = '';
+        $newPositionId = null;
+        $newParentPositionId = null;
+        $newLineStatusCode = null;
+        $newLineStatusReasonCode = null;
 
         if ($this->supportsNotAtLeastBasicWithTrace(__METHOD__)) {
             return $this;
@@ -15559,10 +15559,10 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
 
         $documentPosition = $this->resolveCurrentDocumentPosition();
 
-        $newPositionId = $documentPosition->getAssociatedDocumentLineDocument()?->getLineID()?->getValue() ?? '';
-        $newParentPositionId = $this->supportsAtLeastExtended() ? ($documentPosition->getAssociatedDocumentLineDocument()?->getParentLineID()?->getValue() ?? '') : '';
-        $newLineStatusCode = $this->supportsAtLeastExtended() ? ($documentPosition->getAssociatedDocumentLineDocument()?->getLineStatusCode()?->getValue() ?? '') : '';
-        $newLineStatusReasonCode = $this->supportsAtLeastExtended() ? ($documentPosition->getAssociatedDocumentLineDocument()?->getLineStatusReasonCode()?->getValue() ?? '') : '';
+        $newPositionId = $documentPosition->getAssociatedDocumentLineDocument()?->getLineID()?->getValue();
+        $newParentPositionId = $this->supportsAtLeastExtended() ? ($documentPosition->getAssociatedDocumentLineDocument()?->getParentLineID()?->getValue()) : null;
+        $newLineStatusCode = $this->supportsAtLeastExtended() ? ($documentPosition->getAssociatedDocumentLineDocument()?->getLineStatusCode()?->getValue()) : null;
+        $newLineStatusReasonCode = $this->supportsAtLeastExtended() ? ($documentPosition->getAssociatedDocumentLineDocument()?->getLineStatusReasonCode()?->getValue()) : null;
 
         $this->traceMethodExit(__METHOD__);
 
@@ -15617,9 +15617,9 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newSubjectCode __BT-X-10, From EXTENDED__ Code for qualifying the free text for the invoice item
      * @return static
      *
-     * @param-out string $newContent
-     * @param-out string $newContentCode
-     * @param-out string $newSubjectCode
+     * @param-out null|string $newContent
+     * @param-out null|string $newContentCode
+     * @param-out null|string $newSubjectCode
      */
     public function getDocumentPositionNote(
         ?string &$newContent,
@@ -15628,9 +15628,9 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newContent = '';
-        $newContentCode = '';
-        $newSubjectCode = '';
+        $newContent = null;
+        $newContentCode = null;
+        $newSubjectCode = null;
 
         if ($this->supportsNotAtLeastBasicWithTrace(__METHOD__)) {
             return $this;
@@ -15651,9 +15651,9 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentPositionNote = $documentPositionNotes[InvoiceSuitePointerUtils::getValue('documentpositionnote')];
 
-        $newContent = $documentPositionNote->getContent()?->getValue() ?? '';
-        $newContentCode = $this->supportsAtLeastExtended() ? ($documentPositionNote->getContentCode()?->getValue() ?? '') : '';
-        $newSubjectCode = $this->supportsAtLeastExtended() ? ($documentPositionNote->getSubjectCode()?->getValue() ?? '') : '';
+        $newContent = $documentPositionNote->getContent()?->getValue();
+        $newContentCode = $this->supportsAtLeastExtended() ? ($documentPositionNote->getContentCode()?->getValue()) : null;
+        $newSubjectCode = $this->supportsAtLeastExtended() ? ($documentPositionNote->getSubjectCode()?->getValue()) : null;
 
         $this->traceMethodExit(__METHOD__);
 
@@ -15678,19 +15678,19 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newProductOriginTradeCountry __BT-159, From EN 16931__ Code indicating the country the goods came from
      * @return static
      *
-     * @param-out string $newProductId
-     * @param-out string $newProductName
-     * @param-out string $newProductDescription
-     * @param-out string $newProductSellerId
-     * @param-out string $newProductBuyerId
-     * @param-out string $newProductGlobalId
-     * @param-out string $newProductGlobalIdType
-     * @param-out string $newProductIndustryId
-     * @param-out string $newProductModelId
-     * @param-out string $newProductBatchId
-     * @param-out string $newProductBrandName
-     * @param-out string $newProductModelName
-     * @param-out string $newProductOriginTradeCountry
+     * @param-out null|string $newProductId
+     * @param-out null|string $newProductName
+     * @param-out null|string $newProductDescription
+     * @param-out null|string $newProductSellerId
+     * @param-out null|string $newProductBuyerId
+     * @param-out null|string $newProductGlobalId
+     * @param-out null|string $newProductGlobalIdType
+     * @param-out null|string $newProductIndustryId
+     * @param-out null|string $newProductModelId
+     * @param-out null|string $newProductBatchId
+     * @param-out null|string $newProductBrandName
+     * @param-out null|string $newProductModelName
+     * @param-out null|string $newProductOriginTradeCountry
      */
     public function getDocumentPositionProductDetails(
         ?string &$newProductId,
@@ -15709,19 +15709,19 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newProductId = '';
-        $newProductName = '';
-        $newProductDescription = '';
-        $newProductSellerId = '';
-        $newProductBuyerId = '';
-        $newProductGlobalId = '';
-        $newProductGlobalIdType = '';
-        $newProductIndustryId = '';
-        $newProductModelId = '';
-        $newProductBatchId = '';
-        $newProductBrandName = '';
-        $newProductModelName = '';
-        $newProductOriginTradeCountry = '';
+        $newProductId = null;
+        $newProductName = null;
+        $newProductDescription = null;
+        $newProductSellerId = null;
+        $newProductBuyerId = null;
+        $newProductGlobalId = null;
+        $newProductGlobalIdType = null;
+        $newProductIndustryId = null;
+        $newProductModelId = null;
+        $newProductBatchId = null;
+        $newProductBrandName = null;
+        $newProductModelName = null;
+        $newProductOriginTradeCountry = null;
 
         if ($this->supportsNotAtLeastBasicWithTrace(__METHOD__)) {
             return $this;
@@ -15742,19 +15742,19 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentPositionProductBatchId = InvoiceSuiteArrayUtils::first($documentPositionProductBatchIds);
 
-        $newProductId = $this->supportsAtLeastExtended() ? ($documentPositionProduct?->getID()?->getValue() ?? '') : '';
-        $newProductName = $documentPositionProduct?->getName()?->getValue() ?? '';
-        $newProductDescription = $this->supportsAtLeastEn16931() ? ($documentPositionProduct?->getDescription()?->getValue() ?? '') : '';
-        $newProductSellerId = $this->supportsAtLeastEn16931() ? ($documentPositionProduct?->getSellerAssignedID()?->getValue() ?? '') : '';
-        $newProductBuyerId = $this->supportsAtLeastEn16931() ? ($documentPositionProduct?->getBuyerAssignedID()?->getValue() ?? '') : '';
-        $newProductGlobalId = $documentPositionProduct?->getGlobalID()?->getValue() ?? '';
-        $newProductGlobalIdType = $documentPositionProduct?->getGlobalID()?->getSchemeID() ?? '';
-        $newProductIndustryId = $this->supportsAtLeastExtended() ? ($documentPositionProduct?->getIndustryAssignedID()?->getValue() ?? '') : '';
-        $newProductModelId = $this->supportsAtLeastExtended() ? ($documentPositionProduct?->getModelID()?->getValue() ?? '') : '';
-        $newProductBatchId = $this->supportsAtLeastExtended() ? (false !== $documentPositionProductBatchId ? ($documentPositionProductBatchId->getValue() ?? '') : '') : '';
-        $newProductBrandName = $this->supportsAtLeastExtended() ? ($documentPositionProduct?->getBrandName()?->getValue() ?? '') : '';
-        $newProductModelName = $this->supportsAtLeastExtended() ? ($documentPositionProduct?->getModelName()?->getValue() ?? '') : '';
-        $newProductOriginTradeCountry = $this->supportsAtLeastEn16931() ? ($documentPositionProduct?->getOriginTradeCountry()?->getID()?->getValue() ?? '') : '';
+        $newProductId = $this->supportsAtLeastExtended() ? ($documentPositionProduct?->getID()?->getValue()) : null;
+        $newProductName = $documentPositionProduct?->getName()?->getValue();
+        $newProductDescription = $this->supportsAtLeastEn16931() ? ($documentPositionProduct?->getDescription()?->getValue()) : null;
+        $newProductSellerId = $this->supportsAtLeastEn16931() ? ($documentPositionProduct?->getSellerAssignedID()?->getValue()) : null;
+        $newProductBuyerId = $this->supportsAtLeastEn16931() ? ($documentPositionProduct?->getBuyerAssignedID()?->getValue()) : null;
+        $newProductGlobalId = $documentPositionProduct?->getGlobalID()?->getValue();
+        $newProductGlobalIdType = $documentPositionProduct?->getGlobalID()?->getSchemeID();
+        $newProductIndustryId = $this->supportsAtLeastExtended() ? ($documentPositionProduct?->getIndustryAssignedID()?->getValue()) : null;
+        $newProductModelId = $this->supportsAtLeastExtended() ? ($documentPositionProduct?->getModelID()?->getValue()) : null;
+        $newProductBatchId = $this->supportsAtLeastExtended() ? (false !== $documentPositionProductBatchId ? ($documentPositionProductBatchId->getValue()) : null) : null;
+        $newProductBrandName = $this->supportsAtLeastExtended() ? ($documentPositionProduct?->getBrandName()?->getValue()) : null;
+        $newProductModelName = $this->supportsAtLeastExtended() ? ($documentPositionProduct?->getModelName()?->getValue()) : null;
+        $newProductOriginTradeCountry = $this->supportsAtLeastEn16931() ? ($documentPositionProduct?->getOriginTradeCountry()?->getID()?->getValue()) : null;
 
         $this->traceMethodExit(__METHOD__);
 
@@ -15805,11 +15805,11 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newProductCharacteristicMeasureUnit  __BT-X-12-0, From EXTENDED__ Unit of value of the characteristic
      * @return static
      *
-     * @param-out string $newProductCharacteristicDescription
-     * @param-out string $newProductCharacteristicValue
-     * @param-out string $newProductCharacteristicType
-     * @param-out float  $newProductCharacteristicMeasureValue
-     * @param-out string $newProductCharacteristicMeasureUnit
+     * @param-out null|string $newProductCharacteristicDescription
+     * @param-out null|string $newProductCharacteristicValue
+     * @param-out null|string $newProductCharacteristicType
+     * @param-out null|float  $newProductCharacteristicMeasureValue
+     * @param-out null|string $newProductCharacteristicMeasureUnit
      */
     public function getDocumentPositionProductCharacteristic(
         ?string &$newProductCharacteristicDescription,
@@ -15820,11 +15820,11 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newProductCharacteristicDescription = '';
-        $newProductCharacteristicValue = '';
-        $newProductCharacteristicType = '';
-        $newProductCharacteristicMeasureValue = 0.0;
-        $newProductCharacteristicMeasureUnit = '';
+        $newProductCharacteristicDescription = null;
+        $newProductCharacteristicValue = null;
+        $newProductCharacteristicType = null;
+        $newProductCharacteristicMeasureValue = null;
+        $newProductCharacteristicMeasureUnit = null;
 
         if ($this->supportsNotAtLeastEn16931WithTrace(__METHOD__)) {
             return $this;
@@ -15840,11 +15840,11 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentPositionProductCharacteristic = $documentPositionProductCharacteristics[InvoiceSuitePointerUtils::getValue('documentpositionproductcharacteristic')];
 
-        $newProductCharacteristicDescription = $documentPositionProductCharacteristic->getDescription()?->getValue() ?? '';
-        $newProductCharacteristicValue = $documentPositionProductCharacteristic->getValue()?->getValue() ?? '';
-        $newProductCharacteristicType = $this->supportsAtLeastExtended() ? ($documentPositionProductCharacteristic->getTypeCode()?->getValue() ?? '') : '';
-        $newProductCharacteristicMeasureValue = $this->supportsAtLeastExtended() ? ($documentPositionProductCharacteristic->getValueMeasure()?->getValue() ?? 0.0) : 0.0;
-        $newProductCharacteristicMeasureUnit = $this->supportsAtLeastExtended() ? ($documentPositionProductCharacteristic->getValueMeasure()?->getUnitCode() ?? '') : '';
+        $newProductCharacteristicDescription = $documentPositionProductCharacteristic->getDescription()?->getValue();
+        $newProductCharacteristicValue = $documentPositionProductCharacteristic->getValue()?->getValue();
+        $newProductCharacteristicType = $this->supportsAtLeastExtended() ? ($documentPositionProductCharacteristic->getTypeCode()?->getValue()) : null;
+        $newProductCharacteristicMeasureValue = $this->supportsAtLeastExtended() ? ($documentPositionProductCharacteristic->getValueMeasure()?->getValue()) : null;
+        $newProductCharacteristicMeasureUnit = $this->supportsAtLeastExtended() ? ($documentPositionProductCharacteristic->getValueMeasure()?->getUnitCode()) : null;
 
         $this->traceMethodExit(__METHOD__);
 
@@ -15894,10 +15894,10 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newProductClassificationCodeClassname __BT-X-138, From EXTENDED__ Name with which an article can be classified according to type or quality
      * @return static
      *
-     * @param-out string $newProductClassificationCode
-     * @param-out string $newProductClassificationListId
-     * @param-out string $newProductClassificationListVersionId
-     * @param-out string $newProductClassificationCodeClassname
+     * @param-out null|string $newProductClassificationCode
+     * @param-out null|string $newProductClassificationListId
+     * @param-out null|string $newProductClassificationListVersionId
+     * @param-out null|string $newProductClassificationCodeClassname
      */
     public function getDocumentPositionProductClassification(
         ?string &$newProductClassificationCode,
@@ -15907,10 +15907,10 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newProductClassificationCode = '';
-        $newProductClassificationListId = '';
-        $newProductClassificationListVersionId = '';
-        $newProductClassificationCodeClassname = '';
+        $newProductClassificationCode = null;
+        $newProductClassificationListId = null;
+        $newProductClassificationListVersionId = null;
+        $newProductClassificationCodeClassname = null;
 
         if ($this->supportsNotAtLeastEn16931WithTrace(__METHOD__)) {
             return $this;
@@ -15926,10 +15926,10 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentPositionProductClassification = $documentPositionProductClassifications[InvoiceSuitePointerUtils::getValue('documentpositionproductclassification')];
 
-        $newProductClassificationCode = $documentPositionProductClassification->getClassCode()?->getValue() ?? '';
-        $newProductClassificationListId = $this->supportsAtLeastEn16931() ? ($documentPositionProductClassification->getClassCode()?->getListID() ?? '') : '';
-        $newProductClassificationListVersionId = $this->supportsAtLeastEn16931() ? ($documentPositionProductClassification->getClassCode()?->getListVersionID() ?? '') : '';
-        $newProductClassificationCodeClassname = $this->supportsAtLeastExtended() ? ($documentPositionProductClassification->getClassName()?->getValue() ?? '') : '';
+        $newProductClassificationCode = $documentPositionProductClassification->getClassCode()?->getValue();
+        $newProductClassificationListId = $this->supportsAtLeastEn16931() ? ($documentPositionProductClassification->getClassCode()?->getListID()) : null;
+        $newProductClassificationListVersionId = $this->supportsAtLeastEn16931() ? ($documentPositionProductClassification->getClassCode()?->getListVersionID()) : null;
+        $newProductClassificationCodeClassname = $this->supportsAtLeastExtended() ? ($documentPositionProductClassification->getClassName()?->getValue()) : null;
 
         $this->traceMethodExit(__METHOD__);
 
@@ -15985,16 +15985,16 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newProductUnitQuantityUnit __BT-X-20-1, From EXTENDED__ Unit code of the quantity of the referenced product contained
      * @return static
      *
-     * @param-out string $newProductId
-     * @param-out string $newProductName
-     * @param-out string $newProductDescription
-     * @param-out string $newProductSellerId
-     * @param-out string $newProductBuyerId
-     * @param-out string $newProductGlobalId
-     * @param-out string $newProductGlobalIdType
-     * @param-out string $newProductIndustryId
-     * @param-out float  $newProductUnitQuantity
-     * @param-out string $newProductUnitQuantityUnit
+     * @param-out null|string $newProductId
+     * @param-out null|string $newProductName
+     * @param-out null|string $newProductDescription
+     * @param-out null|string $newProductSellerId
+     * @param-out null|string $newProductBuyerId
+     * @param-out null|string $newProductGlobalId
+     * @param-out null|string $newProductGlobalIdType
+     * @param-out null|string $newProductIndustryId
+     * @param-out null|float  $newProductUnitQuantity
+     * @param-out null|string $newProductUnitQuantityUnit
      */
     public function getDocumentPositionReferencedProduct(
         ?string &$newProductId,
@@ -16010,16 +16010,16 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newProductId = '';
-        $newProductName = '';
-        $newProductDescription = '';
-        $newProductSellerId = '';
-        $newProductBuyerId = '';
-        $newProductGlobalId = '';
-        $newProductGlobalIdType = '';
-        $newProductIndustryId = '';
-        $newProductUnitQuantity = 0.0;
-        $newProductUnitQuantityUnit = '';
+        $newProductId = null;
+        $newProductName = null;
+        $newProductDescription = null;
+        $newProductSellerId = null;
+        $newProductBuyerId = null;
+        $newProductGlobalId = null;
+        $newProductGlobalIdType = null;
+        $newProductIndustryId = null;
+        $newProductUnitQuantity = null;
+        $newProductUnitQuantityUnit = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
@@ -16045,16 +16045,16 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $productGlobalId = InvoiceSuiteArrayUtils::first($productGlobalIds);
 
-        $newProductId = $documentPositionProductReferencedProduct->getID()?->getValue() ?? '';
-        $newProductName = $documentPositionProductReferencedProduct->getName()?->getValue() ?? '';
-        $newProductDescription = $documentPositionProductReferencedProduct->getDescription()?->getValue() ?? '';
-        $newProductSellerId = $documentPositionProductReferencedProduct->getSellerAssignedID()?->getValue() ?? '';
-        $newProductBuyerId = $documentPositionProductReferencedProduct->getBuyerAssignedID()?->getValue() ?? '';
-        $newProductGlobalId = false !== $productGlobalId ? ($productGlobalId->getValue() ?? '') : '';
-        $newProductGlobalIdType = false !== $productGlobalId ? ($productGlobalId->getSchemeID() ?? '') : '';
-        $newProductIndustryId = $documentPositionProductReferencedProduct->getIndustryAssignedID()?->getValue() ?? '';
-        $newProductUnitQuantity = $documentPositionProductReferencedProduct->getUnitQuantity()?->getValue() ?? 0.0;
-        $newProductUnitQuantityUnit = $documentPositionProductReferencedProduct->getUnitQuantity()?->getUnitCode() ?? '';
+        $newProductId = $documentPositionProductReferencedProduct->getID()?->getValue();
+        $newProductName = $documentPositionProductReferencedProduct->getName()?->getValue();
+        $newProductDescription = $documentPositionProductReferencedProduct->getDescription()?->getValue();
+        $newProductSellerId = $documentPositionProductReferencedProduct->getSellerAssignedID()?->getValue();
+        $newProductBuyerId = $documentPositionProductReferencedProduct->getBuyerAssignedID()?->getValue();
+        $newProductGlobalId = false !== $productGlobalId ? ($productGlobalId->getValue()) : null;
+        $newProductGlobalIdType = false !== $productGlobalId ? ($productGlobalId->getSchemeID()) : null;
+        $newProductIndustryId = $documentPositionProductReferencedProduct->getIndustryAssignedID()?->getValue();
+        $newProductUnitQuantity = $documentPositionProductReferencedProduct->getUnitQuantity()?->getValue();
+        $newProductUnitQuantityUnit = $documentPositionProductReferencedProduct->getUnitQuantity()?->getUnitCode();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -16103,8 +16103,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|DateTimeInterface $newReferenceDate       __BT-X-539, From EXTENDED__ Seller's order confirmation date
      * @return static
      *
-     * @param-out string                 $newReferenceNumber
-     * @param-out string                 $newReferenceLineNumber
+     * @param-out null|string            $newReferenceNumber
+     * @param-out null|string            $newReferenceLineNumber
      * @param-out null|DateTimeInterface $newReferenceDate
      *
      * @throws ValueError
@@ -16116,8 +16116,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newReferenceNumber = '';
-        $newReferenceLineNumber = '';
+        $newReferenceNumber = null;
+        $newReferenceLineNumber = null;
         $newReferenceDate = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
@@ -16134,8 +16134,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentPositionSellerOrderReference = $documentPositionSellerOrderReferences[InvoiceSuitePointerUtils::getValue('documentpositionsellerorderreference')];
 
-        $newReferenceNumber = $documentPositionSellerOrderReference->getIssuerAssignedID()?->getValue() ?? '';
-        $newReferenceLineNumber = $documentPositionSellerOrderReference->getLineID()?->getValue() ?? '';
+        $newReferenceNumber = $documentPositionSellerOrderReference->getIssuerAssignedID()?->getValue();
+        $newReferenceLineNumber = $documentPositionSellerOrderReference->getLineID()?->getValue();
         $newReferenceDate = InvoiceSuiteDateTimeUtils::convertZfFxDateStringToDateTime(
             $documentPositionSellerOrderReference->getFormattedIssueDateTime()?->getDateTimeString()?->getValue(),
             $documentPositionSellerOrderReference->getFormattedIssueDateTime()?->getDateTimeString()?->getFormat()
@@ -16188,8 +16188,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|DateTimeInterface $newReferenceDate       __BT-X-22, From EXTENDED__ Buyer's order confirmation date
      * @return static
      *
-     * @param-out string                 $newReferenceNumber
-     * @param-out string                 $newReferenceLineNumber
+     * @param-out null|string            $newReferenceNumber
+     * @param-out null|string            $newReferenceLineNumber
      * @param-out null|DateTimeInterface $newReferenceDate
      *
      * @throws ValueError
@@ -16201,8 +16201,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newReferenceNumber = '';
-        $newReferenceLineNumber = '';
+        $newReferenceNumber = null;
+        $newReferenceLineNumber = null;
         $newReferenceDate = null;
 
         if ($this->supportsNotAtLeastEn16931WithTrace(__METHOD__)) {
@@ -16219,8 +16219,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentPositionBuyerOrderReference = $documentPositionBuyerOrderReferences[InvoiceSuitePointerUtils::getValue('documentpositionbuyerorderreference')];
 
-        $newReferenceNumber = $this->supportsAtLeastExtended() ? ($documentPositionBuyerOrderReference->getIssuerAssignedID()?->getValue() ?? '') : '';
-        $newReferenceLineNumber = $documentPositionBuyerOrderReference->getLineID()?->getValue() ?? '';
+        $newReferenceNumber = $this->supportsAtLeastExtended() ? ($documentPositionBuyerOrderReference->getIssuerAssignedID()?->getValue()) : null;
+        $newReferenceLineNumber = $documentPositionBuyerOrderReference->getLineID()?->getValue();
         $newReferenceDate = $this->supportsAtLeastExtended() ? InvoiceSuiteDateTimeUtils::convertZfFxDateStringToDateTime(
             $documentPositionBuyerOrderReference->getFormattedIssueDateTime()?->getDateTimeString()?->getValue(),
             $documentPositionBuyerOrderReference->getFormattedIssueDateTime()?->getDateTimeString()?->getFormat()
@@ -16273,8 +16273,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|DateTimeInterface $newReferenceDate       __BT-X-312, From EXTENDED__ Buyer's order confirmation date
      * @return static
      *
-     * @param-out string                 $newReferenceNumber
-     * @param-out string                 $newReferenceLineNumber
+     * @param-out null|string            $newReferenceNumber
+     * @param-out null|string            $newReferenceLineNumber
      * @param-out null|DateTimeInterface $newReferenceDate
      *
      * @throws ValueError
@@ -16286,8 +16286,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newReferenceNumber = '';
-        $newReferenceLineNumber = '';
+        $newReferenceNumber = null;
+        $newReferenceLineNumber = null;
         $newReferenceDate = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
@@ -16304,8 +16304,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentPositionQuotationReference = $documentPositionQuotationReferences[InvoiceSuitePointerUtils::getValue('documentpositionquotationreference')];
 
-        $newReferenceNumber = $documentPositionQuotationReference->getIssuerAssignedID()?->getValue() ?? '';
-        $newReferenceLineNumber = $documentPositionQuotationReference->getLineID()?->getValue() ?? '';
+        $newReferenceNumber = $documentPositionQuotationReference->getIssuerAssignedID()?->getValue();
+        $newReferenceLineNumber = $documentPositionQuotationReference->getLineID()?->getValue();
         $newReferenceDate = InvoiceSuiteDateTimeUtils::convertZfFxDateStringToDateTime(
             $documentPositionQuotationReference->getFormattedIssueDateTime()?->getDateTimeString()?->getValue(),
             $documentPositionQuotationReference->getFormattedIssueDateTime()?->getDateTimeString()?->getFormat()
@@ -16358,8 +16358,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|DateTimeInterface $newReferenceDate       __BT-X-26, From EXTENDED__ Buyer's order confirmation date
      * @return static
      *
-     * @param-out string                 $newReferenceNumber
-     * @param-out string                 $newReferenceLineNumber
+     * @param-out null|string            $newReferenceNumber
+     * @param-out null|string            $newReferenceLineNumber
      * @param-out null|DateTimeInterface $newReferenceDate
      *
      * @throws ValueError
@@ -16371,8 +16371,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newReferenceNumber = '';
-        $newReferenceLineNumber = '';
+        $newReferenceNumber = null;
+        $newReferenceLineNumber = null;
         $newReferenceDate = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
@@ -16389,8 +16389,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentPositionContractReference = $documentPositionContractReferences[InvoiceSuitePointerUtils::getValue('documentpositioncontractreference')];
 
-        $newReferenceNumber = $documentPositionContractReference->getIssuerAssignedID()?->getValue() ?? '';
-        $newReferenceLineNumber = $documentPositionContractReference->getLineID()?->getValue() ?? '';
+        $newReferenceNumber = $documentPositionContractReference->getIssuerAssignedID()?->getValue();
+        $newReferenceLineNumber = $documentPositionContractReference->getLineID()?->getValue();
         $newReferenceDate = InvoiceSuiteDateTimeUtils::convertZfFxDateStringToDateTime(
             $documentPositionContractReference->getFormattedIssueDateTime()?->getDateTimeString()?->getValue(),
             $documentPositionContractReference->getFormattedIssueDateTime()?->getDateTimeString()?->getFormat()
@@ -16447,12 +16447,12 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|InvoiceSuiteAttachment $newInvoiceSuiteAttachment __BT-X-31, From EXTENDED__ Additional document attachment
      * @return static
      *
-     * @param-out string                      $newReferenceNumber
-     * @param-out string                      $newReferenceLineNumber
+     * @param-out null|string                 $newReferenceNumber
+     * @param-out null|string                 $newReferenceLineNumber
      * @param-out null|DateTimeInterface      $newReferenceDate
-     * @param-out string                      $newTypeCode
-     * @param-out string                      $newReferenceTypeCode
-     * @param-out string                      $newDescription
+     * @param-out null|string                 $newTypeCode
+     * @param-out null|string                 $newReferenceTypeCode
+     * @param-out null|string                 $newDescription
      * @param-out null|InvoiceSuiteAttachment $newInvoiceSuiteAttachment
      *
      * @throws InvoiceSuiteInvalidArgumentException
@@ -16469,12 +16469,12 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newReferenceNumber = '';
-        $newReferenceLineNumber = '';
+        $newReferenceNumber = null;
+        $newReferenceLineNumber = null;
         $newReferenceDate = null;
-        $newTypeCode = '';
-        $newReferenceTypeCode = '';
-        $newDescription = '';
+        $newTypeCode = null;
+        $newReferenceTypeCode = null;
+        $newDescription = null;
         $newInvoiceSuiteAttachment = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
@@ -16491,15 +16491,15 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentPositionAdditionalReference = $documentPositionAdditionalReferences[InvoiceSuitePointerUtils::getValue('documentpositionadditionalreference')];
 
-        $newReferenceNumber = $documentPositionAdditionalReference->getIssuerAssignedID()?->getValue() ?? '';
-        $newReferenceLineNumber = $documentPositionAdditionalReference->getLineID()?->getValue() ?? '';
+        $newReferenceNumber = $documentPositionAdditionalReference->getIssuerAssignedID()?->getValue();
+        $newReferenceLineNumber = $documentPositionAdditionalReference->getLineID()?->getValue();
         $newReferenceDate = InvoiceSuiteDateTimeUtils::convertZfFxDateStringToDateTime(
             $documentPositionAdditionalReference->getFormattedIssueDateTime()?->getDateTimeString()?->getValue(),
             $documentPositionAdditionalReference->getFormattedIssueDateTime()?->getDateTimeString()?->getFormat()
         );
-        $newTypeCode = $documentPositionAdditionalReference->getTypeCode()?->getValue() ?? '';
-        $newReferenceTypeCode = $documentPositionAdditionalReference->getReferenceTypeCode()?->getValue() ?? '';
-        $newDescription = $documentPositionAdditionalReference->getName()?->getValue() ?? '';
+        $newTypeCode = $documentPositionAdditionalReference->getTypeCode()?->getValue();
+        $newReferenceTypeCode = $documentPositionAdditionalReference->getReferenceTypeCode()?->getValue();
+        $newDescription = $documentPositionAdditionalReference->getName()?->getValue();
         $newInvoiceSuiteAttachment = null;
 
         if (!is_null($documentPositionAdditionalReference->getAttachmentBinaryObject())) {
@@ -16560,8 +16560,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|DateTimeInterface $newReferenceDate       __BT-X-45, From EXTENDED__ Ultimate customer order date
      * @return static
      *
-     * @param-out string                 $newReferenceNumber
-     * @param-out string                 $newReferenceLineNumber
+     * @param-out null|string            $newReferenceNumber
+     * @param-out null|string            $newReferenceLineNumber
      * @param-out null|DateTimeInterface $newReferenceDate
      *
      * @throws ValueError
@@ -16573,8 +16573,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newReferenceNumber = '';
-        $newReferenceLineNumber = '';
+        $newReferenceNumber = null;
+        $newReferenceLineNumber = null;
         $newReferenceDate = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
@@ -16591,8 +16591,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentPositionUltimateCustomerOrderReference = $documentPositionUltimateCustomerOrderReferences[InvoiceSuitePointerUtils::getValue('documentpositionultimatecustomerorderreference')];
 
-        $newReferenceNumber = $documentPositionUltimateCustomerOrderReference->getIssuerAssignedID()?->getValue() ?? '';
-        $newReferenceLineNumber = $documentPositionUltimateCustomerOrderReference->getLineID()?->getValue() ?? '';
+        $newReferenceNumber = $documentPositionUltimateCustomerOrderReference->getIssuerAssignedID()?->getValue();
+        $newReferenceLineNumber = $documentPositionUltimateCustomerOrderReference->getLineID()?->getValue();
         $newReferenceDate = InvoiceSuiteDateTimeUtils::convertZfFxDateStringToDateTime(
             $documentPositionUltimateCustomerOrderReference->getFormattedIssueDateTime()?->getDateTimeString()?->getValue(),
             $documentPositionUltimateCustomerOrderReference->getFormattedIssueDateTime()?->getDateTimeString()?->getFormat()
@@ -16645,8 +16645,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|DateTimeInterface $newReferenceDate       __BT-X-88, From EXTENDED__ Shipping notification date
      * @return static
      *
-     * @param-out string                 $newReferenceNumber
-     * @param-out string                 $newReferenceLineNumber
+     * @param-out null|string            $newReferenceNumber
+     * @param-out null|string            $newReferenceLineNumber
      * @param-out null|DateTimeInterface $newReferenceDate
      *
      * @throws ValueError
@@ -16658,8 +16658,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newReferenceNumber = '';
-        $newReferenceLineNumber = '';
+        $newReferenceNumber = null;
+        $newReferenceLineNumber = null;
         $newReferenceDate = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
@@ -16676,8 +16676,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentPositionDespatchAdviceReference = $documentPositionDespatchAdviceReferences[InvoiceSuitePointerUtils::getValue('documentpositiondespatchadvicereference')];
 
-        $newReferenceNumber = $documentPositionDespatchAdviceReference->getIssuerAssignedID()?->getValue() ?? '';
-        $newReferenceLineNumber = $documentPositionDespatchAdviceReference->getLineID()?->getValue() ?? '';
+        $newReferenceNumber = $documentPositionDespatchAdviceReference->getIssuerAssignedID()?->getValue();
+        $newReferenceLineNumber = $documentPositionDespatchAdviceReference->getLineID()?->getValue();
         $newReferenceDate = InvoiceSuiteDateTimeUtils::convertZfFxDateStringToDateTime(
             $documentPositionDespatchAdviceReference->getFormattedIssueDateTime()?->getDateTimeString()?->getValue(),
             $documentPositionDespatchAdviceReference->getFormattedIssueDateTime()?->getDateTimeString()?->getFormat()
@@ -16730,8 +16730,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|DateTimeInterface $newReferenceDate       __BT-X-91, From EXTENDED__ Receipt notification date
      * @return static
      *
-     * @param-out string                 $newReferenceNumber
-     * @param-out string                 $newReferenceLineNumber
+     * @param-out null|string            $newReferenceNumber
+     * @param-out null|string            $newReferenceLineNumber
      * @param-out null|DateTimeInterface $newReferenceDate
      *
      * @throws ValueError
@@ -16743,8 +16743,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newReferenceNumber = '';
-        $newReferenceLineNumber = '';
+        $newReferenceNumber = null;
+        $newReferenceLineNumber = null;
         $newReferenceDate = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
@@ -16761,8 +16761,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentPositionReceivingAdviceReference = $documentPositionReceivingAdviceReferences[InvoiceSuitePointerUtils::getValue('documentpositionreceivingadvicereference')];
 
-        $newReferenceNumber = $documentPositionReceivingAdviceReference->getIssuerAssignedID()?->getValue() ?? '';
-        $newReferenceLineNumber = $documentPositionReceivingAdviceReference->getLineID()?->getValue() ?? '';
+        $newReferenceNumber = $documentPositionReceivingAdviceReference->getIssuerAssignedID()?->getValue();
+        $newReferenceLineNumber = $documentPositionReceivingAdviceReference->getLineID()?->getValue();
         $newReferenceDate = InvoiceSuiteDateTimeUtils::convertZfFxDateStringToDateTime(
             $documentPositionReceivingAdviceReference->getFormattedIssueDateTime()?->getDateTimeString()?->getValue(),
             $documentPositionReceivingAdviceReference->getFormattedIssueDateTime()?->getDateTimeString()?->getFormat()
@@ -16815,8 +16815,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|DateTimeInterface $newReferenceDate       __BT-X-94, From EXTENDED__ Delivery slip date
      * @return static
      *
-     * @param-out string                 $newReferenceNumber
-     * @param-out string                 $newReferenceLineNumber
+     * @param-out null|string            $newReferenceNumber
+     * @param-out null|string            $newReferenceLineNumber
      * @param-out null|DateTimeInterface $newReferenceDate
      *
      * @throws ValueError
@@ -16828,8 +16828,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newReferenceNumber = '';
-        $newReferenceLineNumber = '';
+        $newReferenceNumber = null;
+        $newReferenceLineNumber = null;
         $newReferenceDate = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
@@ -16846,8 +16846,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentPositionDeliveryNoteReference = $documentPositionDeliveryNoteReferences[InvoiceSuitePointerUtils::getValue('documentpositiondeliverynotereference')];
 
-        $newReferenceNumber = $documentPositionDeliveryNoteReference->getIssuerAssignedID()?->getValue() ?? '';
-        $newReferenceLineNumber = $documentPositionDeliveryNoteReference->getLineID()?->getValue() ?? '';
+        $newReferenceNumber = $documentPositionDeliveryNoteReference->getIssuerAssignedID()?->getValue();
+        $newReferenceLineNumber = $documentPositionDeliveryNoteReference->getLineID()?->getValue();
         $newReferenceDate = InvoiceSuiteDateTimeUtils::convertZfFxDateStringToDateTime(
             $documentPositionDeliveryNoteReference->getFormattedIssueDateTime()?->getDateTimeString()?->getValue(),
             $documentPositionDeliveryNoteReference->getFormattedIssueDateTime()?->getDateTimeString()?->getFormat()
@@ -16901,10 +16901,10 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string            $newTypeCode            __BT-X-332, From EXTENDED__ Type code of previous invoice
      * @return static
      *
-     * @param-out string                 $newReferenceNumber
-     * @param-out string                 $newReferenceLineNumber
+     * @param-out null|string            $newReferenceNumber
+     * @param-out null|string            $newReferenceLineNumber
      * @param-out null|DateTimeInterface $newReferenceDate
-     * @param-out string                 $newTypeCode
+     * @param-out null|string            $newTypeCode
      *
      * @throws ValueError
      */
@@ -16916,10 +16916,10 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newReferenceNumber = '';
-        $newReferenceLineNumber = '';
+        $newReferenceNumber = null;
+        $newReferenceLineNumber = null;
         $newReferenceDate = null;
-        $newTypeCode = '';
+        $newTypeCode = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
@@ -16935,13 +16935,13 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentPositionInvoiceReference = $documentPositionInvoiceReferences[InvoiceSuitePointerUtils::getValue('documentpositioninvoicereference')];
 
-        $newReferenceNumber = $documentPositionInvoiceReference->getIssuerAssignedID()?->getValue() ?? '';
-        $newReferenceLineNumber = $documentPositionInvoiceReference->getLineID()?->getValue() ?? '';
+        $newReferenceNumber = $documentPositionInvoiceReference->getIssuerAssignedID()?->getValue();
+        $newReferenceLineNumber = $documentPositionInvoiceReference->getLineID()?->getValue();
         $newReferenceDate = InvoiceSuiteDateTimeUtils::convertZfFxDateStringToDateTime(
             $documentPositionInvoiceReference->getFormattedIssueDateTime()?->getDateTimeString()?->getValue(),
             $documentPositionInvoiceReference->getFormattedIssueDateTime()?->getDateTimeString()?->getFormat()
         );
-        $newTypeCode = $documentPositionInvoiceReference->getTypeCode()?->getValue() ?? '';
+        $newTypeCode = $documentPositionInvoiceReference->getTypeCode()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -16996,9 +16996,9 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newReferenceTypeCode __BT-128-1, From EN 16931__ Schema identifier, Type of identifier for an item on which the invoice item is based
      * @return static
      *
-     * @param-out string $newReferenceNumber
-     * @param-out string $newTypeCode
-     * @param-out string $newReferenceTypeCode
+     * @param-out null|string $newReferenceNumber
+     * @param-out null|string $newTypeCode
+     * @param-out null|string $newReferenceTypeCode
      */
     public function getDocumentPositionAdditionalObjectReference(
         ?string &$newReferenceNumber = null,
@@ -17007,9 +17007,9 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newReferenceNumber = '';
-        $newTypeCode = '';
-        $newReferenceTypeCode = '';
+        $newReferenceNumber = null;
+        $newTypeCode = null;
+        $newReferenceTypeCode = null;
 
         if ($this->supportsNotAtLeastEn16931WithTrace(__METHOD__)) {
             return $this;
@@ -17030,9 +17030,9 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $documentPositionAdditionalObjectReference = $documentPositionAdditionalObjectReferences[InvoiceSuitePointerUtils::getValue('documentpositionadditionalobjectreference')];
 
-        $newReferenceNumber = $documentPositionAdditionalObjectReference->getIssuerAssignedID()?->getValue() ?? '';
-        $newTypeCode = $documentPositionAdditionalObjectReference->getTypeCode()?->getValue() ?? '';
-        $newReferenceTypeCode = $documentPositionAdditionalObjectReference->getReferenceTypeCode()?->getValue() ?? '';
+        $newReferenceNumber = $documentPositionAdditionalObjectReference->getIssuerAssignedID()?->getValue();
+        $newTypeCode = $documentPositionAdditionalObjectReference->getTypeCode()?->getValue();
+        $newReferenceTypeCode = $documentPositionAdditionalObjectReference->getReferenceTypeCode()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -17061,9 +17061,9 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newGrossPriceBasisQuantityUnit __BT-150-1, From BASIC__ Unit code of the number of item units for which the price applies
      * @return static
      *
-     * @param-out float  $newGrossPrice
-     * @param-out float  $newGrossPriceBasisQuantity
-     * @param-out string $newGrossPriceBasisQuantityUnit
+     * @param-out null|float  $newGrossPrice
+     * @param-out null|float  $newGrossPriceBasisQuantity
+     * @param-out null|string $newGrossPriceBasisQuantityUnit
      */
     public function getDocumentPositionGrossPrice(
         ?float &$newGrossPrice,
@@ -17072,17 +17072,17 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newGrossPrice = 0.0;
-        $newGrossPriceBasisQuantity = 0.0;
-        $newGrossPriceBasisQuantityUnit = '';
+        $newGrossPrice = null;
+        $newGrossPriceBasisQuantity = null;
+        $newGrossPriceBasisQuantityUnit = null;
 
         if ($this->supportsNotAtLeastBasicWithTrace(__METHOD__)) {
             return $this;
         }
 
-        $newGrossPrice = $this->resolveCurrentDocumentPosition()->getSpecifiedLineTradeAgreement()?->getGrossPriceProductTradePrice()?->getChargeAmount()?->getValue() ?? 0.0;
-        $newGrossPriceBasisQuantity = $this->resolveCurrentDocumentPosition()->getSpecifiedLineTradeAgreement()?->getGrossPriceProductTradePrice()?->getBasisQuantity()?->getValue() ?? 0.0;
-        $newGrossPriceBasisQuantityUnit = $this->resolveCurrentDocumentPosition()->getSpecifiedLineTradeAgreement()?->getGrossPriceProductTradePrice()?->getBasisQuantity()?->getUnitCode() ?? '';
+        $newGrossPrice = $this->resolveCurrentDocumentPosition()->getSpecifiedLineTradeAgreement()?->getGrossPriceProductTradePrice()?->getChargeAmount()?->getValue();
+        $newGrossPriceBasisQuantity = $this->resolveCurrentDocumentPosition()->getSpecifiedLineTradeAgreement()?->getGrossPriceProductTradePrice()?->getBasisQuantity()?->getValue();
+        $newGrossPriceBasisQuantityUnit = $this->resolveCurrentDocumentPosition()->getSpecifiedLineTradeAgreement()?->getGrossPriceProductTradePrice()?->getBasisQuantity()?->getUnitCode();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -17134,12 +17134,12 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newGrossPriceAllowanceChargeReasonCode  __BT-X-313, From EXTENDED__ Reason code for discount or charge (free text)
      * @return static
      *
-     * @param-out float  $newGrossPriceAllowanceChargeAmount
-     * @param-out bool   $newIsCharge
-     * @param-out float  $newGrossPriceAllowanceChargePercent
-     * @param-out float  $newGrossPriceAllowanceChargeBasisAmount
-     * @param-out string $newGrossPriceAllowanceChargeReason
-     * @param-out string $newGrossPriceAllowanceChargeReasonCode
+     * @param-out null|float  $newGrossPriceAllowanceChargeAmount
+     * @param-out null|bool   $newIsCharge
+     * @param-out null|float  $newGrossPriceAllowanceChargePercent
+     * @param-out null|float  $newGrossPriceAllowanceChargeBasisAmount
+     * @param-out null|string $newGrossPriceAllowanceChargeReason
+     * @param-out null|string $newGrossPriceAllowanceChargeReasonCode
      */
     public function getDocumentPositionGrossPriceAllowanceCharge(
         ?float &$newGrossPriceAllowanceChargeAmount,
@@ -17151,12 +17151,12 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newGrossPriceAllowanceChargeAmount = 0.0;
-        $newIsCharge = false;
-        $newGrossPriceAllowanceChargePercent = 0.0;
-        $newGrossPriceAllowanceChargeBasisAmount = 0.0;
-        $newGrossPriceAllowanceChargeReason = '';
-        $newGrossPriceAllowanceChargeReasonCode = '';
+        $newGrossPriceAllowanceChargeAmount = null;
+        $newIsCharge = null;
+        $newGrossPriceAllowanceChargePercent = null;
+        $newGrossPriceAllowanceChargeBasisAmount = null;
+        $newGrossPriceAllowanceChargeReason = null;
+        $newGrossPriceAllowanceChargeReasonCode = null;
 
         if ($this->supportsNotAtLeastBasicWithTrace(__METHOD__)) {
             return $this;
@@ -17172,12 +17172,12 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $positionGrossPriceAllowanceCharge = $positionGrossPriceAllowanceCharges[InvoiceSuitePointerUtils::getValue('documentpositiongrosspriceallowancecharge')];
 
-        $newGrossPriceAllowanceChargeAmount = $positionGrossPriceAllowanceCharge->getActualAmount()?->getValue() ?? 0.0;
-        $newIsCharge = $positionGrossPriceAllowanceCharge->getChargeIndicator()?->getIndicator() ?? false;
-        $newGrossPriceAllowanceChargePercent = $this->supportsAtLeastExtended() ? ($positionGrossPriceAllowanceCharge->getCalculationPercent()?->getValue() ?? 0.0) : 0.0;
-        $newGrossPriceAllowanceChargeBasisAmount = $this->supportsAtLeastExtended() ? ($positionGrossPriceAllowanceCharge->getBasisAmount()?->getValue() ?? 0.0) : 0.0;
-        $newGrossPriceAllowanceChargeReason = $this->supportsAtLeastExtended() ? ($positionGrossPriceAllowanceCharge->getReason()?->getValue() ?? '') : '';
-        $newGrossPriceAllowanceChargeReasonCode = $this->supportsAtLeastExtended() ? ($positionGrossPriceAllowanceCharge->getReasonCode()?->getValue() ?? '') : '';
+        $newGrossPriceAllowanceChargeAmount = $positionGrossPriceAllowanceCharge->getActualAmount()?->getValue();
+        $newIsCharge = $positionGrossPriceAllowanceCharge->getChargeIndicator()?->getIndicator();
+        $newGrossPriceAllowanceChargePercent = $this->supportsAtLeastExtended() ? ($positionGrossPriceAllowanceCharge->getCalculationPercent()?->getValue()) : null;
+        $newGrossPriceAllowanceChargeBasisAmount = $this->supportsAtLeastExtended() ? ($positionGrossPriceAllowanceCharge->getBasisAmount()?->getValue()) : null;
+        $newGrossPriceAllowanceChargeReason = $this->supportsAtLeastExtended() ? ($positionGrossPriceAllowanceCharge->getReason()?->getValue()) : null;
+        $newGrossPriceAllowanceChargeReasonCode = $this->supportsAtLeastExtended() ? ($positionGrossPriceAllowanceCharge->getReasonCode()?->getValue()) : null;
 
         $this->traceMethodExit(__METHOD__);
 
@@ -17206,9 +17206,9 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newNetPriceBasisQuantityUnit __BT-150, From BASIC__ Unit code of the number of item units for which the price applies
      * @return static
      *
-     * @param-out float  $newNetPrice
-     * @param-out float  $newNetPriceBasisQuantity
-     * @param-out string $newNetPriceBasisQuantityUnit
+     * @param-out null|float  $newNetPrice
+     * @param-out null|float  $newNetPriceBasisQuantity
+     * @param-out null|string $newNetPriceBasisQuantityUnit
      */
     public function getDocumentPositionNetPrice(
         ?float &$newNetPrice,
@@ -17217,9 +17217,9 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newNetPrice = 0.0;
-        $newNetPriceBasisQuantity = 0.0;
-        $newNetPriceBasisQuantityUnit = '';
+        $newNetPrice = null;
+        $newNetPriceBasisQuantity = null;
+        $newNetPriceBasisQuantityUnit = null;
 
         if ($this->supportsNotAtLeastBasicWithTrace(__METHOD__)) {
             return $this;
@@ -17227,9 +17227,9 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
 
         $documentPosition = $this->resolveCurrentDocumentPosition();
 
-        $newNetPrice = $documentPosition->getSpecifiedLineTradeAgreement()?->getNetPriceProductTradePrice()?->getChargeAmount()?->getValue() ?? 0.0;
-        $newNetPriceBasisQuantity = $documentPosition->getSpecifiedLineTradeAgreement()?->getNetPriceProductTradePrice()?->getBasisQuantity()?->getValue() ?? 0.0;
-        $newNetPriceBasisQuantityUnit = $documentPosition->getSpecifiedLineTradeAgreement()?->getNetPriceProductTradePrice()?->getBasisQuantity()?->getUnitCode() ?? '';
+        $newNetPrice = $documentPosition->getSpecifiedLineTradeAgreement()?->getNetPriceProductTradePrice()?->getChargeAmount()?->getValue();
+        $newNetPriceBasisQuantity = $documentPosition->getSpecifiedLineTradeAgreement()?->getNetPriceProductTradePrice()?->getBasisQuantity()?->getValue();
+        $newNetPriceBasisQuantityUnit = $documentPosition->getSpecifiedLineTradeAgreement()?->getNetPriceProductTradePrice()?->getBasisQuantity()?->getUnitCode();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -17247,12 +17247,12 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newExemptionReasonCode __BT-X-41, From EXTENDED__ Reason for tax exemption (Code)
      * @return static
      *
-     * @param-out string $newTaxCategory
-     * @param-out string $newTaxType
-     * @param-out float  $newTaxAmount
-     * @param-out float  $newTaxPercent
-     * @param-out string $newExemptionReason
-     * @param-out string $newExemptionReasonCode
+     * @param-out null|string $newTaxCategory
+     * @param-out null|string $newTaxType
+     * @param-out null|float  $newTaxAmount
+     * @param-out null|float  $newTaxPercent
+     * @param-out null|string $newExemptionReason
+     * @param-out null|string $newExemptionReasonCode
      */
     public function getDocumentPositionNetPriceTax(
         ?string &$newTaxCategory,
@@ -17264,12 +17264,12 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newTaxCategory = '';
-        $newTaxType = '';
-        $newTaxAmount = 0.0;
-        $newTaxPercent = 0.0;
-        $newExemptionReason = '';
-        $newExemptionReasonCode = '';
+        $newTaxCategory = null;
+        $newTaxType = null;
+        $newTaxAmount = null;
+        $newTaxPercent = null;
+        $newExemptionReason = null;
+        $newExemptionReasonCode = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
@@ -17277,12 +17277,12 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
 
         $documentPosition = $this->resolveCurrentDocumentPosition();
 
-        $newTaxCategory = $documentPosition->getSpecifiedLineTradeAgreement()?->getNetPriceProductTradePrice()?->getIncludedTradeTax()?->getCategoryCode()?->getValue() ?? '';
-        $newTaxType = $documentPosition->getSpecifiedLineTradeAgreement()?->getNetPriceProductTradePrice()?->getIncludedTradeTax()?->getTypeCode()?->getValue() ?? '';
-        $newTaxAmount = $documentPosition->getSpecifiedLineTradeAgreement()?->getNetPriceProductTradePrice()?->getIncludedTradeTax()?->getCalculatedAmount()?->getValue() ?? 0.0;
-        $newTaxPercent = $documentPosition->getSpecifiedLineTradeAgreement()?->getNetPriceProductTradePrice()?->getIncludedTradeTax()?->getRateApplicablePercent()?->getValue() ?? 0.0;
-        $newExemptionReason = $documentPosition->getSpecifiedLineTradeAgreement()?->getNetPriceProductTradePrice()?->getIncludedTradeTax()?->getExemptionReason()?->getValue() ?? '';
-        $newExemptionReasonCode = $documentPosition->getSpecifiedLineTradeAgreement()?->getNetPriceProductTradePrice()?->getIncludedTradeTax()?->getExemptionReasonCode()?->getValue() ?? '';
+        $newTaxCategory = $documentPosition->getSpecifiedLineTradeAgreement()?->getNetPriceProductTradePrice()?->getIncludedTradeTax()?->getCategoryCode()?->getValue();
+        $newTaxType = $documentPosition->getSpecifiedLineTradeAgreement()?->getNetPriceProductTradePrice()?->getIncludedTradeTax()?->getTypeCode()?->getValue();
+        $newTaxAmount = $documentPosition->getSpecifiedLineTradeAgreement()?->getNetPriceProductTradePrice()?->getIncludedTradeTax()?->getCalculatedAmount()?->getValue();
+        $newTaxPercent = $documentPosition->getSpecifiedLineTradeAgreement()?->getNetPriceProductTradePrice()?->getIncludedTradeTax()?->getRateApplicablePercent()?->getValue();
+        $newExemptionReason = $documentPosition->getSpecifiedLineTradeAgreement()?->getNetPriceProductTradePrice()?->getIncludedTradeTax()?->getExemptionReason()?->getValue();
+        $newExemptionReasonCode = $documentPosition->getSpecifiedLineTradeAgreement()?->getNetPriceProductTradePrice()?->getIncludedTradeTax()?->getExemptionReasonCode()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -17302,14 +17302,14 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newPerPackageUnitQuantityUnit __BT-X-561-0, From EXTENDED__ Per Package unit quantity unit
      * @return static
      *
-     * @param-out float  $newQuantity
-     * @param-out string $newQuantityUnit
-     * @param-out float  $newChargeFreeQuantity
-     * @param-out string $newChargeFreeQuantityUnit
-     * @param-out float  $newPackageQuantity
-     * @param-out string $newPackageQuantityUnit
-     * @param-out float  $newPerPackageUnitQuantity
-     * @param-out string $newPerPackageUnitQuantityUnit
+     * @param-out null|float  $newQuantity
+     * @param-out null|string $newQuantityUnit
+     * @param-out null|float  $newChargeFreeQuantity
+     * @param-out null|string $newChargeFreeQuantityUnit
+     * @param-out null|float  $newPackageQuantity
+     * @param-out null|string $newPackageQuantityUnit
+     * @param-out null|float  $newPerPackageUnitQuantity
+     * @param-out null|string $newPerPackageUnitQuantityUnit
      */
     public function getDocumentPositionQuantities(
         ?float &$newQuantity,
@@ -17323,14 +17323,14 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newQuantity = 0.0;
-        $newQuantityUnit = '';
-        $newChargeFreeQuantity = 0.0;
-        $newChargeFreeQuantityUnit = '';
-        $newPackageQuantity = 0.0;
-        $newPackageQuantityUnit = '';
-        $newPerPackageUnitQuantity = 0.0;
-        $newPerPackageUnitQuantityUnit = '';
+        $newQuantity = null;
+        $newQuantityUnit = null;
+        $newChargeFreeQuantity = null;
+        $newChargeFreeQuantityUnit = null;
+        $newPackageQuantity = null;
+        $newPackageQuantityUnit = null;
+        $newPerPackageUnitQuantity = null;
+        $newPerPackageUnitQuantityUnit = null;
 
         if ($this->supportsNotAtLeastBasicWithTrace(__METHOD__)) {
             return $this;
@@ -17338,14 +17338,14 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
 
         $documentPosition = $this->resolveCurrentDocumentPosition();
 
-        $newQuantity = $documentPosition->getSpecifiedLineTradeDelivery()?->getBilledQuantity()?->getValue() ?? 0.0;
-        $newQuantityUnit = $documentPosition->getSpecifiedLineTradeDelivery()?->getBilledQuantity()?->getUnitCode() ?? '';
-        $newChargeFreeQuantity = $this->supportsAtLeastExtended() ? ($documentPosition->getSpecifiedLineTradeDelivery()?->getChargeFreeQuantity()?->getValue() ?? 0.0) : 0.0;
-        $newChargeFreeQuantityUnit = $this->supportsAtLeastExtended() ? ($documentPosition->getSpecifiedLineTradeDelivery()?->getChargeFreeQuantity()?->getUnitCode() ?? '') : '';
-        $newPackageQuantity = $this->supportsAtLeastExtended() ? ($documentPosition->getSpecifiedLineTradeDelivery()?->getPackageQuantity()?->getValue() ?? 0.0) : 0.0;
-        $newPackageQuantityUnit = $this->supportsAtLeastExtended() ? ($documentPosition->getSpecifiedLineTradeDelivery()?->getPackageQuantity()?->getUnitCode() ?? '') : '';
-        $newPerPackageUnitQuantity = $this->supportsAtLeastExtended() ? ($documentPosition->getSpecifiedLineTradeDelivery()?->getPerPackageUnitQuantity()?->getValue() ?? 0.0) : 0.0;
-        $newPerPackageUnitQuantityUnit = $this->supportsAtLeastExtended() ? ($documentPosition->getSpecifiedLineTradeDelivery()?->getPerPackageUnitQuantity()?->getUnitCode() ?? '') : '';
+        $newQuantity = $documentPosition->getSpecifiedLineTradeDelivery()?->getBilledQuantity()?->getValue();
+        $newQuantityUnit = $documentPosition->getSpecifiedLineTradeDelivery()?->getBilledQuantity()?->getUnitCode();
+        $newChargeFreeQuantity = $this->supportsAtLeastExtended() ? ($documentPosition->getSpecifiedLineTradeDelivery()?->getChargeFreeQuantity()?->getValue()) : null;
+        $newChargeFreeQuantityUnit = $this->supportsAtLeastExtended() ? ($documentPosition->getSpecifiedLineTradeDelivery()?->getChargeFreeQuantity()?->getUnitCode()) : null;
+        $newPackageQuantity = $this->supportsAtLeastExtended() ? ($documentPosition->getSpecifiedLineTradeDelivery()?->getPackageQuantity()?->getValue()) : null;
+        $newPackageQuantityUnit = $this->supportsAtLeastExtended() ? ($documentPosition->getSpecifiedLineTradeDelivery()?->getPackageQuantity()?->getUnitCode()) : null;
+        $newPerPackageUnitQuantity = $this->supportsAtLeastExtended() ? ($documentPosition->getSpecifiedLineTradeDelivery()?->getPerPackageUnitQuantity()?->getValue()) : null;
+        $newPerPackageUnitQuantityUnit = $this->supportsAtLeastExtended() ? ($documentPosition->getSpecifiedLineTradeDelivery()?->getPerPackageUnitQuantity()?->getUnitCode()) : null;
 
         $this->traceMethodExit(__METHOD__);
 
@@ -17358,14 +17358,14 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  string $newName __BT-X-50, From EXTENDED__ The full formal name under which the party is registered
      * @return static
      *
-     * @param-out string $newName
+     * @param-out null|string $newName
      */
     public function getDocumentPositionShipToName(
         ?string &$newName
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newName = '';
+        $newName = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
@@ -17373,7 +17373,7 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
 
         $documentPosition = $this->resolveCurrentDocumentPosition();
 
-        $newName = $documentPosition->getSpecifiedLineTradeDelivery()?->getShipToTradeParty()?->getName()?->getValue() ?? '';
+        $newName = $documentPosition->getSpecifiedLineTradeDelivery()?->getShipToTradeParty()?->getName()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -17386,14 +17386,14 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newDescription Additional information about the position-level ship-to party
      * @return static
      *
-     * @param-out string $newDescription
+     * @param-out null|string $newDescription
      */
     public function getDocumentPositionShipToDescription(
         ?string &$newDescription
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newDescription = '';
+        $newDescription = null;
 
         $this->traceMethodExit(__METHOD__);
 
@@ -17406,20 +17406,20 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newRoleCode __BT-X-541, From EXTENDED__ Party role code (UNTDID 3035)
      * @return static
      *
-     * @param-out string $newRoleCode
+     * @param-out null|string $newRoleCode
      */
     public function getDocumentPositionShipToRoleCode(
         ?string &$newRoleCode
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newRoleCode = '';
+        $newRoleCode = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
         }
 
-        $newRoleCode = $this->resolveCurrentDocumentPosition()->getSpecifiedLineTradeDelivery()?->getShipToTradeParty()?->getRoleCode()?->getValue() ?? '';
+        $newRoleCode = $this->resolveCurrentDocumentPosition()->getSpecifiedLineTradeDelivery()?->getShipToTradeParty()?->getRoleCode()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -17470,14 +17470,14 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newId __BT-X-48, From EXTENDED__ An identifier of the party. In many systems, identification is key information.
      * @return static
      *
-     * @param-out string $newId
+     * @param-out null|string $newId
      */
     public function getDocumentPositionShipToId(
         ?string &$newId
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newId = '';
+        $newId = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
@@ -17493,7 +17493,7 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $positionShipToId = $positionShipToIds[InvoiceSuitePointerUtils::getValue('documentpositionshiptoid')];
 
-        $newId = $positionShipToId->getValue() ?? '';
+        $newId = $positionShipToId->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -17545,8 +17545,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newGlobalIdType __BT-X-49-0, From EXTENDED__ Type of the global identifier of the party
      * @return static
      *
-     * @param-out string $newGlobalId
-     * @param-out string $newGlobalIdType
+     * @param-out null|string $newGlobalId
+     * @param-out null|string $newGlobalIdType
      */
     public function getDocumentPositionShipToGlobalId(
         ?string &$newGlobalId,
@@ -17554,8 +17554,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newGlobalId = '';
-        $newGlobalIdType = '';
+        $newGlobalId = null;
+        $newGlobalIdType = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
@@ -17571,8 +17571,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $positionShipToId = $positionShipToIds[InvoiceSuitePointerUtils::getValue('documentpositionshiptoglobalid')];
 
-        $newGlobalId = $positionShipToId->getValue() ?? '';
-        $newGlobalIdType = $positionShipToId->getSchemeID() ?? '';
+        $newGlobalId = $positionShipToId->getValue();
+        $newGlobalIdType = $positionShipToId->getSchemeID();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -17624,8 +17624,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newTaxRegistrationId   __BT-X-66, From EXTENDED__ Tax identification number
      * @return static
      *
-     * @param-out string $newTaxRegistrationType
-     * @param-out string $newTaxRegistrationId
+     * @param-out null|string $newTaxRegistrationType
+     * @param-out null|string $newTaxRegistrationId
      */
     public function getDocumentPositionShipToTaxRegistration(
         ?string &$newTaxRegistrationType,
@@ -17633,8 +17633,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newTaxRegistrationType = '';
-        $newTaxRegistrationId = '';
+        $newTaxRegistrationType = null;
+        $newTaxRegistrationId = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
@@ -17650,8 +17650,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $positionShipToTaxRegistration = $positionShipToTaxRegistrations[InvoiceSuitePointerUtils::getValue('documentpositionshiptotaxregistration')];
 
-        $newTaxRegistrationType = $positionShipToTaxRegistration->getID()?->getSchemeID() ?? '';
-        $newTaxRegistrationId = $positionShipToTaxRegistration->getID()?->getValue() ?? '';
+        $newTaxRegistrationType = $positionShipToTaxRegistration->getID()?->getSchemeID();
+        $newTaxRegistrationId = $positionShipToTaxRegistration->getID()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -17708,13 +17708,13 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newSubDivision  region or federal state in which the party's address is located
      * @return static
      *
-     * @param-out string $newAddressLine1
-     * @param-out string $newAddressLine2
-     * @param-out string $newAddressLine3
-     * @param-out string $newPostcode
-     * @param-out string $newCity
-     * @param-out string $newCountryId
-     * @param-out string $newSubDivision
+     * @param-out null|string $newAddressLine1
+     * @param-out null|string $newAddressLine2
+     * @param-out null|string $newAddressLine3
+     * @param-out null|string $newPostcode
+     * @param-out null|string $newCity
+     * @param-out null|string $newCountryId
+     * @param-out null|string $newSubDivision
      */
     public function getDocumentPositionShipToAddress(
         ?string &$newAddressLine1,
@@ -17727,13 +17727,13 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newAddressLine1 = '';
-        $newAddressLine2 = '';
-        $newAddressLine3 = '';
-        $newPostcode = '';
-        $newCity = '';
-        $newCountryId = '';
-        $newSubDivision = '';
+        $newAddressLine1 = null;
+        $newAddressLine2 = null;
+        $newAddressLine3 = null;
+        $newPostcode = null;
+        $newCity = null;
+        $newCountryId = null;
+        $newSubDivision = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
@@ -17749,13 +17749,13 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $positionShipToAddress = $positionShipToAddresses[InvoiceSuitePointerUtils::getValue('documentpositionshiptoaddress')];
 
-        $newAddressLine1 = $positionShipToAddress->getLineOne()?->getValue() ?? '';
-        $newAddressLine2 = $positionShipToAddress->getLineTwo()?->getValue() ?? '';
-        $newAddressLine3 = $positionShipToAddress->getLineThree()?->getValue() ?? '';
-        $newPostcode = $positionShipToAddress->getPostcodeCode()?->getValue() ?? '';
-        $newCity = $positionShipToAddress->getCityName()?->getValue() ?? '';
-        $newCountryId = $positionShipToAddress->getCountryID()?->getValue() ?? '';
-        $newSubDivision = $positionShipToAddress->getCountrySubDivisionName()?->getValue() ?? '';
+        $newAddressLine1 = $positionShipToAddress->getLineOne()?->getValue();
+        $newAddressLine2 = $positionShipToAddress->getLineTwo()?->getValue();
+        $newAddressLine3 = $positionShipToAddress->getLineThree()?->getValue();
+        $newPostcode = $positionShipToAddress->getPostcodeCode()?->getValue();
+        $newCity = $positionShipToAddress->getCityName()?->getValue();
+        $newCountryId = $positionShipToAddress->getCountryID()?->getValue();
+        $newSubDivision = $positionShipToAddress->getCountrySubDivisionName()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -17808,9 +17808,9 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newName __BT-X-52, From EXTENDED__ Name by which the party is known, if different from the party's name
      * @return static
      *
-     * @param-out string $newType
-     * @param-out string $newId
-     * @param-out string $newName
+     * @param-out null|string $newType
+     * @param-out null|string $newId
+     * @param-out null|string $newName
      */
     public function getDocumentPositionShipToLegalOrganisation(
         ?string &$newType,
@@ -17819,9 +17819,9 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newType = '';
-        $newId = '';
-        $newName = '';
+        $newType = null;
+        $newId = null;
+        $newName = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
@@ -17837,9 +17837,9 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $positionShipToLegalOrganisation = $positionShipToLegalOrganisations[InvoiceSuitePointerUtils::getValue('documentpositionshiptolegalorganisation')];
 
-        $newType = $positionShipToLegalOrganisation->getID()?->getSchemeID() ?? '';
-        $newId = $positionShipToLegalOrganisation->getID()?->getValue() ?? '';
-        $newName = $positionShipToLegalOrganisation->getTradingBusinessName()?->getValue() ?? '';
+        $newType = $positionShipToLegalOrganisation->getID()?->getSchemeID();
+        $newId = $positionShipToLegalOrganisation->getID()?->getValue();
+        $newName = $positionShipToLegalOrganisation->getTradingBusinessName()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -17894,11 +17894,11 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newEmailAddress   __BT-X-57, From EXTENDED__ E-Mail address of the contact point
      * @return static
      *
-     * @param-out string $newPersonName
-     * @param-out string $newDepartmentName
-     * @param-out string $newPhoneNumber
-     * @param-out string $newFaxNumber
-     * @param-out string $newEmailAddress
+     * @param-out null|string $newPersonName
+     * @param-out null|string $newDepartmentName
+     * @param-out null|string $newPhoneNumber
+     * @param-out null|string $newFaxNumber
+     * @param-out null|string $newEmailAddress
      */
     public function getDocumentPositionShipToContact(
         ?string &$newPersonName,
@@ -17909,11 +17909,11 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newPersonName = '';
-        $newDepartmentName = '';
-        $newPhoneNumber = '';
-        $newFaxNumber = '';
-        $newEmailAddress = '';
+        $newPersonName = null;
+        $newDepartmentName = null;
+        $newPhoneNumber = null;
+        $newFaxNumber = null;
+        $newEmailAddress = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
@@ -17929,11 +17929,11 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $positionShipToContact = $positionShipToContacts[InvoiceSuitePointerUtils::getValue('documentpositionshiptocontact')];
 
-        $newPersonName = $positionShipToContact->getPersonName()?->getValue() ?? '';
-        $newDepartmentName = $positionShipToContact->getDepartmentName()?->getValue() ?? '';
-        $newPhoneNumber = $positionShipToContact->getTelephoneUniversalCommunication()?->getCompleteNumber()?->getValue() ?? '';
-        $newFaxNumber = $positionShipToContact->getFaxUniversalCommunication()?->getCompleteNumber()?->getValue() ?? '';
-        $newEmailAddress = $positionShipToContact->getEmailURIUniversalCommunication()?->getURIID()?->getValue() ?? '';
+        $newPersonName = $positionShipToContact->getPersonName()?->getValue();
+        $newDepartmentName = $positionShipToContact->getDepartmentName()?->getValue();
+        $newPhoneNumber = $positionShipToContact->getTelephoneUniversalCommunication()?->getCompleteNumber()?->getValue();
+        $newFaxNumber = $positionShipToContact->getFaxUniversalCommunication()?->getCompleteNumber()?->getValue();
+        $newEmailAddress = $positionShipToContact->getEmailURIUniversalCommunication()?->getURIID()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -17985,8 +17985,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newUri  __BT-X-65, From EXTENDED__ The party's electronic address
      * @return static
      *
-     * @param-out string $newType
-     * @param-out string $newUri
+     * @param-out null|string $newType
+     * @param-out null|string $newUri
      */
     public function getDocumentPositionShipToCommunication(
         ?string &$newType,
@@ -17994,8 +17994,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newType = '';
-        $newUri = '';
+        $newType = null;
+        $newUri = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
@@ -18011,8 +18011,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $positionShipToElectronicCommunication = $positionShipToElectronicCommunications[InvoiceSuitePointerUtils::getValue('documentpositionshiptoecommunication')];
 
-        $newType = $positionShipToElectronicCommunication->getURIID()?->getSchemeID() ?? '';
-        $newUri = $positionShipToElectronicCommunication->getURIID()?->getValue() ?? '';
+        $newType = $positionShipToElectronicCommunication->getURIID()?->getSchemeID();
+        $newUri = $positionShipToElectronicCommunication->getURIID()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -18025,14 +18025,14 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newName __BT-X-69, From EXTENDED__ The full formal name under which the party is registered
      * @return static
      *
-     * @param-out string $newName
+     * @param-out null|string $newName
      */
     public function getDocumentPositionUltimateShipToName(
         ?string &$newName
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newName = '';
+        $newName = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
@@ -18040,7 +18040,7 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
 
         $documentPosition = $this->resolveCurrentDocumentPosition();
 
-        $newName = $documentPosition->getSpecifiedLineTradeDelivery()?->getUltimateShipToTradeParty()?->getName()?->getValue() ?? '';
+        $newName = $documentPosition->getSpecifiedLineTradeDelivery()?->getUltimateShipToTradeParty()?->getName()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -18053,14 +18053,14 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newDescription Additional information about the position-level ultimate ship-to party
      * @return static
      *
-     * @param-out string $newDescription
+     * @param-out null|string $newDescription
      */
     public function getDocumentPositionUltimateShipToDescription(
         ?string &$newDescription
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newDescription = '';
+        $newDescription = null;
 
         $this->traceMethodExit(__METHOD__);
 
@@ -18073,20 +18073,20 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newRoleCode __BT-X-542, From EXTENDED__ Party role code (UNTDID 3035)
      * @return static
      *
-     * @param-out string $newRoleCode
+     * @param-out null|string $newRoleCode
      */
     public function getDocumentPositionUltimateShipToRoleCode(
         ?string &$newRoleCode
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newRoleCode = '';
+        $newRoleCode = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
         }
 
-        $newRoleCode = $this->resolveCurrentDocumentPosition()->getSpecifiedLineTradeDelivery()?->getUltimateShipToTradeParty()?->getRoleCode()?->getValue() ?? '';
+        $newRoleCode = $this->resolveCurrentDocumentPosition()->getSpecifiedLineTradeDelivery()?->getUltimateShipToTradeParty()?->getRoleCode()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -18137,14 +18137,14 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newId __BT-X-67, From EXTENDED__ An identifier of the party. In many systems, identification is key information.
      * @return static
      *
-     * @param-out string $newId
+     * @param-out null|string $newId
      */
     public function getDocumentPositionUltimateShipToId(
         ?string &$newId
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newId = '';
+        $newId = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
@@ -18160,7 +18160,7 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $positionShipToId = $positionShipToIds[InvoiceSuitePointerUtils::getValue('documentpositionultimateshiptoid')];
 
-        $newId = $positionShipToId->getValue() ?? '';
+        $newId = $positionShipToId->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -18212,8 +18212,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newGlobalIdType __BT-X-68-0, From EXTENDED__ Type of the global identifier of the party
      * @return static
      *
-     * @param-out string $newGlobalId
-     * @param-out string $newGlobalIdType
+     * @param-out null|string $newGlobalId
+     * @param-out null|string $newGlobalIdType
      */
     public function getDocumentPositionUltimateShipToGlobalId(
         ?string &$newGlobalId,
@@ -18221,8 +18221,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newGlobalId = '';
-        $newGlobalIdType = '';
+        $newGlobalId = null;
+        $newGlobalIdType = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
@@ -18238,8 +18238,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $positionShipToId = $positionShipToIds[InvoiceSuitePointerUtils::getValue('documentpositionultimateshiptoglobalid')];
 
-        $newGlobalId = $positionShipToId->getValue() ?? '';
-        $newGlobalIdType = $positionShipToId->getSchemeID() ?? '';
+        $newGlobalId = $positionShipToId->getValue();
+        $newGlobalIdType = $positionShipToId->getSchemeID();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -18291,8 +18291,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newTaxRegistrationId   __BT-X-84, From EXTENDED__ Tax identification number
      * @return static
      *
-     * @param-out string $newTaxRegistrationType
-     * @param-out string $newTaxRegistrationId
+     * @param-out null|string $newTaxRegistrationType
+     * @param-out null|string $newTaxRegistrationId
      */
     public function getDocumentPositionUltimateShipToTaxRegistration(
         ?string &$newTaxRegistrationType,
@@ -18300,8 +18300,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newTaxRegistrationType = '';
-        $newTaxRegistrationId = '';
+        $newTaxRegistrationType = null;
+        $newTaxRegistrationId = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
@@ -18317,8 +18317,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $positionShipToTaxRegistration = $positionShipToTaxRegistrations[InvoiceSuitePointerUtils::getValue('documentpositionultimateshiptotaxregistration')];
 
-        $newTaxRegistrationType = $positionShipToTaxRegistration->getID()?->getSchemeID() ?? '';
-        $newTaxRegistrationId = $positionShipToTaxRegistration->getID()?->getValue() ?? '';
+        $newTaxRegistrationType = $positionShipToTaxRegistration->getID()?->getSchemeID();
+        $newTaxRegistrationId = $positionShipToTaxRegistration->getID()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -18375,13 +18375,13 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newSubDivision  __BT-X-82, From EXTENDED__ Region or federal state in which the party's address is located
      * @return static
      *
-     * @param-out string $newAddressLine1
-     * @param-out string $newAddressLine2
-     * @param-out string $newAddressLine3
-     * @param-out string $newPostcode
-     * @param-out string $newCity
-     * @param-out string $newCountryId
-     * @param-out string $newSubDivision
+     * @param-out null|string $newAddressLine1
+     * @param-out null|string $newAddressLine2
+     * @param-out null|string $newAddressLine3
+     * @param-out null|string $newPostcode
+     * @param-out null|string $newCity
+     * @param-out null|string $newCountryId
+     * @param-out null|string $newSubDivision
      */
     public function getDocumentPositionUltimateShipToAddress(
         ?string &$newAddressLine1,
@@ -18394,13 +18394,13 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newAddressLine1 = '';
-        $newAddressLine2 = '';
-        $newAddressLine3 = '';
-        $newPostcode = '';
-        $newCity = '';
-        $newCountryId = '';
-        $newSubDivision = '';
+        $newAddressLine1 = null;
+        $newAddressLine2 = null;
+        $newAddressLine3 = null;
+        $newPostcode = null;
+        $newCity = null;
+        $newCountryId = null;
+        $newSubDivision = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
@@ -18416,13 +18416,13 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $positionShipToAddress = $positionShipToAddresses[InvoiceSuitePointerUtils::getValue('documentpositionultimateshiptoaddress')];
 
-        $newAddressLine1 = $positionShipToAddress->getLineOne()?->getValue() ?? '';
-        $newAddressLine2 = $positionShipToAddress->getLineTwo()?->getValue() ?? '';
-        $newAddressLine3 = $positionShipToAddress->getLineThree()?->getValue() ?? '';
-        $newPostcode = $positionShipToAddress->getPostcodeCode()?->getValue() ?? '';
-        $newCity = $positionShipToAddress->getCityName()?->getValue() ?? '';
-        $newCountryId = $positionShipToAddress->getCountryID()?->getValue() ?? '';
-        $newSubDivision = $positionShipToAddress->getCountrySubDivisionName()?->getValue() ?? '';
+        $newAddressLine1 = $positionShipToAddress->getLineOne()?->getValue();
+        $newAddressLine2 = $positionShipToAddress->getLineTwo()?->getValue();
+        $newAddressLine3 = $positionShipToAddress->getLineThree()?->getValue();
+        $newPostcode = $positionShipToAddress->getPostcodeCode()?->getValue();
+        $newCity = $positionShipToAddress->getCityName()?->getValue();
+        $newCountryId = $positionShipToAddress->getCountryID()?->getValue();
+        $newSubDivision = $positionShipToAddress->getCountrySubDivisionName()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -18475,9 +18475,9 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newName __BT-X-71, From EXTENDED__ Name by which the party is known, if different from the party's name
      * @return static
      *
-     * @param-out string $newType
-     * @param-out string $newId
-     * @param-out string $newName
+     * @param-out null|string $newType
+     * @param-out null|string $newId
+     * @param-out null|string $newName
      */
     public function getDocumentPositionUltimateShipToLegalOrganisation(
         ?string &$newType,
@@ -18486,9 +18486,9 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newType = '';
-        $newId = '';
-        $newName = '';
+        $newType = null;
+        $newId = null;
+        $newName = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
@@ -18504,9 +18504,9 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $positionShipToLegalOrganisation = $positionShipToLegalOrganisations[InvoiceSuitePointerUtils::getValue('documentpositionultimateshiptolegalorganisation')];
 
-        $newType = $positionShipToLegalOrganisation->getID()?->getSchemeID() ?? '';
-        $newId = $positionShipToLegalOrganisation->getID()?->getValue() ?? '';
-        $newName = $positionShipToLegalOrganisation->getTradingBusinessName()?->getValue() ?? '';
+        $newType = $positionShipToLegalOrganisation->getID()?->getSchemeID();
+        $newId = $positionShipToLegalOrganisation->getID()?->getValue();
+        $newName = $positionShipToLegalOrganisation->getTradingBusinessName()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -18561,11 +18561,11 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newEmailAddress   __BT-X-75, From EXTENDED__ E-Mail address of the contact point
      * @return static
      *
-     * @param-out string $newPersonName
-     * @param-out string $newDepartmentName
-     * @param-out string $newPhoneNumber
-     * @param-out string $newFaxNumber
-     * @param-out string $newEmailAddress
+     * @param-out null|string $newPersonName
+     * @param-out null|string $newDepartmentName
+     * @param-out null|string $newPhoneNumber
+     * @param-out null|string $newFaxNumber
+     * @param-out null|string $newEmailAddress
      */
     public function getDocumentPositionUltimateShipToContact(
         ?string &$newPersonName,
@@ -18576,11 +18576,11 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newPersonName = '';
-        $newDepartmentName = '';
-        $newPhoneNumber = '';
-        $newFaxNumber = '';
-        $newEmailAddress = '';
+        $newPersonName = null;
+        $newDepartmentName = null;
+        $newPhoneNumber = null;
+        $newFaxNumber = null;
+        $newEmailAddress = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
@@ -18596,11 +18596,11 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $positionShipToContact = $positionShipToContacts[InvoiceSuitePointerUtils::getValue('documentpositionultimateshiptocontact')];
 
-        $newPersonName = $positionShipToContact->getPersonName()?->getValue() ?? '';
-        $newDepartmentName = $positionShipToContact->getDepartmentName()?->getValue() ?? '';
-        $newPhoneNumber = $positionShipToContact->getTelephoneUniversalCommunication()?->getCompleteNumber()?->getValue() ?? '';
-        $newFaxNumber = $positionShipToContact->getFaxUniversalCommunication()?->getCompleteNumber()?->getValue() ?? '';
-        $newEmailAddress = $positionShipToContact->getEmailURIUniversalCommunication()?->getURIID()?->getValue() ?? '';
+        $newPersonName = $positionShipToContact->getPersonName()?->getValue();
+        $newDepartmentName = $positionShipToContact->getDepartmentName()?->getValue();
+        $newPhoneNumber = $positionShipToContact->getTelephoneUniversalCommunication()?->getCompleteNumber()?->getValue();
+        $newFaxNumber = $positionShipToContact->getFaxUniversalCommunication()?->getCompleteNumber()?->getValue();
+        $newEmailAddress = $positionShipToContact->getEmailURIUniversalCommunication()?->getURIID()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -18652,8 +18652,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newUri  __BT-X-75, From EXTENDED__ The party's electronic address
      * @return static
      *
-     * @param-out string $newType
-     * @param-out string $newUri
+     * @param-out null|string $newType
+     * @param-out null|string $newUri
      */
     public function getDocumentPositionUltimateShipToCommunication(
         ?string &$newType,
@@ -18661,8 +18661,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newType = '';
-        $newUri = '';
+        $newType = null;
+        $newUri = null;
 
         if ($this->supportsNotAtLeastExtendedWithTrace(__METHOD__)) {
             return $this;
@@ -18678,8 +18678,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $positionShipToElectronicCommunication = $positionShipToElectronicCommunications[InvoiceSuitePointerUtils::getValue('documentpositionultimateshiptoecommunication')];
 
-        $newType = $positionShipToElectronicCommunication->getURIID()?->getSchemeID() ?? '';
-        $newUri = $positionShipToElectronicCommunication->getURIID()?->getValue() ?? '';
+        $newType = $positionShipToElectronicCommunication->getURIID()?->getSchemeID();
+        $newUri = $positionShipToElectronicCommunication->getURIID()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 
@@ -18765,7 +18765,7 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      *
      * @param-out null|DateTimeInterface $newStartDate
      * @param-out null|DateTimeInterface $newEndDate
-     * @param-out string                 $newDescription
+     * @param-out null|string            $newDescription
      *
      * @throws ValueError
      */
@@ -18778,7 +18778,7 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
 
         $newStartDate = null;
         $newEndDate = null;
-        $newDescription = '';
+        $newDescription = null;
 
         if ($this->supportsNotAtLeastBasicWithTrace(__METHOD__)) {
             return $this;
@@ -18802,7 +18802,7 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
             $positionBillingPeriod->getEndDateTime()?->getDateTimeString()?->getValue(),
             $positionBillingPeriod->getEndDateTime()?->getDateTimeString()?->getFormat()
         );
-        $newDescription = $this->supportsAtLeastExtended() ? ($positionBillingPeriod->getDescription()?->getValue() ?? '') : '';
+        $newDescription = $this->supportsAtLeastExtended() ? ($positionBillingPeriod->getDescription()?->getValue()) : null;
 
         $this->traceMethodExit(__METHOD__);
 
@@ -18864,12 +18864,12 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newExemptionReasonCode __BT-X-97, From EXTENDED__ Reason for tax exemption (Code)
      * @return static
      *
-     * @param-out string $newTaxCategory
-     * @param-out string $newTaxType
-     * @param-out float  $newTaxAmount
-     * @param-out float  $newTaxPercent
-     * @param-out string $newExemptionReason
-     * @param-out string $newExemptionReasonCode
+     * @param-out null|string $newTaxCategory
+     * @param-out null|string $newTaxType
+     * @param-out null|float  $newTaxAmount
+     * @param-out null|float  $newTaxPercent
+     * @param-out null|string $newExemptionReason
+     * @param-out null|string $newExemptionReasonCode
      */
     public function getDocumentPositionTax(
         ?string &$newTaxCategory,
@@ -18881,12 +18881,12 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newTaxCategory = '';
-        $newTaxType = '';
-        $newTaxAmount = 0.0;
-        $newTaxPercent = 0.0;
-        $newExemptionReason = '';
-        $newExemptionReasonCode = '';
+        $newTaxCategory = null;
+        $newTaxType = null;
+        $newTaxAmount = null;
+        $newTaxPercent = null;
+        $newExemptionReason = null;
+        $newExemptionReasonCode = null;
 
         if ($this->supportsNotAtLeastBasicWithTrace(__METHOD__)) {
             return $this;
@@ -18907,12 +18907,12 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $positionTax = $positionTaxes[InvoiceSuitePointerUtils::getValue('documentpositiontax')];
 
-        $newTaxCategory = $positionTax->getCategoryCode()?->getValue() ?? '';
-        $newTaxType = $positionTax->getTypeCode()?->getValue() ?? '';
-        $newTaxAmount = $this->supportsAtLeastExtended() ? ($positionTax->getCalculatedAmount()?->getValue() ?? 0.0) : 0.0;
-        $newTaxPercent = $positionTax->getRateApplicablePercent()?->getValue() ?? 0.0;
-        $newExemptionReason = $this->supportsAtLeastExtended() ? ($positionTax->getExemptionReason()?->getValue() ?? '') : '';
-        $newExemptionReasonCode = $this->supportsAtLeastExtended() ? ($positionTax->getExemptionReasonCode()?->getValue() ?? '') : '';
+        $newTaxCategory = $positionTax->getCategoryCode()?->getValue();
+        $newTaxType = $positionTax->getTypeCode()?->getValue();
+        $newTaxAmount = $this->supportsAtLeastExtended() ? ($positionTax->getCalculatedAmount()?->getValue()) : null;
+        $newTaxPercent = $positionTax->getRateApplicablePercent()?->getValue();
+        $newExemptionReason = $this->supportsAtLeastExtended() ? ($positionTax->getExemptionReason()?->getValue()) : null;
+        $newExemptionReasonCode = $this->supportsAtLeastExtended() ? ($positionTax->getExemptionReasonCode()?->getValue()) : null;
 
         $this->traceMethodExit(__METHOD__);
 
@@ -18968,12 +18968,12 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|float  $newAllowanceChargePercent    __BT-138, From EN 16931__ Percentage that may be used, in conjunction with the document level allowance base amount, to calculate the document level allowance or charge amount. To state 20%, use value 20
      * @return static
      *
-     * @param-out bool   $newChargeIndicator
-     * @param-out float  $newAllowanceChargeAmount
-     * @param-out float  $newAllowanceChargeBaseAmount
-     * @param-out string $newAllowanceChargeReason
-     * @param-out string $newAllowanceChargeReasonCode
-     * @param-out float  $newAllowanceChargePercent
+     * @param-out null|bool   $newChargeIndicator
+     * @param-out null|float  $newAllowanceChargeAmount
+     * @param-out null|float  $newAllowanceChargeBaseAmount
+     * @param-out null|string $newAllowanceChargeReason
+     * @param-out null|string $newAllowanceChargeReasonCode
+     * @param-out null|float  $newAllowanceChargePercent
      */
     public function getDocumentPositionAllowanceCharge(
         ?bool &$newChargeIndicator,
@@ -18985,12 +18985,12 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newChargeIndicator = false;
-        $newAllowanceChargeAmount = 0.0;
-        $newAllowanceChargeBaseAmount = 0.0;
-        $newAllowanceChargeReason = '';
-        $newAllowanceChargeReasonCode = '';
-        $newAllowanceChargePercent = 0.0;
+        $newChargeIndicator = null;
+        $newAllowanceChargeAmount = null;
+        $newAllowanceChargeBaseAmount = null;
+        $newAllowanceChargeReason = null;
+        $newAllowanceChargeReasonCode = null;
+        $newAllowanceChargePercent = null;
 
         if ($this->supportsNotAtLeastBasicWithTrace(__METHOD__)) {
             return $this;
@@ -19006,12 +19006,12 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $positionAllowanceCharge = $positionAllowanceCharges[InvoiceSuitePointerUtils::getValue('documentpositionallowancecharge')];
 
-        $newChargeIndicator = $positionAllowanceCharge->getChargeIndicator()?->getIndicator() ?? false;
-        $newAllowanceChargeAmount = $positionAllowanceCharge->getActualAmount()?->getValue() ?? 0.0;
-        $newAllowanceChargeBaseAmount = $this->supportsAtLeastEn16931() ? ($positionAllowanceCharge->getBasisAmount()?->getValue() ?? 0.0) : 0.0;
-        $newAllowanceChargeReason = $positionAllowanceCharge->getReason()?->getValue() ?? '';
-        $newAllowanceChargeReasonCode = $positionAllowanceCharge->getReasonCode()?->getValue() ?? '';
-        $newAllowanceChargePercent = $this->supportsAtLeastEn16931() ? ($positionAllowanceCharge->getCalculationPercent()?->getValue() ?? 0.0) : 0.0;
+        $newChargeIndicator = $positionAllowanceCharge->getChargeIndicator()?->getIndicator();
+        $newAllowanceChargeAmount = $positionAllowanceCharge->getActualAmount()?->getValue();
+        $newAllowanceChargeBaseAmount = $this->supportsAtLeastEn16931() ? ($positionAllowanceCharge->getBasisAmount()?->getValue()) : null;
+        $newAllowanceChargeReason = $positionAllowanceCharge->getReason()?->getValue();
+        $newAllowanceChargeReasonCode = $positionAllowanceCharge->getReasonCode()?->getValue();
+        $newAllowanceChargePercent = $this->supportsAtLeastEn16931() ? ($positionAllowanceCharge->getCalculationPercent()?->getValue()) : null;
 
         $this->traceMethodExit(__METHOD__);
 
@@ -19042,11 +19042,11 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|float $newGrossAmount         __BT-X-330, From EXTENDED__ Total invoice line amount including sales tax
      * @return static
      *
-     * @param-out float $newNetAmount
-     * @param-out float $newChargeTotalAmount
-     * @param-out float $newDiscountTotalAmount
-     * @param-out float $newTaxTotalAmount
-     * @param-out float $newGrossAmount
+     * @param-out null|float $newNetAmount
+     * @param-out null|float $newChargeTotalAmount
+     * @param-out null|float $newDiscountTotalAmount
+     * @param-out null|float $newTaxTotalAmount
+     * @param-out null|float $newGrossAmount
      */
     public function getDocumentPositionSummation(
         ?float &$newNetAmount,
@@ -19057,11 +19057,11 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newNetAmount = 0.0;
-        $newChargeTotalAmount = 0.0;
-        $newDiscountTotalAmount = 0.0;
-        $newTaxTotalAmount = 0.0;
-        $newGrossAmount = 0.0;
+        $newNetAmount = null;
+        $newChargeTotalAmount = null;
+        $newDiscountTotalAmount = null;
+        $newTaxTotalAmount = null;
+        $newGrossAmount = null;
 
         if ($this->supportsNotAtLeastBasicWithTrace(__METHOD__)) {
             return $this;
@@ -19071,11 +19071,11 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
         $taxTotalAmounts = $positionSummation?->getTaxTotalAmount() ?? [];
         $taxTotalAmount = InvoiceSuiteArrayUtils::first($taxTotalAmounts);
 
-        $newNetAmount = $positionSummation?->getLineTotalAmount()?->getValue() ?? 0.0;
-        $newChargeTotalAmount = $this->supportsAtLeastExtended() ? ($positionSummation?->getChargeTotalAmount()?->getValue() ?? 0.0) : 0.0;
-        $newDiscountTotalAmount = $this->supportsAtLeastExtended() ? ($positionSummation?->getAllowanceTotalAmount()?->getValue() ?? 0.0) : 0.0;
-        $newTaxTotalAmount = $this->supportsAtLeastExtended() && false !== $taxTotalAmount ? ($taxTotalAmount->getValue() ?? 0.0) : 0.0;
-        $newGrossAmount = $this->supportsAtLeastExtended() ? ($positionSummation?->getGrandTotalAmount()?->getValue() ?? 0.0) : 0.0;
+        $newNetAmount = $positionSummation?->getLineTotalAmount()?->getValue();
+        $newChargeTotalAmount = $this->supportsAtLeastExtended() ? ($positionSummation?->getChargeTotalAmount()?->getValue()) : null;
+        $newDiscountTotalAmount = $this->supportsAtLeastExtended() ? ($positionSummation?->getAllowanceTotalAmount()?->getValue()) : null;
+        $newTaxTotalAmount = $this->supportsAtLeastExtended() && false !== $taxTotalAmount ? ($taxTotalAmount->getValue()) : null;
+        $newGrossAmount = $this->supportsAtLeastExtended() ? ($positionSummation?->getGrandTotalAmount()?->getValue()) : null;
 
         $this->traceMethodExit(__METHOD__);
 
@@ -19133,8 +19133,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newAccountId __BT-133, From EN 16931__ Posting reference of the byuer
      * @return static
      *
-     * @param-out string $newType
-     * @param-out string $newAccountId
+     * @param-out null|string $newType
+     * @param-out null|string $newAccountId
      */
     public function getDocumentPositionPostingReference(
         ?string &$newType,
@@ -19142,8 +19142,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newType = '';
-        $newAccountId = '';
+        $newType = null;
+        $newAccountId = null;
 
         if ($this->supportsNotAtLeastEn16931WithTrace(__METHOD__)) {
             return $this;
@@ -19164,8 +19164,8 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
          */
         $positionPostingReference = $positionPostingReferences[InvoiceSuitePointerUtils::getValue('documentpositionpostingreference')];
 
-        $newType = $this->supportsAtLeastExtended() ? ($positionPostingReference->getTypeCode()?->getValue() ?? '') : '';
-        $newAccountId = $positionPostingReference->getID()?->getValue() ?? '';
+        $newType = $this->supportsAtLeastExtended() ? ($positionPostingReference->getTypeCode()?->getValue()) : null;
+        $newAccountId = $positionPostingReference->getID()?->getValue();
 
         $this->traceMethodExit(__METHOD__);
 

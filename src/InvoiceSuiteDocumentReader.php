@@ -398,7 +398,7 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newDocumentNo The document no issued by the seller
      * @return static
      *
-     * @param-out string $newDocumentNo
+     * @param-out null|string $newDocumentNo
      */
     public function getDocumentNo(
         ?string &$newDocumentNo
@@ -414,7 +414,7 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newDocumentType The type of the document
      * @return static
      *
-     * @param-out string $newDocumentType
+     * @param-out null|string $newDocumentType
      */
     public function getDocumentType(
         ?string &$newDocumentType
@@ -430,7 +430,7 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newDocumentDescription The documenttype as free text
      * @return static
      *
-     * @param-out string $newDocumentDescription
+     * @param-out null|string $newDocumentDescription
      */
     public function getDocumentDescription(
         ?string &$newDocumentDescription
@@ -446,7 +446,7 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newDocumentLanguage Language indicator. The language code in which the document was written
      * @return static
      *
-     * @param-out string $newDocumentLanguage
+     * @param-out null|string $newDocumentLanguage
      */
     public function getDocumentLanguage(
         ?string &$newDocumentLanguage
@@ -494,7 +494,7 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newDocumentCurrency Code for the invoice currency
      * @return static
      *
-     * @param-out string $newDocumentCurrency
+     * @param-out null|string $newDocumentCurrency
      */
     public function getDocumentCurrency(
         ?string &$newDocumentCurrency
@@ -510,7 +510,7 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newDocumentTaxCurrency Code for the tax currency
      * @return static
      *
-     * @param-out string $newDocumentTaxCurrency
+     * @param-out null|string $newDocumentTaxCurrency
      */
     public function getDocumentTaxCurrency(
         ?string &$newDocumentTaxCurrency
@@ -526,7 +526,7 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|bool $newDocumentIsCopy Indicates that the document is a copy
      * @return static
      *
-     * @param-out bool $newDocumentIsCopy
+     * @param-out null|bool $newDocumentIsCopy
      */
     public function getDocumentIsCopy(
         ?bool &$newDocumentIsCopy
@@ -542,7 +542,7 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|bool $newDocumentIsTest Indicates that the document is a test
      * @return static
      *
-     * @param-out bool $newDocumentIsTest
+     * @param-out null|bool $newDocumentIsTest
      */
     public function getDocumentIsTest(
         ?bool &$newDocumentIsTest
@@ -580,9 +580,9 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newSubjectCode Qualification of the free text for the invoice
      * @return static
      *
-     * @param-out string $newContent
-     * @param-out string $newContentCode
-     * @param-out string $newSubjectCode
+     * @param-out null|string $newContent
+     * @param-out null|string $newContentCode
+     * @param-out null|string $newSubjectCode
      */
     public function getDocumentNote(
         ?string &$newContent,
@@ -624,7 +624,7 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      *
      * @param-out null|DateTimeInterface $newStartDate
      * @param-out null|DateTimeInterface $newEndDate
-     * @param-out string                 $newDescription
+     * @param-out null|string            $newDescription
      */
     public function getDocumentBillingPeriod(
         ?DateTimeInterface &$newStartDate,
@@ -663,8 +663,8 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newAccountId Posting reference of the byuer
      * @return static
      *
-     * @param-out string $newType
-     * @param-out string $newAccountId
+     * @param-out null|string $newType
+     * @param-out null|string $newAccountId
      */
     public function getDocumentPostingReference(
         ?string &$newType,
@@ -702,7 +702,7 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|DateTimeInterface $newReferenceDate   Seller's order confirmation date
      * @return static
      *
-     * @param-out string                 $newReferenceNumber
+     * @param-out null|string            $newReferenceNumber
      * @param-out null|DateTimeInterface $newReferenceDate
      */
     public function getDocumentSellerOrderReference(
@@ -741,7 +741,7 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|DateTimeInterface $newReferenceDate   Buyer's order date
      * @return static
      *
-     * @param-out string                 $newReferenceNumber
+     * @param-out null|string            $newReferenceNumber
      * @param-out null|DateTimeInterface $newReferenceDate
      */
     public function getDocumentBuyerOrderReference(
@@ -780,7 +780,7 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|DateTimeInterface $newReferenceDate   Quotation date
      * @return static
      *
-     * @param-out string                 $newReferenceNumber
+     * @param-out null|string            $newReferenceNumber
      * @param-out null|DateTimeInterface $newReferenceDate
      */
     public function getDocumentQuotationReference(
@@ -819,7 +819,7 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|DateTimeInterface $newReferenceDate   Contract date
      * @return static
      *
-     * @param-out string                 $newReferenceNumber
+     * @param-out null|string            $newReferenceNumber
      * @param-out null|DateTimeInterface $newReferenceDate
      */
     public function getDocumentContractReference(
@@ -862,11 +862,11 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|InvoiceSuiteAttachment $newInvoiceSuiteAttachment Additional document attachment
      * @return static
      *
-     * @param-out string                      $newReferenceNumber
+     * @param-out null|string                 $newReferenceNumber
      * @param-out null|DateTimeInterface      $newReferenceDate
-     * @param-out string                      $newTypeCode
-     * @param-out string                      $newReferenceTypeCode
-     * @param-out string                      $newDescription
+     * @param-out null|string                 $newTypeCode
+     * @param-out null|string                 $newReferenceTypeCode
+     * @param-out null|string                 $newDescription
      * @param-out null|InvoiceSuiteAttachment $newInvoiceSuiteAttachment
      */
     public function getDocumentAdditionalReference(
@@ -917,9 +917,9 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string            $newTypeCode        Type code of previous invoice
      * @return static
      *
-     * @param-out string                 $newReferenceNumber
+     * @param-out null|string            $newReferenceNumber
      * @param-out null|DateTimeInterface $newReferenceDate
-     * @param-out string                 $newTypeCode
+     * @param-out null|string            $newTypeCode
      */
     public function getDocumentInvoiceReference(
         ?string &$newReferenceNumber,
@@ -958,8 +958,8 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newName            Project name
      * @return static
      *
-     * @param-out string $newReferenceNumber
-     * @param-out string $newName
+     * @param-out null|string $newReferenceNumber
+     * @param-out null|string $newName
      */
     public function getDocumentProjectReference(
         ?string &$newReferenceNumber,
@@ -997,7 +997,7 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|DateTimeInterface $newReferenceDate   Ultimate customer order date
      * @return static
      *
-     * @param-out string                 $newReferenceNumber
+     * @param-out null|string            $newReferenceNumber
      * @param-out null|DateTimeInterface $newReferenceDate
      */
     public function getDocumentUltimateCustomerOrderReference(
@@ -1036,7 +1036,7 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|DateTimeInterface $newReferenceDate   Shipping notification date
      * @return static
      *
-     * @param-out string                 $newReferenceNumber
+     * @param-out null|string            $newReferenceNumber
      * @param-out null|DateTimeInterface $newReferenceDate
      */
     public function getDocumentDespatchAdviceReference(
@@ -1075,7 +1075,7 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|DateTimeInterface $newReferenceDate   Receipt notification date
      * @return static
      *
-     * @param-out string                 $newReferenceNumber
+     * @param-out null|string            $newReferenceNumber
      * @param-out null|DateTimeInterface $newReferenceDate
      */
     public function getDocumentReceivingAdviceReference(
@@ -1114,7 +1114,7 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|DateTimeInterface $newReferenceDate   Delivery slip date
      * @return static
      *
-     * @param-out string                 $newReferenceNumber
+     * @param-out null|string            $newReferenceNumber
      * @param-out null|DateTimeInterface $newReferenceDate
      */
     public function getDocumentDeliveryNoteReference(
@@ -1148,7 +1148,7 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newBuyerReference An identifier assigned by the buyer and used for internal routing
      * @return static
      *
-     * @param-out string $newBuyerReference
+     * @param-out null|string $newBuyerReference
      */
     public function getDocumentBuyerReference(
         ?string &$newBuyerReference
@@ -1164,7 +1164,7 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newCode The code indicating the type of delivery for these commercial delivery terms. To be selected from the entries in the list UNTDID 4053 + INCOTERMS
      * @return static
      *
-     * @param-out string $newCode
+     * @param-out null|string $newCode
      */
     public function getDocumentDeliveryTerms(
         ?string &$newCode = null
@@ -1180,7 +1180,7 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newName the full formal name under which the party is registered
      * @return static
      *
-     * @param-out string $newName
+     * @param-out null|string $newName
      */
     public function getDocumentSellerName(
         ?string &$newName
@@ -1196,7 +1196,7 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newDescription Further legal information that is relevant for the seller
      * @return static
      *
-     * @param-out string $newDescription
+     * @param-out null|string $newDescription
      */
     public function getDocumentSellerDescription(
         ?string &$newDescription
@@ -1212,7 +1212,7 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newRoleCode The role code (UNTDID 3035)
      * @return static
      *
-     * @param-out string $newRoleCode
+     * @param-out null|string $newRoleCode
      */
     public function getDocumentSellerRoleCode(
         ?string &$newRoleCode
@@ -1248,7 +1248,7 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newId An identifier of the party. In many systems, identification is key information.
      * @return static
      *
-     * @param-out string $newId
+     * @param-out null|string $newId
      */
     public function getDocumentSellerId(
         ?string &$newId
@@ -1285,8 +1285,8 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newGlobalIdType type of the global identifier of the party
      * @return static
      *
-     * @param-out string $newGlobalId
-     * @param-out string $newGlobalIdType
+     * @param-out null|string $newGlobalId
+     * @param-out null|string $newGlobalIdType
      */
     public function getDocumentSellerGlobalId(
         ?string &$newGlobalId,
@@ -1324,8 +1324,8 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newTaxRegistrationId   tax identification number
      * @return static
      *
-     * @param-out string $newTaxRegistrationType
-     * @param-out string $newTaxRegistrationId
+     * @param-out null|string $newTaxRegistrationType
+     * @param-out null|string $newTaxRegistrationId
      */
     public function getDocumentSellerTaxRegistration(
         ?string &$newTaxRegistrationType,
@@ -1368,13 +1368,13 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newSubDivision  region or federal state in which the party's address is located
      * @return static
      *
-     * @param-out string $newAddressLine1
-     * @param-out string $newAddressLine2
-     * @param-out string $newAddressLine3
-     * @param-out string $newPostcode
-     * @param-out string $newCity
-     * @param-out string $newCountryId
-     * @param-out string $newSubDivision
+     * @param-out null|string $newAddressLine1
+     * @param-out null|string $newAddressLine2
+     * @param-out null|string $newAddressLine3
+     * @param-out null|string $newPostcode
+     * @param-out null|string $newCity
+     * @param-out null|string $newCountryId
+     * @param-out null|string $newSubDivision
      */
     public function getDocumentSellerAddress(
         ?string &$newAddressLine1,
@@ -1426,9 +1426,9 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newName name by which the party is known, if different from the party's name
      * @return static
      *
-     * @param-out string $newType
-     * @param-out string $newId
-     * @param-out string $newName
+     * @param-out null|string $newType
+     * @param-out null|string $newId
+     * @param-out null|string $newName
      */
     public function getDocumentSellerLegalOrganisation(
         ?string &$newType,
@@ -1470,11 +1470,11 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newEmailAddress   E-Mail address of the contact point
      * @return static
      *
-     * @param-out string $newPersonName
-     * @param-out string $newDepartmentName
-     * @param-out string $newPhoneNumber
-     * @param-out string $newFaxNumber
-     * @param-out string $newEmailAddress
+     * @param-out null|string $newPersonName
+     * @param-out null|string $newDepartmentName
+     * @param-out null|string $newPhoneNumber
+     * @param-out null|string $newFaxNumber
+     * @param-out null|string $newEmailAddress
      */
     public function getDocumentSellerContact(
         ?string &$newPersonName,
@@ -1521,8 +1521,8 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newUri  the party's electronic address
      * @return static
      *
-     * @param-out string $newType
-     * @param-out string $newUri
+     * @param-out null|string $newType
+     * @param-out null|string $newUri
      */
     public function getDocumentSellerCommunication(
         ?string &$newType,
@@ -1539,7 +1539,7 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newName the full formal name under which the party is registered
      * @return static
      *
-     * @param-out string $newName
+     * @param-out null|string $newName
      */
     public function getDocumentBuyerName(
         ?string &$newName
@@ -1555,7 +1555,7 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newDescription Additional information about the buyer/customer party
      * @return static
      *
-     * @param-out string $newDescription
+     * @param-out null|string $newDescription
      */
     public function getDocumentBuyerDescription(
         ?string &$newDescription
@@ -1571,7 +1571,7 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newRoleCode The role code (UNTDID 3035)
      * @return static
      *
-     * @param-out string $newRoleCode
+     * @param-out null|string $newRoleCode
      */
     public function getDocumentBuyerRoleCode(
         ?string &$newRoleCode
@@ -1607,7 +1607,7 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newId An identifier of the party. In many systems, identification is key information.
      * @return static
      *
-     * @param-out string $newId
+     * @param-out null|string $newId
      */
     public function getDocumentBuyerId(
         ?string &$newId
@@ -1644,8 +1644,8 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newGlobalIdType type of the global identifier of the party
      * @return static
      *
-     * @param-out string $newGlobalId
-     * @param-out string $newGlobalIdType
+     * @param-out null|string $newGlobalId
+     * @param-out null|string $newGlobalIdType
      */
     public function getDocumentBuyerGlobalId(
         ?string &$newGlobalId,
@@ -1683,8 +1683,8 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newTaxRegistrationId   tax identification number
      * @return static
      *
-     * @param-out string $newTaxRegistrationType
-     * @param-out string $newTaxRegistrationId
+     * @param-out null|string $newTaxRegistrationType
+     * @param-out null|string $newTaxRegistrationId
      */
     public function getDocumentBuyerTaxRegistration(
         ?string &$newTaxRegistrationType,
@@ -1727,13 +1727,13 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newSubDivision  region or federal state in which the party's address is located
      * @return static
      *
-     * @param-out string $newAddressLine1
-     * @param-out string $newAddressLine2
-     * @param-out string $newAddressLine3
-     * @param-out string $newPostcode
-     * @param-out string $newCity
-     * @param-out string $newCountryId
-     * @param-out string $newSubDivision
+     * @param-out null|string $newAddressLine1
+     * @param-out null|string $newAddressLine2
+     * @param-out null|string $newAddressLine3
+     * @param-out null|string $newPostcode
+     * @param-out null|string $newCity
+     * @param-out null|string $newCountryId
+     * @param-out null|string $newSubDivision
      */
     public function getDocumentBuyerAddress(
         ?string &$newAddressLine1,
@@ -1785,9 +1785,9 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newName name by which the party is known, if different from the party's name
      * @return static
      *
-     * @param-out string $newType
-     * @param-out string $newId
-     * @param-out string $newName
+     * @param-out null|string $newType
+     * @param-out null|string $newId
+     * @param-out null|string $newName
      */
     public function getDocumentBuyerLegalOrganisation(
         ?string &$newType,
@@ -1829,11 +1829,11 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newEmailAddress   E-Mail address of the contact point
      * @return static
      *
-     * @param-out string $newPersonName
-     * @param-out string $newDepartmentName
-     * @param-out string $newPhoneNumber
-     * @param-out string $newFaxNumber
-     * @param-out string $newEmailAddress
+     * @param-out null|string $newPersonName
+     * @param-out null|string $newDepartmentName
+     * @param-out null|string $newPhoneNumber
+     * @param-out null|string $newFaxNumber
+     * @param-out null|string $newEmailAddress
      */
     public function getDocumentBuyerContact(
         ?string &$newPersonName,
@@ -1880,8 +1880,8 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newUri  the party's electronic address
      * @return static
      *
-     * @param-out string $newType
-     * @param-out string $newUri
+     * @param-out null|string $newType
+     * @param-out null|string $newUri
      */
     public function getDocumentBuyerCommunication(
         ?string &$newType,
@@ -1898,7 +1898,7 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newName the full formal name under which the party is registered
      * @return static
      *
-     * @param-out string $newName
+     * @param-out null|string $newName
      */
     public function getDocumentSellerTaxRepresentativeName(
         ?string &$newName
@@ -1914,7 +1914,7 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newDescription Additional information about the seller's tax representative party
      * @return static
      *
-     * @param-out string $newDescription
+     * @param-out null|string $newDescription
      */
     public function getDocumentSellerTaxRepresentativeDescription(
         ?string &$newDescription
@@ -1930,7 +1930,7 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newRoleCode The role code (UNTDID 3035)
      * @return static
      *
-     * @param-out string $newRoleCode
+     * @param-out null|string $newRoleCode
      */
     public function getDocumentSellerTaxRepresentativeRoleCode(
         ?string &$newRoleCode
@@ -1966,7 +1966,7 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newId An identifier of the party. In many systems, identification is key information.
      * @return static
      *
-     * @param-out string $newId
+     * @param-out null|string $newId
      */
     public function getDocumentSellerTaxRepresentativeId(
         ?string &$newId
@@ -2003,8 +2003,8 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newGlobalIdType type of the global identifier of the party
      * @return static
      *
-     * @param-out string $newGlobalId
-     * @param-out string $newGlobalIdType
+     * @param-out null|string $newGlobalId
+     * @param-out null|string $newGlobalIdType
      */
     public function getDocumentSellerTaxRepresentativeGlobalId(
         ?string &$newGlobalId,
@@ -2042,8 +2042,8 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newTaxRegistrationId   tax identification number
      * @return static
      *
-     * @param-out string $newTaxRegistrationType
-     * @param-out string $newTaxRegistrationId
+     * @param-out null|string $newTaxRegistrationType
+     * @param-out null|string $newTaxRegistrationId
      */
     public function getDocumentSellerTaxRepresentativeTaxRegistration(
         ?string &$newTaxRegistrationType,
@@ -2086,13 +2086,13 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newSubDivision  region or federal state in which the party's address is located
      * @return static
      *
-     * @param-out string $newAddressLine1
-     * @param-out string $newAddressLine2
-     * @param-out string $newAddressLine3
-     * @param-out string $newPostcode
-     * @param-out string $newCity
-     * @param-out string $newCountryId
-     * @param-out string $newSubDivision
+     * @param-out null|string $newAddressLine1
+     * @param-out null|string $newAddressLine2
+     * @param-out null|string $newAddressLine3
+     * @param-out null|string $newPostcode
+     * @param-out null|string $newCity
+     * @param-out null|string $newCountryId
+     * @param-out null|string $newSubDivision
      */
     public function getDocumentSellerTaxRepresentativeAddress(
         ?string &$newAddressLine1,
@@ -2144,9 +2144,9 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newName name by which the party is known, if different from the party's name
      * @return static
      *
-     * @param-out string $newType
-     * @param-out string $newId
-     * @param-out string $newName
+     * @param-out null|string $newType
+     * @param-out null|string $newId
+     * @param-out null|string $newName
      */
     public function getDocumentSellerTaxRepresentativeLegalOrganisation(
         ?string &$newType,
@@ -2188,11 +2188,11 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newEmailAddress   E-Mail address of the contact point
      * @return static
      *
-     * @param-out string $newPersonName
-     * @param-out string $newDepartmentName
-     * @param-out string $newPhoneNumber
-     * @param-out string $newFaxNumber
-     * @param-out string $newEmailAddress
+     * @param-out null|string $newPersonName
+     * @param-out null|string $newDepartmentName
+     * @param-out null|string $newPhoneNumber
+     * @param-out null|string $newFaxNumber
+     * @param-out null|string $newEmailAddress
      */
     public function getDocumentSellerTaxRepresentativeContact(
         ?string &$newPersonName,
@@ -2239,8 +2239,8 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newUri  the party's electronic address
      * @return static
      *
-     * @param-out string $newType
-     * @param-out string $newUri
+     * @param-out null|string $newType
+     * @param-out null|string $newUri
      */
     public function getDocumentSellerTaxRepresentativeCommunication(
         ?string &$newType,
@@ -2257,7 +2257,7 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newName the full formal name under which the party is registered
      * @return static
      *
-     * @param-out string $newName
+     * @param-out null|string $newName
      */
     public function getDocumentBuyerTaxRepresentativeName(
         ?string &$newName
@@ -2273,7 +2273,7 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newDescription Additional information about the buyer's tax representative party
      * @return static
      *
-     * @param-out string $newDescription
+     * @param-out null|string $newDescription
      */
     public function getDocumentBuyerTaxRepresentativeDescription(
         ?string &$newDescription
@@ -2289,7 +2289,7 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newRoleCode The role code (UNTDID 3035)
      * @return static
      *
-     * @param-out string $newRoleCode
+     * @param-out null|string $newRoleCode
      */
     public function getDocumentBuyerTaxRepresentativeRoleCode(
         ?string &$newRoleCode
@@ -2325,7 +2325,7 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newId An identifier of the party. In many systems, identification is key information.
      * @return static
      *
-     * @param-out string $newId
+     * @param-out null|string $newId
      */
     public function getDocumentBuyerTaxRepresentativeId(
         ?string &$newId
@@ -2362,8 +2362,8 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newGlobalIdType type of the global identifier of the party
      * @return static
      *
-     * @param-out string $newGlobalId
-     * @param-out string $newGlobalIdType
+     * @param-out null|string $newGlobalId
+     * @param-out null|string $newGlobalIdType
      */
     public function getDocumentBuyerTaxRepresentativeGlobalId(
         ?string &$newGlobalId,
@@ -2401,8 +2401,8 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newTaxRegistrationId   tax identification number
      * @return static
      *
-     * @param-out string $newTaxRegistrationType
-     * @param-out string $newTaxRegistrationId
+     * @param-out null|string $newTaxRegistrationType
+     * @param-out null|string $newTaxRegistrationId
      */
     public function getDocumentBuyerTaxRepresentativeTaxRegistration(
         ?string &$newTaxRegistrationType,
@@ -2445,13 +2445,13 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newSubDivision  region or federal state in which the party's address is located
      * @return static
      *
-     * @param-out string $newAddressLine1
-     * @param-out string $newAddressLine2
-     * @param-out string $newAddressLine3
-     * @param-out string $newPostcode
-     * @param-out string $newCity
-     * @param-out string $newCountryId
-     * @param-out string $newSubDivision
+     * @param-out null|string $newAddressLine1
+     * @param-out null|string $newAddressLine2
+     * @param-out null|string $newAddressLine3
+     * @param-out null|string $newPostcode
+     * @param-out null|string $newCity
+     * @param-out null|string $newCountryId
+     * @param-out null|string $newSubDivision
      */
     public function getDocumentBuyerTaxRepresentativeAddress(
         ?string &$newAddressLine1,
@@ -2503,9 +2503,9 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newName name by which the party is known, if different from the party's name
      * @return static
      *
-     * @param-out string $newType
-     * @param-out string $newId
-     * @param-out string $newName
+     * @param-out null|string $newType
+     * @param-out null|string $newId
+     * @param-out null|string $newName
      */
     public function getDocumentBuyerTaxRepresentativeLegalOrganisation(
         ?string &$newType,
@@ -2547,11 +2547,11 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newEmailAddress   E-Mail address of the contact point
      * @return static
      *
-     * @param-out string $newPersonName
-     * @param-out string $newDepartmentName
-     * @param-out string $newPhoneNumber
-     * @param-out string $newFaxNumber
-     * @param-out string $newEmailAddress
+     * @param-out null|string $newPersonName
+     * @param-out null|string $newDepartmentName
+     * @param-out null|string $newPhoneNumber
+     * @param-out null|string $newFaxNumber
+     * @param-out null|string $newEmailAddress
      */
     public function getDocumentBuyerTaxRepresentativeContact(
         ?string &$newPersonName,
@@ -2598,8 +2598,8 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newUri  the party's electronic address
      * @return static
      *
-     * @param-out string $newType
-     * @param-out string $newUri
+     * @param-out null|string $newType
+     * @param-out null|string $newUri
      */
     public function getDocumentBuyerTaxRepresentativeCommunication(
         ?string &$newType,
@@ -2616,7 +2616,7 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newName the full formal name under which the party is registered
      * @return static
      *
-     * @param-out string $newName
+     * @param-out null|string $newName
      */
     public function getDocumentSalesAgentName(
         ?string &$newName
@@ -2632,7 +2632,7 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newDescription Additional information about the sales agent party
      * @return static
      *
-     * @param-out string $newDescription
+     * @param-out null|string $newDescription
      */
     public function getDocumentSalesAgentDescription(
         ?string &$newDescription
@@ -2648,7 +2648,7 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newRoleCode The role code (UNTDID 3035)
      * @return static
      *
-     * @param-out string $newRoleCode
+     * @param-out null|string $newRoleCode
      */
     public function getDocumentSalesAgentRoleCode(
         ?string &$newRoleCode
@@ -2684,7 +2684,7 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newId An identifier of the party. In many systems, identification is key information.
      * @return static
      *
-     * @param-out string $newId
+     * @param-out null|string $newId
      */
     public function getDocumentSalesAgentId(
         ?string &$newId
@@ -2721,8 +2721,8 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newGlobalIdType type of the global identifier of the party
      * @return static
      *
-     * @param-out string $newGlobalId
-     * @param-out string $newGlobalIdType
+     * @param-out null|string $newGlobalId
+     * @param-out null|string $newGlobalIdType
      */
     public function getDocumentSalesAgentGlobalId(
         ?string &$newGlobalId,
@@ -2760,8 +2760,8 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newTaxRegistrationId   tax identification number
      * @return static
      *
-     * @param-out string $newTaxRegistrationType
-     * @param-out string $newTaxRegistrationId
+     * @param-out null|string $newTaxRegistrationType
+     * @param-out null|string $newTaxRegistrationId
      */
     public function getDocumentSalesAgentTaxRegistration(
         ?string &$newTaxRegistrationType,
@@ -2804,13 +2804,13 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newSubDivision  region or federal state in which the party's address is located
      * @return static
      *
-     * @param-out string $newAddressLine1
-     * @param-out string $newAddressLine2
-     * @param-out string $newAddressLine3
-     * @param-out string $newPostcode
-     * @param-out string $newCity
-     * @param-out string $newCountryId
-     * @param-out string $newSubDivision
+     * @param-out null|string $newAddressLine1
+     * @param-out null|string $newAddressLine2
+     * @param-out null|string $newAddressLine3
+     * @param-out null|string $newPostcode
+     * @param-out null|string $newCity
+     * @param-out null|string $newCountryId
+     * @param-out null|string $newSubDivision
      */
     public function getDocumentSalesAgentAddress(
         ?string &$newAddressLine1,
@@ -2862,9 +2862,9 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newName name by which the party is known, if different from the party's name
      * @return static
      *
-     * @param-out string $newType
-     * @param-out string $newId
-     * @param-out string $newName
+     * @param-out null|string $newType
+     * @param-out null|string $newId
+     * @param-out null|string $newName
      */
     public function getDocumentSalesAgentLegalOrganisation(
         ?string &$newType,
@@ -2906,11 +2906,11 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newEmailAddress   E-Mail address of the contact point
      * @return static
      *
-     * @param-out string $newPersonName
-     * @param-out string $newDepartmentName
-     * @param-out string $newPhoneNumber
-     * @param-out string $newFaxNumber
-     * @param-out string $newEmailAddress
+     * @param-out null|string $newPersonName
+     * @param-out null|string $newDepartmentName
+     * @param-out null|string $newPhoneNumber
+     * @param-out null|string $newFaxNumber
+     * @param-out null|string $newEmailAddress
      */
     public function getDocumentSalesAgentContact(
         ?string &$newPersonName,
@@ -2957,8 +2957,8 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newUri  the party's electronic address
      * @return static
      *
-     * @param-out string $newType
-     * @param-out string $newUri
+     * @param-out null|string $newType
+     * @param-out null|string $newUri
      */
     public function getDocumentSalesAgentCommunication(
         ?string &$newType,
@@ -2975,7 +2975,7 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newName the full formal name under which the party is registered
      * @return static
      *
-     * @param-out string $newName
+     * @param-out null|string $newName
      */
     public function getDocumentBuyerAgentName(
         ?string &$newName
@@ -2991,7 +2991,7 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newDescription Additional information about the buyer agent party
      * @return static
      *
-     * @param-out string $newDescription
+     * @param-out null|string $newDescription
      */
     public function getDocumentBuyerAgentDescription(
         ?string &$newDescription
@@ -3007,7 +3007,7 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newRoleCode The role code (UNTDID 3035)
      * @return static
      *
-     * @param-out string $newRoleCode
+     * @param-out null|string $newRoleCode
      */
     public function getDocumentBuyerAgentRoleCode(
         ?string &$newRoleCode
@@ -3043,7 +3043,7 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newId An identifier of the party. In many systems, identification is key information.
      * @return static
      *
-     * @param-out string $newId
+     * @param-out null|string $newId
      */
     public function getDocumentBuyerAgentId(
         ?string &$newId
@@ -3080,8 +3080,8 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newGlobalIdType type of the global identifier of the party
      * @return static
      *
-     * @param-out string $newGlobalId
-     * @param-out string $newGlobalIdType
+     * @param-out null|string $newGlobalId
+     * @param-out null|string $newGlobalIdType
      */
     public function getDocumentBuyerAgentGlobalId(
         ?string &$newGlobalId,
@@ -3119,8 +3119,8 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newTaxRegistrationId   tax identification number
      * @return static
      *
-     * @param-out string $newTaxRegistrationType
-     * @param-out string $newTaxRegistrationId
+     * @param-out null|string $newTaxRegistrationType
+     * @param-out null|string $newTaxRegistrationId
      */
     public function getDocumentBuyerAgentTaxRegistration(
         ?string &$newTaxRegistrationType,
@@ -3163,13 +3163,13 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newSubDivision  region or federal state in which the party's address is located
      * @return static
      *
-     * @param-out string $newAddressLine1
-     * @param-out string $newAddressLine2
-     * @param-out string $newAddressLine3
-     * @param-out string $newPostcode
-     * @param-out string $newCity
-     * @param-out string $newCountryId
-     * @param-out string $newSubDivision
+     * @param-out null|string $newAddressLine1
+     * @param-out null|string $newAddressLine2
+     * @param-out null|string $newAddressLine3
+     * @param-out null|string $newPostcode
+     * @param-out null|string $newCity
+     * @param-out null|string $newCountryId
+     * @param-out null|string $newSubDivision
      */
     public function getDocumentBuyerAgentAddress(
         ?string &$newAddressLine1,
@@ -3221,9 +3221,9 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newName name by which the party is known, if different from the party's name
      * @return static
      *
-     * @param-out string $newType
-     * @param-out string $newId
-     * @param-out string $newName
+     * @param-out null|string $newType
+     * @param-out null|string $newId
+     * @param-out null|string $newName
      */
     public function getDocumentBuyerAgentLegalOrganisation(
         ?string &$newType,
@@ -3265,11 +3265,11 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newEmailAddress   E-Mail address of the contact point
      * @return static
      *
-     * @param-out string $newPersonName
-     * @param-out string $newDepartmentName
-     * @param-out string $newPhoneNumber
-     * @param-out string $newFaxNumber
-     * @param-out string $newEmailAddress
+     * @param-out null|string $newPersonName
+     * @param-out null|string $newDepartmentName
+     * @param-out null|string $newPhoneNumber
+     * @param-out null|string $newFaxNumber
+     * @param-out null|string $newEmailAddress
      */
     public function getDocumentBuyerAgentContact(
         ?string &$newPersonName,
@@ -3316,8 +3316,8 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newUri  the party's electronic address
      * @return static
      *
-     * @param-out string $newType
-     * @param-out string $newUri
+     * @param-out null|string $newType
+     * @param-out null|string $newUri
      */
     public function getDocumentBuyerAgentCommunication(
         ?string &$newType,
@@ -3334,7 +3334,7 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newName the full formal name under which the party is registered
      * @return static
      *
-     * @param-out string $newName
+     * @param-out null|string $newName
      */
     public function getDocumentProductEndUserName(
         ?string &$newName
@@ -3350,7 +3350,7 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newDescription Additional information about the product end user party
      * @return static
      *
-     * @param-out string $newDescription
+     * @param-out null|string $newDescription
      */
     public function getDocumentProductEndUserDescription(
         ?string &$newDescription
@@ -3366,7 +3366,7 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newRoleCode The role code (UNTDID 3035)
      * @return static
      *
-     * @param-out string $newRoleCode
+     * @param-out null|string $newRoleCode
      */
     public function getDocumentProductEndUserRoleCode(
         ?string &$newRoleCode
@@ -3402,7 +3402,7 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newId An identifier of the party. In many systems, identification is key information.
      * @return static
      *
-     * @param-out string $newId
+     * @param-out null|string $newId
      */
     public function getDocumentProductEndUserId(
         ?string &$newId
@@ -3439,8 +3439,8 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newGlobalIdType type of the global identifier of the party
      * @return static
      *
-     * @param-out string $newGlobalId
-     * @param-out string $newGlobalIdType
+     * @param-out null|string $newGlobalId
+     * @param-out null|string $newGlobalIdType
      */
     public function getDocumentProductEndUserGlobalId(
         ?string &$newGlobalId,
@@ -3478,8 +3478,8 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newTaxRegistrationId   tax identification number
      * @return static
      *
-     * @param-out string $newTaxRegistrationType
-     * @param-out string $newTaxRegistrationId
+     * @param-out null|string $newTaxRegistrationType
+     * @param-out null|string $newTaxRegistrationId
      */
     public function getDocumentProductEndUserTaxRegistration(
         ?string &$newTaxRegistrationType,
@@ -3522,13 +3522,13 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newSubDivision  region or federal state in which the party's address is located
      * @return static
      *
-     * @param-out string $newAddressLine1
-     * @param-out string $newAddressLine2
-     * @param-out string $newAddressLine3
-     * @param-out string $newPostcode
-     * @param-out string $newCity
-     * @param-out string $newCountryId
-     * @param-out string $newSubDivision
+     * @param-out null|string $newAddressLine1
+     * @param-out null|string $newAddressLine2
+     * @param-out null|string $newAddressLine3
+     * @param-out null|string $newPostcode
+     * @param-out null|string $newCity
+     * @param-out null|string $newCountryId
+     * @param-out null|string $newSubDivision
      */
     public function getDocumentProductEndUserAddress(
         ?string &$newAddressLine1,
@@ -3580,9 +3580,9 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newName name by which the party is known, if different from the party's name
      * @return static
      *
-     * @param-out string $newType
-     * @param-out string $newId
-     * @param-out string $newName
+     * @param-out null|string $newType
+     * @param-out null|string $newId
+     * @param-out null|string $newName
      */
     public function getDocumentProductEndUserLegalOrganisation(
         ?string &$newType,
@@ -3624,11 +3624,11 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newEmailAddress   E-Mail address of the contact point
      * @return static
      *
-     * @param-out string $newPersonName
-     * @param-out string $newDepartmentName
-     * @param-out string $newPhoneNumber
-     * @param-out string $newFaxNumber
-     * @param-out string $newEmailAddress
+     * @param-out null|string $newPersonName
+     * @param-out null|string $newDepartmentName
+     * @param-out null|string $newPhoneNumber
+     * @param-out null|string $newFaxNumber
+     * @param-out null|string $newEmailAddress
      */
     public function getDocumentProductEndUserContact(
         ?string &$newPersonName,
@@ -3675,8 +3675,8 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newUri  the party's electronic address
      * @return static
      *
-     * @param-out string $newType
-     * @param-out string $newUri
+     * @param-out null|string $newType
+     * @param-out null|string $newUri
      */
     public function getDocumentProductEndUserCommunication(
         ?string &$newType,
@@ -3693,7 +3693,7 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newName the full formal name under which the party is registered
      * @return static
      *
-     * @param-out string $newName
+     * @param-out null|string $newName
      */
     public function getDocumentShipToName(
         ?string &$newName
@@ -3709,7 +3709,7 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newDescription Additional information about the ship-to party
      * @return static
      *
-     * @param-out string $newDescription
+     * @param-out null|string $newDescription
      */
     public function getDocumentShipToDescription(
         ?string &$newDescription
@@ -3725,7 +3725,7 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newRoleCode The role code (UNTDID 3035)
      * @return static
      *
-     * @param-out string $newRoleCode
+     * @param-out null|string $newRoleCode
      */
     public function getDocumentShipToRoleCode(
         ?string &$newRoleCode
@@ -3761,7 +3761,7 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newId An identifier of the party. In many systems, identification is key information.
      * @return static
      *
-     * @param-out string $newId
+     * @param-out null|string $newId
      */
     public function getDocumentShipToId(
         ?string &$newId
@@ -3798,8 +3798,8 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newGlobalIdType type of the global identifier of the party
      * @return static
      *
-     * @param-out string $newGlobalId
-     * @param-out string $newGlobalIdType
+     * @param-out null|string $newGlobalId
+     * @param-out null|string $newGlobalIdType
      */
     public function getDocumentShipToGlobalId(
         ?string &$newGlobalId,
@@ -3837,8 +3837,8 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newTaxRegistrationId   tax identification number
      * @return static
      *
-     * @param-out string $newTaxRegistrationType
-     * @param-out string $newTaxRegistrationId
+     * @param-out null|string $newTaxRegistrationType
+     * @param-out null|string $newTaxRegistrationId
      */
     public function getDocumentShipToTaxRegistration(
         ?string &$newTaxRegistrationType,
@@ -3881,13 +3881,13 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newSubDivision  region or federal state in which the party's address is located
      * @return static
      *
-     * @param-out string $newAddressLine1
-     * @param-out string $newAddressLine2
-     * @param-out string $newAddressLine3
-     * @param-out string $newPostcode
-     * @param-out string $newCity
-     * @param-out string $newCountryId
-     * @param-out string $newSubDivision
+     * @param-out null|string $newAddressLine1
+     * @param-out null|string $newAddressLine2
+     * @param-out null|string $newAddressLine3
+     * @param-out null|string $newPostcode
+     * @param-out null|string $newCity
+     * @param-out null|string $newCountryId
+     * @param-out null|string $newSubDivision
      */
     public function getDocumentShipToAddress(
         ?string &$newAddressLine1,
@@ -3939,9 +3939,9 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newName name by which the party is known, if different from the party's name
      * @return static
      *
-     * @param-out string $newType
-     * @param-out string $newId
-     * @param-out string $newName
+     * @param-out null|string $newType
+     * @param-out null|string $newId
+     * @param-out null|string $newName
      */
     public function getDocumentShipToLegalOrganisation(
         ?string &$newType,
@@ -3983,11 +3983,11 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newEmailAddress   E-Mail address of the contact point
      * @return static
      *
-     * @param-out string $newPersonName
-     * @param-out string $newDepartmentName
-     * @param-out string $newPhoneNumber
-     * @param-out string $newFaxNumber
-     * @param-out string $newEmailAddress
+     * @param-out null|string $newPersonName
+     * @param-out null|string $newDepartmentName
+     * @param-out null|string $newPhoneNumber
+     * @param-out null|string $newFaxNumber
+     * @param-out null|string $newEmailAddress
      */
     public function getDocumentShipToContact(
         ?string &$newPersonName,
@@ -4034,8 +4034,8 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newUri  the party's electronic address
      * @return static
      *
-     * @param-out string $newType
-     * @param-out string $newUri
+     * @param-out null|string $newType
+     * @param-out null|string $newUri
      */
     public function getDocumentShipToCommunication(
         ?string &$newType,
@@ -4052,7 +4052,7 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newName the full formal name under which the party is registered
      * @return static
      *
-     * @param-out string $newName
+     * @param-out null|string $newName
      */
     public function getDocumentUltimateShipToName(
         ?string &$newName
@@ -4068,7 +4068,7 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newDescription Additional information about the ultimate ship-to party
      * @return static
      *
-     * @param-out string $newDescription
+     * @param-out null|string $newDescription
      */
     public function getDocumentUltimateShipToDescription(
         ?string &$newDescription
@@ -4084,7 +4084,7 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newRoleCode The role code (UNTDID 3035)
      * @return static
      *
-     * @param-out string $newRoleCode
+     * @param-out null|string $newRoleCode
      */
     public function getDocumentUltimateShipToRoleCode(
         ?string &$newRoleCode
@@ -4120,7 +4120,7 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newId An identifier of the party. In many systems, identification is key information.
      * @return static
      *
-     * @param-out string $newId
+     * @param-out null|string $newId
      */
     public function getDocumentUltimateShipToId(
         ?string &$newId
@@ -4157,8 +4157,8 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newGlobalIdType type of the global identifier of the party
      * @return static
      *
-     * @param-out string $newGlobalId
-     * @param-out string $newGlobalIdType
+     * @param-out null|string $newGlobalId
+     * @param-out null|string $newGlobalIdType
      */
     public function getDocumentUltimateShipToGlobalId(
         ?string &$newGlobalId,
@@ -4196,8 +4196,8 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newTaxRegistrationId   tax identification number
      * @return static
      *
-     * @param-out string $newTaxRegistrationType
-     * @param-out string $newTaxRegistrationId
+     * @param-out null|string $newTaxRegistrationType
+     * @param-out null|string $newTaxRegistrationId
      */
     public function getDocumentUltimateShipToTaxRegistration(
         ?string &$newTaxRegistrationType,
@@ -4240,13 +4240,13 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newSubDivision  region or federal state in which the party's address is located
      * @return static
      *
-     * @param-out string $newAddressLine1
-     * @param-out string $newAddressLine2
-     * @param-out string $newAddressLine3
-     * @param-out string $newPostcode
-     * @param-out string $newCity
-     * @param-out string $newCountryId
-     * @param-out string $newSubDivision
+     * @param-out null|string $newAddressLine1
+     * @param-out null|string $newAddressLine2
+     * @param-out null|string $newAddressLine3
+     * @param-out null|string $newPostcode
+     * @param-out null|string $newCity
+     * @param-out null|string $newCountryId
+     * @param-out null|string $newSubDivision
      */
     public function getDocumentUltimateShipToAddress(
         ?string &$newAddressLine1,
@@ -4298,9 +4298,9 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newName name by which the party is known, if different from the party's name
      * @return static
      *
-     * @param-out string $newType
-     * @param-out string $newId
-     * @param-out string $newName
+     * @param-out null|string $newType
+     * @param-out null|string $newId
+     * @param-out null|string $newName
      */
     public function getDocumentUltimateShipToLegalOrganisation(
         ?string &$newType,
@@ -4342,11 +4342,11 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newEmailAddress   E-Mail address of the contact point
      * @return static
      *
-     * @param-out string $newPersonName
-     * @param-out string $newDepartmentName
-     * @param-out string $newPhoneNumber
-     * @param-out string $newFaxNumber
-     * @param-out string $newEmailAddress
+     * @param-out null|string $newPersonName
+     * @param-out null|string $newDepartmentName
+     * @param-out null|string $newPhoneNumber
+     * @param-out null|string $newFaxNumber
+     * @param-out null|string $newEmailAddress
      */
     public function getDocumentUltimateShipToContact(
         ?string &$newPersonName,
@@ -4393,8 +4393,8 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newUri  the party's electronic address
      * @return static
      *
-     * @param-out string $newType
-     * @param-out string $newUri
+     * @param-out null|string $newType
+     * @param-out null|string $newUri
      */
     public function getDocumentUltimateShipToCommunication(
         ?string &$newType,
@@ -4411,7 +4411,7 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newName the full formal name under which the party is registered
      * @return static
      *
-     * @param-out string $newName
+     * @param-out null|string $newName
      */
     public function getDocumentShipFromName(
         ?string &$newName
@@ -4427,7 +4427,7 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newDescription Additional information about the ship-from party
      * @return static
      *
-     * @param-out string $newDescription
+     * @param-out null|string $newDescription
      */
     public function getDocumentShipFromDescription(
         ?string &$newDescription
@@ -4443,7 +4443,7 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newRoleCode The role code (UNTDID 3035)
      * @return static
      *
-     * @param-out string $newRoleCode
+     * @param-out null|string $newRoleCode
      */
     public function getDocumentShipFromRoleCode(
         ?string &$newRoleCode
@@ -4479,7 +4479,7 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newId An identifier of the party. In many systems, identification is key information.
      * @return static
      *
-     * @param-out string $newId
+     * @param-out null|string $newId
      */
     public function getDocumentShipFromId(
         ?string &$newId
@@ -4516,8 +4516,8 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newGlobalIdType type of the global identifier of the party
      * @return static
      *
-     * @param-out string $newGlobalId
-     * @param-out string $newGlobalIdType
+     * @param-out null|string $newGlobalId
+     * @param-out null|string $newGlobalIdType
      */
     public function getDocumentShipFromGlobalId(
         ?string &$newGlobalId,
@@ -4555,8 +4555,8 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newTaxRegistrationId   tax identification number
      * @return static
      *
-     * @param-out string $newTaxRegistrationType
-     * @param-out string $newTaxRegistrationId
+     * @param-out null|string $newTaxRegistrationType
+     * @param-out null|string $newTaxRegistrationId
      */
     public function getDocumentShipFromTaxRegistration(
         ?string &$newTaxRegistrationType,
@@ -4599,13 +4599,13 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newSubDivision  region or federal state in which the party's address is located
      * @return static
      *
-     * @param-out string $newAddressLine1
-     * @param-out string $newAddressLine2
-     * @param-out string $newAddressLine3
-     * @param-out string $newPostcode
-     * @param-out string $newCity
-     * @param-out string $newCountryId
-     * @param-out string $newSubDivision
+     * @param-out null|string $newAddressLine1
+     * @param-out null|string $newAddressLine2
+     * @param-out null|string $newAddressLine3
+     * @param-out null|string $newPostcode
+     * @param-out null|string $newCity
+     * @param-out null|string $newCountryId
+     * @param-out null|string $newSubDivision
      */
     public function getDocumentShipFromAddress(
         ?string &$newAddressLine1,
@@ -4657,9 +4657,9 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newName name by which the party is known, if different from the party's name
      * @return static
      *
-     * @param-out string $newType
-     * @param-out string $newId
-     * @param-out string $newName
+     * @param-out null|string $newType
+     * @param-out null|string $newId
+     * @param-out null|string $newName
      */
     public function getDocumentShipFromLegalOrganisation(
         ?string &$newType,
@@ -4701,11 +4701,11 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newEmailAddress   E-Mail address of the contact point
      * @return static
      *
-     * @param-out string $newPersonName
-     * @param-out string $newDepartmentName
-     * @param-out string $newPhoneNumber
-     * @param-out string $newFaxNumber
-     * @param-out string $newEmailAddress
+     * @param-out null|string $newPersonName
+     * @param-out null|string $newDepartmentName
+     * @param-out null|string $newPhoneNumber
+     * @param-out null|string $newFaxNumber
+     * @param-out null|string $newEmailAddress
      */
     public function getDocumentShipFromContact(
         ?string &$newPersonName,
@@ -4752,8 +4752,8 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newUri  the party's electronic address
      * @return static
      *
-     * @param-out string $newType
-     * @param-out string $newUri
+     * @param-out null|string $newType
+     * @param-out null|string $newUri
      */
     public function getDocumentShipFromCommunication(
         ?string &$newType,
@@ -4770,7 +4770,7 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newName the full formal name under which the party is registered
      * @return static
      *
-     * @param-out string $newName
+     * @param-out null|string $newName
      */
     public function getDocumentInvoicerName(
         ?string &$newName
@@ -4786,7 +4786,7 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newDescription Additional information about the invoicer party
      * @return static
      *
-     * @param-out string $newDescription
+     * @param-out null|string $newDescription
      */
     public function getDocumentInvoicerDescription(
         ?string &$newDescription
@@ -4802,7 +4802,7 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newRoleCode The role code (UNTDID 3035)
      * @return static
      *
-     * @param-out string $newRoleCode
+     * @param-out null|string $newRoleCode
      */
     public function getDocumentInvoicerRoleCode(
         ?string &$newRoleCode
@@ -4838,7 +4838,7 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newId An identifier of the party. In many systems, identification is key information.
      * @return static
      *
-     * @param-out string $newId
+     * @param-out null|string $newId
      */
     public function getDocumentInvoicerId(
         ?string &$newId
@@ -4875,8 +4875,8 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newGlobalIdType type of the global identifier of the party
      * @return static
      *
-     * @param-out string $newGlobalId
-     * @param-out string $newGlobalIdType
+     * @param-out null|string $newGlobalId
+     * @param-out null|string $newGlobalIdType
      */
     public function getDocumentInvoicerGlobalId(
         ?string &$newGlobalId,
@@ -4914,8 +4914,8 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newTaxRegistrationId   tax identification number
      * @return static
      *
-     * @param-out string $newTaxRegistrationType
-     * @param-out string $newTaxRegistrationId
+     * @param-out null|string $newTaxRegistrationType
+     * @param-out null|string $newTaxRegistrationId
      */
     public function getDocumentInvoicerTaxRegistration(
         ?string &$newTaxRegistrationType,
@@ -4958,13 +4958,13 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newSubDivision  region or federal state in which the party's address is located
      * @return static
      *
-     * @param-out string $newAddressLine1
-     * @param-out string $newAddressLine2
-     * @param-out string $newAddressLine3
-     * @param-out string $newPostcode
-     * @param-out string $newCity
-     * @param-out string $newCountryId
-     * @param-out string $newSubDivision
+     * @param-out null|string $newAddressLine1
+     * @param-out null|string $newAddressLine2
+     * @param-out null|string $newAddressLine3
+     * @param-out null|string $newPostcode
+     * @param-out null|string $newCity
+     * @param-out null|string $newCountryId
+     * @param-out null|string $newSubDivision
      */
     public function getDocumentInvoicerAddress(
         ?string &$newAddressLine1,
@@ -5016,9 +5016,9 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newName name by which the party is known, if different from the party's name
      * @return static
      *
-     * @param-out string $newType
-     * @param-out string $newId
-     * @param-out string $newName
+     * @param-out null|string $newType
+     * @param-out null|string $newId
+     * @param-out null|string $newName
      */
     public function getDocumentInvoicerLegalOrganisation(
         ?string &$newType,
@@ -5060,11 +5060,11 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newEmailAddress   E-Mail address of the contact point
      * @return static
      *
-     * @param-out string $newPersonName
-     * @param-out string $newDepartmentName
-     * @param-out string $newPhoneNumber
-     * @param-out string $newFaxNumber
-     * @param-out string $newEmailAddress
+     * @param-out null|string $newPersonName
+     * @param-out null|string $newDepartmentName
+     * @param-out null|string $newPhoneNumber
+     * @param-out null|string $newFaxNumber
+     * @param-out null|string $newEmailAddress
      */
     public function getDocumentInvoicerContact(
         ?string &$newPersonName,
@@ -5111,8 +5111,8 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newUri  the party's electronic address
      * @return static
      *
-     * @param-out string $newType
-     * @param-out string $newUri
+     * @param-out null|string $newType
+     * @param-out null|string $newUri
      */
     public function getDocumentInvoicerCommunication(
         ?string &$newType,
@@ -5129,7 +5129,7 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newName the full formal name under which the party is registered
      * @return static
      *
-     * @param-out string $newName
+     * @param-out null|string $newName
      */
     public function getDocumentInvoiceeName(
         ?string &$newName
@@ -5145,7 +5145,7 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newDescription Additional information about the invoicee party
      * @return static
      *
-     * @param-out string $newDescription
+     * @param-out null|string $newDescription
      */
     public function getDocumentInvoiceeDescription(
         ?string &$newDescription
@@ -5161,7 +5161,7 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newRoleCode The role code (UNTDID 3035)
      * @return static
      *
-     * @param-out string $newRoleCode
+     * @param-out null|string $newRoleCode
      */
     public function getDocumentInvoiceeRoleCode(
         ?string &$newRoleCode
@@ -5197,7 +5197,7 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newId An identifier of the party. In many systems, identification is key information.
      * @return static
      *
-     * @param-out string $newId
+     * @param-out null|string $newId
      */
     public function getDocumentInvoiceeId(
         ?string &$newId
@@ -5234,8 +5234,8 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newGlobalIdType type of the global identifier of the party
      * @return static
      *
-     * @param-out string $newGlobalId
-     * @param-out string $newGlobalIdType
+     * @param-out null|string $newGlobalId
+     * @param-out null|string $newGlobalIdType
      */
     public function getDocumentInvoiceeGlobalId(
         ?string &$newGlobalId,
@@ -5273,8 +5273,8 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newTaxRegistrationId   tax identification number
      * @return static
      *
-     * @param-out string $newTaxRegistrationType
-     * @param-out string $newTaxRegistrationId
+     * @param-out null|string $newTaxRegistrationType
+     * @param-out null|string $newTaxRegistrationId
      */
     public function getDocumentInvoiceeTaxRegistration(
         ?string &$newTaxRegistrationType,
@@ -5317,13 +5317,13 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newSubDivision  region or federal state in which the party's address is located
      * @return static
      *
-     * @param-out string $newAddressLine1
-     * @param-out string $newAddressLine2
-     * @param-out string $newAddressLine3
-     * @param-out string $newPostcode
-     * @param-out string $newCity
-     * @param-out string $newCountryId
-     * @param-out string $newSubDivision
+     * @param-out null|string $newAddressLine1
+     * @param-out null|string $newAddressLine2
+     * @param-out null|string $newAddressLine3
+     * @param-out null|string $newPostcode
+     * @param-out null|string $newCity
+     * @param-out null|string $newCountryId
+     * @param-out null|string $newSubDivision
      */
     public function getDocumentInvoiceeAddress(
         ?string &$newAddressLine1,
@@ -5375,9 +5375,9 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newName name by which the party is known, if different from the party's name
      * @return static
      *
-     * @param-out string $newType
-     * @param-out string $newId
-     * @param-out string $newName
+     * @param-out null|string $newType
+     * @param-out null|string $newId
+     * @param-out null|string $newName
      */
     public function getDocumentInvoiceeLegalOrganisation(
         ?string &$newType,
@@ -5419,11 +5419,11 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newEmailAddress   E-Mail address of the contact point
      * @return static
      *
-     * @param-out string $newPersonName
-     * @param-out string $newDepartmentName
-     * @param-out string $newPhoneNumber
-     * @param-out string $newFaxNumber
-     * @param-out string $newEmailAddress
+     * @param-out null|string $newPersonName
+     * @param-out null|string $newDepartmentName
+     * @param-out null|string $newPhoneNumber
+     * @param-out null|string $newFaxNumber
+     * @param-out null|string $newEmailAddress
      */
     public function getDocumentInvoiceeContact(
         ?string &$newPersonName,
@@ -5470,8 +5470,8 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newUri  the party's electronic address
      * @return static
      *
-     * @param-out string $newType
-     * @param-out string $newUri
+     * @param-out null|string $newType
+     * @param-out null|string $newUri
      */
     public function getDocumentInvoiceeCommunication(
         ?string &$newType,
@@ -5488,7 +5488,7 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newName the full formal name under which the party is registered
      * @return static
      *
-     * @param-out string $newName
+     * @param-out null|string $newName
      */
     public function getDocumentPayeeName(
         ?string &$newName
@@ -5504,7 +5504,7 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newDescription Additional information about the payee party
      * @return static
      *
-     * @param-out string $newDescription
+     * @param-out null|string $newDescription
      */
     public function getDocumentPayeeDescription(
         ?string &$newDescription
@@ -5520,7 +5520,7 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newRoleCode The role code (UNTDID 3035)
      * @return static
      *
-     * @param-out string $newRoleCode
+     * @param-out null|string $newRoleCode
      */
     public function getDocumentPayeeRoleCode(
         ?string &$newRoleCode
@@ -5556,7 +5556,7 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newId An identifier of the party. In many systems, identification is key information.
      * @return static
      *
-     * @param-out string $newId
+     * @param-out null|string $newId
      */
     public function getDocumentPayeeId(
         ?string &$newId
@@ -5593,8 +5593,8 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newGlobalIdType type of the global identifier of the party
      * @return static
      *
-     * @param-out string $newGlobalId
-     * @param-out string $newGlobalIdType
+     * @param-out null|string $newGlobalId
+     * @param-out null|string $newGlobalIdType
      */
     public function getDocumentPayeeGlobalId(
         ?string &$newGlobalId,
@@ -5632,8 +5632,8 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newTaxRegistrationId   tax identification number
      * @return static
      *
-     * @param-out string $newTaxRegistrationType
-     * @param-out string $newTaxRegistrationId
+     * @param-out null|string $newTaxRegistrationType
+     * @param-out null|string $newTaxRegistrationId
      */
     public function getDocumentPayeeTaxRegistration(
         ?string &$newTaxRegistrationType,
@@ -5676,13 +5676,13 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newSubDivision  region or federal state in which the party's address is located
      * @return static
      *
-     * @param-out string $newAddressLine1
-     * @param-out string $newAddressLine2
-     * @param-out string $newAddressLine3
-     * @param-out string $newPostcode
-     * @param-out string $newCity
-     * @param-out string $newCountryId
-     * @param-out string $newSubDivision
+     * @param-out null|string $newAddressLine1
+     * @param-out null|string $newAddressLine2
+     * @param-out null|string $newAddressLine3
+     * @param-out null|string $newPostcode
+     * @param-out null|string $newCity
+     * @param-out null|string $newCountryId
+     * @param-out null|string $newSubDivision
      */
     public function getDocumentPayeeAddress(
         ?string &$newAddressLine1,
@@ -5734,9 +5734,9 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newName name by which the party is known, if different from the party's name
      * @return static
      *
-     * @param-out string $newType
-     * @param-out string $newId
-     * @param-out string $newName
+     * @param-out null|string $newType
+     * @param-out null|string $newId
+     * @param-out null|string $newName
      */
     public function getDocumentPayeeLegalOrganisation(
         ?string &$newType,
@@ -5778,11 +5778,11 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newEmailAddress   E-Mail address of the contact point
      * @return static
      *
-     * @param-out string $newPersonName
-     * @param-out string $newDepartmentName
-     * @param-out string $newPhoneNumber
-     * @param-out string $newFaxNumber
-     * @param-out string $newEmailAddress
+     * @param-out null|string $newPersonName
+     * @param-out null|string $newDepartmentName
+     * @param-out null|string $newPhoneNumber
+     * @param-out null|string $newFaxNumber
+     * @param-out null|string $newEmailAddress
      */
     public function getDocumentPayeeContact(
         ?string &$newPersonName,
@@ -5829,8 +5829,8 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newUri  the party's electronic address
      * @return static
      *
-     * @param-out string $newType
-     * @param-out string $newUri
+     * @param-out null|string $newType
+     * @param-out null|string $newUri
      */
     public function getDocumentPayeeCommunication(
         ?string &$newType,
@@ -5847,7 +5847,7 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newName the full formal name under which the party is registered
      * @return static
      *
-     * @param-out string $newName
+     * @param-out null|string $newName
      */
     public function getDocumentPayerName(
         ?string &$newName
@@ -5863,7 +5863,7 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newDescription Additional information about the payer party
      * @return static
      *
-     * @param-out string $newDescription
+     * @param-out null|string $newDescription
      */
     public function getDocumentPayerDescription(
         ?string &$newDescription
@@ -5879,7 +5879,7 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newRoleCode The role code (UNTDID 3035)
      * @return static
      *
-     * @param-out string $newRoleCode
+     * @param-out null|string $newRoleCode
      */
     public function getDocumentPayerRoleCode(
         ?string &$newRoleCode
@@ -5915,7 +5915,7 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newId An identifier of the party. In many systems, identification is key information.
      * @return static
      *
-     * @param-out string $newId
+     * @param-out null|string $newId
      */
     public function getDocumentPayerId(
         ?string &$newId
@@ -5952,8 +5952,8 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newGlobalIdType type of the global identifier of the party
      * @return static
      *
-     * @param-out string $newGlobalId
-     * @param-out string $newGlobalIdType
+     * @param-out null|string $newGlobalId
+     * @param-out null|string $newGlobalIdType
      */
     public function getDocumentPayerGlobalId(
         ?string &$newGlobalId,
@@ -5991,8 +5991,8 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newTaxRegistrationId   tax identification number
      * @return static
      *
-     * @param-out string $newTaxRegistrationType
-     * @param-out string $newTaxRegistrationId
+     * @param-out null|string $newTaxRegistrationType
+     * @param-out null|string $newTaxRegistrationId
      */
     public function getDocumentPayerTaxRegistration(
         ?string &$newTaxRegistrationType,
@@ -6035,13 +6035,13 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newSubDivision  region or federal state in which the party's address is located
      * @return static
      *
-     * @param-out string $newAddressLine1
-     * @param-out string $newAddressLine2
-     * @param-out string $newAddressLine3
-     * @param-out string $newPostcode
-     * @param-out string $newCity
-     * @param-out string $newCountryId
-     * @param-out string $newSubDivision
+     * @param-out null|string $newAddressLine1
+     * @param-out null|string $newAddressLine2
+     * @param-out null|string $newAddressLine3
+     * @param-out null|string $newPostcode
+     * @param-out null|string $newCity
+     * @param-out null|string $newCountryId
+     * @param-out null|string $newSubDivision
      */
     public function getDocumentPayerAddress(
         ?string &$newAddressLine1,
@@ -6093,9 +6093,9 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newName name by which the party is known, if different from the party's name
      * @return static
      *
-     * @param-out string $newType
-     * @param-out string $newId
-     * @param-out string $newName
+     * @param-out null|string $newType
+     * @param-out null|string $newId
+     * @param-out null|string $newName
      */
     public function getDocumentPayerLegalOrganisation(
         ?string &$newType,
@@ -6137,11 +6137,11 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newEmailAddress   E-Mail address of the contact point
      * @return static
      *
-     * @param-out string $newPersonName
-     * @param-out string $newDepartmentName
-     * @param-out string $newPhoneNumber
-     * @param-out string $newFaxNumber
-     * @param-out string $newEmailAddress
+     * @param-out null|string $newPersonName
+     * @param-out null|string $newDepartmentName
+     * @param-out null|string $newPhoneNumber
+     * @param-out null|string $newFaxNumber
+     * @param-out null|string $newEmailAddress
      */
     public function getDocumentPayerContact(
         ?string &$newPersonName,
@@ -6188,8 +6188,8 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newUri  the party's electronic address
      * @return static
      *
-     * @param-out string $newType
-     * @param-out string $newUri
+     * @param-out null|string $newType
+     * @param-out null|string $newUri
      */
     public function getDocumentPayerCommunication(
         ?string &$newType,
@@ -6237,18 +6237,18 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newBuyerAccountName    Name of the account to be debited
      * @return static
      *
-     * @param-out string $newTypeCode
-     * @param-out string $newName
-     * @param-out string $newFinancialCardId
-     * @param-out string $newFinancialCardHolder
-     * @param-out string $newBuyerIban
-     * @param-out string $newPayeeIban
-     * @param-out string $newPayeeAccountName
-     * @param-out string $newPayeeProprietaryId
-     * @param-out string $newPayeeBic
-     * @param-out string $newPaymentReference
-     * @param-out string $newMandate
-     * @param-out string $newBuyerAccountName
+     * @param-out null|string $newTypeCode
+     * @param-out null|string $newName
+     * @param-out null|string $newFinancialCardId
+     * @param-out null|string $newFinancialCardHolder
+     * @param-out null|string $newBuyerIban
+     * @param-out null|string $newPayeeIban
+     * @param-out null|string $newPayeeAccountName
+     * @param-out null|string $newPayeeProprietaryId
+     * @param-out null|string $newPayeeBic
+     * @param-out null|string $newPaymentReference
+     * @param-out null|string $newMandate
+     * @param-out null|string $newBuyerAccountName
      */
     public function getDocumentPaymentMean(
         ?string &$newTypeCode,
@@ -6308,7 +6308,7 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newId Creditor identifier
      * @return static
      *
-     * @param-out string $newId
+     * @param-out null|string $newId
      */
     public function getDocumentPaymentCreditorReferenceID(
         ?string &$newId
@@ -6344,7 +6344,7 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newId A text value used to link the payment to the invoice issued by the seller
      * @return static
      *
-     * @param-out string $newId
+     * @param-out null|string $newId
      */
     public function getDocumentPaymentReference(
         ?string &$newId
@@ -6382,9 +6382,9 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string            $newMandate     Mandate
      * @return static
      *
-     * @param-out string                 $newDescription
+     * @param-out null|string            $newDescription
      * @param-out null|DateTimeInterface $newDueDate
-     * @param-out string                 $newMandate
+     * @param-out null|string            $newMandate
      */
     public function getDocumentPaymentTerm(
         ?string &$newDescription,
@@ -6427,12 +6427,12 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string            $newBasePeriodUnit  Maturity period (unit)
      * @return static
      *
-     * @param-out float                  $newBaseAmount
-     * @param-out float                  $newDiscountAmount
-     * @param-out float                  $newDiscountPercent
+     * @param-out null|float             $newBaseAmount
+     * @param-out null|float             $newDiscountAmount
+     * @param-out null|float             $newDiscountPercent
      * @param-out null|DateTimeInterface $newBaseDate
-     * @param-out float                  $newBasePeriod
-     * @param-out string                 $newBasePeriodUnit
+     * @param-out null|float             $newBasePeriod
+     * @param-out null|string            $newBasePeriodUnit
      */
     public function getDocumentPaymentDiscountTermsInLastPaymentTerm(
         ?float &$newBaseAmount,
@@ -6485,12 +6485,12 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string            $newBasePeriodUnit Maturity period (unit)
      * @return static
      *
-     * @param-out float                  $newBaseAmount
-     * @param-out float                  $newPenaltyAmount
-     * @param-out float                  $newPenaltyPercent
+     * @param-out null|float             $newBaseAmount
+     * @param-out null|float             $newPenaltyAmount
+     * @param-out null|float             $newPenaltyPercent
      * @param-out null|DateTimeInterface $newBaseDate
-     * @param-out float                  $newBasePeriod
-     * @param-out string                 $newBasePeriodUnit
+     * @param-out null|float             $newBasePeriod
+     * @param-out null|string            $newBasePeriodUnit
      */
     public function getDocumentPaymentPenaltyTermsInLastPaymentTerm(
         ?float &$newBaseAmount,
@@ -6546,15 +6546,15 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string            $newTaxDueCode          Code for the date on which tax is due
      * @return static
      *
-     * @param-out string                 $newTaxCategory
-     * @param-out string                 $newTaxType
-     * @param-out float                  $newBasisAmount
-     * @param-out float                  $newTaxAmount
-     * @param-out float                  $newTaxPercent
-     * @param-out string                 $newExemptionReason
-     * @param-out string                 $newExemptionReasonCode
+     * @param-out null|string            $newTaxCategory
+     * @param-out null|string            $newTaxType
+     * @param-out null|float             $newBasisAmount
+     * @param-out null|float             $newTaxAmount
+     * @param-out null|float             $newTaxPercent
+     * @param-out null|string            $newExemptionReason
+     * @param-out null|string            $newExemptionReasonCode
      * @param-out null|DateTimeInterface $newTaxDueDate
-     * @param-out string                 $newTaxDueCode
+     * @param-out null|string            $newTaxDueCode
      */
     public function getDocumentTax(
         ?string &$newTaxCategory,
@@ -6616,15 +6616,15 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|float  $newAllowanceChargePercent    Percentage that may be used, in conjunction with the document level allowance base amount, to calculate the document level allowance or charge amount. To state 20%, use value 20
      * @return static
      *
-     * @param-out bool   $newChargeIndicator
-     * @param-out float  $newAllowanceChargeAmount
-     * @param-out float  $newAllowanceChargeBaseAmount
-     * @param-out string $newTaxCategory
-     * @param-out string $newTaxType
-     * @param-out float  $newTaxPercent
-     * @param-out string $newAllowanceChargeReason
-     * @param-out string $newAllowanceChargeReasonCode
-     * @param-out float  $newAllowanceChargePercent
+     * @param-out null|bool   $newChargeIndicator
+     * @param-out null|float  $newAllowanceChargeAmount
+     * @param-out null|float  $newAllowanceChargeBaseAmount
+     * @param-out null|string $newTaxCategory
+     * @param-out null|string $newTaxType
+     * @param-out null|float  $newTaxPercent
+     * @param-out null|string $newAllowanceChargeReason
+     * @param-out null|string $newAllowanceChargeReasonCode
+     * @param-out null|float  $newAllowanceChargePercent
      */
     public function getDocumentAllowanceCharge(
         ?bool &$newChargeIndicator,
@@ -6682,11 +6682,11 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|float  $newTaxPercent   Tax Rate (Percentage)
      * @return static
      *
-     * @param-out float  $newChargeAmount
-     * @param-out string $newDescription
-     * @param-out string $newTaxCategory
-     * @param-out string $newTaxType
-     * @param-out float  $newTaxPercent
+     * @param-out null|float  $newChargeAmount
+     * @param-out null|string $newDescription
+     * @param-out null|string $newTaxCategory
+     * @param-out null|string $newTaxType
+     * @param-out null|float  $newTaxPercent
      */
     public function getDocumentLogisticServiceCharge(
         ?float &$newChargeAmount,
@@ -6721,16 +6721,16 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|float $newRoungingAmount      Rounding amount
      * @return static
      *
-     * @param-out float $newNetAmount
-     * @param-out float $newChargeTotalAmount
-     * @param-out float $newDiscountTotalAmount
-     * @param-out float $newTaxBasisAmount
-     * @param-out float $newTaxTotalAmount
-     * @param-out float $newTaxTotalAmount2
-     * @param-out float $newGrossAmount
-     * @param-out float $newDueAmount
-     * @param-out float $newPrepaidAmount
-     * @param-out float $newRoungingAmount
+     * @param-out null|float $newNetAmount
+     * @param-out null|float $newChargeTotalAmount
+     * @param-out null|float $newDiscountTotalAmount
+     * @param-out null|float $newTaxBasisAmount
+     * @param-out null|float $newTaxTotalAmount
+     * @param-out null|float $newTaxTotalAmount2
+     * @param-out null|float $newGrossAmount
+     * @param-out null|float $newDueAmount
+     * @param-out null|float $newPrepaidAmount
+     * @param-out null|float $newRoungingAmount
      */
     public function getDocumentSummation(
         ?float &$newNetAmount,
@@ -6787,7 +6787,7 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|DateTimeInterface $newFormattedReceivedDateTime Date on which the advance payment was received
      * @return static
      *
-     * @param-out float                  $newPaidAmount
+     * @param-out null|float             $newPaidAmount
      * @param-out null|DateTimeInterface $newFormattedReceivedDateTime
      */
     public function getDocumentSpecifiedAdvancePayment(
@@ -6833,12 +6833,12 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newExemptionReasonCode Reason for tax exemption (code)
      * @return static
      *
-     * @param-out string $newTaxCategory
-     * @param-out string $newTaxType
-     * @param-out float  $newTaxAmount
-     * @param-out float  $newTaxPercent
-     * @param-out string $newExemptionReason
-     * @param-out string $newExemptionReasonCode
+     * @param-out null|string $newTaxCategory
+     * @param-out null|string $newTaxType
+     * @param-out null|float  $newTaxAmount
+     * @param-out null|float  $newTaxPercent
+     * @param-out null|string $newExemptionReason
+     * @param-out null|string $newExemptionReasonCode
      */
     public function getDocumentSpecifiedAdvancePaymentIncludedTradeTax(
         ?string &$newTaxCategory,
@@ -6868,9 +6868,9 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string            $newTypeCode        Type of the referenced document
      * @return static
      *
-     * @param-out string                 $newReferenceNumber
+     * @param-out null|string            $newReferenceNumber
      * @param-out null|DateTimeInterface $newReferenceDate
-     * @param-out string                 $newTypeCode
+     * @param-out null|string            $newTypeCode
      */
     public function getDocumentSpecifiedAdvancePaymentInvoiceSpecifiedReferencedDocument(
         ?string &$newReferenceNumber,
@@ -6915,10 +6915,10 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newLineStatusReasonCode Type to specify whether the invoice line is
      * @return static
      *
-     * @param-out string $newPositionId
-     * @param-out string $newParentPositionId
-     * @param-out string $newLineStatusCode
-     * @param-out string $newLineStatusReasonCode
+     * @param-out null|string $newPositionId
+     * @param-out null|string $newParentPositionId
+     * @param-out null|string $newLineStatusCode
+     * @param-out null|string $newLineStatusReasonCode
      */
     public function getDocumentPosition(
         ?string &$newPositionId,
@@ -6964,9 +6964,9 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newSubjectCode Code for qualifying the free text for the invoice item
      * @return static
      *
-     * @param-out string $newContent
-     * @param-out string $newContentCode
-     * @param-out string $newSubjectCode
+     * @param-out null|string $newContent
+     * @param-out null|string $newContentCode
+     * @param-out null|string $newSubjectCode
      */
     public function getDocumentPositionNote(
         ?string &$newContent,
@@ -6996,19 +6996,19 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newProductOriginTradeCountry Code indicating the country the goods came from
      * @return static
      *
-     * @param-out string $newProductId
-     * @param-out string $newProductName
-     * @param-out string $newProductDescription
-     * @param-out string $newProductSellerId
-     * @param-out string $newProductBuyerId
-     * @param-out string $newProductGlobalId
-     * @param-out string $newProductGlobalIdType
-     * @param-out string $newProductIndustryId
-     * @param-out string $newProductModelId
-     * @param-out string $newProductBatchId
-     * @param-out string $newProductBrandName
-     * @param-out string $newProductModelName
-     * @param-out string $newProductOriginTradeCountry
+     * @param-out null|string $newProductId
+     * @param-out null|string $newProductName
+     * @param-out null|string $newProductDescription
+     * @param-out null|string $newProductSellerId
+     * @param-out null|string $newProductBuyerId
+     * @param-out null|string $newProductGlobalId
+     * @param-out null|string $newProductGlobalIdType
+     * @param-out null|string $newProductIndustryId
+     * @param-out null|string $newProductModelId
+     * @param-out null|string $newProductBatchId
+     * @param-out null|string $newProductBrandName
+     * @param-out null|string $newProductModelName
+     * @param-out null|string $newProductOriginTradeCountry
      */
     public function getDocumentPositionProductDetails(
         ?string &$newProductId,
@@ -7074,11 +7074,11 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newProductCharacteristicMeasureUnit  Unit of value of the characteristic
      * @return static
      *
-     * @param-out string $newProductCharacteristicDescription
-     * @param-out string $newProductCharacteristicValue
-     * @param-out string $newProductCharacteristicType
-     * @param-out float  $newProductCharacteristicMeasureValue
-     * @param-out string $newProductCharacteristicMeasureUnit
+     * @param-out null|string $newProductCharacteristicDescription
+     * @param-out null|string $newProductCharacteristicValue
+     * @param-out null|string $newProductCharacteristicType
+     * @param-out null|float  $newProductCharacteristicMeasureValue
+     * @param-out null|string $newProductCharacteristicMeasureUnit
      */
     public function getDocumentPositionProductCharacteristic(
         ?string &$newProductCharacteristicDescription,
@@ -7127,10 +7127,10 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newProductClassificationCodeClassname Name with which an article can be classified according to type or quality
      * @return static
      *
-     * @param-out string $newProductClassificationCode
-     * @param-out string $newProductClassificationListId
-     * @param-out string $newProductClassificationListVersionId
-     * @param-out string $newProductClassificationCodeClassname
+     * @param-out null|string $newProductClassificationCode
+     * @param-out null|string $newProductClassificationListId
+     * @param-out null|string $newProductClassificationListVersionId
+     * @param-out null|string $newProductClassificationCodeClassname
      */
     public function getDocumentPositionProductClassification(
         ?string &$newProductClassificationCode,
@@ -7183,16 +7183,16 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newProductUnitQuantityUnit Unit code of the quantity of the referenced product contained
      * @return static
      *
-     * @param-out string $newProductId
-     * @param-out string $newProductName
-     * @param-out string $newProductDescription
-     * @param-out string $newProductSellerId
-     * @param-out string $newProductBuyerId
-     * @param-out string $newProductGlobalId
-     * @param-out string $newProductGlobalIdType
-     * @param-out string $newProductIndustryId
-     * @param-out float  $newProductUnitQuantity
-     * @param-out string $newProductUnitQuantityUnit
+     * @param-out null|string $newProductId
+     * @param-out null|string $newProductName
+     * @param-out null|string $newProductDescription
+     * @param-out null|string $newProductSellerId
+     * @param-out null|string $newProductBuyerId
+     * @param-out null|string $newProductGlobalId
+     * @param-out null|string $newProductGlobalIdType
+     * @param-out null|string $newProductIndustryId
+     * @param-out null|float  $newProductUnitQuantity
+     * @param-out null|string $newProductUnitQuantityUnit
      */
     public function getDocumentPositionReferencedProduct(
         ?string &$newProductId,
@@ -7250,8 +7250,8 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|DateTimeInterface $newReferenceDate       Seller's order confirmation date
      * @return static
      *
-     * @param-out string                 $newReferenceNumber
-     * @param-out string                 $newReferenceLineNumber
+     * @param-out null|string            $newReferenceNumber
+     * @param-out null|string            $newReferenceLineNumber
      * @param-out null|DateTimeInterface $newReferenceDate
      */
     public function getDocumentPositionSellerOrderReference(
@@ -7296,8 +7296,8 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|DateTimeInterface $newReferenceDate       Buyer's order confirmation date
      * @return static
      *
-     * @param-out string                 $newReferenceNumber
-     * @param-out string                 $newReferenceLineNumber
+     * @param-out null|string            $newReferenceNumber
+     * @param-out null|string            $newReferenceLineNumber
      * @param-out null|DateTimeInterface $newReferenceDate
      */
     public function getDocumentPositionBuyerOrderReference(
@@ -7342,8 +7342,8 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|DateTimeInterface $newReferenceDate       Buyer's order confirmation date
      * @return static
      *
-     * @param-out string                 $newReferenceNumber
-     * @param-out string                 $newReferenceLineNumber
+     * @param-out null|string            $newReferenceNumber
+     * @param-out null|string            $newReferenceLineNumber
      * @param-out null|DateTimeInterface $newReferenceDate
      */
     public function getDocumentPositionQuotationReference(
@@ -7388,8 +7388,8 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|DateTimeInterface $newReferenceDate       Buyer's order confirmation date
      * @return static
      *
-     * @param-out string                 $newReferenceNumber
-     * @param-out string                 $newReferenceLineNumber
+     * @param-out null|string            $newReferenceNumber
+     * @param-out null|string            $newReferenceLineNumber
      * @param-out null|DateTimeInterface $newReferenceDate
      */
     public function getDocumentPositionContractReference(
@@ -7438,12 +7438,12 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|InvoiceSuiteAttachment $newInvoiceSuiteAttachment Additional document attachment
      * @return static
      *
-     * @param-out string                      $newReferenceNumber
-     * @param-out string                      $newReferenceLineNumber
+     * @param-out null|string                 $newReferenceNumber
+     * @param-out null|string                 $newReferenceLineNumber
      * @param-out null|DateTimeInterface      $newReferenceDate
-     * @param-out string                      $newTypeCode
-     * @param-out string                      $newReferenceTypeCode
-     * @param-out string                      $newDescription
+     * @param-out null|string                 $newTypeCode
+     * @param-out null|string                 $newReferenceTypeCode
+     * @param-out null|string                 $newDescription
      * @param-out null|InvoiceSuiteAttachment $newInvoiceSuiteAttachment
      */
     public function getDocumentPositionAdditionalReference(
@@ -7496,8 +7496,8 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|DateTimeInterface $newReferenceDate       Ultimate customer order date
      * @return static
      *
-     * @param-out string                 $newReferenceNumber
-     * @param-out string                 $newReferenceLineNumber
+     * @param-out null|string            $newReferenceNumber
+     * @param-out null|string            $newReferenceLineNumber
      * @param-out null|DateTimeInterface $newReferenceDate
      */
     public function getDocumentPositionUltimateCustomerOrderReference(
@@ -7542,8 +7542,8 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|DateTimeInterface $newReferenceDate       Shipping notification date
      * @return static
      *
-     * @param-out string                 $newReferenceNumber
-     * @param-out string                 $newReferenceLineNumber
+     * @param-out null|string            $newReferenceNumber
+     * @param-out null|string            $newReferenceLineNumber
      * @param-out null|DateTimeInterface $newReferenceDate
      */
     public function getDocumentPositionDespatchAdviceReference(
@@ -7588,8 +7588,8 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|DateTimeInterface $newReferenceDate       Receipt notification date
      * @return static
      *
-     * @param-out string                 $newReferenceNumber
-     * @param-out string                 $newReferenceLineNumber
+     * @param-out null|string            $newReferenceNumber
+     * @param-out null|string            $newReferenceLineNumber
      * @param-out null|DateTimeInterface $newReferenceDate
      */
     public function getDocumentPositionReceivingAdviceReference(
@@ -7634,8 +7634,8 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|DateTimeInterface $newReferenceDate       Delivery slip date
      * @return static
      *
-     * @param-out string                 $newReferenceNumber
-     * @param-out string                 $newReferenceLineNumber
+     * @param-out null|string            $newReferenceNumber
+     * @param-out null|string            $newReferenceLineNumber
      * @param-out null|DateTimeInterface $newReferenceDate
      */
     public function getDocumentPositionDeliveryNoteReference(
@@ -7681,10 +7681,10 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string            $newTypeCode            Type code of previous invoice
      * @return static
      *
-     * @param-out string                 $newReferenceNumber
-     * @param-out string                 $newReferenceLineNumber
+     * @param-out null|string            $newReferenceNumber
+     * @param-out null|string            $newReferenceLineNumber
      * @param-out null|DateTimeInterface $newReferenceDate
-     * @param-out string                 $newTypeCode
+     * @param-out null|string            $newTypeCode
      */
     public function getDocumentPositionInvoiceReference(
         ?string &$newReferenceNumber,
@@ -7730,9 +7730,9 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newReferenceTypeCode Schema identifier, Type of identifier for an item on which the invoice item is based
      * @return static
      *
-     * @param-out string $newReferenceNumber
-     * @param-out string $newTypeCode
-     * @param-out string $newReferenceTypeCode
+     * @param-out null|string $newReferenceNumber
+     * @param-out null|string $newTypeCode
+     * @param-out null|string $newReferenceTypeCode
      */
     public function getDocumentPositionAdditionalObjectReference(
         ?string &$newReferenceNumber = null,
@@ -7766,9 +7766,9 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newGrossPriceBasisQuantityUnit Unit code of the number of item units for which the price applies
      * @return static
      *
-     * @param-out float  $newGrossPrice
-     * @param-out float  $newGrossPriceBasisQuantity
-     * @param-out string $newGrossPriceBasisQuantityUnit
+     * @param-out null|float  $newGrossPrice
+     * @param-out null|float  $newGrossPriceBasisQuantity
+     * @param-out null|string $newGrossPriceBasisQuantityUnit
      */
     public function getDocumentPositionGrossPrice(
         ?float &$newGrossPrice,
@@ -7815,12 +7815,12 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newGrossPriceAllowanceChargeReasonCode  Reason code for discount or charge (free text)
      * @return static
      *
-     * @param-out float  $newGrossPriceAllowanceChargeAmount
-     * @param-out bool   $newIsCharge
-     * @param-out float  $newGrossPriceAllowanceChargePercent
-     * @param-out float  $newGrossPriceAllowanceChargeBasisAmount
-     * @param-out string $newGrossPriceAllowanceChargeReason
-     * @param-out string $newGrossPriceAllowanceChargeReasonCode
+     * @param-out null|float  $newGrossPriceAllowanceChargeAmount
+     * @param-out null|bool   $newIsCharge
+     * @param-out null|float  $newGrossPriceAllowanceChargePercent
+     * @param-out null|float  $newGrossPriceAllowanceChargeBasisAmount
+     * @param-out null|string $newGrossPriceAllowanceChargeReason
+     * @param-out null|string $newGrossPriceAllowanceChargeReasonCode
      */
     public function getDocumentPositionGrossPriceAllowanceCharge(
         ?float &$newGrossPriceAllowanceChargeAmount,
@@ -7860,9 +7860,9 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newNetPriceBasisQuantityUnit Unit code of the number of item units for which the price applies
      * @return static
      *
-     * @param-out float  $newNetPrice
-     * @param-out float  $newNetPriceBasisQuantity
-     * @param-out string $newNetPriceBasisQuantityUnit
+     * @param-out null|float  $newNetPrice
+     * @param-out null|float  $newNetPriceBasisQuantity
+     * @param-out null|string $newNetPriceBasisQuantityUnit
      */
     public function getDocumentPositionNetPrice(
         ?float &$newNetPrice,
@@ -7889,12 +7889,12 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newExemptionReasonCode Reason for tax exemption (Code)
      * @return static
      *
-     * @param-out string $newTaxCategory
-     * @param-out string $newTaxType
-     * @param-out float  $newTaxAmount
-     * @param-out float  $newTaxPercent
-     * @param-out string $newExemptionReason
-     * @param-out string $newExemptionReasonCode
+     * @param-out null|string $newTaxCategory
+     * @param-out null|string $newTaxType
+     * @param-out null|float  $newTaxAmount
+     * @param-out null|float  $newTaxPercent
+     * @param-out null|string $newExemptionReason
+     * @param-out null|string $newExemptionReasonCode
      */
     public function getDocumentPositionNetPriceTax(
         ?string &$newTaxCategory,
@@ -7929,14 +7929,14 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newPerPackageUnitQuantityUnit Per Package unit quantity unit
      * @return static
      *
-     * @param-out float  $newQuantity
-     * @param-out string $newQuantityUnit
-     * @param-out float  $newChargeFreeQuantity
-     * @param-out string $newChargeFreeQuantityUnit
-     * @param-out float  $newPackageQuantity
-     * @param-out string $newPackageQuantityUnit
-     * @param-out float  $newPerPackageUnitQuantity
-     * @param-out string $newPerPackageUnitQuantityUnit
+     * @param-out null|float  $newQuantity
+     * @param-out null|string $newQuantityUnit
+     * @param-out null|float  $newChargeFreeQuantity
+     * @param-out null|string $newChargeFreeQuantityUnit
+     * @param-out null|float  $newPackageQuantity
+     * @param-out null|string $newPackageQuantityUnit
+     * @param-out null|float  $newPerPackageUnitQuantity
+     * @param-out null|string $newPerPackageUnitQuantityUnit
      */
     public function getDocumentPositionQuantities(
         ?float &$newQuantity,
@@ -7968,7 +7968,7 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  string $newName the full formal name under which the party is registered
      * @return static
      *
-     * @param-out string $newName
+     * @param-out null|string $newName
      */
     public function getDocumentPositionShipToName(
         ?string &$newName
@@ -7984,7 +7984,7 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newDescription Additional information about the position-level ship-to party
      * @return static
      *
-     * @param-out string $newDescription
+     * @param-out null|string $newDescription
      */
     public function getDocumentPositionShipToDescription(
         ?string &$newDescription
@@ -8000,7 +8000,7 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newRoleCode The role code (UNTDID 3035)
      * @return static
      *
-     * @param-out string $newRoleCode
+     * @param-out null|string $newRoleCode
      */
     public function getDocumentPositionShipToRoleCode(
         ?string &$newRoleCode
@@ -8036,7 +8036,7 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newId An identifier of the party. In many systems, identification is key information.
      * @return static
      *
-     * @param-out string $newId
+     * @param-out null|string $newId
      */
     public function getDocumentPositionShipToId(
         ?string &$newId
@@ -8073,8 +8073,8 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newGlobalIdType type of the global identifier of the party
      * @return static
      *
-     * @param-out string $newGlobalId
-     * @param-out string $newGlobalIdType
+     * @param-out null|string $newGlobalId
+     * @param-out null|string $newGlobalIdType
      */
     public function getDocumentPositionShipToGlobalId(
         ?string &$newGlobalId,
@@ -8112,8 +8112,8 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newTaxRegistrationId   tax identification number
      * @return static
      *
-     * @param-out string $newTaxRegistrationType
-     * @param-out string $newTaxRegistrationId
+     * @param-out null|string $newTaxRegistrationType
+     * @param-out null|string $newTaxRegistrationId
      */
     public function getDocumentPositionShipToTaxRegistration(
         ?string &$newTaxRegistrationType,
@@ -8159,13 +8159,13 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newSubDivision  region or federal state in which the party's address is located
      * @return static
      *
-     * @param-out string $newAddressLine1
-     * @param-out string $newAddressLine2
-     * @param-out string $newAddressLine3
-     * @param-out string $newPostcode
-     * @param-out string $newCity
-     * @param-out string $newCountryId
-     * @param-out string $newSubDivision
+     * @param-out null|string $newAddressLine1
+     * @param-out null|string $newAddressLine2
+     * @param-out null|string $newAddressLine3
+     * @param-out null|string $newPostcode
+     * @param-out null|string $newCity
+     * @param-out null|string $newCountryId
+     * @param-out null|string $newSubDivision
      */
     public function getDocumentPositionShipToAddress(
         ?string &$newAddressLine1,
@@ -8217,9 +8217,9 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newName name by which the party is known, if different from the party's name
      * @return static
      *
-     * @param-out string $newType
-     * @param-out string $newId
-     * @param-out string $newName
+     * @param-out null|string $newType
+     * @param-out null|string $newId
+     * @param-out null|string $newName
      */
     public function getDocumentPositionShipToLegalOrganisation(
         ?string &$newType,
@@ -8265,11 +8265,11 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newEmailAddress   E-Mail address of the contact point
      * @return static
      *
-     * @param-out string $newPersonName
-     * @param-out string $newDepartmentName
-     * @param-out string $newPhoneNumber
-     * @param-out string $newFaxNumber
-     * @param-out string $newEmailAddress
+     * @param-out null|string $newPersonName
+     * @param-out null|string $newDepartmentName
+     * @param-out null|string $newPhoneNumber
+     * @param-out null|string $newFaxNumber
+     * @param-out null|string $newEmailAddress
      */
     public function getDocumentPositionShipToContact(
         ?string &$newPersonName,
@@ -8316,8 +8316,8 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newUri  the party's electronic address
      * @return static
      *
-     * @param-out string $newType
-     * @param-out string $newUri
+     * @param-out null|string $newType
+     * @param-out null|string $newUri
      */
     public function getDocumentPositionShipToCommunication(
         ?string &$newType,
@@ -8337,7 +8337,7 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  string $newName the full formal name under which the party is registered
      * @return static
      *
-     * @param-out string $newName
+     * @param-out null|string $newName
      */
     public function getDocumentPositionUltimateShipToName(
         ?string &$newName
@@ -8353,7 +8353,7 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newDescription Additional information about the position-level ultimate ship-to party
      * @return static
      *
-     * @param-out string $newDescription
+     * @param-out null|string $newDescription
      */
     public function getDocumentPositionUltimateShipToDescription(
         ?string &$newDescription
@@ -8369,7 +8369,7 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newRoleCode The role code (UNTDID 3035)
      * @return static
      *
-     * @param-out string $newRoleCode
+     * @param-out null|string $newRoleCode
      */
     public function getDocumentPositionUltimateShipToRoleCode(
         ?string &$newRoleCode
@@ -8405,7 +8405,7 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newId An identifier of the party. In many systems, identification is key information.
      * @return static
      *
-     * @param-out string $newId
+     * @param-out null|string $newId
      */
     public function getDocumentPositionUltimateShipToId(
         ?string &$newId
@@ -8442,8 +8442,8 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newGlobalIdType type of the global identifier of the party
      * @return static
      *
-     * @param-out string $newGlobalId
-     * @param-out string $newGlobalIdType
+     * @param-out null|string $newGlobalId
+     * @param-out null|string $newGlobalIdType
      */
     public function getDocumentPositionUltimateShipToGlobalId(
         ?string &$newGlobalId,
@@ -8481,8 +8481,8 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newTaxRegistrationId   tax identification number
      * @return static
      *
-     * @param-out string $newTaxRegistrationType
-     * @param-out string $newTaxRegistrationId
+     * @param-out null|string $newTaxRegistrationType
+     * @param-out null|string $newTaxRegistrationId
      */
     public function getDocumentPositionUltimateShipToTaxRegistration(
         ?string &$newTaxRegistrationType,
@@ -8528,13 +8528,13 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newSubDivision  region or federal state in which the party's address is located
      * @return static
      *
-     * @param-out string $newAddressLine1
-     * @param-out string $newAddressLine2
-     * @param-out string $newAddressLine3
-     * @param-out string $newPostcode
-     * @param-out string $newCity
-     * @param-out string $newCountryId
-     * @param-out string $newSubDivision
+     * @param-out null|string $newAddressLine1
+     * @param-out null|string $newAddressLine2
+     * @param-out null|string $newAddressLine3
+     * @param-out null|string $newPostcode
+     * @param-out null|string $newCity
+     * @param-out null|string $newCountryId
+     * @param-out null|string $newSubDivision
      */
     public function getDocumentPositionUltimateShipToAddress(
         ?string &$newAddressLine1,
@@ -8586,9 +8586,9 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newName name by which the party is known, if different from the party's name
      * @return static
      *
-     * @param-out string $newType
-     * @param-out string $newId
-     * @param-out string $newName
+     * @param-out null|string $newType
+     * @param-out null|string $newId
+     * @param-out null|string $newName
      */
     public function getDocumentPositionUltimateShipToLegalOrganisation(
         ?string &$newType,
@@ -8634,11 +8634,11 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newEmailAddress   E-Mail address of the contact point
      * @return static
      *
-     * @param-out string $newPersonName
-     * @param-out string $newDepartmentName
-     * @param-out string $newPhoneNumber
-     * @param-out string $newFaxNumber
-     * @param-out string $newEmailAddress
+     * @param-out null|string $newPersonName
+     * @param-out null|string $newDepartmentName
+     * @param-out null|string $newPhoneNumber
+     * @param-out null|string $newFaxNumber
+     * @param-out null|string $newEmailAddress
      */
     public function getDocumentPositionUltimateShipToContact(
         ?string &$newPersonName,
@@ -8685,8 +8685,8 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newUri  the party's electronic address
      * @return static
      *
-     * @param-out string $newType
-     * @param-out string $newUri
+     * @param-out null|string $newType
+     * @param-out null|string $newUri
      */
     public function getDocumentPositionUltimateShipToCommunication(
         ?string &$newType,
@@ -8746,7 +8746,7 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      *
      * @param-out null|DateTimeInterface $newStartDate
      * @param-out null|DateTimeInterface $newEndDate
-     * @param-out string                 $newDescription
+     * @param-out null|string            $newDescription
      */
     public function getDocumentPositionBillingPeriod(
         ?DateTimeInterface &$newStartDate,
@@ -8793,12 +8793,12 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newExemptionReasonCode Reason for tax exemption (Code)
      * @return static
      *
-     * @param-out string $newTaxCategory
-     * @param-out string $newTaxType
-     * @param-out float  $newTaxAmount
-     * @param-out float  $newTaxPercent
-     * @param-out string $newExemptionReason
-     * @param-out string $newExemptionReasonCode
+     * @param-out null|string $newTaxCategory
+     * @param-out null|string $newTaxType
+     * @param-out null|float  $newTaxAmount
+     * @param-out null|float  $newTaxPercent
+     * @param-out null|string $newExemptionReason
+     * @param-out null|string $newExemptionReasonCode
      */
     public function getDocumentPositionTax(
         ?string &$newTaxCategory,
@@ -8851,12 +8851,12 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|float  $newAllowanceChargePercent    Percentage that may be used, in conjunction with the document level allowance base amount, to calculate the document level allowance or charge amount. To state 20%, use value 20
      * @return static
      *
-     * @param-out bool   $newChargeIndicator
-     * @param-out float  $newAllowanceChargeAmount
-     * @param-out float  $newAllowanceChargeBaseAmount
-     * @param-out string $newAllowanceChargeReason
-     * @param-out string $newAllowanceChargeReasonCode
-     * @param-out float  $newAllowanceChargePercent
+     * @param-out null|bool   $newChargeIndicator
+     * @param-out null|float  $newAllowanceChargeAmount
+     * @param-out null|float  $newAllowanceChargeBaseAmount
+     * @param-out null|string $newAllowanceChargeReason
+     * @param-out null|string $newAllowanceChargeReasonCode
+     * @param-out null|float  $newAllowanceChargePercent
      */
     public function getDocumentPositionAllowanceCharge(
         ?bool &$newChargeIndicator,
@@ -8898,11 +8898,11 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|float $newGrossAmount         Total invoice line amount including sales tax
      * @return static
      *
-     * @param-out float $newNetAmount
-     * @param-out float $newChargeTotalAmount
-     * @param-out float $newDiscountTotalAmount
-     * @param-out float $newTaxTotalAmount
-     * @param-out float $newGrossAmount
+     * @param-out null|float $newNetAmount
+     * @param-out null|float $newChargeTotalAmount
+     * @param-out null|float $newDiscountTotalAmount
+     * @param-out null|float $newTaxTotalAmount
+     * @param-out null|float $newGrossAmount
      */
     public function getDocumentPositionSummation(
         ?float &$newNetAmount,
@@ -8949,8 +8949,8 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
      * @param  null|string $newAccountId Posting reference of the byuer
      * @return static
      *
-     * @param-out string $newType
-     * @param-out string $newAccountId
+     * @param-out null|string $newType
+     * @param-out null|string $newAccountId
      */
     public function getDocumentPositionPostingReference(
         ?string &$newType,

@@ -6,12 +6,29 @@ namespace horstoeko\invoicesuite\tests\testcases\documentproviders;
 
 use DateTimeInterface;
 use horstoeko\invoicesuite\documents\abstracts\InvoiceSuiteAbstractDocumentFormatReader;
+use horstoeko\invoicesuite\documents\dto\InvoiceSuiteAddressDTO;
+use horstoeko\invoicesuite\documents\dto\InvoiceSuiteAllowanceChargeDTO;
+use horstoeko\invoicesuite\documents\dto\InvoiceSuiteCommunicationDTO;
+use horstoeko\invoicesuite\documents\dto\InvoiceSuiteContactDTO;
+use horstoeko\invoicesuite\documents\dto\InvoiceSuiteDateRangeDTO;
 use horstoeko\invoicesuite\documents\dto\InvoiceSuiteDocumentHeaderDTO;
+use horstoeko\invoicesuite\documents\dto\InvoiceSuiteDocumentPositionDTO;
+use horstoeko\invoicesuite\documents\dto\InvoiceSuiteIdDTO;
+use horstoeko\invoicesuite\documents\dto\InvoiceSuiteNoteDTO;
 use horstoeko\invoicesuite\documents\dto\InvoiceSuitePartyDTO;
+use horstoeko\invoicesuite\documents\dto\InvoiceSuitePaymentMeanDTO;
+use horstoeko\invoicesuite\documents\dto\InvoiceSuitePaymentTermDiscountDTO;
+use horstoeko\invoicesuite\documents\dto\InvoiceSuitePaymentTermDTO;
+use horstoeko\invoicesuite\documents\dto\InvoiceSuitePaymentTermPenaltyDTO;
+use horstoeko\invoicesuite\documents\dto\InvoiceSuitePeriodDTO;
 use horstoeko\invoicesuite\documents\dto\InvoiceSuitePriceNetDTO;
 use horstoeko\invoicesuite\documents\dto\InvoiceSuiteProductDTO;
 use horstoeko\invoicesuite\documents\dto\InvoiceSuiteQuantityDTO;
+use horstoeko\invoicesuite\documents\dto\InvoiceSuiteReferenceDocumentDTO;
+use horstoeko\invoicesuite\documents\dto\InvoiceSuiteReferenceDocumentExtDTO;
+use horstoeko\invoicesuite\documents\dto\InvoiceSuiteSummationDTO;
 use horstoeko\invoicesuite\documents\dto\InvoiceSuitesummationLineDTO;
+use horstoeko\invoicesuite\documents\dto\InvoiceSuiteTaxDTO;
 use horstoeko\invoicesuite\documents\providers\fatturapa\InvoiceSuiteFatturaPaProvider;
 use horstoeko\invoicesuite\documents\providers\fatturapa\InvoiceSuiteFatturaPaProviderReader;
 use horstoeko\invoicesuite\tests\TestCase;
@@ -80,16 +97,16 @@ final class FatturaPaProviderReaderTest extends TestCase
         static::$document->getDocumentNote($newContent, $newContentCode, $newSubjectCode);
 
         $this->assertSame('First invoice note', $newContent);
-        $this->assertSame('', $newContentCode);
-        $this->assertSame('', $newSubjectCode);
+        $this->assertNull($newContentCode);
+        $this->assertNull($newSubjectCode);
 
         $this->assertTrue(static::$document->nextDocumentNote());
 
         static::$document->getDocumentNote($newContent, $newContentCode, $newSubjectCode);
 
         $this->assertSame('Second invoice note', $newContent);
-        $this->assertSame('', $newContentCode);
-        $this->assertSame('', $newSubjectCode);
+        $this->assertNull($newContentCode);
+        $this->assertNull($newSubjectCode);
         $this->assertFalse(static::$document->nextDocumentNote());
     }
 
@@ -130,7 +147,7 @@ final class FatturaPaProviderReaderTest extends TestCase
 
         $this->assertSame('INVOICE-REF-1', $newReferenceNumber);
         $this->assertSame('20260501', $newReferenceDate?->format('Ymd'));
-        $this->assertSame('', $newTypeCode);
+        $this->assertNull($newTypeCode);
 
         $this->assertTrue(static::$document->nextDocumentInvoiceReference());
 
@@ -138,7 +155,7 @@ final class FatturaPaProviderReaderTest extends TestCase
 
         $this->assertSame('INVOICE-REF-2', $newReferenceNumber);
         $this->assertSame('20260502', $newReferenceDate?->format('Ymd'));
-        $this->assertSame('', $newTypeCode);
+        $this->assertNull($newTypeCode);
         $this->assertFalse(static::$document->nextDocumentInvoiceReference());
     }
 
@@ -152,13 +169,13 @@ final class FatturaPaProviderReaderTest extends TestCase
 
         static::$document->getDocumentSellerDescription($newDescription);
 
-        $this->assertSame('', $newDescription);
+        $this->assertNull($newDescription);
 
         // Role code
 
         static::$document->getDocumentSellerRoleCode($newRoleCode);
 
-        $this->assertSame('', $newRoleCode);
+        $this->assertNull($newRoleCode);
 
         $this->assertTrue(static::$document->firstDocumentSellerTaxRegistration());
         static::$document->getDocumentSellerTaxRegistration($newTaxRegistrationType, $newTaxRegistrationId);
@@ -177,8 +194,8 @@ final class FatturaPaProviderReaderTest extends TestCase
         static::$document->getDocumentSellerAddress($newAddressLine1, $newAddressLine2, $newAddressLine3, $newPostcode, $newCity, $newCountryId, $newSubDivision);
 
         $this->assertSame('Via Roma 1', $newAddressLine1);
-        $this->assertSame('', $newAddressLine2);
-        $this->assertSame('', $newAddressLine3);
+        $this->assertNull($newAddressLine2);
+        $this->assertNull($newAddressLine3);
         $this->assertSame('00100', $newPostcode);
         $this->assertSame('Roma', $newCity);
         $this->assertSame('IT', $newCountryId);
@@ -188,8 +205,8 @@ final class FatturaPaProviderReaderTest extends TestCase
         $this->assertTrue(static::$document->firstDocumentSellerContact());
         static::$document->getDocumentSellerContact($newPersonName, $newDepartmentName, $newPhoneNumber, $newFaxNumber, $newEmailAddress);
 
-        $this->assertSame('', $newPersonName);
-        $this->assertSame('', $newDepartmentName);
+        $this->assertNull($newPersonName);
+        $this->assertNull($newDepartmentName);
         $this->assertSame('06123456', $newPhoneNumber);
         $this->assertSame('06654321', $newFaxNumber);
         $this->assertSame('seller@example.it', $newEmailAddress);
@@ -206,13 +223,13 @@ final class FatturaPaProviderReaderTest extends TestCase
 
         static::$document->getDocumentBuyerDescription($newDescription);
 
-        $this->assertSame('', $newDescription);
+        $this->assertNull($newDescription);
 
         // Role code
 
         static::$document->getDocumentBuyerRoleCode($newRoleCode);
 
-        $this->assertSame('', $newRoleCode);
+        $this->assertNull($newRoleCode);
 
         $this->assertTrue(static::$document->firstDocumentBuyerTaxRegistration());
         static::$document->getDocumentBuyerTaxRegistration($newTaxRegistrationType, $newTaxRegistrationId);
@@ -231,8 +248,8 @@ final class FatturaPaProviderReaderTest extends TestCase
         static::$document->getDocumentBuyerAddress($newAddressLine1, $newAddressLine2, $newAddressLine3, $newPostcode, $newCity, $newCountryId, $newSubDivision);
 
         $this->assertSame('Via Milano 2', $newAddressLine1);
-        $this->assertSame('', $newAddressLine2);
-        $this->assertSame('', $newAddressLine3);
+        $this->assertNull($newAddressLine2);
+        $this->assertNull($newAddressLine3);
         $this->assertSame('20100', $newPostcode);
         $this->assertSame('Milano', $newCity);
         $this->assertSame('IT', $newCountryId);
@@ -257,13 +274,13 @@ final class FatturaPaProviderReaderTest extends TestCase
 
         static::$document->getDocumentSellerTaxRepresentativeDescription($newDescription);
 
-        $this->assertSame('', $newDescription);
+        $this->assertNull($newDescription);
 
         // Role code
 
         static::$document->getDocumentSellerTaxRepresentativeRoleCode($newRoleCode);
 
-        $this->assertSame('', $newRoleCode);
+        $this->assertNull($newRoleCode);
         $this->assertTrue(static::$document->firstDocumentSellerTaxRepresentativeTaxRegistration());
 
         static::$document->getDocumentSellerTaxRepresentativeTaxRegistration($newTaxRegistrationType, $newTaxRegistrationId);
@@ -294,16 +311,16 @@ final class FatturaPaProviderReaderTest extends TestCase
 
         $this->assertSame('MP05', $newTypeCode);
         $this->assertSame('Example Bank', $newName);
-        $this->assertSame('', $newFinancialCardId);
+        $this->assertNull($newFinancialCardId);
         $this->assertSame('Example Seller S.r.l.', $newFinancialCardHolder);
-        $this->assertSame('', $newBuyerIban);
+        $this->assertNull($newBuyerIban);
         $this->assertSame('IT60X0542811101000000123456', $newPayeeIban);
         $this->assertSame('Example Seller S.r.l.', $newPayeeAccountName);
-        $this->assertSame('', $newPayeeProprietaryId);
+        $this->assertNull($newPayeeProprietaryId);
         $this->assertSame('BCITITMM', $newPayeeBic);
         $this->assertSame('PAYMENT-REF-1', $newPaymentReference);
-        $this->assertSame('', $newMandate);
-        $this->assertSame('', $newBuyerAccountName);
+        $this->assertNull($newMandate);
+        $this->assertNull($newBuyerAccountName);
         $this->assertFalse(static::$document->nextDocumentPaymentMean());
     }
 
@@ -325,28 +342,28 @@ final class FatturaPaProviderReaderTest extends TestCase
 
         $this->assertSame('TP01', $newDescription);
         $this->assertSame('20260817', $newDueDate?->format('Ymd'));
-        $this->assertSame('', $newMandate);
+        $this->assertNull($newMandate);
 
         $this->assertTrue(static::$document->firstDocumentPaymentDiscountTermsInLastPaymentTerm());
         static::$document->getDocumentPaymentDiscountTermsInLastPaymentTerm($newBaseAmount, $newDiscountAmount, $newDiscountPercent, $newBaseDate, $newBasePeriod, $newBasePeriodUnit);
 
-        $this->assertEqualsWithDelta(0.0, $newBaseAmount, PHP_FLOAT_EPSILON);
+        $this->assertNull($newBaseAmount);
         $this->assertEqualsWithDelta(2.5, $newDiscountAmount, PHP_FLOAT_EPSILON);
-        $this->assertEqualsWithDelta(0.0, $newDiscountPercent, PHP_FLOAT_EPSILON);
+        $this->assertNull($newDiscountPercent);
         $this->assertSame('20260801', $newBaseDate?->format('Ymd'));
-        $this->assertEqualsWithDelta(0.0, $newBasePeriod, PHP_FLOAT_EPSILON);
-        $this->assertSame('', $newBasePeriodUnit);
+        $this->assertNull($newBasePeriod);
+        $this->assertNull($newBasePeriodUnit);
         $this->assertFalse(static::$document->nextDocumentPaymentDiscountTermsInLastPaymentTerm());
 
         $this->assertTrue(static::$document->firstDocumentPaymentPenaltyTermsInLastPaymentTerm());
         static::$document->getDocumentPaymentPenaltyTermsInLastPaymentTerm($newBaseAmount, $newPenaltyAmount, $newPenaltyPercent, $newBaseDate, $newBasePeriod, $newBasePeriodUnit);
 
-        $this->assertEqualsWithDelta(0.0, $newBaseAmount, PHP_FLOAT_EPSILON);
+        $this->assertNull($newBaseAmount);
         $this->assertEqualsWithDelta(5.0, $newPenaltyAmount, PHP_FLOAT_EPSILON);
-        $this->assertEqualsWithDelta(0.0, $newPenaltyPercent, PHP_FLOAT_EPSILON);
+        $this->assertNull($newPenaltyPercent);
         $this->assertSame('20260818', $newBaseDate?->format('Ymd'));
-        $this->assertEqualsWithDelta(0.0, $newBasePeriod, PHP_FLOAT_EPSILON);
-        $this->assertSame('', $newBasePeriodUnit);
+        $this->assertNull($newBasePeriod);
+        $this->assertNull($newBasePeriodUnit);
         $this->assertFalse(static::$document->nextDocumentPaymentPenaltyTermsInLastPaymentTerm());
         $this->assertFalse(static::$document->nextDocumentPaymentTerm());
     }
@@ -372,10 +389,10 @@ final class FatturaPaProviderReaderTest extends TestCase
         $this->assertEqualsWithDelta(200.12, $newBasisAmount, PHP_FLOAT_EPSILON);
         $this->assertEqualsWithDelta(44.03, $newTaxAmount, PHP_FLOAT_EPSILON);
         $this->assertEqualsWithDelta(22.0, $newTaxPercent, PHP_FLOAT_EPSILON);
-        $this->assertSame('', $newExemptionReason);
-        $this->assertSame('', $newExemptionReasonCode);
+        $this->assertNull($newExemptionReason);
+        $this->assertNull($newExemptionReasonCode);
         $this->assertNotInstanceOf(DateTimeInterface::class, $newTaxDueDate);
-        $this->assertSame('', $newTaxDueCode);
+        $this->assertNull($newTaxDueCode);
         $this->assertFalse(static::$document->nextDocumentTax());
     }
 
@@ -395,14 +412,14 @@ final class FatturaPaProviderReaderTest extends TestCase
         );
 
         $this->assertEqualsWithDelta(200.12, $newNetAmount, PHP_FLOAT_EPSILON);
-        $this->assertEqualsWithDelta(0.0, $newChargeTotalAmount, PHP_FLOAT_EPSILON);
-        $this->assertEqualsWithDelta(0.0, $newDiscountTotalAmount, PHP_FLOAT_EPSILON);
+        $this->assertNull($newChargeTotalAmount);
+        $this->assertNull($newDiscountTotalAmount);
         $this->assertEqualsWithDelta(200.12, $newTaxBasisAmount, PHP_FLOAT_EPSILON);
         $this->assertEqualsWithDelta(44.03, $newTaxTotalAmount, PHP_FLOAT_EPSILON);
-        $this->assertEqualsWithDelta(0.0, $newTaxTotalAmount2, PHP_FLOAT_EPSILON);
+        $this->assertNull($newTaxTotalAmount2);
         $this->assertEqualsWithDelta(244.15, $newGrossAmount, PHP_FLOAT_EPSILON);
         $this->assertEqualsWithDelta(244.15, $newDueAmount, PHP_FLOAT_EPSILON);
-        $this->assertEqualsWithDelta(0.0, $newPrepaidAmount, PHP_FLOAT_EPSILON);
+        $this->assertNull($newPrepaidAmount);
         $this->assertEqualsWithDelta(0.0, $newRoungingAmount, PHP_FLOAT_EPSILON);
     }
 
@@ -411,7 +428,7 @@ final class FatturaPaProviderReaderTest extends TestCase
         $this->assertFalse(static::$document->firstDocumentSpecifiedAdvancePayment());
 
         static::$document->getDocumentSpecifiedAdvancePayment($newPaidAmount, $newReceivedDate);
-        $this->assertEqualsWithDelta(0.0, $newPaidAmount, PHP_FLOAT_EPSILON);
+        $this->assertNull($newPaidAmount);
         $this->assertNull($newReceivedDate);
 
         $this->assertFalse(static::$document->firstDocumentSpecifiedAdvancePaymentIncludedTradeTax());
@@ -424,12 +441,12 @@ final class FatturaPaProviderReaderTest extends TestCase
             $newExemptionReason,
             $newExemptionReasonCode
         );
-        $this->assertSame('', $newTaxCategory);
-        $this->assertSame('', $newTaxType);
-        $this->assertEqualsWithDelta(0.0, $newTaxAmount, PHP_FLOAT_EPSILON);
-        $this->assertEqualsWithDelta(0.0, $newTaxPercent, PHP_FLOAT_EPSILON);
-        $this->assertSame('', $newExemptionReason);
-        $this->assertSame('', $newExemptionReasonCode);
+        $this->assertNull($newTaxCategory);
+        $this->assertNull($newTaxType);
+        $this->assertNull($newTaxAmount);
+        $this->assertNull($newTaxPercent);
+        $this->assertNull($newExemptionReason);
+        $this->assertNull($newExemptionReasonCode);
 
         $this->assertFalse(static::$document->nextDocumentSpecifiedAdvancePaymentIncludedTradeTax());
 
@@ -438,9 +455,9 @@ final class FatturaPaProviderReaderTest extends TestCase
             $newReferenceDate,
             $newTypeCode
         );
-        $this->assertSame('', $newReferenceNumber);
+        $this->assertNull($newReferenceNumber);
         $this->assertNull($newReferenceDate);
-        $this->assertSame('', $newTypeCode);
+        $this->assertNull($newTypeCode);
 
         $this->assertFalse(static::$document->nextDocumentSpecifiedAdvancePayment());
     }
@@ -452,9 +469,9 @@ final class FatturaPaProviderReaderTest extends TestCase
         static::$document->getDocumentPosition($newPositionId, $newParentPositionId, $newLineStatusCode, $newLineStatusReasonCode);
 
         $this->assertSame('1', $newPositionId);
-        $this->assertSame('', $newParentPositionId);
-        $this->assertSame('', $newLineStatusCode);
-        $this->assertSame('', $newLineStatusReasonCode);
+        $this->assertNull($newParentPositionId);
+        $this->assertNull($newLineStatusCode);
+        $this->assertNull($newLineStatusReasonCode);
 
         static::$document->getDocumentPositionProductDetails(
             $newProductId,
@@ -475,16 +492,16 @@ final class FatturaPaProviderReaderTest extends TestCase
         $this->assertSame('PRODUCT-1', $newProductId);
         $this->assertSame('Consulting service', $newProductName);
         $this->assertSame('Consulting service', $newProductDescription);
-        $this->assertSame('', $newProductSellerId);
-        $this->assertSame('', $newProductBuyerId);
-        $this->assertSame('', $newProductGlobalId);
-        $this->assertSame('', $newProductGlobalIdType);
+        $this->assertNull($newProductSellerId);
+        $this->assertNull($newProductBuyerId);
+        $this->assertNull($newProductGlobalId);
+        $this->assertNull($newProductGlobalIdType);
         $this->assertSame('INTERNAL', $newProductIndustryId);
-        $this->assertSame('', $newProductModelId);
-        $this->assertSame('', $newProductBatchId);
-        $this->assertSame('', $newProductBrandName);
-        $this->assertSame('', $newProductModelName);
-        $this->assertSame('', $newProductOriginTradeCountry);
+        $this->assertNull($newProductModelId);
+        $this->assertNull($newProductBatchId);
+        $this->assertNull($newProductBrandName);
+        $this->assertNull($newProductModelName);
+        $this->assertNull($newProductOriginTradeCountry);
 
         $this->assertTrue(static::$document->firstDocumentPositionNetPrice());
         static::$document->getDocumentPositionNetPrice($newNetPrice, $newNetPriceBasisQuantity, $newNetPriceBasisQuantityUnit);
@@ -496,40 +513,40 @@ final class FatturaPaProviderReaderTest extends TestCase
         static::$document->getDocumentPositionNetPriceTax($newTaxCategory, $newTaxType, $newTaxAmount, $newTaxPercent, $newExemptionReason, $newExemptionReasonCode);
 
         $this->assertSame('VAT', $newTaxCategory);
-        $this->assertSame('', $newTaxType);
+        $this->assertNull($newTaxType);
         $this->assertEqualsWithDelta(22.03, $newTaxAmount, PHP_FLOAT_EPSILON);
         $this->assertEqualsWithDelta(22.0, $newTaxPercent, PHP_FLOAT_EPSILON);
-        $this->assertSame('', $newExemptionReason);
-        $this->assertSame('', $newExemptionReasonCode);
+        $this->assertNull($newExemptionReason);
+        $this->assertNull($newExemptionReasonCode);
 
         static::$document->getDocumentPositionQuantities($newQuantity, $newQuantityUnit, $newChargeFreeQuantity, $newChargeFreeQuantityUnit, $newPackageQuantity, $newPackageQuantityUnit, $newPerPackageUnitQuantity, $newPerPackageUnitQuantityUnit);
 
         $this->assertEqualsWithDelta(1.0, $newQuantity, PHP_FLOAT_EPSILON);
         $this->assertSame('H87', $newQuantityUnit);
-        $this->assertEqualsWithDelta(0.0, $newChargeFreeQuantity, PHP_FLOAT_EPSILON);
-        $this->assertSame('', $newChargeFreeQuantityUnit);
-        $this->assertEqualsWithDelta(0.0, $newPackageQuantity, PHP_FLOAT_EPSILON);
-        $this->assertSame('', $newPackageQuantityUnit);
-        $this->assertEqualsWithDelta(0.0, $newPerPackageUnitQuantity, PHP_FLOAT_EPSILON);
-        $this->assertSame('', $newPerPackageUnitQuantityUnit);
+        $this->assertNull($newChargeFreeQuantity);
+        $this->assertNull($newChargeFreeQuantityUnit);
+        $this->assertNull($newPackageQuantity);
+        $this->assertNull($newPackageQuantityUnit);
+        $this->assertNull($newPerPackageUnitQuantity);
+        $this->assertNull($newPerPackageUnitQuantityUnit);
 
         $this->assertTrue(static::$document->firstDocumentPositionBillingPeriod());
         static::$document->getDocumentPositionBillingPeriod($newStartDate, $newEndDate, $newDescription);
 
         $this->assertSame('20260701', $newStartDate?->format('Ymd'));
         $this->assertSame('20260715', $newEndDate?->format('Ymd'));
-        $this->assertSame('', $newDescription);
+        $this->assertNull($newDescription);
         $this->assertFalse(static::$document->nextDocumentPositionBillingPeriod());
 
         $this->assertTrue(static::$document->firstDocumentPositionTax());
         static::$document->getDocumentPositionTax($newTaxCategory, $newTaxType, $newTaxAmount, $newTaxPercent, $newExemptionReason, $newExemptionReasonCode);
 
         $this->assertSame('VAT', $newTaxCategory);
-        $this->assertSame('', $newTaxType);
+        $this->assertNull($newTaxType);
         $this->assertEqualsWithDelta(22.03, $newTaxAmount, PHP_FLOAT_EPSILON);
         $this->assertEqualsWithDelta(22.0, $newTaxPercent, PHP_FLOAT_EPSILON);
-        $this->assertSame('', $newExemptionReason);
-        $this->assertSame('', $newExemptionReasonCode);
+        $this->assertNull($newExemptionReason);
+        $this->assertNull($newExemptionReasonCode);
         $this->assertFalse(static::$document->nextDocumentPositionTax());
 
         $this->assertTrue(static::$document->firstDocumentPositionAllowanceCharge());
@@ -537,9 +554,9 @@ final class FatturaPaProviderReaderTest extends TestCase
 
         $this->assertFalse($newChargeIndicator);
         $this->assertEqualsWithDelta(1.123456, $newAllowanceChargeAmount, PHP_FLOAT_EPSILON);
-        $this->assertEqualsWithDelta(0.0, $newAllowanceChargeBaseAmount, PHP_FLOAT_EPSILON);
-        $this->assertSame('', $newAllowanceChargeReason);
-        $this->assertSame('', $newAllowanceChargeReasonCode);
+        $this->assertNull($newAllowanceChargeBaseAmount);
+        $this->assertNull($newAllowanceChargeReason);
+        $this->assertNull($newAllowanceChargeReasonCode);
         $this->assertEqualsWithDelta(1.5, $newAllowanceChargePercent, PHP_FLOAT_EPSILON);
         $this->assertFalse(static::$document->nextDocumentPositionAllowanceCharge());
 
@@ -547,7 +564,7 @@ final class FatturaPaProviderReaderTest extends TestCase
         static::$document->getDocumentPositionSummation($newNetAmount, $newChargeTotalAmount, $newDiscountTotalAmount, $newTaxTotalAmount, $newGrossAmount);
 
         $this->assertEqualsWithDelta(100.123456, $newNetAmount, PHP_FLOAT_EPSILON);
-        $this->assertEqualsWithDelta(0.0, $newChargeTotalAmount, PHP_FLOAT_EPSILON);
+        $this->assertNull($newChargeTotalAmount);
         $this->assertEqualsWithDelta(1.123456, $newDiscountTotalAmount, PHP_FLOAT_EPSILON);
         $this->assertEqualsWithDelta(22.03, $newTaxTotalAmount, PHP_FLOAT_EPSILON);
         $this->assertEqualsWithDelta(122.153456, $newGrossAmount, PHP_FLOAT_EPSILON);
@@ -557,9 +574,9 @@ final class FatturaPaProviderReaderTest extends TestCase
         static::$document->getDocumentPosition($newPositionId, $newParentPositionId, $newLineStatusCode, $newLineStatusReasonCode);
 
         $this->assertSame('2', $newPositionId);
-        $this->assertSame('', $newParentPositionId);
-        $this->assertSame('', $newLineStatusCode);
-        $this->assertSame('', $newLineStatusReasonCode);
+        $this->assertNull($newParentPositionId);
+        $this->assertNull($newLineStatusCode);
+        $this->assertNull($newLineStatusReasonCode);
 
         static::$document->getDocumentPositionProductDetails(
             $newProductId,
@@ -580,16 +597,16 @@ final class FatturaPaProviderReaderTest extends TestCase
         $this->assertSame('PRODUCT-2', $newProductId);
         $this->assertSame('PRODUCT-2', $newProductName);
         $this->assertSame('PRODUCT-2', $newProductDescription);
-        $this->assertSame('', $newProductSellerId);
-        $this->assertSame('', $newProductBuyerId);
-        $this->assertSame('', $newProductGlobalId);
-        $this->assertSame('', $newProductGlobalIdType);
+        $this->assertNull($newProductSellerId);
+        $this->assertNull($newProductBuyerId);
+        $this->assertNull($newProductGlobalId);
+        $this->assertNull($newProductGlobalIdType);
         $this->assertSame('INTERNO', $newProductIndustryId);
-        $this->assertSame('', $newProductModelId);
-        $this->assertSame('', $newProductBatchId);
-        $this->assertSame('', $newProductBrandName);
-        $this->assertSame('', $newProductModelName);
-        $this->assertSame('', $newProductOriginTradeCountry);
+        $this->assertNull($newProductModelId);
+        $this->assertNull($newProductBatchId);
+        $this->assertNull($newProductBrandName);
+        $this->assertNull($newProductModelName);
+        $this->assertNull($newProductOriginTradeCountry);
 
         $this->assertTrue(static::$document->firstDocumentPositionNetPrice());
         static::$document->getDocumentPositionNetPrice($newNetPrice, $newNetPriceBasisQuantity, $newNetPriceBasisQuantityUnit);
@@ -601,22 +618,22 @@ final class FatturaPaProviderReaderTest extends TestCase
         static::$document->getDocumentPositionNetPriceTax($newTaxCategory, $newTaxType, $newTaxAmount, $newTaxPercent, $newExemptionReason, $newExemptionReasonCode);
 
         $this->assertSame('VAT', $newTaxCategory);
-        $this->assertSame('', $newTaxType);
+        $this->assertNull($newTaxType);
         $this->assertEqualsWithDelta(22.0, $newTaxAmount, PHP_FLOAT_EPSILON);
         $this->assertEqualsWithDelta(22.0, $newTaxPercent, PHP_FLOAT_EPSILON);
-        $this->assertSame('', $newExemptionReason);
-        $this->assertSame('', $newExemptionReasonCode);
+        $this->assertNull($newExemptionReason);
+        $this->assertNull($newExemptionReasonCode);
 
         static::$document->getDocumentPositionQuantities($newQuantity, $newQuantityUnit, $newChargeFreeQuantity, $newChargeFreeQuantityUnit, $newPackageQuantity, $newPackageQuantityUnit, $newPerPackageUnitQuantity, $newPerPackageUnitQuantityUnit);
 
         $this->assertEqualsWithDelta(1.0, $newQuantity, PHP_FLOAT_EPSILON);
         $this->assertSame('H87', $newQuantityUnit);
-        $this->assertEqualsWithDelta(0.0, $newChargeFreeQuantity, PHP_FLOAT_EPSILON);
-        $this->assertSame('', $newChargeFreeQuantityUnit);
-        $this->assertEqualsWithDelta(0.0, $newPackageQuantity, PHP_FLOAT_EPSILON);
-        $this->assertSame('', $newPackageQuantityUnit);
-        $this->assertEqualsWithDelta(0.0, $newPerPackageUnitQuantity, PHP_FLOAT_EPSILON);
-        $this->assertSame('', $newPerPackageUnitQuantityUnit);
+        $this->assertNull($newChargeFreeQuantity);
+        $this->assertNull($newChargeFreeQuantityUnit);
+        $this->assertNull($newPackageQuantity);
+        $this->assertNull($newPackageQuantityUnit);
+        $this->assertNull($newPerPackageUnitQuantity);
+        $this->assertNull($newPerPackageUnitQuantityUnit);
 
         $this->assertFalse(static::$document->firstDocumentPositionBillingPeriod());
 
@@ -624,11 +641,11 @@ final class FatturaPaProviderReaderTest extends TestCase
         static::$document->getDocumentPositionTax($newTaxCategory, $newTaxType, $newTaxAmount, $newTaxPercent, $newExemptionReason, $newExemptionReasonCode);
 
         $this->assertSame('VAT', $newTaxCategory);
-        $this->assertSame('', $newTaxType);
+        $this->assertNull($newTaxType);
         $this->assertEqualsWithDelta(22.0, $newTaxAmount, PHP_FLOAT_EPSILON);
         $this->assertEqualsWithDelta(22.0, $newTaxPercent, PHP_FLOAT_EPSILON);
-        $this->assertSame('', $newExemptionReason);
-        $this->assertSame('', $newExemptionReasonCode);
+        $this->assertNull($newExemptionReason);
+        $this->assertNull($newExemptionReasonCode);
         $this->assertFalse(static::$document->nextDocumentPositionTax());
 
         $this->assertFalse(static::$document->firstDocumentPositionAllowanceCharge());
@@ -637,8 +654,8 @@ final class FatturaPaProviderReaderTest extends TestCase
         static::$document->getDocumentPositionSummation($newNetAmount, $newChargeTotalAmount, $newDiscountTotalAmount, $newTaxTotalAmount, $newGrossAmount);
 
         $this->assertEqualsWithDelta(100.0, $newNetAmount, PHP_FLOAT_EPSILON);
-        $this->assertEqualsWithDelta(0.0, $newChargeTotalAmount, PHP_FLOAT_EPSILON);
-        $this->assertEqualsWithDelta(0.0, $newDiscountTotalAmount, PHP_FLOAT_EPSILON);
+        $this->assertNull($newChargeTotalAmount);
+        $this->assertNull($newDiscountTotalAmount);
         $this->assertEqualsWithDelta(22.0, $newTaxTotalAmount, PHP_FLOAT_EPSILON);
         $this->assertEqualsWithDelta(122.0, $newGrossAmount, PHP_FLOAT_EPSILON);
 
@@ -647,87 +664,446 @@ final class FatturaPaProviderReaderTest extends TestCase
 
     public function testConvertToDTO(): void
     {
-        static::$document->convertToDTO($newDocumentDTO);
+        static::$document->convertToDTO($documentDTO);
 
-        $this->assertInstanceOf(InvoiceSuiteDocumentHeaderDTO::class, $newDocumentDTO);
-        $documentDTO = $newDocumentDTO;
+        $this->assertInstanceOf(InvoiceSuiteDocumentHeaderDTO::class, $documentDTO);
+
+        // General information
 
         $this->assertSame('2026-07-000001', $documentDTO->getNumber());
         $this->assertSame('380', $documentDTO->getType());
-        $this->assertSame('20260718', $documentDTO->getDate()?->format('Ymd'));
+        $this->assertNull($documentDTO->getDescription());
+        $this->assertNull($documentDTO->getLanguage());
+        $this->assertInstanceOf(DateTimeInterface::class, $documentDTO->getDate());
+        $this->assertSame('20260718', $documentDTO->getDate()->format('Ymd'));
+        $this->assertNull($documentDTO->getCompleteDate());
         $this->assertSame('EUR', $documentDTO->getCurrency());
+        $this->assertNull($documentDTO->getTaxCurrency());
+        $this->assertNull($documentDTO->getIsCopy());
+        $this->assertNull($documentDTO->getIsTest());
+
+        // Supply chain events
+
+        $this->assertSame([], $documentDTO->getSupplyChainEvents());
+
+        // Notes
+
         $this->assertCount(2, $documentDTO->getNotes());
-        $this->assertSame('First invoice note', $documentDTO->getNotes()[0]->getContent());
-        $this->assertSame('Second invoice note', $documentDTO->getNotes()[1]->getContent());
+
+        $note = $documentDTO->getNotes()[0];
+
+        $this->assertInstanceOf(InvoiceSuiteNoteDTO::class, $note);
+        $this->assertSame('First invoice note', $note->getContent());
+        $this->assertNull($note->getContentCode());
+        $this->assertNull($note->getSubjectCode());
+
+        $note = $documentDTO->getNotes()[1];
+
+        $this->assertInstanceOf(InvoiceSuiteNoteDTO::class, $note);
+        $this->assertSame('Second invoice note', $note->getContent());
+        $this->assertNull($note->getContentCode());
+        $this->assertNull($note->getSubjectCode());
+
+        // Billing periods
+
+        $this->assertSame([], $documentDTO->getBillingPeriods());
+
+        // Posting references
+
+        $this->assertSame([], $documentDTO->getPostingReferences());
+
+        // Seller order references
+
+        $this->assertSame([], $documentDTO->getSellerOrderReferences());
+
+        // Buyer order references
 
         $this->assertCount(1, $documentDTO->getBuyerOrderReferences());
-        $this->assertSame('ORDER-1', $documentDTO->getBuyerOrderReferences()[0]->getReferenceNumber());
-        $this->assertSame('20260701', $documentDTO->getBuyerOrderReferences()[0]->getReferenceDate()?->format('Ymd'));
+
+        $buyerOrderReference = $documentDTO->getBuyerOrderReferences()[0];
+
+        $this->assertInstanceOf(InvoiceSuiteReferenceDocumentDTO::class, $buyerOrderReference);
+        $this->assertSame('ORDER-1', $buyerOrderReference->getReferenceNumber());
+        $this->assertInstanceOf(DateTimeInterface::class, $buyerOrderReference->getReferenceDate());
+        $this->assertSame('20260701', $buyerOrderReference->getReferenceDate()->format('Ymd'));
+
+        // Quotation references
+
+        $this->assertSame([], $documentDTO->getQuotationReferences());
+
+        // Contract references
+
         $this->assertCount(2, $documentDTO->getContractReferences());
-        $this->assertSame('CONTRACT-1', $documentDTO->getContractReferences()[0]->getReferenceNumber());
-        $this->assertSame('CONTRACT-2', $documentDTO->getContractReferences()[1]->getReferenceNumber());
+
+        $contractReference = $documentDTO->getContractReferences()[0];
+
+        $this->assertInstanceOf(InvoiceSuiteReferenceDocumentDTO::class, $contractReference);
+        $this->assertSame('CONTRACT-1', $contractReference->getReferenceNumber());
+        $this->assertInstanceOf(DateTimeInterface::class, $contractReference->getReferenceDate());
+        $this->assertSame('20260601', $contractReference->getReferenceDate()->format('Ymd'));
+
+        $contractReference = $documentDTO->getContractReferences()[1];
+
+        $this->assertInstanceOf(InvoiceSuiteReferenceDocumentDTO::class, $contractReference);
+        $this->assertSame('CONTRACT-2', $contractReference->getReferenceNumber());
+        $this->assertInstanceOf(DateTimeInterface::class, $contractReference->getReferenceDate());
+        $this->assertSame('20260602', $contractReference->getReferenceDate()->format('Ymd'));
+
+        // Additional references
+
+        $this->assertSame([], $documentDTO->getAdditionalReferences());
+
+        // Invoice references
+
         $this->assertCount(2, $documentDTO->getInvoiceReferences());
-        $this->assertSame('INVOICE-REF-1', $documentDTO->getInvoiceReferences()[0]->getReferenceNumber());
-        $this->assertSame('INVOICE-REF-2', $documentDTO->getInvoiceReferences()[1]->getReferenceNumber());
+
+        $invoiceReference = $documentDTO->getInvoiceReferences()[0];
+
+        $this->assertInstanceOf(InvoiceSuiteReferenceDocumentExtDTO::class, $invoiceReference);
+        $this->assertSame('INVOICE-REF-1', $invoiceReference->getReferenceNumber());
+        $this->assertInstanceOf(DateTimeInterface::class, $invoiceReference->getReferenceDate());
+        $this->assertSame('20260501', $invoiceReference->getReferenceDate()->format('Ymd'));
+        $this->assertNull($invoiceReference->getTypeCode());
+        $this->assertNull($invoiceReference->getReferenceTypeCode());
+        $this->assertNull($invoiceReference->getDescription());
+        $this->assertNull($invoiceReference->getAttachment());
+
+        $invoiceReference = $documentDTO->getInvoiceReferences()[1];
+
+        $this->assertInstanceOf(InvoiceSuiteReferenceDocumentExtDTO::class, $invoiceReference);
+        $this->assertSame('INVOICE-REF-2', $invoiceReference->getReferenceNumber());
+        $this->assertInstanceOf(DateTimeInterface::class, $invoiceReference->getReferenceDate());
+        $this->assertSame('20260502', $invoiceReference->getReferenceDate()->format('Ymd'));
+        $this->assertNull($invoiceReference->getTypeCode());
+        $this->assertNull($invoiceReference->getReferenceTypeCode());
+        $this->assertNull($invoiceReference->getDescription());
+        $this->assertNull($invoiceReference->getAttachment());
+
+        // Project references
+
+        $this->assertSame([], $documentDTO->getProjectReferences());
+
+        // Ultimate customer order references
+
+        $this->assertSame([], $documentDTO->getUltimateCustomerOrderReferences());
+
+        // Despatch advice references
+
+        $this->assertSame([], $documentDTO->getDespatchAdviceReferences());
+
+        // Receiving advice references
+
+        $this->assertSame([], $documentDTO->getReceivingAdviceReferences());
+
+        // Delivery note references
+
+        $this->assertSame([], $documentDTO->getDeliveryNoteReferences());
+
+        // Seller party
 
         $sellerParty = $documentDTO->getSellerParty();
 
         $this->assertInstanceOf(InvoiceSuitePartyDTO::class, $sellerParty);
-        $this->assertSame('Example Seller S.r.l.', $sellerParty->getNames()[0]);
-        $this->assertArrayNotHasKey(0, $sellerParty->getDescriptions());
-        $this->assertSame('VA', $sellerParty->getTaxRegistrations()[0]->getIdType());
-        $this->assertSame('12345678901', $sellerParty->getTaxRegistrations()[0]->getId());
-        $this->assertSame('FC', $sellerParty->getTaxRegistrations()[1]->getIdType());
-        $this->assertSame('SELLERFISCAL01', $sellerParty->getTaxRegistrations()[1]->getId());
-        $sellerAddress = $sellerParty->getAddresses()[0];
+        $this->assertSame(['Example Seller S.r.l.'], $sellerParty->getNames());
+        $this->assertSame([], $sellerParty->getDescriptions());
+        $this->assertSame([], $sellerParty->getRoleCodes());
+        $this->assertSame([], $sellerParty->getIds());
+        $this->assertSame([], $sellerParty->getGlobalIds());
 
-        $this->assertSame('Via Roma 1', $sellerAddress->getAddressLine1());
-        $this->assertNull($sellerAddress->getAddressLine2());
-        $this->assertNull($sellerAddress->getAddressLine3());
-        $this->assertSame('00100', $sellerAddress->getPostcode());
-        $this->assertSame('Roma', $sellerAddress->getCity());
-        $this->assertSame('IT', $sellerAddress->getCountry());
-        $this->assertSame('RM', $sellerAddress->getSubDivision());
-        $sellerContact = $sellerParty->getContacts()[0];
+        $this->assertCount(2, $sellerParty->getTaxRegistrations());
 
-        $this->assertNull($sellerContact->getPersonName());
-        $this->assertNull($sellerContact->getDepartmentName());
-        $this->assertSame('06123456', $sellerContact->getPhoneNumber());
-        $this->assertSame('06654321', $sellerContact->getFaxNumber());
-        $this->assertSame('seller@example.it', $sellerContact->getEmailAddress());
+        $taxRegistration = $sellerParty->getTaxRegistrations()[0];
+
+        $this->assertInstanceOf(InvoiceSuiteIdDTO::class, $taxRegistration);
+        $this->assertSame('12345678901', $taxRegistration->getId());
+        $this->assertSame('VA', $taxRegistration->getIdType());
+
+        $taxRegistration = $sellerParty->getTaxRegistrations()[1];
+
+        $this->assertInstanceOf(InvoiceSuiteIdDTO::class, $taxRegistration);
+        $this->assertSame('SELLERFISCAL01', $taxRegistration->getId());
+        $this->assertSame('FC', $taxRegistration->getIdType());
+
+        $this->assertCount(1, $sellerParty->getAddresses());
+
+        $address = $sellerParty->getAddresses()[0];
+
+        $this->assertInstanceOf(InvoiceSuiteAddressDTO::class, $address);
+        $this->assertSame('Via Roma 1', $address->getAddressLine1());
+        $this->assertNull($address->getAddressLine2());
+        $this->assertNull($address->getAddressLine3());
+        $this->assertSame('00100', $address->getPostcode());
+        $this->assertSame('Roma', $address->getCity());
+        $this->assertSame('IT', $address->getCountry());
+        $this->assertSame('RM', $address->getSubDivision());
+        $this->assertSame([], $sellerParty->getLegalOrganisations());
+
+        $this->assertCount(1, $sellerParty->getContacts());
+
+        $contact = $sellerParty->getContacts()[0];
+
+        $this->assertInstanceOf(InvoiceSuiteContactDTO::class, $contact);
+        $this->assertNull($contact->getPersonName());
+        $this->assertNull($contact->getDepartmentName());
+        $this->assertSame('06123456', $contact->getPhoneNumber());
+        $this->assertSame('06654321', $contact->getFaxNumber());
+        $this->assertSame('seller@example.it', $contact->getEmailAddress());
+        $this->assertSame([], $sellerParty->getCommunications());
+
+        // Buyer party
 
         $buyerParty = $documentDTO->getBuyerParty();
 
         $this->assertInstanceOf(InvoiceSuitePartyDTO::class, $buyerParty);
-        $this->assertSame('Example Buyer S.p.A.', $buyerParty->getNames()[0]);
-        $this->assertArrayNotHasKey(0, $buyerParty->getDescriptions());
-        $this->assertSame('VA', $buyerParty->getTaxRegistrations()[0]->getIdType());
-        $this->assertSame('98765432109', $buyerParty->getTaxRegistrations()[0]->getId());
-        $this->assertSame('FC', $buyerParty->getTaxRegistrations()[1]->getIdType());
-        $this->assertSame('BUYERFISCAL001', $buyerParty->getTaxRegistrations()[1]->getId());
-        $buyerAddress = $buyerParty->getAddresses()[0];
+        $this->assertSame(['Example Buyer S.p.A.'], $buyerParty->getNames());
+        $this->assertSame([], $buyerParty->getDescriptions());
+        $this->assertSame([], $buyerParty->getRoleCodes());
+        $this->assertSame([], $buyerParty->getIds());
+        $this->assertSame([], $buyerParty->getGlobalIds());
 
-        $this->assertSame('Via Milano 2', $buyerAddress->getAddressLine1());
-        $this->assertNull($buyerAddress->getAddressLine2());
-        $this->assertNull($buyerAddress->getAddressLine3());
-        $this->assertSame('20100', $buyerAddress->getPostcode());
-        $this->assertSame('Milano', $buyerAddress->getCity());
-        $this->assertSame('IT', $buyerAddress->getCountry());
-        $this->assertSame('MI', $buyerAddress->getSubDivision());
-        $this->assertSame('CODICE_DESTINATARIO', $buyerParty->getCommunications()[0]->getIdType());
-        $this->assertSame('ABC1234', $buyerParty->getCommunications()[0]->getId());
+        $this->assertCount(2, $buyerParty->getTaxRegistrations());
+
+        $taxRegistration = $buyerParty->getTaxRegistrations()[0];
+
+        $this->assertInstanceOf(InvoiceSuiteIdDTO::class, $taxRegistration);
+        $this->assertSame('98765432109', $taxRegistration->getId());
+        $this->assertSame('VA', $taxRegistration->getIdType());
+
+        $taxRegistration = $buyerParty->getTaxRegistrations()[1];
+
+        $this->assertInstanceOf(InvoiceSuiteIdDTO::class, $taxRegistration);
+        $this->assertSame('BUYERFISCAL001', $taxRegistration->getId());
+        $this->assertSame('FC', $taxRegistration->getIdType());
+
+        $this->assertCount(1, $buyerParty->getAddresses());
+
+        $address = $buyerParty->getAddresses()[0];
+
+        $this->assertInstanceOf(InvoiceSuiteAddressDTO::class, $address);
+        $this->assertSame('Via Milano 2', $address->getAddressLine1());
+        $this->assertNull($address->getAddressLine2());
+        $this->assertNull($address->getAddressLine3());
+        $this->assertSame('20100', $address->getPostcode());
+        $this->assertSame('Milano', $address->getCity());
+        $this->assertSame('IT', $address->getCountry());
+        $this->assertSame('MI', $address->getSubDivision());
+        $this->assertSame([], $buyerParty->getLegalOrganisations());
+        $this->assertSame([], $buyerParty->getContacts());
+
+        $this->assertCount(1, $buyerParty->getCommunications());
+
+        $communication = $buyerParty->getCommunications()[0];
+
+        $this->assertInstanceOf(InvoiceSuiteCommunicationDTO::class, $communication);
+        $this->assertSame('ABC1234', $communication->getId());
+        $this->assertSame('CODICE_DESTINATARIO', $communication->getIdType());
+
+        // Seller tax representative party
 
         $sellerTaxRepresentativeParty = $documentDTO->getSellerTaxRepresentativeParty();
 
         $this->assertInstanceOf(InvoiceSuitePartyDTO::class, $sellerTaxRepresentativeParty);
-        $this->assertSame('Tax Representative S.r.l.', $sellerTaxRepresentativeParty->getNames()[0]);
-        $this->assertArrayNotHasKey(0, $sellerTaxRepresentativeParty->getDescriptions());
-        $this->assertSame('VA', $sellerTaxRepresentativeParty->getTaxRegistrations()[0]->getIdType());
-        $this->assertSame('11111111111', $sellerTaxRepresentativeParty->getTaxRegistrations()[0]->getId());
+        $this->assertSame(['Tax Representative S.r.l.'], $sellerTaxRepresentativeParty->getNames());
+        $this->assertSame([], $sellerTaxRepresentativeParty->getDescriptions());
+        $this->assertSame([], $sellerTaxRepresentativeParty->getRoleCodes());
+        $this->assertSame([], $sellerTaxRepresentativeParty->getIds());
+        $this->assertSame([], $sellerTaxRepresentativeParty->getGlobalIds());
+
+        $this->assertCount(1, $sellerTaxRepresentativeParty->getTaxRegistrations());
+
+        $taxRegistration = $sellerTaxRepresentativeParty->getTaxRegistrations()[0];
+
+        $this->assertInstanceOf(InvoiceSuiteIdDTO::class, $taxRegistration);
+        $this->assertSame('11111111111', $taxRegistration->getId());
+        $this->assertSame('VA', $taxRegistration->getIdType());
+        $this->assertSame([], $sellerTaxRepresentativeParty->getAddresses());
+        $this->assertSame([], $sellerTaxRepresentativeParty->getLegalOrganisations());
+        $this->assertSame([], $sellerTaxRepresentativeParty->getContacts());
+        $this->assertSame([], $sellerTaxRepresentativeParty->getCommunications());
+
+        // Buyer tax representative party
+
+        $buyerTaxRepresentativeParty = $documentDTO->getBuyerTaxRepresentativeParty();
+
+        $this->assertInstanceOf(InvoiceSuitePartyDTO::class, $buyerTaxRepresentativeParty);
+        $this->assertSame([], $buyerTaxRepresentativeParty->getNames());
+        $this->assertSame([], $buyerTaxRepresentativeParty->getDescriptions());
+        $this->assertSame([], $buyerTaxRepresentativeParty->getRoleCodes());
+        $this->assertSame([], $buyerTaxRepresentativeParty->getIds());
+        $this->assertSame([], $buyerTaxRepresentativeParty->getGlobalIds());
+        $this->assertSame([], $buyerTaxRepresentativeParty->getTaxRegistrations());
+        $this->assertSame([], $buyerTaxRepresentativeParty->getAddresses());
+        $this->assertSame([], $buyerTaxRepresentativeParty->getLegalOrganisations());
+        $this->assertSame([], $buyerTaxRepresentativeParty->getContacts());
+        $this->assertSame([], $buyerTaxRepresentativeParty->getCommunications());
+
+        // Sales agent party
+
+        $salesAgentParty = $documentDTO->getSalesAgentParty();
+
+        $this->assertInstanceOf(InvoiceSuitePartyDTO::class, $salesAgentParty);
+        $this->assertSame([], $salesAgentParty->getNames());
+        $this->assertSame([], $salesAgentParty->getDescriptions());
+        $this->assertSame([], $salesAgentParty->getRoleCodes());
+        $this->assertSame([], $salesAgentParty->getIds());
+        $this->assertSame([], $salesAgentParty->getGlobalIds());
+        $this->assertSame([], $salesAgentParty->getTaxRegistrations());
+        $this->assertSame([], $salesAgentParty->getAddresses());
+        $this->assertSame([], $salesAgentParty->getLegalOrganisations());
+        $this->assertSame([], $salesAgentParty->getContacts());
+        $this->assertSame([], $salesAgentParty->getCommunications());
+
+        // Buyer agent party
+
+        $buyerAgentParty = $documentDTO->getBuyerAgentParty();
+
+        $this->assertInstanceOf(InvoiceSuitePartyDTO::class, $buyerAgentParty);
+        $this->assertSame([], $buyerAgentParty->getNames());
+        $this->assertSame([], $buyerAgentParty->getDescriptions());
+        $this->assertSame([], $buyerAgentParty->getRoleCodes());
+        $this->assertSame([], $buyerAgentParty->getIds());
+        $this->assertSame([], $buyerAgentParty->getGlobalIds());
+        $this->assertSame([], $buyerAgentParty->getTaxRegistrations());
+        $this->assertSame([], $buyerAgentParty->getAddresses());
+        $this->assertSame([], $buyerAgentParty->getLegalOrganisations());
+        $this->assertSame([], $buyerAgentParty->getContacts());
+        $this->assertSame([], $buyerAgentParty->getCommunications());
+
+        // Product end user party
+
+        $productEndUserParty = $documentDTO->getProductEndUserParty();
+
+        $this->assertInstanceOf(InvoiceSuitePartyDTO::class, $productEndUserParty);
+        $this->assertSame([], $productEndUserParty->getNames());
+        $this->assertSame([], $productEndUserParty->getDescriptions());
+        $this->assertSame([], $productEndUserParty->getRoleCodes());
+        $this->assertSame([], $productEndUserParty->getIds());
+        $this->assertSame([], $productEndUserParty->getGlobalIds());
+        $this->assertSame([], $productEndUserParty->getTaxRegistrations());
+        $this->assertSame([], $productEndUserParty->getAddresses());
+        $this->assertSame([], $productEndUserParty->getLegalOrganisations());
+        $this->assertSame([], $productEndUserParty->getContacts());
+        $this->assertSame([], $productEndUserParty->getCommunications());
+
+        // Ship to party
+
+        $shipToParty = $documentDTO->getShipToParty();
+
+        $this->assertInstanceOf(InvoiceSuitePartyDTO::class, $shipToParty);
+        $this->assertSame([], $shipToParty->getNames());
+        $this->assertSame([], $shipToParty->getDescriptions());
+        $this->assertSame([], $shipToParty->getRoleCodes());
+        $this->assertSame([], $shipToParty->getIds());
+        $this->assertSame([], $shipToParty->getGlobalIds());
+        $this->assertSame([], $shipToParty->getTaxRegistrations());
+        $this->assertSame([], $shipToParty->getAddresses());
+        $this->assertSame([], $shipToParty->getLegalOrganisations());
+        $this->assertSame([], $shipToParty->getContacts());
+        $this->assertSame([], $shipToParty->getCommunications());
+
+        // Ultimate ship to party
+
+        $ultimateShipToParty = $documentDTO->getUltimateShipToParty();
+
+        $this->assertInstanceOf(InvoiceSuitePartyDTO::class, $ultimateShipToParty);
+        $this->assertSame([], $ultimateShipToParty->getNames());
+        $this->assertSame([], $ultimateShipToParty->getDescriptions());
+        $this->assertSame([], $ultimateShipToParty->getRoleCodes());
+        $this->assertSame([], $ultimateShipToParty->getIds());
+        $this->assertSame([], $ultimateShipToParty->getGlobalIds());
+        $this->assertSame([], $ultimateShipToParty->getTaxRegistrations());
+        $this->assertSame([], $ultimateShipToParty->getAddresses());
+        $this->assertSame([], $ultimateShipToParty->getLegalOrganisations());
+        $this->assertSame([], $ultimateShipToParty->getContacts());
+        $this->assertSame([], $ultimateShipToParty->getCommunications());
+
+        // Ship from party
+
+        $shipFromParty = $documentDTO->getShipFromParty();
+
+        $this->assertInstanceOf(InvoiceSuitePartyDTO::class, $shipFromParty);
+        $this->assertSame([], $shipFromParty->getNames());
+        $this->assertSame([], $shipFromParty->getDescriptions());
+        $this->assertSame([], $shipFromParty->getRoleCodes());
+        $this->assertSame([], $shipFromParty->getIds());
+        $this->assertSame([], $shipFromParty->getGlobalIds());
+        $this->assertSame([], $shipFromParty->getTaxRegistrations());
+        $this->assertSame([], $shipFromParty->getAddresses());
+        $this->assertSame([], $shipFromParty->getLegalOrganisations());
+        $this->assertSame([], $shipFromParty->getContacts());
+        $this->assertSame([], $shipFromParty->getCommunications());
+
+        // Invoicer party
+
+        $invoicerParty = $documentDTO->getInvoicerParty();
+
+        $this->assertInstanceOf(InvoiceSuitePartyDTO::class, $invoicerParty);
+        $this->assertSame([], $invoicerParty->getNames());
+        $this->assertSame([], $invoicerParty->getDescriptions());
+        $this->assertSame([], $invoicerParty->getRoleCodes());
+        $this->assertSame([], $invoicerParty->getIds());
+        $this->assertSame([], $invoicerParty->getGlobalIds());
+        $this->assertSame([], $invoicerParty->getTaxRegistrations());
+        $this->assertSame([], $invoicerParty->getAddresses());
+        $this->assertSame([], $invoicerParty->getLegalOrganisations());
+        $this->assertSame([], $invoicerParty->getContacts());
+        $this->assertSame([], $invoicerParty->getCommunications());
+
+        // Invoicee party
+
+        $invoiceeParty = $documentDTO->getInvoiceeParty();
+
+        $this->assertInstanceOf(InvoiceSuitePartyDTO::class, $invoiceeParty);
+        $this->assertSame([], $invoiceeParty->getNames());
+        $this->assertSame([], $invoiceeParty->getDescriptions());
+        $this->assertSame([], $invoiceeParty->getRoleCodes());
+        $this->assertSame([], $invoiceeParty->getIds());
+        $this->assertSame([], $invoiceeParty->getGlobalIds());
+        $this->assertSame([], $invoiceeParty->getTaxRegistrations());
+        $this->assertSame([], $invoiceeParty->getAddresses());
+        $this->assertSame([], $invoiceeParty->getLegalOrganisations());
+        $this->assertSame([], $invoiceeParty->getContacts());
+        $this->assertSame([], $invoiceeParty->getCommunications());
+
+        // Payee party
+
+        $payeeParty = $documentDTO->getPayeeParty();
+
+        $this->assertInstanceOf(InvoiceSuitePartyDTO::class, $payeeParty);
+        $this->assertSame([], $payeeParty->getNames());
+        $this->assertSame([], $payeeParty->getDescriptions());
+        $this->assertSame([], $payeeParty->getRoleCodes());
+        $this->assertSame([], $payeeParty->getIds());
+        $this->assertSame([], $payeeParty->getGlobalIds());
+        $this->assertSame([], $payeeParty->getTaxRegistrations());
+        $this->assertSame([], $payeeParty->getAddresses());
+        $this->assertSame([], $payeeParty->getLegalOrganisations());
+        $this->assertSame([], $payeeParty->getContacts());
+        $this->assertSame([], $payeeParty->getCommunications());
+
+        // Payer party
+
+        $payerParty = $documentDTO->getPayerParty();
+
+        $this->assertInstanceOf(InvoiceSuitePartyDTO::class, $payerParty);
+        $this->assertSame([], $payerParty->getNames());
+        $this->assertSame([], $payerParty->getDescriptions());
+        $this->assertSame([], $payerParty->getRoleCodes());
+        $this->assertSame([], $payerParty->getIds());
+        $this->assertSame([], $payerParty->getGlobalIds());
+        $this->assertSame([], $payerParty->getTaxRegistrations());
+        $this->assertSame([], $payerParty->getAddresses());
+        $this->assertSame([], $payerParty->getLegalOrganisations());
+        $this->assertSame([], $payerParty->getContacts());
+        $this->assertSame([], $payerParty->getCommunications());
+
+        // Payment means
 
         $this->assertCount(1, $documentDTO->getPaymentMeans());
+
         $paymentMean = $documentDTO->getPaymentMeans()[0];
 
+        $this->assertInstanceOf(InvoiceSuitePaymentMeanDTO::class, $paymentMean);
         $this->assertSame('MP05', $paymentMean->getTypeCode());
         $this->assertSame('Example Bank', $paymentMean->getName());
         $this->assertNull($paymentMean->getFinancialCardId());
@@ -739,133 +1115,464 @@ final class FatturaPaProviderReaderTest extends TestCase
         $this->assertSame('BCITITMM', $paymentMean->getPayeeBic());
         $this->assertSame('PAYMENT-REF-1', $paymentMean->getPaymentReference());
         $this->assertNull($paymentMean->getMandate());
+        $this->assertNull($paymentMean->getBuyerAccountName());
+
+        // Payment terms
 
         $this->assertCount(1, $documentDTO->getPaymentTerms());
+
         $paymentTerm = $documentDTO->getPaymentTerms()[0];
 
+        $this->assertInstanceOf(InvoiceSuitePaymentTermDTO::class, $paymentTerm);
         $this->assertSame('TP01', $paymentTerm->getDescription());
-        $this->assertSame('20260817', $paymentTerm->getDueDate()?->format('Ymd'));
-        $this->assertNull($paymentTerm->getMandate());
+        $this->assertInstanceOf(DateTimeInterface::class, $paymentTerm->getDueDate());
+        $this->assertSame('20260817', $paymentTerm->getDueDate()->format('Ymd'));
+
         $this->assertCount(1, $paymentTerm->getDiscountTerms());
-        $this->assertEqualsWithDelta(0.0, $paymentTerm->getDiscountTerms()[0]->getBaseAmount(), PHP_FLOAT_EPSILON);
-        $this->assertEqualsWithDelta(2.5, $paymentTerm->getDiscountTerms()[0]->getDiscountAmount(), PHP_FLOAT_EPSILON);
-        $this->assertEqualsWithDelta(0.0, $paymentTerm->getDiscountTerms()[0]->getDiscountPercent(), PHP_FLOAT_EPSILON);
-        $this->assertSame('20260801', $paymentTerm->getDiscountTerms()[0]->getBaseDate()?->format('Ymd'));
+
+        $discountTerm = $paymentTerm->getDiscountTerms()[0];
+
+        $this->assertInstanceOf(InvoiceSuitePaymentTermDiscountDTO::class, $discountTerm);
+        $this->assertNull($discountTerm->getBaseAmount());
+        $this->assertEqualsWithDelta(2.5, $discountTerm->getDiscountAmount(), PHP_FLOAT_EPSILON);
+        $this->assertNull($discountTerm->getDiscountPercent());
+        $this->assertInstanceOf(DateTimeInterface::class, $discountTerm->getBaseDate());
+        $this->assertSame('20260801', $discountTerm->getBaseDate()->format('Ymd'));
+
+        $period = $discountTerm->getPeriod();
+
+        $this->assertInstanceOf(InvoiceSuitePeriodDTO::class, $period);
+        $this->assertNull($period->getPeriod());
+        $this->assertNull($period->getPeriodUnit());
+
         $this->assertCount(1, $paymentTerm->getPenaltyTerms());
-        $this->assertEqualsWithDelta(0.0, $paymentTerm->getPenaltyTerms()[0]->getBaseAmount(), PHP_FLOAT_EPSILON);
-        $this->assertEqualsWithDelta(5.0, $paymentTerm->getPenaltyTerms()[0]->getPenaltyAmount(), PHP_FLOAT_EPSILON);
-        $this->assertEqualsWithDelta(0.0, $paymentTerm->getPenaltyTerms()[0]->getPenaltyPercent(), PHP_FLOAT_EPSILON);
-        $this->assertSame('20260818', $paymentTerm->getPenaltyTerms()[0]->getBaseDate()?->format('Ymd'));
 
-        $this->assertCount(1, $documentDTO->getTaxes());
-        $documentTax = $documentDTO->getTaxes()[0];
+        $penaltyTerm = $paymentTerm->getPenaltyTerms()[0];
 
-        $this->assertSame('VAT', $documentTax->getCategory());
-        $this->assertSame('I', $documentTax->getType());
-        $this->assertEqualsWithDelta(200.12, $documentTax->getBasisAmount(), PHP_FLOAT_EPSILON);
-        $this->assertEqualsWithDelta(44.03, $documentTax->getAmount(), PHP_FLOAT_EPSILON);
-        $this->assertEqualsWithDelta(22.0, $documentTax->getPercent(), PHP_FLOAT_EPSILON);
-        $this->assertNull($documentTax->getExemptionReason());
-        $this->assertNull($documentTax->getExemptionReasonCode());
+        $this->assertInstanceOf(InvoiceSuitePaymentTermPenaltyDTO::class, $penaltyTerm);
+        $this->assertNull($penaltyTerm->getBaseAmount());
+        $this->assertEqualsWithDelta(5.0, $penaltyTerm->getPenaltyAmount(), PHP_FLOAT_EPSILON);
+        $this->assertNull($penaltyTerm->getPenaltyPercent());
+        $this->assertInstanceOf(DateTimeInterface::class, $penaltyTerm->getBaseDate());
+        $this->assertSame('20260818', $penaltyTerm->getBaseDate()->format('Ymd'));
 
-        $this->assertCount(1, $documentDTO->getSummations());
-        $documentSummation = $documentDTO->getSummations()[0];
+        $period = $penaltyTerm->getPeriod();
 
-        $this->assertEqualsWithDelta(200.12, $documentSummation->getNetAmount(), PHP_FLOAT_EPSILON);
-        $this->assertEqualsWithDelta(0.0, $documentSummation->getChargeTotalAmount(), PHP_FLOAT_EPSILON);
-        $this->assertEqualsWithDelta(0.0, $documentSummation->getDiscountTotalAmount(), PHP_FLOAT_EPSILON);
-        $this->assertEqualsWithDelta(200.12, $documentSummation->getTaxBasisAmount(), PHP_FLOAT_EPSILON);
-        $this->assertEqualsWithDelta(44.03, $documentSummation->getTaxTotalAmount(), PHP_FLOAT_EPSILON);
-        $this->assertEqualsWithDelta(0.0, $documentSummation->getTaxTotalAmount2(), PHP_FLOAT_EPSILON);
-        $this->assertEqualsWithDelta(244.15, $documentSummation->getGrossAmount(), PHP_FLOAT_EPSILON);
-        $this->assertEqualsWithDelta(244.15, $documentSummation->getDueAmount(), PHP_FLOAT_EPSILON);
-        $this->assertEqualsWithDelta(0.0, $documentSummation->getPrepaidAmount(), PHP_FLOAT_EPSILON);
-        $this->assertEqualsWithDelta(0.0, $documentSummation->getRoungingAmount(), PHP_FLOAT_EPSILON);
+        $this->assertInstanceOf(InvoiceSuitePeriodDTO::class, $period);
+        $this->assertNull($period->getPeriod());
+        $this->assertNull($period->getPeriodUnit());
+        $this->assertNull($paymentTerm->getMandate());
+
+        // Creditor references
+
+        $this->assertSame([], $documentDTO->getCreditorReferences());
+
+        // Payment references
+
+        $this->assertCount(1, $documentDTO->getPaymentReferences());
+
+        $paymentReference = $documentDTO->getPaymentReferences()[0];
+
+        $this->assertInstanceOf(InvoiceSuiteIdDTO::class, $paymentReference);
+        $this->assertSame('PAYMENT-REF-1', $paymentReference->getId());
+        $this->assertNull($paymentReference->getIdType());
+
+        // Buyer references
+
+        $this->assertCount(1, $documentDTO->getBuyerReferences());
+
+        $buyerReference = $documentDTO->getBuyerReferences()[0];
+
+        $this->assertInstanceOf(InvoiceSuiteIdDTO::class, $buyerReference);
+        $this->assertNull($buyerReference->getId());
+        $this->assertNull($buyerReference->getIdType());
+
+        // Positions
 
         $this->assertCount(2, $documentDTO->getPositions());
-        $firstPosition = $documentDTO->getPositions()[0];
 
-        $this->assertSame('1', $firstPosition->getLineId());
-        $firstProduct = $firstPosition->getProduct();
+        $position = $documentDTO->getPositions()[0];
 
-        $this->assertInstanceOf(InvoiceSuiteProductDTO::class, $firstProduct);
-        $this->assertSame('PRODUCT-1', $firstProduct->getId());
-        $this->assertSame('Consulting service', $firstProduct->getName());
-        $this->assertSame('Consulting service', $firstProduct->getDescription());
-        $this->assertSame('INTERNAL', $firstProduct->getIndustryId());
-        $firstNetPrice = $firstPosition->getNetPrice();
+        $this->assertInstanceOf(InvoiceSuiteDocumentPositionDTO::class, $position);
+        $this->assertSame('1', $position->getLineId());
+        $this->assertNull($position->getParentLineId());
+        $this->assertNull($position->getLineStatus());
+        $this->assertNull($position->getLineStatusReason());
+        $this->assertSame([], $position->getNote());
 
-        $this->assertInstanceOf(InvoiceSuitePriceNetDTO::class, $firstNetPrice);
-        $this->assertEqualsWithDelta(100.123456, $firstNetPrice->getAmount(), PHP_FLOAT_EPSILON);
-        $firstPriceQuantity = $firstNetPrice->getPriceQuantity();
+        $product = $position->getProduct();
 
-        $this->assertInstanceOf(InvoiceSuiteQuantityDTO::class, $firstPriceQuantity);
-        $this->assertEqualsWithDelta(1.0, $firstPriceQuantity->getQuantity(), PHP_FLOAT_EPSILON);
-        $this->assertSame('H87', $firstPriceQuantity->getQuantityUnit());
-        $firstBilledQuantity = $firstPosition->getQuantityBilled();
+        $this->assertInstanceOf(InvoiceSuiteProductDTO::class, $product);
+        $this->assertSame('PRODUCT-1', $product->getId());
+        $this->assertSame('Consulting service', $product->getName());
+        $this->assertSame('Consulting service', $product->getDescription());
+        $this->assertNull($product->getSellerId());
+        $this->assertNull($product->getBuyerId());
 
-        $this->assertInstanceOf(InvoiceSuiteQuantityDTO::class, $firstBilledQuantity);
-        $this->assertEqualsWithDelta(1.0, $firstBilledQuantity->getQuantity(), PHP_FLOAT_EPSILON);
-        $this->assertSame('H87', $firstBilledQuantity->getQuantityUnit());
-        $this->assertCount(1, $firstPosition->getBillingPeriods());
-        $this->assertSame('20260701', $firstPosition->getBillingPeriods()[0]->getStartDate()?->format('Ymd'));
-        $this->assertSame('20260715', $firstPosition->getBillingPeriods()[0]->getEndDate()?->format('Ymd'));
-        $this->assertCount(1, $firstPosition->getTaxes());
-        $this->assertSame('VAT', $firstPosition->getTaxes()[0]->getCategory());
-        $this->assertEqualsWithDelta(22.03, $firstPosition->getTaxes()[0]->getAmount(), PHP_FLOAT_EPSILON);
-        $this->assertEqualsWithDelta(22.0, $firstPosition->getTaxes()[0]->getPercent(), PHP_FLOAT_EPSILON);
-        $this->assertCount(1, $firstPosition->getAllowanceCharges());
-        $this->assertFalse($firstPosition->getAllowanceCharges()[0]->getChargeIndicator());
-        $this->assertEqualsWithDelta(1.123456, $firstPosition->getAllowanceCharges()[0]->getAmount(), PHP_FLOAT_EPSILON);
-        $this->assertEqualsWithDelta(1.5, $firstPosition->getAllowanceCharges()[0]->getPercent(), PHP_FLOAT_EPSILON);
-        $firstPositionSummation = $firstPosition->getSummation();
+        $globalId = $product->getGlobalId();
 
-        $this->assertInstanceOf(InvoiceSuitesummationLineDTO::class, $firstPositionSummation);
-        $this->assertEqualsWithDelta(100.123456, $firstPositionSummation->getNetAmount(), PHP_FLOAT_EPSILON);
-        $this->assertEqualsWithDelta(0.0, $firstPositionSummation->getChargeTotalAmount(), PHP_FLOAT_EPSILON);
-        $this->assertEqualsWithDelta(1.123456, $firstPositionSummation->getDiscountTotalAmount(), PHP_FLOAT_EPSILON);
-        $this->assertEqualsWithDelta(22.03, $firstPositionSummation->getTaxTotalAmount(), PHP_FLOAT_EPSILON);
-        $this->assertEqualsWithDelta(122.153456, $firstPositionSummation->getGrossAmount(), PHP_FLOAT_EPSILON);
+        $this->assertInstanceOf(InvoiceSuiteIdDTO::class, $globalId);
+        $this->assertNull($globalId->getId());
+        $this->assertNull($globalId->getIdType());
+        $this->assertSame('INTERNAL', $product->getIndustryId());
+        $this->assertNull($product->getModelId());
+        $this->assertNull($product->getBatchId());
+        $this->assertNull($product->getBrandName());
+        $this->assertNull($product->getModelName());
+        $this->assertNull($product->getOriginTradeCountry());
+        $this->assertSame([], $product->getCharacteristics());
+        $this->assertSame([], $product->getClassifications());
+        $this->assertSame([], $product->getReferenceProducts());
+        $this->assertSame([], $position->getSellerOrderReferences());
+        $this->assertSame([], $position->getBuyerOrderReferences());
+        $this->assertSame([], $position->getQuotationReferences());
+        $this->assertSame([], $position->getContractReferences());
+        $this->assertSame([], $position->getAdditionalReferences());
+        $this->assertSame([], $position->getUltimateCustomerOrderReferences());
+        $this->assertSame([], $position->getDespatchAdviceReferences());
+        $this->assertSame([], $position->getReceivingAdviceReferences());
+        $this->assertSame([], $position->getDeliveryNoteReferences());
+        $this->assertSame([], $position->getInvoiceReferences());
+        $this->assertSame([], $position->getAdditionalObjectReferences());
+        $this->assertNull($position->getGrossPrice());
 
-        $secondPosition = $documentDTO->getPositions()[1];
+        $netPrice = $position->getNetPrice();
 
-        $this->assertSame('2', $secondPosition->getLineId());
-        $secondProduct = $secondPosition->getProduct();
+        $this->assertInstanceOf(InvoiceSuitePriceNetDTO::class, $netPrice);
+        $this->assertEqualsWithDelta(100.123456, $netPrice->getAmount(), PHP_FLOAT_EPSILON);
 
-        $this->assertInstanceOf(InvoiceSuiteProductDTO::class, $secondProduct);
-        $this->assertSame('PRODUCT-2', $secondProduct->getId());
-        $this->assertSame('PRODUCT-2', $secondProduct->getName());
-        $this->assertSame('INTERNO', $secondProduct->getIndustryId());
-        $secondNetPrice = $secondPosition->getNetPrice();
+        $priceQuantity = $netPrice->getPriceQuantity();
 
-        $this->assertInstanceOf(InvoiceSuitePriceNetDTO::class, $secondNetPrice);
-        $this->assertEqualsWithDelta(100.0, $secondNetPrice->getAmount(), PHP_FLOAT_EPSILON);
-        $secondPriceQuantity = $secondNetPrice->getPriceQuantity();
+        $this->assertInstanceOf(InvoiceSuiteQuantityDTO::class, $priceQuantity);
+        $this->assertEqualsWithDelta(1.0, $priceQuantity->getQuantity(), PHP_FLOAT_EPSILON);
+        $this->assertSame('H87', $priceQuantity->getQuantityUnit());
 
-        $this->assertInstanceOf(InvoiceSuiteQuantityDTO::class, $secondPriceQuantity);
-        $this->assertEqualsWithDelta(1.0, $secondPriceQuantity->getQuantity(), PHP_FLOAT_EPSILON);
-        $this->assertSame('H87', $secondPriceQuantity->getQuantityUnit());
-        $secondBilledQuantity = $secondPosition->getQuantityBilled();
+        $this->assertCount(1, $netPrice->getTaxes());
 
-        $this->assertInstanceOf(InvoiceSuiteQuantityDTO::class, $secondBilledQuantity);
-        $this->assertEqualsWithDelta(1.0, $secondBilledQuantity->getQuantity(), PHP_FLOAT_EPSILON);
-        $this->assertSame('H87', $secondBilledQuantity->getQuantityUnit());
-        $this->assertCount(0, $secondPosition->getBillingPeriods());
-        $this->assertCount(1, $secondPosition->getTaxes());
-        $this->assertEqualsWithDelta(22.0, $secondPosition->getTaxes()[0]->getAmount(), PHP_FLOAT_EPSILON);
-        $this->assertEqualsWithDelta(22.0, $secondPosition->getTaxes()[0]->getPercent(), PHP_FLOAT_EPSILON);
-        $this->assertCount(0, $secondPosition->getAllowanceCharges());
-        $secondPositionSummation = $secondPosition->getSummation();
+        $tax = $netPrice->getTaxes()[0];
 
-        $this->assertInstanceOf(InvoiceSuitesummationLineDTO::class, $secondPositionSummation);
-        $this->assertEqualsWithDelta(100.0, $secondPositionSummation->getNetAmount(), PHP_FLOAT_EPSILON);
-        $this->assertEqualsWithDelta(0.0, $secondPositionSummation->getChargeTotalAmount(), PHP_FLOAT_EPSILON);
-        $this->assertEqualsWithDelta(0.0, $secondPositionSummation->getDiscountTotalAmount(), PHP_FLOAT_EPSILON);
-        $this->assertEqualsWithDelta(22.0, $secondPositionSummation->getTaxTotalAmount(), PHP_FLOAT_EPSILON);
-        $this->assertEqualsWithDelta(122.0, $secondPositionSummation->getGrossAmount(), PHP_FLOAT_EPSILON);
+        $this->assertInstanceOf(InvoiceSuiteTaxDTO::class, $tax);
+        $this->assertSame('VAT', $tax->getCategory());
+        $this->assertNull($tax->getType());
+        $this->assertNull($tax->getBasisAmount());
+        $this->assertEqualsWithDelta(22.03, $tax->getAmount(), PHP_FLOAT_EPSILON);
+        $this->assertEqualsWithDelta(22.0, $tax->getPercent(), PHP_FLOAT_EPSILON);
+        $this->assertNull($tax->getExemptionReason());
+        $this->assertNull($tax->getExemptionReasonCode());
+        $this->assertNull($tax->getDueDate());
+        $this->assertNull($tax->getDueCode());
 
-        $this->assertSame([], $newDocumentDTO?->getSellerParty()?->getRoleCodes());
-        $this->assertSame([], $newDocumentDTO?->getBuyerParty()?->getRoleCodes());
+        $quantityBilled = $position->getQuantityBilled();
+
+        $this->assertInstanceOf(InvoiceSuiteQuantityDTO::class, $quantityBilled);
+        $this->assertEqualsWithDelta(1.0, $quantityBilled->getQuantity(), PHP_FLOAT_EPSILON);
+        $this->assertSame('H87', $quantityBilled->getQuantityUnit());
+
+        $quantityChargeFree = $position->getQuantityChargeFree();
+
+        $this->assertInstanceOf(InvoiceSuiteQuantityDTO::class, $quantityChargeFree);
+        $this->assertNull($quantityChargeFree->getQuantity());
+        $this->assertNull($quantityChargeFree->getQuantityUnit());
+
+        $quantityPackage = $position->getQuantityPackage();
+
+        $this->assertInstanceOf(InvoiceSuiteQuantityDTO::class, $quantityPackage);
+        $this->assertNull($quantityPackage->getQuantity());
+        $this->assertNull($quantityPackage->getQuantityUnit());
+
+        $quantityPerPackage = $position->getQuantityPerPackage();
+
+        $this->assertInstanceOf(InvoiceSuiteQuantityDTO::class, $quantityPerPackage);
+        $this->assertNull($quantityPerPackage->getQuantity());
+        $this->assertNull($quantityPerPackage->getQuantityUnit());
+
+        $shipToParty = $position->getShipToParty();
+
+        $this->assertInstanceOf(InvoiceSuitePartyDTO::class, $shipToParty);
+        $this->assertSame([], $shipToParty->getNames());
+        $this->assertSame([], $shipToParty->getDescriptions());
+        $this->assertSame([], $shipToParty->getRoleCodes());
+        $this->assertSame([], $shipToParty->getIds());
+        $this->assertSame([], $shipToParty->getGlobalIds());
+        $this->assertSame([], $shipToParty->getTaxRegistrations());
+        $this->assertSame([], $shipToParty->getAddresses());
+        $this->assertSame([], $shipToParty->getLegalOrganisations());
+        $this->assertSame([], $shipToParty->getContacts());
+        $this->assertSame([], $shipToParty->getCommunications());
+
+        $ultimateShipToParty = $position->getUltimateShipToParty();
+
+        $this->assertInstanceOf(InvoiceSuitePartyDTO::class, $ultimateShipToParty);
+        $this->assertSame([], $ultimateShipToParty->getNames());
+        $this->assertSame([], $ultimateShipToParty->getDescriptions());
+        $this->assertSame([], $ultimateShipToParty->getRoleCodes());
+        $this->assertSame([], $ultimateShipToParty->getIds());
+        $this->assertSame([], $ultimateShipToParty->getGlobalIds());
+        $this->assertSame([], $ultimateShipToParty->getTaxRegistrations());
+        $this->assertSame([], $ultimateShipToParty->getAddresses());
+        $this->assertSame([], $ultimateShipToParty->getLegalOrganisations());
+        $this->assertSame([], $ultimateShipToParty->getContacts());
+        $this->assertSame([], $ultimateShipToParty->getCommunications());
+        $this->assertSame([], $position->getSupplyChainEvents());
+
+        $this->assertCount(1, $position->getBillingPeriods());
+
+        $billingPeriod = $position->getBillingPeriods()[0];
+
+        $this->assertInstanceOf(InvoiceSuiteDateRangeDTO::class, $billingPeriod);
+        $this->assertInstanceOf(DateTimeInterface::class, $billingPeriod->getStartDate());
+        $this->assertSame('20260701', $billingPeriod->getStartDate()->format('Ymd'));
+        $this->assertInstanceOf(DateTimeInterface::class, $billingPeriod->getEndDate());
+        $this->assertSame('20260715', $billingPeriod->getEndDate()->format('Ymd'));
+        $this->assertNull($billingPeriod->getDescription());
+        $this->assertSame([], $position->getPostingReferences());
+
+        $this->assertCount(1, $position->getTaxes());
+
+        $tax = $position->getTaxes()[0];
+
+        $this->assertInstanceOf(InvoiceSuiteTaxDTO::class, $tax);
+        $this->assertSame('VAT', $tax->getCategory());
+        $this->assertNull($tax->getType());
+        $this->assertNull($tax->getBasisAmount());
+        $this->assertEqualsWithDelta(22.03, $tax->getAmount(), PHP_FLOAT_EPSILON);
+        $this->assertEqualsWithDelta(22.0, $tax->getPercent(), PHP_FLOAT_EPSILON);
+        $this->assertNull($tax->getExemptionReason());
+        $this->assertNull($tax->getExemptionReasonCode());
+        $this->assertNull($tax->getDueDate());
+        $this->assertNull($tax->getDueCode());
+
+        $this->assertCount(1, $position->getAllowanceCharges());
+
+        $allowanceCharge = $position->getAllowanceCharges()[0];
+
+        $this->assertInstanceOf(InvoiceSuiteAllowanceChargeDTO::class, $allowanceCharge);
+        $this->assertFalse($allowanceCharge->getChargeIndicator());
+        $this->assertEqualsWithDelta(1.123456, $allowanceCharge->getAmount(), PHP_FLOAT_EPSILON);
+        $this->assertNull($allowanceCharge->getBaseAmount());
+        $this->assertEqualsWithDelta(1.5, $allowanceCharge->getPercent(), PHP_FLOAT_EPSILON);
+        $this->assertNull($allowanceCharge->getTaxCategory());
+        $this->assertNull($allowanceCharge->getTaxType());
+        $this->assertNull($allowanceCharge->getTaxPercent());
+        $this->assertNull($allowanceCharge->getReason());
+        $this->assertNull($allowanceCharge->getReasonCode());
+
+        $summation = $position->getSummation();
+
+        $this->assertInstanceOf(InvoiceSuitesummationLineDTO::class, $summation);
+        $this->assertEqualsWithDelta(100.123456, $summation->getNetAmount(), PHP_FLOAT_EPSILON);
+        $this->assertNull($summation->getChargeTotalAmount());
+        $this->assertEqualsWithDelta(1.123456, $summation->getDiscountTotalAmount(), PHP_FLOAT_EPSILON);
+        $this->assertEqualsWithDelta(22.03, $summation->getTaxTotalAmount(), PHP_FLOAT_EPSILON);
+        $this->assertEqualsWithDelta(122.153456, $summation->getGrossAmount(), PHP_FLOAT_EPSILON);
+
+        $position = $documentDTO->getPositions()[1];
+
+        $this->assertInstanceOf(InvoiceSuiteDocumentPositionDTO::class, $position);
+        $this->assertSame('2', $position->getLineId());
+        $this->assertNull($position->getParentLineId());
+        $this->assertNull($position->getLineStatus());
+        $this->assertNull($position->getLineStatusReason());
+        $this->assertSame([], $position->getNote());
+
+        $product = $position->getProduct();
+
+        $this->assertInstanceOf(InvoiceSuiteProductDTO::class, $product);
+        $this->assertSame('PRODUCT-2', $product->getId());
+        $this->assertSame('PRODUCT-2', $product->getName());
+        $this->assertSame('PRODUCT-2', $product->getDescription());
+        $this->assertNull($product->getSellerId());
+        $this->assertNull($product->getBuyerId());
+
+        $globalId = $product->getGlobalId();
+
+        $this->assertInstanceOf(InvoiceSuiteIdDTO::class, $globalId);
+        $this->assertNull($globalId->getId());
+        $this->assertNull($globalId->getIdType());
+        $this->assertSame('INTERNO', $product->getIndustryId());
+        $this->assertNull($product->getModelId());
+        $this->assertNull($product->getBatchId());
+        $this->assertNull($product->getBrandName());
+        $this->assertNull($product->getModelName());
+        $this->assertNull($product->getOriginTradeCountry());
+        $this->assertSame([], $product->getCharacteristics());
+        $this->assertSame([], $product->getClassifications());
+        $this->assertSame([], $product->getReferenceProducts());
+        $this->assertSame([], $position->getSellerOrderReferences());
+        $this->assertSame([], $position->getBuyerOrderReferences());
+        $this->assertSame([], $position->getQuotationReferences());
+        $this->assertSame([], $position->getContractReferences());
+        $this->assertSame([], $position->getAdditionalReferences());
+        $this->assertSame([], $position->getUltimateCustomerOrderReferences());
+        $this->assertSame([], $position->getDespatchAdviceReferences());
+        $this->assertSame([], $position->getReceivingAdviceReferences());
+        $this->assertSame([], $position->getDeliveryNoteReferences());
+        $this->assertSame([], $position->getInvoiceReferences());
+        $this->assertSame([], $position->getAdditionalObjectReferences());
+        $this->assertNull($position->getGrossPrice());
+
+        $netPrice = $position->getNetPrice();
+
+        $this->assertInstanceOf(InvoiceSuitePriceNetDTO::class, $netPrice);
+        $this->assertEqualsWithDelta(100.0, $netPrice->getAmount(), PHP_FLOAT_EPSILON);
+
+        $priceQuantity = $netPrice->getPriceQuantity();
+
+        $this->assertInstanceOf(InvoiceSuiteQuantityDTO::class, $priceQuantity);
+        $this->assertEqualsWithDelta(1.0, $priceQuantity->getQuantity(), PHP_FLOAT_EPSILON);
+        $this->assertSame('H87', $priceQuantity->getQuantityUnit());
+
+        $this->assertCount(1, $netPrice->getTaxes());
+
+        $tax = $netPrice->getTaxes()[0];
+
+        $this->assertInstanceOf(InvoiceSuiteTaxDTO::class, $tax);
+        $this->assertSame('VAT', $tax->getCategory());
+        $this->assertNull($tax->getType());
+        $this->assertNull($tax->getBasisAmount());
+        $this->assertEqualsWithDelta(22.0, $tax->getAmount(), PHP_FLOAT_EPSILON);
+        $this->assertEqualsWithDelta(22.0, $tax->getPercent(), PHP_FLOAT_EPSILON);
+        $this->assertNull($tax->getExemptionReason());
+        $this->assertNull($tax->getExemptionReasonCode());
+        $this->assertNull($tax->getDueDate());
+        $this->assertNull($tax->getDueCode());
+
+        $quantityBilled = $position->getQuantityBilled();
+
+        $this->assertInstanceOf(InvoiceSuiteQuantityDTO::class, $quantityBilled);
+        $this->assertEqualsWithDelta(1.0, $quantityBilled->getQuantity(), PHP_FLOAT_EPSILON);
+        $this->assertSame('H87', $quantityBilled->getQuantityUnit());
+
+        $quantityChargeFree = $position->getQuantityChargeFree();
+
+        $this->assertInstanceOf(InvoiceSuiteQuantityDTO::class, $quantityChargeFree);
+        $this->assertNull($quantityChargeFree->getQuantity());
+        $this->assertNull($quantityChargeFree->getQuantityUnit());
+
+        $quantityPackage = $position->getQuantityPackage();
+
+        $this->assertInstanceOf(InvoiceSuiteQuantityDTO::class, $quantityPackage);
+        $this->assertNull($quantityPackage->getQuantity());
+        $this->assertNull($quantityPackage->getQuantityUnit());
+
+        $quantityPerPackage = $position->getQuantityPerPackage();
+
+        $this->assertInstanceOf(InvoiceSuiteQuantityDTO::class, $quantityPerPackage);
+        $this->assertNull($quantityPerPackage->getQuantity());
+        $this->assertNull($quantityPerPackage->getQuantityUnit());
+
+        $shipToParty = $position->getShipToParty();
+
+        $this->assertInstanceOf(InvoiceSuitePartyDTO::class, $shipToParty);
+        $this->assertSame([], $shipToParty->getNames());
+        $this->assertSame([], $shipToParty->getDescriptions());
+        $this->assertSame([], $shipToParty->getRoleCodes());
+        $this->assertSame([], $shipToParty->getIds());
+        $this->assertSame([], $shipToParty->getGlobalIds());
+        $this->assertSame([], $shipToParty->getTaxRegistrations());
+        $this->assertSame([], $shipToParty->getAddresses());
+        $this->assertSame([], $shipToParty->getLegalOrganisations());
+        $this->assertSame([], $shipToParty->getContacts());
+        $this->assertSame([], $shipToParty->getCommunications());
+
+        $ultimateShipToParty = $position->getUltimateShipToParty();
+
+        $this->assertInstanceOf(InvoiceSuitePartyDTO::class, $ultimateShipToParty);
+        $this->assertSame([], $ultimateShipToParty->getNames());
+        $this->assertSame([], $ultimateShipToParty->getDescriptions());
+        $this->assertSame([], $ultimateShipToParty->getRoleCodes());
+        $this->assertSame([], $ultimateShipToParty->getIds());
+        $this->assertSame([], $ultimateShipToParty->getGlobalIds());
+        $this->assertSame([], $ultimateShipToParty->getTaxRegistrations());
+        $this->assertSame([], $ultimateShipToParty->getAddresses());
+        $this->assertSame([], $ultimateShipToParty->getLegalOrganisations());
+        $this->assertSame([], $ultimateShipToParty->getContacts());
+        $this->assertSame([], $ultimateShipToParty->getCommunications());
+        $this->assertSame([], $position->getSupplyChainEvents());
+        $this->assertSame([], $position->getBillingPeriods());
+        $this->assertSame([], $position->getPostingReferences());
+
+        $this->assertCount(1, $position->getTaxes());
+
+        $tax = $position->getTaxes()[0];
+
+        $this->assertInstanceOf(InvoiceSuiteTaxDTO::class, $tax);
+        $this->assertSame('VAT', $tax->getCategory());
+        $this->assertNull($tax->getType());
+        $this->assertNull($tax->getBasisAmount());
+        $this->assertEqualsWithDelta(22.0, $tax->getAmount(), PHP_FLOAT_EPSILON);
+        $this->assertEqualsWithDelta(22.0, $tax->getPercent(), PHP_FLOAT_EPSILON);
+        $this->assertNull($tax->getExemptionReason());
+        $this->assertNull($tax->getExemptionReasonCode());
+        $this->assertNull($tax->getDueDate());
+        $this->assertNull($tax->getDueCode());
+        $this->assertSame([], $position->getAllowanceCharges());
+
+        $summation = $position->getSummation();
+
+        $this->assertInstanceOf(InvoiceSuitesummationLineDTO::class, $summation);
+        $this->assertEqualsWithDelta(100.0, $summation->getNetAmount(), PHP_FLOAT_EPSILON);
+        $this->assertNull($summation->getChargeTotalAmount());
+        $this->assertNull($summation->getDiscountTotalAmount());
+        $this->assertEqualsWithDelta(22.0, $summation->getTaxTotalAmount(), PHP_FLOAT_EPSILON);
+        $this->assertEqualsWithDelta(122.0, $summation->getGrossAmount(), PHP_FLOAT_EPSILON);
+
+        // Delivery terms
+
+        $this->assertCount(1, $documentDTO->getDeliveryTerms());
+
+        $deliveryTerm = $documentDTO->getDeliveryTerms()[0];
+
+        $this->assertInstanceOf(InvoiceSuiteIdDTO::class, $deliveryTerm);
+        $this->assertNull($deliveryTerm->getId());
+        $this->assertNull($deliveryTerm->getIdType());
+
+        // Taxes
+
+        $this->assertCount(1, $documentDTO->getTaxes());
+
+        $tax = $documentDTO->getTaxes()[0];
+
+        $this->assertInstanceOf(InvoiceSuiteTaxDTO::class, $tax);
+        $this->assertSame('VAT', $tax->getCategory());
+        $this->assertSame('I', $tax->getType());
+        $this->assertEqualsWithDelta(200.12, $tax->getBasisAmount(), PHP_FLOAT_EPSILON);
+        $this->assertEqualsWithDelta(44.03, $tax->getAmount(), PHP_FLOAT_EPSILON);
+        $this->assertEqualsWithDelta(22.0, $tax->getPercent(), PHP_FLOAT_EPSILON);
+        $this->assertNull($tax->getExemptionReason());
+        $this->assertNull($tax->getExemptionReasonCode());
+        $this->assertNull($tax->getDueDate());
+        $this->assertNull($tax->getDueCode());
+
+        // Allowance charges
+
+        $this->assertSame([], $documentDTO->getAllowanceCharges());
+
+        // Service charges
+
+        $this->assertSame([], $documentDTO->getServiceCharges());
+
+        // Summations
+
+        $this->assertCount(1, $documentDTO->getSummations());
+
+        $summation = $documentDTO->getSummations()[0];
+
+        $this->assertInstanceOf(InvoiceSuiteSummationDTO::class, $summation);
+        $this->assertEqualsWithDelta(200.12, $summation->getNetAmount(), PHP_FLOAT_EPSILON);
+        $this->assertNull($summation->getChargeTotalAmount());
+        $this->assertNull($summation->getDiscountTotalAmount());
+        $this->assertEqualsWithDelta(200.12, $summation->getTaxBasisAmount(), PHP_FLOAT_EPSILON);
+        $this->assertEqualsWithDelta(44.03, $summation->getTaxTotalAmount(), PHP_FLOAT_EPSILON);
+        $this->assertNull($summation->getTaxTotalAmount2());
+        $this->assertEqualsWithDelta(244.15, $summation->getGrossAmount(), PHP_FLOAT_EPSILON);
+        $this->assertEqualsWithDelta(244.15, $summation->getDueAmount(), PHP_FLOAT_EPSILON);
+        $this->assertNull($summation->getPrepaidAmount());
+        $this->assertSame(0.0, $summation->getRoungingAmount());
+
+        // Specified advance payments
+
+        $this->assertSame([], $documentDTO->getSpecifiedAdvancePayments());
     }
 
     public function testUnsupportedIteratorsReturnFalse(): void
@@ -1153,7 +1860,7 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentDescription
             )
         );
-        $this->assertSame('', $documentDescription);
+        $this->assertNull($documentDescription);
 
         $this->assertSame(
             static::$document,
@@ -1161,7 +1868,7 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentLanguage
             )
         );
-        $this->assertSame('', $documentLanguage);
+        $this->assertNull($documentLanguage);
 
         $this->assertSame(
             static::$document,
@@ -1177,7 +1884,7 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentTaxCurrency
             )
         );
-        $this->assertSame('', $documentTaxCurrency);
+        $this->assertNull($documentTaxCurrency);
 
         $this->assertSame(
             static::$document,
@@ -1185,7 +1892,7 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentIsCopy
             )
         );
-        $this->assertFalse($documentIsCopy);
+        $this->assertNull($documentIsCopy);
 
         $this->assertSame(
             static::$document,
@@ -1193,7 +1900,7 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentIsTest
             )
         );
-        $this->assertFalse($documentIsTest);
+        $this->assertNull($documentIsTest);
 
         $this->assertSame(
             static::$document,
@@ -1205,7 +1912,7 @@ final class FatturaPaProviderReaderTest extends TestCase
         );
         $this->assertNotInstanceOf(DateTimeInterface::class, $documentBillingPeriodStartDate);
         $this->assertNotInstanceOf(DateTimeInterface::class, $documentBillingPeriodEndDate);
-        $this->assertSame('', $documentBillingPeriodDescription);
+        $this->assertNull($documentBillingPeriodDescription);
 
         $this->assertSame(
             static::$document,
@@ -1214,8 +1921,8 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentPostingReferenceAccountId
             )
         );
-        $this->assertSame('', $documentPostingReferenceType);
-        $this->assertSame('', $documentPostingReferenceAccountId);
+        $this->assertNull($documentPostingReferenceType);
+        $this->assertNull($documentPostingReferenceAccountId);
 
         $this->assertSame(
             static::$document,
@@ -1224,7 +1931,7 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentSellerOrderReferenceReferenceDate
             )
         );
-        $this->assertSame('', $documentSellerOrderReferenceReferenceNumber);
+        $this->assertNull($documentSellerOrderReferenceReferenceNumber);
         $this->assertNotInstanceOf(DateTimeInterface::class, $documentSellerOrderReferenceReferenceDate);
 
         $this->assertSame(
@@ -1234,7 +1941,7 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentQuotationReferenceReferenceDate
             )
         );
-        $this->assertSame('', $documentQuotationReferenceReferenceNumber);
+        $this->assertNull($documentQuotationReferenceReferenceNumber);
         $this->assertNotInstanceOf(DateTimeInterface::class, $documentQuotationReferenceReferenceDate);
 
         $this->assertSame(
@@ -1248,11 +1955,11 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentAdditionalReferenceInvoiceSuiteAttachment
             )
         );
-        $this->assertSame('', $documentAdditionalReferenceReferenceNumber);
+        $this->assertNull($documentAdditionalReferenceReferenceNumber);
         $this->assertNotInstanceOf(DateTimeInterface::class, $documentAdditionalReferenceReferenceDate);
-        $this->assertSame('', $documentAdditionalReferenceTypeCode);
-        $this->assertSame('', $documentAdditionalReferenceReferenceTypeCode);
-        $this->assertSame('', $documentAdditionalReferenceDescription);
+        $this->assertNull($documentAdditionalReferenceTypeCode);
+        $this->assertNull($documentAdditionalReferenceReferenceTypeCode);
+        $this->assertNull($documentAdditionalReferenceDescription);
         $this->assertNotInstanceOf(InvoiceSuiteAttachment::class, $documentAdditionalReferenceInvoiceSuiteAttachment);
 
         $this->assertSame(
@@ -1262,8 +1969,8 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentProjectReferenceName
             )
         );
-        $this->assertSame('', $documentProjectReferenceReferenceNumber);
-        $this->assertSame('', $documentProjectReferenceName);
+        $this->assertNull($documentProjectReferenceReferenceNumber);
+        $this->assertNull($documentProjectReferenceName);
 
         $this->assertSame(
             static::$document,
@@ -1272,7 +1979,7 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentUltimateCustomerOrderReferenceReferenceDate
             )
         );
-        $this->assertSame('', $documentUltimateCustomerOrderReferenceReferenceNumber);
+        $this->assertNull($documentUltimateCustomerOrderReferenceReferenceNumber);
         $this->assertNotInstanceOf(DateTimeInterface::class, $documentUltimateCustomerOrderReferenceReferenceDate);
 
         $this->assertSame(
@@ -1282,7 +1989,7 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentDespatchAdviceReferenceReferenceDate
             )
         );
-        $this->assertSame('', $documentDespatchAdviceReferenceReferenceNumber);
+        $this->assertNull($documentDespatchAdviceReferenceReferenceNumber);
         $this->assertNotInstanceOf(DateTimeInterface::class, $documentDespatchAdviceReferenceReferenceDate);
 
         $this->assertSame(
@@ -1292,7 +1999,7 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentReceivingAdviceReferenceReferenceDate
             )
         );
-        $this->assertSame('', $documentReceivingAdviceReferenceReferenceNumber);
+        $this->assertNull($documentReceivingAdviceReferenceReferenceNumber);
         $this->assertNotInstanceOf(DateTimeInterface::class, $documentReceivingAdviceReferenceReferenceDate);
 
         $this->assertSame(
@@ -1302,7 +2009,7 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentDeliveryNoteReferenceReferenceDate
             )
         );
-        $this->assertSame('', $documentDeliveryNoteReferenceReferenceNumber);
+        $this->assertNull($documentDeliveryNoteReferenceReferenceNumber);
         $this->assertNotInstanceOf(DateTimeInterface::class, $documentDeliveryNoteReferenceReferenceDate);
 
         $this->assertSame(
@@ -1319,7 +2026,7 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentBuyerReference
             )
         );
-        $this->assertSame('', $documentBuyerReference);
+        $this->assertNull($documentBuyerReference);
 
         $this->assertSame(
             static::$document,
@@ -1327,7 +2034,7 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentDeliveryTermsCode
             )
         );
-        $this->assertSame('', $documentDeliveryTermsCode);
+        $this->assertNull($documentDeliveryTermsCode);
 
         $this->assertSame(
             static::$document,
@@ -1335,7 +2042,7 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentSellerId
             )
         );
-        $this->assertSame('', $documentSellerId);
+        $this->assertNull($documentSellerId);
 
         $this->assertSame(
             static::$document,
@@ -1344,8 +2051,8 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentSellerGlobalIdGlobalIdType
             )
         );
-        $this->assertSame('', $documentSellerGlobalId);
-        $this->assertSame('', $documentSellerGlobalIdGlobalIdType);
+        $this->assertNull($documentSellerGlobalId);
+        $this->assertNull($documentSellerGlobalIdGlobalIdType);
 
         $this->assertSame(
             static::$document,
@@ -1355,9 +2062,9 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentSellerLegalOrganisationName
             )
         );
-        $this->assertSame('', $documentSellerLegalOrganisationType);
-        $this->assertSame('', $documentSellerLegalOrganisationId);
-        $this->assertSame('', $documentSellerLegalOrganisationName);
+        $this->assertNull($documentSellerLegalOrganisationType);
+        $this->assertNull($documentSellerLegalOrganisationId);
+        $this->assertNull($documentSellerLegalOrganisationName);
 
         $this->assertSame(
             static::$document,
@@ -1366,8 +2073,8 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentSellerCommunicationUri
             )
         );
-        $this->assertSame('', $documentSellerCommunicationType);
-        $this->assertSame('', $documentSellerCommunicationUri);
+        $this->assertNull($documentSellerCommunicationType);
+        $this->assertNull($documentSellerCommunicationUri);
 
         $this->assertSame(
             static::$document,
@@ -1375,7 +2082,7 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentBuyerId
             )
         );
-        $this->assertSame('', $documentBuyerId);
+        $this->assertNull($documentBuyerId);
 
         $this->assertSame(
             static::$document,
@@ -1384,8 +2091,8 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentBuyerGlobalIdGlobalIdType
             )
         );
-        $this->assertSame('', $documentBuyerGlobalId);
-        $this->assertSame('', $documentBuyerGlobalIdGlobalIdType);
+        $this->assertNull($documentBuyerGlobalId);
+        $this->assertNull($documentBuyerGlobalIdGlobalIdType);
 
         $this->assertSame(
             static::$document,
@@ -1395,9 +2102,9 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentBuyerLegalOrganisationName
             )
         );
-        $this->assertSame('', $documentBuyerLegalOrganisationType);
-        $this->assertSame('', $documentBuyerLegalOrganisationId);
-        $this->assertSame('', $documentBuyerLegalOrganisationName);
+        $this->assertNull($documentBuyerLegalOrganisationType);
+        $this->assertNull($documentBuyerLegalOrganisationId);
+        $this->assertNull($documentBuyerLegalOrganisationName);
 
         $this->assertSame(
             static::$document,
@@ -1409,11 +2116,11 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentBuyerContactEmailAddress
             )
         );
-        $this->assertSame('', $documentBuyerContactPersonName);
-        $this->assertSame('', $documentBuyerContactDepartmentName);
-        $this->assertSame('', $documentBuyerContactPhoneNumber);
-        $this->assertSame('', $documentBuyerContactFaxNumber);
-        $this->assertSame('', $documentBuyerContactEmailAddress);
+        $this->assertNull($documentBuyerContactPersonName);
+        $this->assertNull($documentBuyerContactDepartmentName);
+        $this->assertNull($documentBuyerContactPhoneNumber);
+        $this->assertNull($documentBuyerContactFaxNumber);
+        $this->assertNull($documentBuyerContactEmailAddress);
 
         $this->assertSame(
             static::$document,
@@ -1421,7 +2128,7 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentSellerTaxRepresentativeId
             )
         );
-        $this->assertSame('', $documentSellerTaxRepresentativeId);
+        $this->assertNull($documentSellerTaxRepresentativeId);
 
         $this->assertSame(
             static::$document,
@@ -1430,8 +2137,8 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentSellerTaxRepresentativeGlobalIdGlobalIdType
             )
         );
-        $this->assertSame('', $documentSellerTaxRepresentativeGlobalId);
-        $this->assertSame('', $documentSellerTaxRepresentativeGlobalIdGlobalIdType);
+        $this->assertNull($documentSellerTaxRepresentativeGlobalId);
+        $this->assertNull($documentSellerTaxRepresentativeGlobalIdGlobalIdType);
 
         $this->assertSame(
             static::$document,
@@ -1445,13 +2152,13 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentSellerTaxRepresentativeAddressSubDivision
             )
         );
-        $this->assertSame('', $documentSellerTaxRepresentativeAddressAddressLine1);
-        $this->assertSame('', $documentSellerTaxRepresentativeAddressAddressLine2);
-        $this->assertSame('', $documentSellerTaxRepresentativeAddressAddressLine3);
-        $this->assertSame('', $documentSellerTaxRepresentativeAddressPostcode);
-        $this->assertSame('', $documentSellerTaxRepresentativeAddressCity);
-        $this->assertSame('', $documentSellerTaxRepresentativeAddressCountryId);
-        $this->assertSame('', $documentSellerTaxRepresentativeAddressSubDivision);
+        $this->assertNull($documentSellerTaxRepresentativeAddressAddressLine1);
+        $this->assertNull($documentSellerTaxRepresentativeAddressAddressLine2);
+        $this->assertNull($documentSellerTaxRepresentativeAddressAddressLine3);
+        $this->assertNull($documentSellerTaxRepresentativeAddressPostcode);
+        $this->assertNull($documentSellerTaxRepresentativeAddressCity);
+        $this->assertNull($documentSellerTaxRepresentativeAddressCountryId);
+        $this->assertNull($documentSellerTaxRepresentativeAddressSubDivision);
 
         $this->assertSame(
             static::$document,
@@ -1461,9 +2168,9 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentSellerTaxRepresentativeLegalOrganisationName
             )
         );
-        $this->assertSame('', $documentSellerTaxRepresentativeLegalOrganisationType);
-        $this->assertSame('', $documentSellerTaxRepresentativeLegalOrganisationId);
-        $this->assertSame('', $documentSellerTaxRepresentativeLegalOrganisationName);
+        $this->assertNull($documentSellerTaxRepresentativeLegalOrganisationType);
+        $this->assertNull($documentSellerTaxRepresentativeLegalOrganisationId);
+        $this->assertNull($documentSellerTaxRepresentativeLegalOrganisationName);
 
         $this->assertSame(
             static::$document,
@@ -1475,11 +2182,11 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentSellerTaxRepresentativeContactEmailAddress
             )
         );
-        $this->assertSame('', $documentSellerTaxRepresentativeContactPersonName);
-        $this->assertSame('', $documentSellerTaxRepresentativeContactDepartmentName);
-        $this->assertSame('', $documentSellerTaxRepresentativeContactPhoneNumber);
-        $this->assertSame('', $documentSellerTaxRepresentativeContactFaxNumber);
-        $this->assertSame('', $documentSellerTaxRepresentativeContactEmailAddress);
+        $this->assertNull($documentSellerTaxRepresentativeContactPersonName);
+        $this->assertNull($documentSellerTaxRepresentativeContactDepartmentName);
+        $this->assertNull($documentSellerTaxRepresentativeContactPhoneNumber);
+        $this->assertNull($documentSellerTaxRepresentativeContactFaxNumber);
+        $this->assertNull($documentSellerTaxRepresentativeContactEmailAddress);
 
         $this->assertSame(
             static::$document,
@@ -1488,8 +2195,8 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentSellerTaxRepresentativeCommunicationUri
             )
         );
-        $this->assertSame('', $documentSellerTaxRepresentativeCommunicationType);
-        $this->assertSame('', $documentSellerTaxRepresentativeCommunicationUri);
+        $this->assertNull($documentSellerTaxRepresentativeCommunicationType);
+        $this->assertNull($documentSellerTaxRepresentativeCommunicationUri);
 
         $this->assertSame(
             static::$document,
@@ -1497,19 +2204,19 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentBuyerTaxRepresentativeName
             )
         );
-        $this->assertSame('', $documentBuyerTaxRepresentativeName);
+        $this->assertNull($documentBuyerTaxRepresentativeName);
 
         // Description
 
         static::$document->getDocumentBuyerTaxRepresentativeDescription($documentBuyerTaxRepresentativeDescription);
 
-        $this->assertSame('', $documentBuyerTaxRepresentativeDescription);
+        $this->assertNull($documentBuyerTaxRepresentativeDescription);
 
         // Role code
 
         static::$document->getDocumentBuyerTaxRepresentativeRoleCode($newRoleCode);
 
-        $this->assertSame('', $newRoleCode);
+        $this->assertNull($newRoleCode);
 
         $this->assertSame(
             static::$document,
@@ -1517,7 +2224,7 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentBuyerTaxRepresentativeId
             )
         );
-        $this->assertSame('', $documentBuyerTaxRepresentativeId);
+        $this->assertNull($documentBuyerTaxRepresentativeId);
 
         $this->assertSame(
             static::$document,
@@ -1526,8 +2233,8 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentBuyerTaxRepresentativeGlobalIdGlobalIdType
             )
         );
-        $this->assertSame('', $documentBuyerTaxRepresentativeGlobalId);
-        $this->assertSame('', $documentBuyerTaxRepresentativeGlobalIdGlobalIdType);
+        $this->assertNull($documentBuyerTaxRepresentativeGlobalId);
+        $this->assertNull($documentBuyerTaxRepresentativeGlobalIdGlobalIdType);
 
         $this->assertSame(
             static::$document,
@@ -1536,8 +2243,8 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentBuyerTaxRepresentativeTaxRegistrationTaxRegistrationId
             )
         );
-        $this->assertSame('', $documentBuyerTaxRepresentativeTaxRegistrationTaxRegistrationType);
-        $this->assertSame('', $documentBuyerTaxRepresentativeTaxRegistrationTaxRegistrationId);
+        $this->assertNull($documentBuyerTaxRepresentativeTaxRegistrationTaxRegistrationType);
+        $this->assertNull($documentBuyerTaxRepresentativeTaxRegistrationTaxRegistrationId);
 
         $this->assertSame(
             static::$document,
@@ -1551,13 +2258,13 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentBuyerTaxRepresentativeAddressSubDivision
             )
         );
-        $this->assertSame('', $documentBuyerTaxRepresentativeAddressAddressLine1);
-        $this->assertSame('', $documentBuyerTaxRepresentativeAddressAddressLine2);
-        $this->assertSame('', $documentBuyerTaxRepresentativeAddressAddressLine3);
-        $this->assertSame('', $documentBuyerTaxRepresentativeAddressPostcode);
-        $this->assertSame('', $documentBuyerTaxRepresentativeAddressCity);
-        $this->assertSame('', $documentBuyerTaxRepresentativeAddressCountryId);
-        $this->assertSame('', $documentBuyerTaxRepresentativeAddressSubDivision);
+        $this->assertNull($documentBuyerTaxRepresentativeAddressAddressLine1);
+        $this->assertNull($documentBuyerTaxRepresentativeAddressAddressLine2);
+        $this->assertNull($documentBuyerTaxRepresentativeAddressAddressLine3);
+        $this->assertNull($documentBuyerTaxRepresentativeAddressPostcode);
+        $this->assertNull($documentBuyerTaxRepresentativeAddressCity);
+        $this->assertNull($documentBuyerTaxRepresentativeAddressCountryId);
+        $this->assertNull($documentBuyerTaxRepresentativeAddressSubDivision);
 
         $this->assertSame(
             static::$document,
@@ -1567,9 +2274,9 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentBuyerTaxRepresentativeLegalOrganisationName
             )
         );
-        $this->assertSame('', $documentBuyerTaxRepresentativeLegalOrganisationType);
-        $this->assertSame('', $documentBuyerTaxRepresentativeLegalOrganisationId);
-        $this->assertSame('', $documentBuyerTaxRepresentativeLegalOrganisationName);
+        $this->assertNull($documentBuyerTaxRepresentativeLegalOrganisationType);
+        $this->assertNull($documentBuyerTaxRepresentativeLegalOrganisationId);
+        $this->assertNull($documentBuyerTaxRepresentativeLegalOrganisationName);
 
         $this->assertSame(
             static::$document,
@@ -1581,11 +2288,11 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentBuyerTaxRepresentativeContactEmailAddress
             )
         );
-        $this->assertSame('', $documentBuyerTaxRepresentativeContactPersonName);
-        $this->assertSame('', $documentBuyerTaxRepresentativeContactDepartmentName);
-        $this->assertSame('', $documentBuyerTaxRepresentativeContactPhoneNumber);
-        $this->assertSame('', $documentBuyerTaxRepresentativeContactFaxNumber);
-        $this->assertSame('', $documentBuyerTaxRepresentativeContactEmailAddress);
+        $this->assertNull($documentBuyerTaxRepresentativeContactPersonName);
+        $this->assertNull($documentBuyerTaxRepresentativeContactDepartmentName);
+        $this->assertNull($documentBuyerTaxRepresentativeContactPhoneNumber);
+        $this->assertNull($documentBuyerTaxRepresentativeContactFaxNumber);
+        $this->assertNull($documentBuyerTaxRepresentativeContactEmailAddress);
 
         $this->assertSame(
             static::$document,
@@ -1594,8 +2301,8 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentBuyerTaxRepresentativeCommunicationUri
             )
         );
-        $this->assertSame('', $documentBuyerTaxRepresentativeCommunicationType);
-        $this->assertSame('', $documentBuyerTaxRepresentativeCommunicationUri);
+        $this->assertNull($documentBuyerTaxRepresentativeCommunicationType);
+        $this->assertNull($documentBuyerTaxRepresentativeCommunicationUri);
 
         $this->assertSame(
             static::$document,
@@ -1603,19 +2310,19 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentSalesAgentName
             )
         );
-        $this->assertSame('', $documentSalesAgentName);
+        $this->assertNull($documentSalesAgentName);
 
         // Description
 
         static::$document->getDocumentSalesAgentDescription($documentSalesAgentDescription);
 
-        $this->assertSame('', $documentSalesAgentDescription);
+        $this->assertNull($documentSalesAgentDescription);
 
         // Role code
 
         static::$document->getDocumentSalesAgentRoleCode($newRoleCode);
 
-        $this->assertSame('', $newRoleCode);
+        $this->assertNull($newRoleCode);
 
         $this->assertSame(
             static::$document,
@@ -1623,7 +2330,7 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentSalesAgentId
             )
         );
-        $this->assertSame('', $documentSalesAgentId);
+        $this->assertNull($documentSalesAgentId);
 
         $this->assertSame(
             static::$document,
@@ -1632,8 +2339,8 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentSalesAgentGlobalIdGlobalIdType
             )
         );
-        $this->assertSame('', $documentSalesAgentGlobalId);
-        $this->assertSame('', $documentSalesAgentGlobalIdGlobalIdType);
+        $this->assertNull($documentSalesAgentGlobalId);
+        $this->assertNull($documentSalesAgentGlobalIdGlobalIdType);
 
         $this->assertSame(
             static::$document,
@@ -1642,8 +2349,8 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentSalesAgentTaxRegistrationTaxRegistrationId
             )
         );
-        $this->assertSame('', $documentSalesAgentTaxRegistrationTaxRegistrationType);
-        $this->assertSame('', $documentSalesAgentTaxRegistrationTaxRegistrationId);
+        $this->assertNull($documentSalesAgentTaxRegistrationTaxRegistrationType);
+        $this->assertNull($documentSalesAgentTaxRegistrationTaxRegistrationId);
 
         $this->assertSame(
             static::$document,
@@ -1657,13 +2364,13 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentSalesAgentAddressSubDivision
             )
         );
-        $this->assertSame('', $documentSalesAgentAddressAddressLine1);
-        $this->assertSame('', $documentSalesAgentAddressAddressLine2);
-        $this->assertSame('', $documentSalesAgentAddressAddressLine3);
-        $this->assertSame('', $documentSalesAgentAddressPostcode);
-        $this->assertSame('', $documentSalesAgentAddressCity);
-        $this->assertSame('', $documentSalesAgentAddressCountryId);
-        $this->assertSame('', $documentSalesAgentAddressSubDivision);
+        $this->assertNull($documentSalesAgentAddressAddressLine1);
+        $this->assertNull($documentSalesAgentAddressAddressLine2);
+        $this->assertNull($documentSalesAgentAddressAddressLine3);
+        $this->assertNull($documentSalesAgentAddressPostcode);
+        $this->assertNull($documentSalesAgentAddressCity);
+        $this->assertNull($documentSalesAgentAddressCountryId);
+        $this->assertNull($documentSalesAgentAddressSubDivision);
 
         $this->assertSame(
             static::$document,
@@ -1673,9 +2380,9 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentSalesAgentLegalOrganisationName
             )
         );
-        $this->assertSame('', $documentSalesAgentLegalOrganisationType);
-        $this->assertSame('', $documentSalesAgentLegalOrganisationId);
-        $this->assertSame('', $documentSalesAgentLegalOrganisationName);
+        $this->assertNull($documentSalesAgentLegalOrganisationType);
+        $this->assertNull($documentSalesAgentLegalOrganisationId);
+        $this->assertNull($documentSalesAgentLegalOrganisationName);
 
         $this->assertSame(
             static::$document,
@@ -1687,11 +2394,11 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentSalesAgentContactEmailAddress
             )
         );
-        $this->assertSame('', $documentSalesAgentContactPersonName);
-        $this->assertSame('', $documentSalesAgentContactDepartmentName);
-        $this->assertSame('', $documentSalesAgentContactPhoneNumber);
-        $this->assertSame('', $documentSalesAgentContactFaxNumber);
-        $this->assertSame('', $documentSalesAgentContactEmailAddress);
+        $this->assertNull($documentSalesAgentContactPersonName);
+        $this->assertNull($documentSalesAgentContactDepartmentName);
+        $this->assertNull($documentSalesAgentContactPhoneNumber);
+        $this->assertNull($documentSalesAgentContactFaxNumber);
+        $this->assertNull($documentSalesAgentContactEmailAddress);
 
         $this->assertSame(
             static::$document,
@@ -1700,8 +2407,8 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentSalesAgentCommunicationUri
             )
         );
-        $this->assertSame('', $documentSalesAgentCommunicationType);
-        $this->assertSame('', $documentSalesAgentCommunicationUri);
+        $this->assertNull($documentSalesAgentCommunicationType);
+        $this->assertNull($documentSalesAgentCommunicationUri);
 
         $this->assertSame(
             static::$document,
@@ -1709,19 +2416,19 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentBuyerAgentName
             )
         );
-        $this->assertSame('', $documentBuyerAgentName);
+        $this->assertNull($documentBuyerAgentName);
 
         // Description
 
         static::$document->getDocumentBuyerAgentDescription($documentBuyerAgentDescription);
 
-        $this->assertSame('', $documentBuyerAgentDescription);
+        $this->assertNull($documentBuyerAgentDescription);
 
         // Role code
 
         static::$document->getDocumentBuyerAgentRoleCode($newRoleCode);
 
-        $this->assertSame('', $newRoleCode);
+        $this->assertNull($newRoleCode);
 
         $this->assertSame(
             static::$document,
@@ -1729,7 +2436,7 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentBuyerAgentId
             )
         );
-        $this->assertSame('', $documentBuyerAgentId);
+        $this->assertNull($documentBuyerAgentId);
 
         $this->assertSame(
             static::$document,
@@ -1738,8 +2445,8 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentBuyerAgentGlobalIdGlobalIdType
             )
         );
-        $this->assertSame('', $documentBuyerAgentGlobalId);
-        $this->assertSame('', $documentBuyerAgentGlobalIdGlobalIdType);
+        $this->assertNull($documentBuyerAgentGlobalId);
+        $this->assertNull($documentBuyerAgentGlobalIdGlobalIdType);
 
         $this->assertSame(
             static::$document,
@@ -1748,8 +2455,8 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentBuyerAgentTaxRegistrationTaxRegistrationId
             )
         );
-        $this->assertSame('', $documentBuyerAgentTaxRegistrationTaxRegistrationType);
-        $this->assertSame('', $documentBuyerAgentTaxRegistrationTaxRegistrationId);
+        $this->assertNull($documentBuyerAgentTaxRegistrationTaxRegistrationType);
+        $this->assertNull($documentBuyerAgentTaxRegistrationTaxRegistrationId);
 
         $this->assertSame(
             static::$document,
@@ -1763,13 +2470,13 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentBuyerAgentAddressSubDivision
             )
         );
-        $this->assertSame('', $documentBuyerAgentAddressAddressLine1);
-        $this->assertSame('', $documentBuyerAgentAddressAddressLine2);
-        $this->assertSame('', $documentBuyerAgentAddressAddressLine3);
-        $this->assertSame('', $documentBuyerAgentAddressPostcode);
-        $this->assertSame('', $documentBuyerAgentAddressCity);
-        $this->assertSame('', $documentBuyerAgentAddressCountryId);
-        $this->assertSame('', $documentBuyerAgentAddressSubDivision);
+        $this->assertNull($documentBuyerAgentAddressAddressLine1);
+        $this->assertNull($documentBuyerAgentAddressAddressLine2);
+        $this->assertNull($documentBuyerAgentAddressAddressLine3);
+        $this->assertNull($documentBuyerAgentAddressPostcode);
+        $this->assertNull($documentBuyerAgentAddressCity);
+        $this->assertNull($documentBuyerAgentAddressCountryId);
+        $this->assertNull($documentBuyerAgentAddressSubDivision);
 
         $this->assertSame(
             static::$document,
@@ -1779,9 +2486,9 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentBuyerAgentLegalOrganisationName
             )
         );
-        $this->assertSame('', $documentBuyerAgentLegalOrganisationType);
-        $this->assertSame('', $documentBuyerAgentLegalOrganisationId);
-        $this->assertSame('', $documentBuyerAgentLegalOrganisationName);
+        $this->assertNull($documentBuyerAgentLegalOrganisationType);
+        $this->assertNull($documentBuyerAgentLegalOrganisationId);
+        $this->assertNull($documentBuyerAgentLegalOrganisationName);
 
         $this->assertSame(
             static::$document,
@@ -1793,11 +2500,11 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentBuyerAgentContactEmailAddress
             )
         );
-        $this->assertSame('', $documentBuyerAgentContactPersonName);
-        $this->assertSame('', $documentBuyerAgentContactDepartmentName);
-        $this->assertSame('', $documentBuyerAgentContactPhoneNumber);
-        $this->assertSame('', $documentBuyerAgentContactFaxNumber);
-        $this->assertSame('', $documentBuyerAgentContactEmailAddress);
+        $this->assertNull($documentBuyerAgentContactPersonName);
+        $this->assertNull($documentBuyerAgentContactDepartmentName);
+        $this->assertNull($documentBuyerAgentContactPhoneNumber);
+        $this->assertNull($documentBuyerAgentContactFaxNumber);
+        $this->assertNull($documentBuyerAgentContactEmailAddress);
 
         $this->assertSame(
             static::$document,
@@ -1806,8 +2513,8 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentBuyerAgentCommunicationUri
             )
         );
-        $this->assertSame('', $documentBuyerAgentCommunicationType);
-        $this->assertSame('', $documentBuyerAgentCommunicationUri);
+        $this->assertNull($documentBuyerAgentCommunicationType);
+        $this->assertNull($documentBuyerAgentCommunicationUri);
 
         $this->assertSame(
             static::$document,
@@ -1815,19 +2522,19 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentProductEndUserName
             )
         );
-        $this->assertSame('', $documentProductEndUserName);
+        $this->assertNull($documentProductEndUserName);
 
         // Description
 
         static::$document->getDocumentProductEndUserDescription($documentProductEndUserDescription);
 
-        $this->assertSame('', $documentProductEndUserDescription);
+        $this->assertNull($documentProductEndUserDescription);
 
         // Role code
 
         static::$document->getDocumentProductEndUserRoleCode($newRoleCode);
 
-        $this->assertSame('', $newRoleCode);
+        $this->assertNull($newRoleCode);
 
         $this->assertSame(
             static::$document,
@@ -1835,7 +2542,7 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentProductEndUserId
             )
         );
-        $this->assertSame('', $documentProductEndUserId);
+        $this->assertNull($documentProductEndUserId);
 
         $this->assertSame(
             static::$document,
@@ -1844,8 +2551,8 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentProductEndUserGlobalIdGlobalIdType
             )
         );
-        $this->assertSame('', $documentProductEndUserGlobalId);
-        $this->assertSame('', $documentProductEndUserGlobalIdGlobalIdType);
+        $this->assertNull($documentProductEndUserGlobalId);
+        $this->assertNull($documentProductEndUserGlobalIdGlobalIdType);
 
         $this->assertSame(
             static::$document,
@@ -1854,8 +2561,8 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentProductEndUserTaxRegistrationTaxRegistrationId
             )
         );
-        $this->assertSame('', $documentProductEndUserTaxRegistrationTaxRegistrationType);
-        $this->assertSame('', $documentProductEndUserTaxRegistrationTaxRegistrationId);
+        $this->assertNull($documentProductEndUserTaxRegistrationTaxRegistrationType);
+        $this->assertNull($documentProductEndUserTaxRegistrationTaxRegistrationId);
 
         $this->assertSame(
             static::$document,
@@ -1869,13 +2576,13 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentProductEndUserAddressSubDivision
             )
         );
-        $this->assertSame('', $documentProductEndUserAddressAddressLine1);
-        $this->assertSame('', $documentProductEndUserAddressAddressLine2);
-        $this->assertSame('', $documentProductEndUserAddressAddressLine3);
-        $this->assertSame('', $documentProductEndUserAddressPostcode);
-        $this->assertSame('', $documentProductEndUserAddressCity);
-        $this->assertSame('', $documentProductEndUserAddressCountryId);
-        $this->assertSame('', $documentProductEndUserAddressSubDivision);
+        $this->assertNull($documentProductEndUserAddressAddressLine1);
+        $this->assertNull($documentProductEndUserAddressAddressLine2);
+        $this->assertNull($documentProductEndUserAddressAddressLine3);
+        $this->assertNull($documentProductEndUserAddressPostcode);
+        $this->assertNull($documentProductEndUserAddressCity);
+        $this->assertNull($documentProductEndUserAddressCountryId);
+        $this->assertNull($documentProductEndUserAddressSubDivision);
 
         $this->assertSame(
             static::$document,
@@ -1885,9 +2592,9 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentProductEndUserLegalOrganisationName
             )
         );
-        $this->assertSame('', $documentProductEndUserLegalOrganisationType);
-        $this->assertSame('', $documentProductEndUserLegalOrganisationId);
-        $this->assertSame('', $documentProductEndUserLegalOrganisationName);
+        $this->assertNull($documentProductEndUserLegalOrganisationType);
+        $this->assertNull($documentProductEndUserLegalOrganisationId);
+        $this->assertNull($documentProductEndUserLegalOrganisationName);
 
         $this->assertSame(
             static::$document,
@@ -1899,11 +2606,11 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentProductEndUserContactEmailAddress
             )
         );
-        $this->assertSame('', $documentProductEndUserContactPersonName);
-        $this->assertSame('', $documentProductEndUserContactDepartmentName);
-        $this->assertSame('', $documentProductEndUserContactPhoneNumber);
-        $this->assertSame('', $documentProductEndUserContactFaxNumber);
-        $this->assertSame('', $documentProductEndUserContactEmailAddress);
+        $this->assertNull($documentProductEndUserContactPersonName);
+        $this->assertNull($documentProductEndUserContactDepartmentName);
+        $this->assertNull($documentProductEndUserContactPhoneNumber);
+        $this->assertNull($documentProductEndUserContactFaxNumber);
+        $this->assertNull($documentProductEndUserContactEmailAddress);
 
         $this->assertSame(
             static::$document,
@@ -1912,8 +2619,8 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentProductEndUserCommunicationUri
             )
         );
-        $this->assertSame('', $documentProductEndUserCommunicationType);
-        $this->assertSame('', $documentProductEndUserCommunicationUri);
+        $this->assertNull($documentProductEndUserCommunicationType);
+        $this->assertNull($documentProductEndUserCommunicationUri);
 
         $this->assertSame(
             static::$document,
@@ -1921,19 +2628,19 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentShipToName
             )
         );
-        $this->assertSame('', $documentShipToName);
+        $this->assertNull($documentShipToName);
 
         // Description
 
         static::$document->getDocumentShipToDescription($documentShipToDescription);
 
-        $this->assertSame('', $documentShipToDescription);
+        $this->assertNull($documentShipToDescription);
 
         // Role code
 
         static::$document->getDocumentShipToRoleCode($newRoleCode);
 
-        $this->assertSame('', $newRoleCode);
+        $this->assertNull($newRoleCode);
 
         $this->assertSame(
             static::$document,
@@ -1941,7 +2648,7 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentShipToId
             )
         );
-        $this->assertSame('', $documentShipToId);
+        $this->assertNull($documentShipToId);
 
         $this->assertSame(
             static::$document,
@@ -1950,8 +2657,8 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentShipToGlobalIdGlobalIdType
             )
         );
-        $this->assertSame('', $documentShipToGlobalId);
-        $this->assertSame('', $documentShipToGlobalIdGlobalIdType);
+        $this->assertNull($documentShipToGlobalId);
+        $this->assertNull($documentShipToGlobalIdGlobalIdType);
 
         $this->assertSame(
             static::$document,
@@ -1960,8 +2667,8 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentShipToTaxRegistrationTaxRegistrationId
             )
         );
-        $this->assertSame('', $documentShipToTaxRegistrationTaxRegistrationType);
-        $this->assertSame('', $documentShipToTaxRegistrationTaxRegistrationId);
+        $this->assertNull($documentShipToTaxRegistrationTaxRegistrationType);
+        $this->assertNull($documentShipToTaxRegistrationTaxRegistrationId);
 
         $this->assertSame(
             static::$document,
@@ -1975,13 +2682,13 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentShipToAddressSubDivision
             )
         );
-        $this->assertSame('', $documentShipToAddressAddressLine1);
-        $this->assertSame('', $documentShipToAddressAddressLine2);
-        $this->assertSame('', $documentShipToAddressAddressLine3);
-        $this->assertSame('', $documentShipToAddressPostcode);
-        $this->assertSame('', $documentShipToAddressCity);
-        $this->assertSame('', $documentShipToAddressCountryId);
-        $this->assertSame('', $documentShipToAddressSubDivision);
+        $this->assertNull($documentShipToAddressAddressLine1);
+        $this->assertNull($documentShipToAddressAddressLine2);
+        $this->assertNull($documentShipToAddressAddressLine3);
+        $this->assertNull($documentShipToAddressPostcode);
+        $this->assertNull($documentShipToAddressCity);
+        $this->assertNull($documentShipToAddressCountryId);
+        $this->assertNull($documentShipToAddressSubDivision);
 
         $this->assertSame(
             static::$document,
@@ -1991,9 +2698,9 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentShipToLegalOrganisationName
             )
         );
-        $this->assertSame('', $documentShipToLegalOrganisationType);
-        $this->assertSame('', $documentShipToLegalOrganisationId);
-        $this->assertSame('', $documentShipToLegalOrganisationName);
+        $this->assertNull($documentShipToLegalOrganisationType);
+        $this->assertNull($documentShipToLegalOrganisationId);
+        $this->assertNull($documentShipToLegalOrganisationName);
 
         $this->assertSame(
             static::$document,
@@ -2005,11 +2712,11 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentShipToContactEmailAddress
             )
         );
-        $this->assertSame('', $documentShipToContactPersonName);
-        $this->assertSame('', $documentShipToContactDepartmentName);
-        $this->assertSame('', $documentShipToContactPhoneNumber);
-        $this->assertSame('', $documentShipToContactFaxNumber);
-        $this->assertSame('', $documentShipToContactEmailAddress);
+        $this->assertNull($documentShipToContactPersonName);
+        $this->assertNull($documentShipToContactDepartmentName);
+        $this->assertNull($documentShipToContactPhoneNumber);
+        $this->assertNull($documentShipToContactFaxNumber);
+        $this->assertNull($documentShipToContactEmailAddress);
 
         $this->assertSame(
             static::$document,
@@ -2018,8 +2725,8 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentShipToCommunicationUri
             )
         );
-        $this->assertSame('', $documentShipToCommunicationType);
-        $this->assertSame('', $documentShipToCommunicationUri);
+        $this->assertNull($documentShipToCommunicationType);
+        $this->assertNull($documentShipToCommunicationUri);
 
         $this->assertSame(
             static::$document,
@@ -2027,19 +2734,19 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentUltimateShipToName
             )
         );
-        $this->assertSame('', $documentUltimateShipToName);
+        $this->assertNull($documentUltimateShipToName);
 
         // Description
 
         static::$document->getDocumentUltimateShipToDescription($documentUltimateShipToDescription);
 
-        $this->assertSame('', $documentUltimateShipToDescription);
+        $this->assertNull($documentUltimateShipToDescription);
 
         // Role code
 
         static::$document->getDocumentUltimateShipToRoleCode($newRoleCode);
 
-        $this->assertSame('', $newRoleCode);
+        $this->assertNull($newRoleCode);
 
         $this->assertSame(
             static::$document,
@@ -2047,7 +2754,7 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentUltimateShipToId
             )
         );
-        $this->assertSame('', $documentUltimateShipToId);
+        $this->assertNull($documentUltimateShipToId);
 
         $this->assertSame(
             static::$document,
@@ -2056,8 +2763,8 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentUltimateShipToGlobalIdGlobalIdType
             )
         );
-        $this->assertSame('', $documentUltimateShipToGlobalId);
-        $this->assertSame('', $documentUltimateShipToGlobalIdGlobalIdType);
+        $this->assertNull($documentUltimateShipToGlobalId);
+        $this->assertNull($documentUltimateShipToGlobalIdGlobalIdType);
 
         $this->assertSame(
             static::$document,
@@ -2066,8 +2773,8 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentUltimateShipToTaxRegistrationTaxRegistrationId
             )
         );
-        $this->assertSame('', $documentUltimateShipToTaxRegistrationTaxRegistrationType);
-        $this->assertSame('', $documentUltimateShipToTaxRegistrationTaxRegistrationId);
+        $this->assertNull($documentUltimateShipToTaxRegistrationTaxRegistrationType);
+        $this->assertNull($documentUltimateShipToTaxRegistrationTaxRegistrationId);
 
         $this->assertSame(
             static::$document,
@@ -2081,13 +2788,13 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentUltimateShipToAddressSubDivision
             )
         );
-        $this->assertSame('', $documentUltimateShipToAddressAddressLine1);
-        $this->assertSame('', $documentUltimateShipToAddressAddressLine2);
-        $this->assertSame('', $documentUltimateShipToAddressAddressLine3);
-        $this->assertSame('', $documentUltimateShipToAddressPostcode);
-        $this->assertSame('', $documentUltimateShipToAddressCity);
-        $this->assertSame('', $documentUltimateShipToAddressCountryId);
-        $this->assertSame('', $documentUltimateShipToAddressSubDivision);
+        $this->assertNull($documentUltimateShipToAddressAddressLine1);
+        $this->assertNull($documentUltimateShipToAddressAddressLine2);
+        $this->assertNull($documentUltimateShipToAddressAddressLine3);
+        $this->assertNull($documentUltimateShipToAddressPostcode);
+        $this->assertNull($documentUltimateShipToAddressCity);
+        $this->assertNull($documentUltimateShipToAddressCountryId);
+        $this->assertNull($documentUltimateShipToAddressSubDivision);
 
         $this->assertSame(
             static::$document,
@@ -2097,9 +2804,9 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentUltimateShipToLegalOrganisationName
             )
         );
-        $this->assertSame('', $documentUltimateShipToLegalOrganisationType);
-        $this->assertSame('', $documentUltimateShipToLegalOrganisationId);
-        $this->assertSame('', $documentUltimateShipToLegalOrganisationName);
+        $this->assertNull($documentUltimateShipToLegalOrganisationType);
+        $this->assertNull($documentUltimateShipToLegalOrganisationId);
+        $this->assertNull($documentUltimateShipToLegalOrganisationName);
 
         $this->assertSame(
             static::$document,
@@ -2111,11 +2818,11 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentUltimateShipToContactEmailAddress
             )
         );
-        $this->assertSame('', $documentUltimateShipToContactPersonName);
-        $this->assertSame('', $documentUltimateShipToContactDepartmentName);
-        $this->assertSame('', $documentUltimateShipToContactPhoneNumber);
-        $this->assertSame('', $documentUltimateShipToContactFaxNumber);
-        $this->assertSame('', $documentUltimateShipToContactEmailAddress);
+        $this->assertNull($documentUltimateShipToContactPersonName);
+        $this->assertNull($documentUltimateShipToContactDepartmentName);
+        $this->assertNull($documentUltimateShipToContactPhoneNumber);
+        $this->assertNull($documentUltimateShipToContactFaxNumber);
+        $this->assertNull($documentUltimateShipToContactEmailAddress);
 
         $this->assertSame(
             static::$document,
@@ -2124,8 +2831,8 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentUltimateShipToCommunicationUri
             )
         );
-        $this->assertSame('', $documentUltimateShipToCommunicationType);
-        $this->assertSame('', $documentUltimateShipToCommunicationUri);
+        $this->assertNull($documentUltimateShipToCommunicationType);
+        $this->assertNull($documentUltimateShipToCommunicationUri);
 
         $this->assertSame(
             static::$document,
@@ -2133,19 +2840,19 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentShipFromName
             )
         );
-        $this->assertSame('', $documentShipFromName);
+        $this->assertNull($documentShipFromName);
 
         // Description
 
         static::$document->getDocumentShipFromDescription($documentShipFromDescription);
 
-        $this->assertSame('', $documentShipFromDescription);
+        $this->assertNull($documentShipFromDescription);
 
         // Role code
 
         static::$document->getDocumentShipFromRoleCode($newRoleCode);
 
-        $this->assertSame('', $newRoleCode);
+        $this->assertNull($newRoleCode);
 
         $this->assertSame(
             static::$document,
@@ -2153,7 +2860,7 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentShipFromId
             )
         );
-        $this->assertSame('', $documentShipFromId);
+        $this->assertNull($documentShipFromId);
 
         $this->assertSame(
             static::$document,
@@ -2162,8 +2869,8 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentShipFromGlobalIdGlobalIdType
             )
         );
-        $this->assertSame('', $documentShipFromGlobalId);
-        $this->assertSame('', $documentShipFromGlobalIdGlobalIdType);
+        $this->assertNull($documentShipFromGlobalId);
+        $this->assertNull($documentShipFromGlobalIdGlobalIdType);
 
         $this->assertSame(
             static::$document,
@@ -2172,8 +2879,8 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentShipFromTaxRegistrationTaxRegistrationId
             )
         );
-        $this->assertSame('', $documentShipFromTaxRegistrationTaxRegistrationType);
-        $this->assertSame('', $documentShipFromTaxRegistrationTaxRegistrationId);
+        $this->assertNull($documentShipFromTaxRegistrationTaxRegistrationType);
+        $this->assertNull($documentShipFromTaxRegistrationTaxRegistrationId);
 
         $this->assertSame(
             static::$document,
@@ -2187,13 +2894,13 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentShipFromAddressSubDivision
             )
         );
-        $this->assertSame('', $documentShipFromAddressAddressLine1);
-        $this->assertSame('', $documentShipFromAddressAddressLine2);
-        $this->assertSame('', $documentShipFromAddressAddressLine3);
-        $this->assertSame('', $documentShipFromAddressPostcode);
-        $this->assertSame('', $documentShipFromAddressCity);
-        $this->assertSame('', $documentShipFromAddressCountryId);
-        $this->assertSame('', $documentShipFromAddressSubDivision);
+        $this->assertNull($documentShipFromAddressAddressLine1);
+        $this->assertNull($documentShipFromAddressAddressLine2);
+        $this->assertNull($documentShipFromAddressAddressLine3);
+        $this->assertNull($documentShipFromAddressPostcode);
+        $this->assertNull($documentShipFromAddressCity);
+        $this->assertNull($documentShipFromAddressCountryId);
+        $this->assertNull($documentShipFromAddressSubDivision);
 
         $this->assertSame(
             static::$document,
@@ -2203,9 +2910,9 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentShipFromLegalOrganisationName
             )
         );
-        $this->assertSame('', $documentShipFromLegalOrganisationType);
-        $this->assertSame('', $documentShipFromLegalOrganisationId);
-        $this->assertSame('', $documentShipFromLegalOrganisationName);
+        $this->assertNull($documentShipFromLegalOrganisationType);
+        $this->assertNull($documentShipFromLegalOrganisationId);
+        $this->assertNull($documentShipFromLegalOrganisationName);
 
         $this->assertSame(
             static::$document,
@@ -2217,11 +2924,11 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentShipFromContactEmailAddress
             )
         );
-        $this->assertSame('', $documentShipFromContactPersonName);
-        $this->assertSame('', $documentShipFromContactDepartmentName);
-        $this->assertSame('', $documentShipFromContactPhoneNumber);
-        $this->assertSame('', $documentShipFromContactFaxNumber);
-        $this->assertSame('', $documentShipFromContactEmailAddress);
+        $this->assertNull($documentShipFromContactPersonName);
+        $this->assertNull($documentShipFromContactDepartmentName);
+        $this->assertNull($documentShipFromContactPhoneNumber);
+        $this->assertNull($documentShipFromContactFaxNumber);
+        $this->assertNull($documentShipFromContactEmailAddress);
 
         $this->assertSame(
             static::$document,
@@ -2230,8 +2937,8 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentShipFromCommunicationUri
             )
         );
-        $this->assertSame('', $documentShipFromCommunicationType);
-        $this->assertSame('', $documentShipFromCommunicationUri);
+        $this->assertNull($documentShipFromCommunicationType);
+        $this->assertNull($documentShipFromCommunicationUri);
 
         $this->assertSame(
             static::$document,
@@ -2239,19 +2946,19 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentInvoicerName
             )
         );
-        $this->assertSame('', $documentInvoicerName);
+        $this->assertNull($documentInvoicerName);
 
         // Description
 
         static::$document->getDocumentInvoicerDescription($documentInvoicerDescription);
 
-        $this->assertSame('', $documentInvoicerDescription);
+        $this->assertNull($documentInvoicerDescription);
 
         // Role code
 
         static::$document->getDocumentInvoicerRoleCode($newRoleCode);
 
-        $this->assertSame('', $newRoleCode);
+        $this->assertNull($newRoleCode);
 
         $this->assertSame(
             static::$document,
@@ -2259,7 +2966,7 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentInvoicerId
             )
         );
-        $this->assertSame('', $documentInvoicerId);
+        $this->assertNull($documentInvoicerId);
 
         $this->assertSame(
             static::$document,
@@ -2268,8 +2975,8 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentInvoicerGlobalIdGlobalIdType
             )
         );
-        $this->assertSame('', $documentInvoicerGlobalId);
-        $this->assertSame('', $documentInvoicerGlobalIdGlobalIdType);
+        $this->assertNull($documentInvoicerGlobalId);
+        $this->assertNull($documentInvoicerGlobalIdGlobalIdType);
 
         $this->assertSame(
             static::$document,
@@ -2278,8 +2985,8 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentInvoicerTaxRegistrationTaxRegistrationId
             )
         );
-        $this->assertSame('', $documentInvoicerTaxRegistrationTaxRegistrationType);
-        $this->assertSame('', $documentInvoicerTaxRegistrationTaxRegistrationId);
+        $this->assertNull($documentInvoicerTaxRegistrationTaxRegistrationType);
+        $this->assertNull($documentInvoicerTaxRegistrationTaxRegistrationId);
 
         $this->assertSame(
             static::$document,
@@ -2293,13 +3000,13 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentInvoicerAddressSubDivision
             )
         );
-        $this->assertSame('', $documentInvoicerAddressAddressLine1);
-        $this->assertSame('', $documentInvoicerAddressAddressLine2);
-        $this->assertSame('', $documentInvoicerAddressAddressLine3);
-        $this->assertSame('', $documentInvoicerAddressPostcode);
-        $this->assertSame('', $documentInvoicerAddressCity);
-        $this->assertSame('', $documentInvoicerAddressCountryId);
-        $this->assertSame('', $documentInvoicerAddressSubDivision);
+        $this->assertNull($documentInvoicerAddressAddressLine1);
+        $this->assertNull($documentInvoicerAddressAddressLine2);
+        $this->assertNull($documentInvoicerAddressAddressLine3);
+        $this->assertNull($documentInvoicerAddressPostcode);
+        $this->assertNull($documentInvoicerAddressCity);
+        $this->assertNull($documentInvoicerAddressCountryId);
+        $this->assertNull($documentInvoicerAddressSubDivision);
 
         $this->assertSame(
             static::$document,
@@ -2309,9 +3016,9 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentInvoicerLegalOrganisationName
             )
         );
-        $this->assertSame('', $documentInvoicerLegalOrganisationType);
-        $this->assertSame('', $documentInvoicerLegalOrganisationId);
-        $this->assertSame('', $documentInvoicerLegalOrganisationName);
+        $this->assertNull($documentInvoicerLegalOrganisationType);
+        $this->assertNull($documentInvoicerLegalOrganisationId);
+        $this->assertNull($documentInvoicerLegalOrganisationName);
 
         $this->assertSame(
             static::$document,
@@ -2323,11 +3030,11 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentInvoicerContactEmailAddress
             )
         );
-        $this->assertSame('', $documentInvoicerContactPersonName);
-        $this->assertSame('', $documentInvoicerContactDepartmentName);
-        $this->assertSame('', $documentInvoicerContactPhoneNumber);
-        $this->assertSame('', $documentInvoicerContactFaxNumber);
-        $this->assertSame('', $documentInvoicerContactEmailAddress);
+        $this->assertNull($documentInvoicerContactPersonName);
+        $this->assertNull($documentInvoicerContactDepartmentName);
+        $this->assertNull($documentInvoicerContactPhoneNumber);
+        $this->assertNull($documentInvoicerContactFaxNumber);
+        $this->assertNull($documentInvoicerContactEmailAddress);
 
         $this->assertSame(
             static::$document,
@@ -2336,8 +3043,8 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentInvoicerCommunicationUri
             )
         );
-        $this->assertSame('', $documentInvoicerCommunicationType);
-        $this->assertSame('', $documentInvoicerCommunicationUri);
+        $this->assertNull($documentInvoicerCommunicationType);
+        $this->assertNull($documentInvoicerCommunicationUri);
 
         $this->assertSame(
             static::$document,
@@ -2345,19 +3052,19 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentInvoiceeName
             )
         );
-        $this->assertSame('', $documentInvoiceeName);
+        $this->assertNull($documentInvoiceeName);
 
         // Description
 
         static::$document->getDocumentInvoiceeDescription($documentInvoiceeDescription);
 
-        $this->assertSame('', $documentInvoiceeDescription);
+        $this->assertNull($documentInvoiceeDescription);
 
         // Role code
 
         static::$document->getDocumentInvoiceeRoleCode($newRoleCode);
 
-        $this->assertSame('', $newRoleCode);
+        $this->assertNull($newRoleCode);
 
         $this->assertSame(
             static::$document,
@@ -2365,7 +3072,7 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentInvoiceeId
             )
         );
-        $this->assertSame('', $documentInvoiceeId);
+        $this->assertNull($documentInvoiceeId);
 
         $this->assertSame(
             static::$document,
@@ -2374,8 +3081,8 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentInvoiceeGlobalIdGlobalIdType
             )
         );
-        $this->assertSame('', $documentInvoiceeGlobalId);
-        $this->assertSame('', $documentInvoiceeGlobalIdGlobalIdType);
+        $this->assertNull($documentInvoiceeGlobalId);
+        $this->assertNull($documentInvoiceeGlobalIdGlobalIdType);
 
         $this->assertSame(
             static::$document,
@@ -2384,8 +3091,8 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentInvoiceeTaxRegistrationTaxRegistrationId
             )
         );
-        $this->assertSame('', $documentInvoiceeTaxRegistrationTaxRegistrationType);
-        $this->assertSame('', $documentInvoiceeTaxRegistrationTaxRegistrationId);
+        $this->assertNull($documentInvoiceeTaxRegistrationTaxRegistrationType);
+        $this->assertNull($documentInvoiceeTaxRegistrationTaxRegistrationId);
 
         $this->assertSame(
             static::$document,
@@ -2399,13 +3106,13 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentInvoiceeAddressSubDivision
             )
         );
-        $this->assertSame('', $documentInvoiceeAddressAddressLine1);
-        $this->assertSame('', $documentInvoiceeAddressAddressLine2);
-        $this->assertSame('', $documentInvoiceeAddressAddressLine3);
-        $this->assertSame('', $documentInvoiceeAddressPostcode);
-        $this->assertSame('', $documentInvoiceeAddressCity);
-        $this->assertSame('', $documentInvoiceeAddressCountryId);
-        $this->assertSame('', $documentInvoiceeAddressSubDivision);
+        $this->assertNull($documentInvoiceeAddressAddressLine1);
+        $this->assertNull($documentInvoiceeAddressAddressLine2);
+        $this->assertNull($documentInvoiceeAddressAddressLine3);
+        $this->assertNull($documentInvoiceeAddressPostcode);
+        $this->assertNull($documentInvoiceeAddressCity);
+        $this->assertNull($documentInvoiceeAddressCountryId);
+        $this->assertNull($documentInvoiceeAddressSubDivision);
 
         $this->assertSame(
             static::$document,
@@ -2415,9 +3122,9 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentInvoiceeLegalOrganisationName
             )
         );
-        $this->assertSame('', $documentInvoiceeLegalOrganisationType);
-        $this->assertSame('', $documentInvoiceeLegalOrganisationId);
-        $this->assertSame('', $documentInvoiceeLegalOrganisationName);
+        $this->assertNull($documentInvoiceeLegalOrganisationType);
+        $this->assertNull($documentInvoiceeLegalOrganisationId);
+        $this->assertNull($documentInvoiceeLegalOrganisationName);
 
         $this->assertSame(
             static::$document,
@@ -2429,11 +3136,11 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentInvoiceeContactEmailAddress
             )
         );
-        $this->assertSame('', $documentInvoiceeContactPersonName);
-        $this->assertSame('', $documentInvoiceeContactDepartmentName);
-        $this->assertSame('', $documentInvoiceeContactPhoneNumber);
-        $this->assertSame('', $documentInvoiceeContactFaxNumber);
-        $this->assertSame('', $documentInvoiceeContactEmailAddress);
+        $this->assertNull($documentInvoiceeContactPersonName);
+        $this->assertNull($documentInvoiceeContactDepartmentName);
+        $this->assertNull($documentInvoiceeContactPhoneNumber);
+        $this->assertNull($documentInvoiceeContactFaxNumber);
+        $this->assertNull($documentInvoiceeContactEmailAddress);
 
         $this->assertSame(
             static::$document,
@@ -2442,8 +3149,8 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentInvoiceeCommunicationUri
             )
         );
-        $this->assertSame('', $documentInvoiceeCommunicationType);
-        $this->assertSame('', $documentInvoiceeCommunicationUri);
+        $this->assertNull($documentInvoiceeCommunicationType);
+        $this->assertNull($documentInvoiceeCommunicationUri);
 
         $this->assertSame(
             static::$document,
@@ -2451,19 +3158,19 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentPayeeName
             )
         );
-        $this->assertSame('', $documentPayeeName);
+        $this->assertNull($documentPayeeName);
 
         // Description
 
         static::$document->getDocumentPayeeDescription($documentPayeeDescription);
 
-        $this->assertSame('', $documentPayeeDescription);
+        $this->assertNull($documentPayeeDescription);
 
         // Role code
 
         static::$document->getDocumentPayeeRoleCode($newRoleCode);
 
-        $this->assertSame('', $newRoleCode);
+        $this->assertNull($newRoleCode);
 
         $this->assertSame(
             static::$document,
@@ -2471,7 +3178,7 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentPayeeId
             )
         );
-        $this->assertSame('', $documentPayeeId);
+        $this->assertNull($documentPayeeId);
 
         $this->assertSame(
             static::$document,
@@ -2480,8 +3187,8 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentPayeeGlobalIdGlobalIdType
             )
         );
-        $this->assertSame('', $documentPayeeGlobalId);
-        $this->assertSame('', $documentPayeeGlobalIdGlobalIdType);
+        $this->assertNull($documentPayeeGlobalId);
+        $this->assertNull($documentPayeeGlobalIdGlobalIdType);
 
         $this->assertSame(
             static::$document,
@@ -2490,8 +3197,8 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentPayeeTaxRegistrationTaxRegistrationId
             )
         );
-        $this->assertSame('', $documentPayeeTaxRegistrationTaxRegistrationType);
-        $this->assertSame('', $documentPayeeTaxRegistrationTaxRegistrationId);
+        $this->assertNull($documentPayeeTaxRegistrationTaxRegistrationType);
+        $this->assertNull($documentPayeeTaxRegistrationTaxRegistrationId);
 
         $this->assertSame(
             static::$document,
@@ -2505,13 +3212,13 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentPayeeAddressSubDivision
             )
         );
-        $this->assertSame('', $documentPayeeAddressAddressLine1);
-        $this->assertSame('', $documentPayeeAddressAddressLine2);
-        $this->assertSame('', $documentPayeeAddressAddressLine3);
-        $this->assertSame('', $documentPayeeAddressPostcode);
-        $this->assertSame('', $documentPayeeAddressCity);
-        $this->assertSame('', $documentPayeeAddressCountryId);
-        $this->assertSame('', $documentPayeeAddressSubDivision);
+        $this->assertNull($documentPayeeAddressAddressLine1);
+        $this->assertNull($documentPayeeAddressAddressLine2);
+        $this->assertNull($documentPayeeAddressAddressLine3);
+        $this->assertNull($documentPayeeAddressPostcode);
+        $this->assertNull($documentPayeeAddressCity);
+        $this->assertNull($documentPayeeAddressCountryId);
+        $this->assertNull($documentPayeeAddressSubDivision);
 
         $this->assertSame(
             static::$document,
@@ -2521,9 +3228,9 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentPayeeLegalOrganisationName
             )
         );
-        $this->assertSame('', $documentPayeeLegalOrganisationType);
-        $this->assertSame('', $documentPayeeLegalOrganisationId);
-        $this->assertSame('', $documentPayeeLegalOrganisationName);
+        $this->assertNull($documentPayeeLegalOrganisationType);
+        $this->assertNull($documentPayeeLegalOrganisationId);
+        $this->assertNull($documentPayeeLegalOrganisationName);
 
         $this->assertSame(
             static::$document,
@@ -2535,11 +3242,11 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentPayeeContactEmailAddress
             )
         );
-        $this->assertSame('', $documentPayeeContactPersonName);
-        $this->assertSame('', $documentPayeeContactDepartmentName);
-        $this->assertSame('', $documentPayeeContactPhoneNumber);
-        $this->assertSame('', $documentPayeeContactFaxNumber);
-        $this->assertSame('', $documentPayeeContactEmailAddress);
+        $this->assertNull($documentPayeeContactPersonName);
+        $this->assertNull($documentPayeeContactDepartmentName);
+        $this->assertNull($documentPayeeContactPhoneNumber);
+        $this->assertNull($documentPayeeContactFaxNumber);
+        $this->assertNull($documentPayeeContactEmailAddress);
 
         $this->assertSame(
             static::$document,
@@ -2548,8 +3255,8 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentPayeeCommunicationUri
             )
         );
-        $this->assertSame('', $documentPayeeCommunicationType);
-        $this->assertSame('', $documentPayeeCommunicationUri);
+        $this->assertNull($documentPayeeCommunicationType);
+        $this->assertNull($documentPayeeCommunicationUri);
 
         $this->assertSame(
             static::$document,
@@ -2557,19 +3264,19 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentPayerName
             )
         );
-        $this->assertSame('', $documentPayerName);
+        $this->assertNull($documentPayerName);
 
         // Description
 
         static::$document->getDocumentPayerDescription($documentPayerDescription);
 
-        $this->assertSame('', $documentPayerDescription);
+        $this->assertNull($documentPayerDescription);
 
         // Role code
 
         static::$document->getDocumentPayerRoleCode($newRoleCode);
 
-        $this->assertSame('', $newRoleCode);
+        $this->assertNull($newRoleCode);
 
         $this->assertSame(
             static::$document,
@@ -2577,7 +3284,7 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentPayerId
             )
         );
-        $this->assertSame('', $documentPayerId);
+        $this->assertNull($documentPayerId);
 
         $this->assertSame(
             static::$document,
@@ -2586,8 +3293,8 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentPayerGlobalIdGlobalIdType
             )
         );
-        $this->assertSame('', $documentPayerGlobalId);
-        $this->assertSame('', $documentPayerGlobalIdGlobalIdType);
+        $this->assertNull($documentPayerGlobalId);
+        $this->assertNull($documentPayerGlobalIdGlobalIdType);
 
         $this->assertSame(
             static::$document,
@@ -2596,8 +3303,8 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentPayerTaxRegistrationTaxRegistrationId
             )
         );
-        $this->assertSame('', $documentPayerTaxRegistrationTaxRegistrationType);
-        $this->assertSame('', $documentPayerTaxRegistrationTaxRegistrationId);
+        $this->assertNull($documentPayerTaxRegistrationTaxRegistrationType);
+        $this->assertNull($documentPayerTaxRegistrationTaxRegistrationId);
 
         $this->assertSame(
             static::$document,
@@ -2611,13 +3318,13 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentPayerAddressSubDivision
             )
         );
-        $this->assertSame('', $documentPayerAddressAddressLine1);
-        $this->assertSame('', $documentPayerAddressAddressLine2);
-        $this->assertSame('', $documentPayerAddressAddressLine3);
-        $this->assertSame('', $documentPayerAddressPostcode);
-        $this->assertSame('', $documentPayerAddressCity);
-        $this->assertSame('', $documentPayerAddressCountryId);
-        $this->assertSame('', $documentPayerAddressSubDivision);
+        $this->assertNull($documentPayerAddressAddressLine1);
+        $this->assertNull($documentPayerAddressAddressLine2);
+        $this->assertNull($documentPayerAddressAddressLine3);
+        $this->assertNull($documentPayerAddressPostcode);
+        $this->assertNull($documentPayerAddressCity);
+        $this->assertNull($documentPayerAddressCountryId);
+        $this->assertNull($documentPayerAddressSubDivision);
 
         $this->assertSame(
             static::$document,
@@ -2627,9 +3334,9 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentPayerLegalOrganisationName
             )
         );
-        $this->assertSame('', $documentPayerLegalOrganisationType);
-        $this->assertSame('', $documentPayerLegalOrganisationId);
-        $this->assertSame('', $documentPayerLegalOrganisationName);
+        $this->assertNull($documentPayerLegalOrganisationType);
+        $this->assertNull($documentPayerLegalOrganisationId);
+        $this->assertNull($documentPayerLegalOrganisationName);
 
         $this->assertSame(
             static::$document,
@@ -2641,11 +3348,11 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentPayerContactEmailAddress
             )
         );
-        $this->assertSame('', $documentPayerContactPersonName);
-        $this->assertSame('', $documentPayerContactDepartmentName);
-        $this->assertSame('', $documentPayerContactPhoneNumber);
-        $this->assertSame('', $documentPayerContactFaxNumber);
-        $this->assertSame('', $documentPayerContactEmailAddress);
+        $this->assertNull($documentPayerContactPersonName);
+        $this->assertNull($documentPayerContactDepartmentName);
+        $this->assertNull($documentPayerContactPhoneNumber);
+        $this->assertNull($documentPayerContactFaxNumber);
+        $this->assertNull($documentPayerContactEmailAddress);
 
         $this->assertSame(
             static::$document,
@@ -2654,8 +3361,8 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentPayerCommunicationUri
             )
         );
-        $this->assertSame('', $documentPayerCommunicationType);
-        $this->assertSame('', $documentPayerCommunicationUri);
+        $this->assertNull($documentPayerCommunicationType);
+        $this->assertNull($documentPayerCommunicationUri);
 
         $this->assertSame(
             static::$document,
@@ -2663,7 +3370,7 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentPaymentCreditorReferenceID
             )
         );
-        $this->assertSame('', $documentPaymentCreditorReferenceID);
+        $this->assertNull($documentPaymentCreditorReferenceID);
 
         $this->assertSame(
             static::$document,
@@ -2679,15 +3386,15 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentAllowanceChargeAllowanceChargePercent
             )
         );
-        $this->assertFalse($documentAllowanceChargeChargeIndicator);
-        $this->assertEqualsWithDelta(0.0, $documentAllowanceChargeAllowanceChargeAmount, PHP_FLOAT_EPSILON);
-        $this->assertEqualsWithDelta(0.0, $documentAllowanceChargeAllowanceChargeBaseAmount, PHP_FLOAT_EPSILON);
-        $this->assertSame('', $documentAllowanceChargeTaxCategory);
-        $this->assertSame('', $documentAllowanceChargeTaxType);
-        $this->assertEqualsWithDelta(0.0, $documentAllowanceChargeTaxPercent, PHP_FLOAT_EPSILON);
-        $this->assertSame('', $documentAllowanceChargeAllowanceChargeReason);
-        $this->assertSame('', $documentAllowanceChargeAllowanceChargeReasonCode);
-        $this->assertEqualsWithDelta(0.0, $documentAllowanceChargeAllowanceChargePercent, PHP_FLOAT_EPSILON);
+        $this->assertNull($documentAllowanceChargeChargeIndicator);
+        $this->assertNull($documentAllowanceChargeAllowanceChargeAmount);
+        $this->assertNull($documentAllowanceChargeAllowanceChargeBaseAmount);
+        $this->assertNull($documentAllowanceChargeTaxCategory);
+        $this->assertNull($documentAllowanceChargeTaxType);
+        $this->assertNull($documentAllowanceChargeTaxPercent);
+        $this->assertNull($documentAllowanceChargeAllowanceChargeReason);
+        $this->assertNull($documentAllowanceChargeAllowanceChargeReasonCode);
+        $this->assertNull($documentAllowanceChargeAllowanceChargePercent);
 
         $this->assertSame(
             static::$document,
@@ -2699,11 +3406,11 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentLogisticServiceChargeTaxPercent
             )
         );
-        $this->assertEqualsWithDelta(0.0, $documentLogisticServiceChargeChargeAmount, PHP_FLOAT_EPSILON);
-        $this->assertSame('', $documentLogisticServiceChargeDescription);
-        $this->assertSame('', $documentLogisticServiceChargeTaxCategory);
-        $this->assertSame('', $documentLogisticServiceChargeTaxType);
-        $this->assertEqualsWithDelta(0.0, $documentLogisticServiceChargeTaxPercent, PHP_FLOAT_EPSILON);
+        $this->assertNull($documentLogisticServiceChargeChargeAmount);
+        $this->assertNull($documentLogisticServiceChargeDescription);
+        $this->assertNull($documentLogisticServiceChargeTaxCategory);
+        $this->assertNull($documentLogisticServiceChargeTaxType);
+        $this->assertNull($documentLogisticServiceChargeTaxPercent);
 
         $this->assertSame(
             static::$document,
@@ -2713,9 +3420,9 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentPositionNoteSubjectCode
             )
         );
-        $this->assertSame('', $documentPositionNoteContent);
-        $this->assertSame('', $documentPositionNoteContentCode);
-        $this->assertSame('', $documentPositionNoteSubjectCode);
+        $this->assertNull($documentPositionNoteContent);
+        $this->assertNull($documentPositionNoteContentCode);
+        $this->assertNull($documentPositionNoteSubjectCode);
 
         $this->assertSame(
             static::$document,
@@ -2727,11 +3434,11 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentPositionProductCharacteristicProductCharacteristicMeasureUnit
             )
         );
-        $this->assertSame('', $documentPositionProductCharacteristicProductCharacteristicDescription);
-        $this->assertSame('', $documentPositionProductCharacteristicProductCharacteristicValue);
-        $this->assertSame('', $documentPositionProductCharacteristicProductCharacteristicType);
-        $this->assertEqualsWithDelta(0.0, $documentPositionProductCharacteristicProductCharacteristicMeasureValue, PHP_FLOAT_EPSILON);
-        $this->assertSame('', $documentPositionProductCharacteristicProductCharacteristicMeasureUnit);
+        $this->assertNull($documentPositionProductCharacteristicProductCharacteristicDescription);
+        $this->assertNull($documentPositionProductCharacteristicProductCharacteristicValue);
+        $this->assertNull($documentPositionProductCharacteristicProductCharacteristicType);
+        $this->assertNull($documentPositionProductCharacteristicProductCharacteristicMeasureValue);
+        $this->assertNull($documentPositionProductCharacteristicProductCharacteristicMeasureUnit);
 
         $this->assertSame(
             static::$document,
@@ -2742,10 +3449,10 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentPositionProductClassificationProductClassificationCodeClassname
             )
         );
-        $this->assertSame('', $documentPositionProductClassificationProductClassificationCode);
-        $this->assertSame('', $documentPositionProductClassificationProductClassificationListId);
-        $this->assertSame('', $documentPositionProductClassificationProductClassificationListVersionId);
-        $this->assertSame('', $documentPositionProductClassificationProductClassificationCodeClassname);
+        $this->assertNull($documentPositionProductClassificationProductClassificationCode);
+        $this->assertNull($documentPositionProductClassificationProductClassificationListId);
+        $this->assertNull($documentPositionProductClassificationProductClassificationListVersionId);
+        $this->assertNull($documentPositionProductClassificationProductClassificationCodeClassname);
 
         $this->assertSame(
             static::$document,
@@ -2762,16 +3469,16 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentPositionReferencedProductProductUnitQuantityUnit
             )
         );
-        $this->assertSame('', $documentPositionReferencedProductProductId);
-        $this->assertSame('', $documentPositionReferencedProductProductName);
-        $this->assertSame('', $documentPositionReferencedProductProductDescription);
-        $this->assertSame('', $documentPositionReferencedProductProductSellerId);
-        $this->assertSame('', $documentPositionReferencedProductProductBuyerId);
-        $this->assertSame('', $documentPositionReferencedProductProductGlobalId);
-        $this->assertSame('', $documentPositionReferencedProductProductGlobalIdType);
-        $this->assertSame('', $documentPositionReferencedProductProductIndustryId);
-        $this->assertEqualsWithDelta(0.0, $documentPositionReferencedProductProductUnitQuantity, PHP_FLOAT_EPSILON);
-        $this->assertSame('', $documentPositionReferencedProductProductUnitQuantityUnit);
+        $this->assertNull($documentPositionReferencedProductProductId);
+        $this->assertNull($documentPositionReferencedProductProductName);
+        $this->assertNull($documentPositionReferencedProductProductDescription);
+        $this->assertNull($documentPositionReferencedProductProductSellerId);
+        $this->assertNull($documentPositionReferencedProductProductBuyerId);
+        $this->assertNull($documentPositionReferencedProductProductGlobalId);
+        $this->assertNull($documentPositionReferencedProductProductGlobalIdType);
+        $this->assertNull($documentPositionReferencedProductProductIndustryId);
+        $this->assertNull($documentPositionReferencedProductProductUnitQuantity);
+        $this->assertNull($documentPositionReferencedProductProductUnitQuantityUnit);
 
         $this->assertSame(
             static::$document,
@@ -2781,8 +3488,8 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentPositionSellerOrderReferenceReferenceDate
             )
         );
-        $this->assertSame('', $documentPositionSellerOrderReferenceReferenceNumber);
-        $this->assertSame('', $documentPositionSellerOrderReferenceReferenceLineNumber);
+        $this->assertNull($documentPositionSellerOrderReferenceReferenceNumber);
+        $this->assertNull($documentPositionSellerOrderReferenceReferenceLineNumber);
         $this->assertNotInstanceOf(DateTimeInterface::class, $documentPositionSellerOrderReferenceReferenceDate);
 
         $this->assertSame(
@@ -2793,8 +3500,8 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentPositionBuyerOrderReferenceReferenceDate
             )
         );
-        $this->assertSame('', $documentPositionBuyerOrderReferenceReferenceNumber);
-        $this->assertSame('', $documentPositionBuyerOrderReferenceReferenceLineNumber);
+        $this->assertNull($documentPositionBuyerOrderReferenceReferenceNumber);
+        $this->assertNull($documentPositionBuyerOrderReferenceReferenceLineNumber);
         $this->assertNotInstanceOf(DateTimeInterface::class, $documentPositionBuyerOrderReferenceReferenceDate);
 
         $this->assertSame(
@@ -2805,8 +3512,8 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentPositionQuotationReferenceReferenceDate
             )
         );
-        $this->assertSame('', $documentPositionQuotationReferenceReferenceNumber);
-        $this->assertSame('', $documentPositionQuotationReferenceReferenceLineNumber);
+        $this->assertNull($documentPositionQuotationReferenceReferenceNumber);
+        $this->assertNull($documentPositionQuotationReferenceReferenceLineNumber);
         $this->assertNotInstanceOf(DateTimeInterface::class, $documentPositionQuotationReferenceReferenceDate);
 
         $this->assertSame(
@@ -2817,8 +3524,8 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentPositionContractReferenceReferenceDate
             )
         );
-        $this->assertSame('', $documentPositionContractReferenceReferenceNumber);
-        $this->assertSame('', $documentPositionContractReferenceReferenceLineNumber);
+        $this->assertNull($documentPositionContractReferenceReferenceNumber);
+        $this->assertNull($documentPositionContractReferenceReferenceLineNumber);
         $this->assertNotInstanceOf(DateTimeInterface::class, $documentPositionContractReferenceReferenceDate);
 
         $this->assertSame(
@@ -2833,12 +3540,12 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentPositionAdditionalReferenceInvoiceSuiteAttachment
             )
         );
-        $this->assertSame('', $documentPositionAdditionalReferenceReferenceNumber);
-        $this->assertSame('', $documentPositionAdditionalReferenceReferenceLineNumber);
+        $this->assertNull($documentPositionAdditionalReferenceReferenceNumber);
+        $this->assertNull($documentPositionAdditionalReferenceReferenceLineNumber);
         $this->assertNotInstanceOf(DateTimeInterface::class, $documentPositionAdditionalReferenceReferenceDate);
-        $this->assertSame('', $documentPositionAdditionalReferenceTypeCode);
-        $this->assertSame('', $documentPositionAdditionalReferenceReferenceTypeCode);
-        $this->assertSame('', $documentPositionAdditionalReferenceDescription);
+        $this->assertNull($documentPositionAdditionalReferenceTypeCode);
+        $this->assertNull($documentPositionAdditionalReferenceReferenceTypeCode);
+        $this->assertNull($documentPositionAdditionalReferenceDescription);
         $this->assertNotInstanceOf(InvoiceSuiteAttachment::class, $documentPositionAdditionalReferenceInvoiceSuiteAttachment);
 
         $this->assertSame(
@@ -2849,8 +3556,8 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentPositionUltimateCustomerOrderReferenceReferenceDate
             )
         );
-        $this->assertSame('', $documentPositionUltimateCustomerOrderReferenceReferenceNumber);
-        $this->assertSame('', $documentPositionUltimateCustomerOrderReferenceReferenceLineNumber);
+        $this->assertNull($documentPositionUltimateCustomerOrderReferenceReferenceNumber);
+        $this->assertNull($documentPositionUltimateCustomerOrderReferenceReferenceLineNumber);
         $this->assertNotInstanceOf(DateTimeInterface::class, $documentPositionUltimateCustomerOrderReferenceReferenceDate);
 
         $this->assertSame(
@@ -2861,8 +3568,8 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentPositionDespatchAdviceReferenceReferenceDate
             )
         );
-        $this->assertSame('', $documentPositionDespatchAdviceReferenceReferenceNumber);
-        $this->assertSame('', $documentPositionDespatchAdviceReferenceReferenceLineNumber);
+        $this->assertNull($documentPositionDespatchAdviceReferenceReferenceNumber);
+        $this->assertNull($documentPositionDespatchAdviceReferenceReferenceLineNumber);
         $this->assertNotInstanceOf(DateTimeInterface::class, $documentPositionDespatchAdviceReferenceReferenceDate);
 
         $this->assertSame(
@@ -2873,8 +3580,8 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentPositionReceivingAdviceReferenceReferenceDate
             )
         );
-        $this->assertSame('', $documentPositionReceivingAdviceReferenceReferenceNumber);
-        $this->assertSame('', $documentPositionReceivingAdviceReferenceReferenceLineNumber);
+        $this->assertNull($documentPositionReceivingAdviceReferenceReferenceNumber);
+        $this->assertNull($documentPositionReceivingAdviceReferenceReferenceLineNumber);
         $this->assertNotInstanceOf(DateTimeInterface::class, $documentPositionReceivingAdviceReferenceReferenceDate);
 
         $this->assertSame(
@@ -2885,8 +3592,8 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentPositionDeliveryNoteReferenceReferenceDate
             )
         );
-        $this->assertSame('', $documentPositionDeliveryNoteReferenceReferenceNumber);
-        $this->assertSame('', $documentPositionDeliveryNoteReferenceReferenceLineNumber);
+        $this->assertNull($documentPositionDeliveryNoteReferenceReferenceNumber);
+        $this->assertNull($documentPositionDeliveryNoteReferenceReferenceLineNumber);
         $this->assertNotInstanceOf(DateTimeInterface::class, $documentPositionDeliveryNoteReferenceReferenceDate);
 
         $this->assertSame(
@@ -2898,10 +3605,10 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentPositionInvoiceReferenceTypeCode
             )
         );
-        $this->assertSame('', $documentPositionInvoiceReferenceReferenceNumber);
-        $this->assertSame('', $documentPositionInvoiceReferenceReferenceLineNumber);
+        $this->assertNull($documentPositionInvoiceReferenceReferenceNumber);
+        $this->assertNull($documentPositionInvoiceReferenceReferenceLineNumber);
         $this->assertNotInstanceOf(DateTimeInterface::class, $documentPositionInvoiceReferenceReferenceDate);
-        $this->assertSame('', $documentPositionInvoiceReferenceTypeCode);
+        $this->assertNull($documentPositionInvoiceReferenceTypeCode);
 
         $this->assertSame(
             static::$document,
@@ -2911,9 +3618,9 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentPositionAdditionalObjectReferenceReferenceTypeCode
             )
         );
-        $this->assertSame('', $documentPositionAdditionalObjectReferenceReferenceNumber);
-        $this->assertSame('', $documentPositionAdditionalObjectReferenceTypeCode);
-        $this->assertSame('', $documentPositionAdditionalObjectReferenceReferenceTypeCode);
+        $this->assertNull($documentPositionAdditionalObjectReferenceReferenceNumber);
+        $this->assertNull($documentPositionAdditionalObjectReferenceTypeCode);
+        $this->assertNull($documentPositionAdditionalObjectReferenceReferenceTypeCode);
 
         $this->assertSame(
             static::$document,
@@ -2923,9 +3630,9 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentPositionGrossPriceGrossPriceBasisQuantityUnit
             )
         );
-        $this->assertEqualsWithDelta(0.0, $documentPositionGrossPrice, PHP_FLOAT_EPSILON);
-        $this->assertEqualsWithDelta(0.0, $documentPositionGrossPriceGrossPriceBasisQuantity, PHP_FLOAT_EPSILON);
-        $this->assertSame('', $documentPositionGrossPriceGrossPriceBasisQuantityUnit);
+        $this->assertNull($documentPositionGrossPrice);
+        $this->assertNull($documentPositionGrossPriceGrossPriceBasisQuantity);
+        $this->assertNull($documentPositionGrossPriceGrossPriceBasisQuantityUnit);
 
         $this->assertSame(
             static::$document,
@@ -2938,12 +3645,12 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentPositionGrossPriceAllowanceChargeGrossPriceAllowanceChargeReasonCode
             )
         );
-        $this->assertEqualsWithDelta(0.0, $documentPositionGrossPriceAllowanceChargeGrossPriceAllowanceChargeAmount, PHP_FLOAT_EPSILON);
-        $this->assertFalse($documentPositionGrossPriceAllowanceChargeIsCharge);
-        $this->assertEqualsWithDelta(0.0, $documentPositionGrossPriceAllowanceChargeGrossPriceAllowanceChargePercent, PHP_FLOAT_EPSILON);
-        $this->assertEqualsWithDelta(0.0, $documentPositionGrossPriceAllowanceChargeGrossPriceAllowanceChargeBasisAmount, PHP_FLOAT_EPSILON);
-        $this->assertSame('', $documentPositionGrossPriceAllowanceChargeGrossPriceAllowanceChargeReason);
-        $this->assertSame('', $documentPositionGrossPriceAllowanceChargeGrossPriceAllowanceChargeReasonCode);
+        $this->assertNull($documentPositionGrossPriceAllowanceChargeGrossPriceAllowanceChargeAmount);
+        $this->assertNull($documentPositionGrossPriceAllowanceChargeIsCharge);
+        $this->assertNull($documentPositionGrossPriceAllowanceChargeGrossPriceAllowanceChargePercent);
+        $this->assertNull($documentPositionGrossPriceAllowanceChargeGrossPriceAllowanceChargeBasisAmount);
+        $this->assertNull($documentPositionGrossPriceAllowanceChargeGrossPriceAllowanceChargeReason);
+        $this->assertNull($documentPositionGrossPriceAllowanceChargeGrossPriceAllowanceChargeReasonCode);
 
         $this->assertSame(
             static::$document,
@@ -2951,19 +3658,19 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentPositionShipToName
             )
         );
-        $this->assertSame('', $documentPositionShipToName);
+        $this->assertNull($documentPositionShipToName);
 
         // Description
 
         static::$document->getDocumentPositionShipToDescription($documentPositionShipToDescription);
 
-        $this->assertSame('', $documentPositionShipToDescription);
+        $this->assertNull($documentPositionShipToDescription);
 
         // Role code
 
         static::$document->getDocumentPositionShipToRoleCode($newRoleCode);
 
-        $this->assertSame('', $newRoleCode);
+        $this->assertNull($newRoleCode);
 
         $this->assertSame(
             static::$document,
@@ -2971,7 +3678,7 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentPositionShipToId
             )
         );
-        $this->assertSame('', $documentPositionShipToId);
+        $this->assertNull($documentPositionShipToId);
 
         $this->assertSame(
             static::$document,
@@ -2980,8 +3687,8 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentPositionShipToGlobalIdGlobalIdType
             )
         );
-        $this->assertSame('', $documentPositionShipToGlobalId);
-        $this->assertSame('', $documentPositionShipToGlobalIdGlobalIdType);
+        $this->assertNull($documentPositionShipToGlobalId);
+        $this->assertNull($documentPositionShipToGlobalIdGlobalIdType);
 
         $this->assertSame(
             static::$document,
@@ -2990,8 +3697,8 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentPositionShipToTaxRegistrationTaxRegistrationId
             )
         );
-        $this->assertSame('', $documentPositionShipToTaxRegistrationTaxRegistrationType);
-        $this->assertSame('', $documentPositionShipToTaxRegistrationTaxRegistrationId);
+        $this->assertNull($documentPositionShipToTaxRegistrationTaxRegistrationType);
+        $this->assertNull($documentPositionShipToTaxRegistrationTaxRegistrationId);
 
         $this->assertSame(
             static::$document,
@@ -3005,13 +3712,13 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentPositionShipToAddressSubDivision
             )
         );
-        $this->assertSame('', $documentPositionShipToAddressAddressLine1);
-        $this->assertSame('', $documentPositionShipToAddressAddressLine2);
-        $this->assertSame('', $documentPositionShipToAddressAddressLine3);
-        $this->assertSame('', $documentPositionShipToAddressPostcode);
-        $this->assertSame('', $documentPositionShipToAddressCity);
-        $this->assertSame('', $documentPositionShipToAddressCountryId);
-        $this->assertSame('', $documentPositionShipToAddressSubDivision);
+        $this->assertNull($documentPositionShipToAddressAddressLine1);
+        $this->assertNull($documentPositionShipToAddressAddressLine2);
+        $this->assertNull($documentPositionShipToAddressAddressLine3);
+        $this->assertNull($documentPositionShipToAddressPostcode);
+        $this->assertNull($documentPositionShipToAddressCity);
+        $this->assertNull($documentPositionShipToAddressCountryId);
+        $this->assertNull($documentPositionShipToAddressSubDivision);
 
         $this->assertSame(
             static::$document,
@@ -3021,9 +3728,9 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentPositionShipToLegalOrganisationName
             )
         );
-        $this->assertSame('', $documentPositionShipToLegalOrganisationType);
-        $this->assertSame('', $documentPositionShipToLegalOrganisationId);
-        $this->assertSame('', $documentPositionShipToLegalOrganisationName);
+        $this->assertNull($documentPositionShipToLegalOrganisationType);
+        $this->assertNull($documentPositionShipToLegalOrganisationId);
+        $this->assertNull($documentPositionShipToLegalOrganisationName);
 
         $this->assertSame(
             static::$document,
@@ -3035,11 +3742,11 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentPositionShipToContactEmailAddress
             )
         );
-        $this->assertSame('', $documentPositionShipToContactPersonName);
-        $this->assertSame('', $documentPositionShipToContactDepartmentName);
-        $this->assertSame('', $documentPositionShipToContactPhoneNumber);
-        $this->assertSame('', $documentPositionShipToContactFaxNumber);
-        $this->assertSame('', $documentPositionShipToContactEmailAddress);
+        $this->assertNull($documentPositionShipToContactPersonName);
+        $this->assertNull($documentPositionShipToContactDepartmentName);
+        $this->assertNull($documentPositionShipToContactPhoneNumber);
+        $this->assertNull($documentPositionShipToContactFaxNumber);
+        $this->assertNull($documentPositionShipToContactEmailAddress);
 
         $this->assertSame(
             static::$document,
@@ -3048,8 +3755,8 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentPositionShipToCommunicationUri
             )
         );
-        $this->assertSame('', $documentPositionShipToCommunicationType);
-        $this->assertSame('', $documentPositionShipToCommunicationUri);
+        $this->assertNull($documentPositionShipToCommunicationType);
+        $this->assertNull($documentPositionShipToCommunicationUri);
 
         $this->assertSame(
             static::$document,
@@ -3057,19 +3764,19 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentPositionUltimateShipToName
             )
         );
-        $this->assertSame('', $documentPositionUltimateShipToName);
+        $this->assertNull($documentPositionUltimateShipToName);
 
         // Description
 
         static::$document->getDocumentPositionUltimateShipToDescription($documentPositionUltimateShipToDescription);
 
-        $this->assertSame('', $documentPositionUltimateShipToDescription);
+        $this->assertNull($documentPositionUltimateShipToDescription);
 
         // Role code
 
         static::$document->getDocumentPositionUltimateShipToRoleCode($newRoleCode);
 
-        $this->assertSame('', $newRoleCode);
+        $this->assertNull($newRoleCode);
 
         $this->assertSame(
             static::$document,
@@ -3077,7 +3784,7 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentPositionUltimateShipToId
             )
         );
-        $this->assertSame('', $documentPositionUltimateShipToId);
+        $this->assertNull($documentPositionUltimateShipToId);
 
         $this->assertSame(
             static::$document,
@@ -3086,8 +3793,8 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentPositionUltimateShipToGlobalIdGlobalIdType
             )
         );
-        $this->assertSame('', $documentPositionUltimateShipToGlobalId);
-        $this->assertSame('', $documentPositionUltimateShipToGlobalIdGlobalIdType);
+        $this->assertNull($documentPositionUltimateShipToGlobalId);
+        $this->assertNull($documentPositionUltimateShipToGlobalIdGlobalIdType);
 
         $this->assertSame(
             static::$document,
@@ -3096,8 +3803,8 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentPositionUltimateShipToTaxRegistrationTaxRegistrationId
             )
         );
-        $this->assertSame('', $documentPositionUltimateShipToTaxRegistrationTaxRegistrationType);
-        $this->assertSame('', $documentPositionUltimateShipToTaxRegistrationTaxRegistrationId);
+        $this->assertNull($documentPositionUltimateShipToTaxRegistrationTaxRegistrationType);
+        $this->assertNull($documentPositionUltimateShipToTaxRegistrationTaxRegistrationId);
 
         $this->assertSame(
             static::$document,
@@ -3111,13 +3818,13 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentPositionUltimateShipToAddressSubDivision
             )
         );
-        $this->assertSame('', $documentPositionUltimateShipToAddressAddressLine1);
-        $this->assertSame('', $documentPositionUltimateShipToAddressAddressLine2);
-        $this->assertSame('', $documentPositionUltimateShipToAddressAddressLine3);
-        $this->assertSame('', $documentPositionUltimateShipToAddressPostcode);
-        $this->assertSame('', $documentPositionUltimateShipToAddressCity);
-        $this->assertSame('', $documentPositionUltimateShipToAddressCountryId);
-        $this->assertSame('', $documentPositionUltimateShipToAddressSubDivision);
+        $this->assertNull($documentPositionUltimateShipToAddressAddressLine1);
+        $this->assertNull($documentPositionUltimateShipToAddressAddressLine2);
+        $this->assertNull($documentPositionUltimateShipToAddressAddressLine3);
+        $this->assertNull($documentPositionUltimateShipToAddressPostcode);
+        $this->assertNull($documentPositionUltimateShipToAddressCity);
+        $this->assertNull($documentPositionUltimateShipToAddressCountryId);
+        $this->assertNull($documentPositionUltimateShipToAddressSubDivision);
 
         $this->assertSame(
             static::$document,
@@ -3127,9 +3834,9 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentPositionUltimateShipToLegalOrganisationName
             )
         );
-        $this->assertSame('', $documentPositionUltimateShipToLegalOrganisationType);
-        $this->assertSame('', $documentPositionUltimateShipToLegalOrganisationId);
-        $this->assertSame('', $documentPositionUltimateShipToLegalOrganisationName);
+        $this->assertNull($documentPositionUltimateShipToLegalOrganisationType);
+        $this->assertNull($documentPositionUltimateShipToLegalOrganisationId);
+        $this->assertNull($documentPositionUltimateShipToLegalOrganisationName);
 
         $this->assertSame(
             static::$document,
@@ -3141,11 +3848,11 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentPositionUltimateShipToContactEmailAddress
             )
         );
-        $this->assertSame('', $documentPositionUltimateShipToContactPersonName);
-        $this->assertSame('', $documentPositionUltimateShipToContactDepartmentName);
-        $this->assertSame('', $documentPositionUltimateShipToContactPhoneNumber);
-        $this->assertSame('', $documentPositionUltimateShipToContactFaxNumber);
-        $this->assertSame('', $documentPositionUltimateShipToContactEmailAddress);
+        $this->assertNull($documentPositionUltimateShipToContactPersonName);
+        $this->assertNull($documentPositionUltimateShipToContactDepartmentName);
+        $this->assertNull($documentPositionUltimateShipToContactPhoneNumber);
+        $this->assertNull($documentPositionUltimateShipToContactFaxNumber);
+        $this->assertNull($documentPositionUltimateShipToContactEmailAddress);
 
         $this->assertSame(
             static::$document,
@@ -3154,8 +3861,8 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentPositionUltimateShipToCommunicationUri
             )
         );
-        $this->assertSame('', $documentPositionUltimateShipToCommunicationType);
-        $this->assertSame('', $documentPositionUltimateShipToCommunicationUri);
+        $this->assertNull($documentPositionUltimateShipToCommunicationType);
+        $this->assertNull($documentPositionUltimateShipToCommunicationUri);
 
         $this->assertSame(
             static::$document,
@@ -3172,7 +3879,7 @@ final class FatturaPaProviderReaderTest extends TestCase
                 $documentPositionPostingReferenceAccountId
             )
         );
-        $this->assertSame('', $documentPositionPostingReferenceType);
-        $this->assertSame('', $documentPositionPostingReferenceAccountId);
+        $this->assertNull($documentPositionPostingReferenceType);
+        $this->assertNull($documentPositionPostingReferenceAccountId);
     }
 }
