@@ -1,3 +1,25 @@
+## v0.1.0
+
+``Previous version v0.0.49``
+
+| Type | Hash    | Date    | Author  | Subject  | Issue(s)
+| :--- | :------ | :------ | :------ | :------- | :-----------: 
+| :new:  | [d85719d5](https://github.com/horstoeko/invoicesuite/commit/d85719d5) | 2026-12-05 13:08:20 CET | HorstOeko | [ENH] Add PDF/A converter with legacy support (, ) -> Make PDF/A page transparency groups configurable | [#68](https://github.com/horstoeko/invoicesuite/issues/68), [#69](https://github.com/horstoeko/invoicesuite/issues/69)
+| :new:  | [daacccb7](https://github.com/horstoeko/invoicesuite/commit/daacccb7) | 2026-12-05 11:46:37 CET | HorstOeko | [ENH] Add PDF/A converter with legacy support (, ) -> Code formatting | [#68](https://github.com/horstoeko/invoicesuite/issues/68), [#69](https://github.com/horstoeko/invoicesuite/issues/69)
+| :new:  | [7cf28323](https://github.com/horstoeko/invoicesuite/commit/7cf28323) | 2026-12-05 11:12:45 CET | HorstOeko | [ENH] Add PDF/A converter with legacy support (, ) -> Code formatting | [#68](https://github.com/horstoeko/invoicesuite/issues/68), [#69](https://github.com/horstoeko/invoicesuite/issues/69)
+| :new:  | [e811ba8e](https://github.com/horstoeko/invoicesuite/commit/e811ba8e) | 2026-12-05 11:07:59 CET | HorstOeko | [ENH] Add PDF/A converter with legacy support (, ) -> Added possibillity for setting PDF/A-Conformance-Level | [#68](https://github.com/horstoeko/invoicesuite/issues/68), [#69](https://github.com/horstoeko/invoicesuite/issues/69)
+| :new:  | [bccf863d](https://github.com/horstoeko/invoicesuite/commit/bccf863d) | 2026-12-05 10:37:28 CET | HorstOeko | [ENH] Add PDF/A converter with legacy support (, ) | [#68](https://github.com/horstoeko/invoicesuite/issues/68), [#69](https://github.com/horstoeko/invoicesuite/issues/69)
+| :new:  | [a6ee74ab](https://github.com/horstoeko/invoicesuite/commit/a6ee74ab) | 2026-12-05 09:33:02 CET | HorstOeko | [ENH] Add legacy ZugferdPdfWriter compatibility wrapper () () () | [#68](https://github.com/horstoeko/invoicesuite/issues/68), [#69](https://github.com/horstoeko/invoicesuite/issues/69), [#71](https://github.com/horstoeko/invoicesuite/issues/71)
+| :new:  | [6f49a862](https://github.com/horstoeko/invoicesuite/commit/6f49a862) | 2026-12-05 08:16:45 CET | HorstOeko | [ENH] Return null for missing native reader values (breaking change) () | [#70](https://github.com/horstoeko/invoicesuite/issues/70)
+| :bug:  | [6fb93825](https://github.com/horstoeko/invoicesuite/commit/6fb93825) | 2026-12-04 18:07:01 CET | HorstOeko | [FIX] Fixed PHPStan Errors | 
+| :bug:  | [56370a41](https://github.com/horstoeko/invoicesuite/commit/56370a41) | 2026-12-02 12:51:24 CET | HorstOeko | [FIX] Fixed NULL-Handling getDocumentAllowanceCharge | 
+| :bug:  | [3f1fa188](https://github.com/horstoeko/invoicesuite/commit/3f1fa188) | 2026-12-02 10:25:06 CET | HorstOeko | [FIX] Copied facturx_extension_schema.xmp and sRGB2014.icc into /src/compat/zugferd/assets/ () | [#67](https://github.com/horstoeko/invoicesuite/issues/67)
+| :new:  | [a50c6ed5](https://github.com/horstoeko/invoicesuite/commit/a50c6ed5) | 2026-12-01 17:16:20 CET | HorstOeko | [ENH] Add SI-UBL 2.0 / NLCIUS support | 
+| :bug:  | [c1d56dac](https://github.com/horstoeko/invoicesuite/commit/c1d56dac) | 2026-12-01 05:21:41 CET | HorstOeko | [FIX] Added missing PaymentReference in Peppol-Readers | 
+| :bug:  | [c7341b45](https://github.com/horstoeko/invoicesuite/commit/c7341b45) | 2026-11-28 12:18:19 CET | HorstOeko | [FIX] Decode lowercase hex escapes in PDF attachment MIME types | 
+
+:exclamation: _There are 7 internal commit(s)_
+
 ## v0.0.49
 
 ``Previous version v0.0.48``
