@@ -305,6 +305,7 @@ class InvoiceSuitePdfAConverter
         // Prepare the PDF information dictionary and XMP metadata
 
         $createdDate = gmdate('Y-m-d\TH:i:s+00:00');
+
         $pdfMetadata = [
             'author' => $this->getAuthor(),
             'keywords' => '',
@@ -317,10 +318,7 @@ class InvoiceSuitePdfAConverter
         $pdfWriter->setPdfMetadataInfos($pdfMetadata);
 
         $xmp = InvoiceSuiteXmlUtils::loadSimpleXmlFileOrFail(
-            filename: InvoiceSuitePathUtils::combinePathWithFile(
-                InvoiceSuitePathUtils::combineAllPaths(__DIR__, '..', 'zffx', 'assets'),
-                'facturx_extension_schema.xmp'
-            ),
+            filename: InvoiceSuitePathUtils::combinePathWithFile(InvoiceSuitePathUtils::combineAllPaths(__DIR__, '..', 'zffx', 'assets'),'facturx_extension_schema.xmp'),
             exceptionMessage: 'Failed to load PDF metadata template'
         );
 
