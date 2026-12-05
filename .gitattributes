@@ -5,6 +5,7 @@
 /.github export-ignore
 /assets export-ignore
 /build export-ignore
+/docs export-ignore
 /examples export-ignore
 /make export-ignore
 /tests export-ignore
