@@ -318,7 +318,7 @@ class InvoiceSuitePdfAConverter
         $pdfWriter->setPdfMetadataInfos($pdfMetadata);
 
         $xmp = InvoiceSuiteXmlUtils::loadSimpleXmlFileOrFail(
-            filename: InvoiceSuitePathUtils::combinePathWithFile(InvoiceSuitePathUtils::combineAllPaths(__DIR__, '..', 'zffx', 'assets'),'facturx_extension_schema.xmp'),
+            filename: InvoiceSuitePathUtils::combinePathWithFile(InvoiceSuitePathUtils::combineAllPaths(__DIR__, '..', 'zffx', 'assets'), 'facturx_extension_schema.xmp'),
             exceptionMessage: 'Failed to load PDF metadata template'
         );
 
