@@ -12,7 +12,9 @@ use horstoeko\invoicesuite\tests\TestCase;
 use horstoeko\invoicesuite\tests\traits\HandlesCompatXmlTests;
 use horstoeko\zugferd\ZugferdDocumentBuilder;
 use horstoeko\zugferd\ZugferdDocumentPdfBuilder;
+use horstoeko\zugferd\ZugferdPdfWriter;
 use horstoeko\zugferd\ZugferdProfiles;
+use ReflectionProperty;
 use setasign\Fpdi\PdfParser\PdfParserException;
 use Smalot\PdfParser\Parser as PdfParser;
 
@@ -928,5 +930,32 @@ final class ZugferdDocumentPdfBuilderTest extends TestCase
         $this->assertStringContainsString('InvoiceSuite PHP library', (string) $pdfDetails['xmp:creatortool']);
         $this->assertStringContainsString('2018-03-05', (string) $pdfDetails['xmp:createdate']);
         $this->assertStringContainsString(date('Y-m-d'), (string) $pdfDetails['xmp:modifydate']);
+    }
+
+    public function testLegacyPdfWriter(): void
+    {
+        $pdfWriter = new ZugferdPdfWriter();
+
+        $pdfWriter->setDeterministicModeEnabled(true);
+
+        $property = new ReflectionProperty(ZugferdPdfWriter::class, 'deterministicModeEnabled');
+
+        $this->assertTrue($property->getValue($pdfWriter));
+
+        $pageCount = $pdfWriter->setSourceFile(self::$sourcePdfFilename);
+
+        for ($pageNumber = 1; $pageNumber <= $pageCount; ++$pageNumber) {
+            $pageContent = $pdfWriter->importPage($pageNumber);
+
+            $pdfWriter->AddPage();
+            $pdfWriter->useTemplate($pageContent);
+        }
+
+        $pdfWriter->setPdfVersion('1.7', true);
+
+        $pdfContent = $pdfWriter->Output('S');
+
+        $this->assertNotEmpty($pdfContent);
+        $this->assertStringStartsWith('%PDF-1.7', $pdfContent);
     }
 }
