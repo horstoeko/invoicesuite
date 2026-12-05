@@ -1,3 +1,13 @@
+## v0.1.1
+
+``Previous version v0.1.0``
+
+| Type | Hash    | Date    | Author  | Subject  | Issue(s)
+| :--- | :------ | :------ | :------ | :------- | :-----------: 
+| :bug:  | [77396114](https://github.com/horstoeko/invoicesuite/commit/77396114) | 2026-12-06 00:21:25 CET | HorstOeko | [FIX] Include PDF/A resources in PHAR build | 
+
+:exclamation: _There is one internal commit_
+
 ## v0.1.0
 
 ``Previous version v0.0.49``
