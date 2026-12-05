@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace horstoeko\invoicesuite\tests\testcases\compat\zugferd;
 
+use horstoeko\invoicesuite\pdfs\enum\InvoiceSuitePdfAConformanceLevel;
 use horstoeko\invoicesuite\tests\TestCase;
 use horstoeko\zugferd\ZugferdPdfAConverter;
 use Smalot\PdfParser\Parser as PdfParser;
@@ -36,6 +37,7 @@ final class ZugferdPdfAConverterTest extends TestCase
         $this->assertSame('', $converter->getTitle());
         $this->assertSame('', $converter->getAuthor());
         $this->assertSame('', $converter->getCreatorTool());
+        $this->assertSame(InvoiceSuitePdfAConformanceLevel::BASIC, $converter->getPdfAConformanceLevel());
 
         $this->assertSame($converter, $converter->setTitle('Fluent Test'));
         $this->assertSame('Fluent Test', $converter->getTitle());
@@ -66,6 +68,17 @@ final class ZugferdPdfAConverterTest extends TestCase
         $this->assertSame('Fluent Test', $pdfDetails['Title'] ?? null);
         $this->assertSame('InvoiceSuite', $pdfDetails['Author'] ?? null);
         $this->assertSame('InvoiceSuite PHPUnit', $pdfDetails['Creator'] ?? null);
+
+        foreach (InvoiceSuitePdfAConformanceLevel::cases() as $pdfAConformanceLevel) {
+            $this->assertSame($converter, $converter->setPdfAConformanceLevel($pdfAConformanceLevel));
+            $this->assertSame($pdfAConformanceLevel, $converter->getPdfAConformanceLevel());
+
+            $convertedPdf = $pdfParser->parseContent($converter->generatePdfDocumentAndGetContent());
+            $pdfDetails = $convertedPdf->getDetails();
+
+            $this->assertSame('3', $pdfDetails['pdfaid:part'] ?? null);
+            $this->assertSame($pdfAConformanceLevel->value, $pdfDetails['pdfaid:conformance'] ?? null);
+        }
     }
 
     /**
@@ -96,6 +109,9 @@ final class ZugferdPdfAConverterTest extends TestCase
         $this->assertSame($converter, $converter->setCreatorTool('InvoiceSuite PHPUnit'));
         $this->assertSame('InvoiceSuite PHPUnit', $converter->getCreatorTool());
 
+        $this->assertSame($converter, $converter->setPdfAConformanceLevel(InvoiceSuitePdfAConformanceLevel::UNICODE));
+        $this->assertSame(InvoiceSuitePdfAConformanceLevel::UNICODE, $converter->getPdfAConformanceLevel());
+
         $this->assertSame(
             $converter,
             $converter->generatePdfDocumentAndSaveToFile($destinationPdfFilename)
@@ -109,7 +125,7 @@ final class ZugferdPdfAConverterTest extends TestCase
         $this->assertNotSame('', $pdfContent);
         $this->assertStringStartsWith('%PDF-1.7', $pdfContent);
         $this->assertStringContainsString('<pdfaid:part>3</pdfaid:part>', $pdfContent);
-        $this->assertStringContainsString('<pdfaid:conformance>B</pdfaid:conformance>', $pdfContent);
+        $this->assertStringContainsString('<pdfaid:conformance>U</pdfaid:conformance>', $pdfContent);
         $this->assertStringContainsString('/OutputIntents', $pdfContent);
         $this->assertStringNotContainsString('urn:factur-x:pdfa:', $pdfContent);
         $this->assertStringNotContainsString('/Type /EmbeddedFile', $pdfContent);
@@ -173,5 +189,26 @@ final class ZugferdPdfAConverterTest extends TestCase
         $this->assertSame('Wrapper Test', $pdfDetails['Title'] ?? null);
         $this->assertSame('InvoiceSuite', $pdfDetails['Author'] ?? null);
         $this->assertSame('InvoiceSuite PHPUnit', $pdfDetails['Creator'] ?? null);
+
+        foreach (InvoiceSuitePdfAConformanceLevel::cases() as $pdfAConformanceLevel) {
+            ZugferdPdfAConverter::convertPdfFile(
+                $sourcePdfFilename,
+                $destinationPdfFilename,
+                'Wrapper Test',
+                'InvoiceSuite',
+                'InvoiceSuite PHPUnit',
+                $pdfAConformanceLevel
+            );
+
+            $pdfContent = file_get_contents($destinationPdfFilename);
+
+            $this->assertIsString($pdfContent);
+
+            $convertedPdf = $pdfParser->parseContent($pdfContent);
+            $pdfDetails = $convertedPdf->getDetails();
+
+            $this->assertSame('3', $pdfDetails['pdfaid:part'] ?? null);
+            $this->assertSame($pdfAConformanceLevel->value, $pdfDetails['pdfaid:conformance'] ?? null);
+        }
     }
 }

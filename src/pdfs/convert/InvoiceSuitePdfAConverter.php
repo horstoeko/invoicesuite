@@ -13,6 +13,7 @@ namespace horstoeko\invoicesuite\pdfs\convert;
 
 use horstoeko\invoicesuite\exceptions\InvoiceSuiteFileNotFoundException;
 use horstoeko\invoicesuite\exceptions\InvoiceSuiteFileNotReadableException;
+use horstoeko\invoicesuite\pdfs\enum\InvoiceSuitePdfAConformanceLevel;
 use horstoeko\invoicesuite\pdfs\zffx\InvoiceSuiteZffxPdfWriter;
 use horstoeko\invoicesuite\utils\InvoiceSuiteFileUtils;
 use horstoeko\invoicesuite\utils\InvoiceSuitePathUtils;
@@ -24,7 +25,7 @@ use setasign\Fpdi\PdfParser\StreamReader as PdfStreamReader;
 use setasign\Fpdi\PdfReader\PdfReaderException;
 
 /**
- * Class for converting a PDF document to a PDF/A-3b candidate without invoice attachments
+ * Class for converting a PDF document to a PDF/A-3 candidate without invoice attachments
  *
  * The result must be validated independently for PDF/A conformance.
  *
@@ -62,6 +63,13 @@ class InvoiceSuitePdfAConverter
      * @var string
      */
     private string $creatorTool = '';
+
+    /**
+     * PDF/A conformance level
+     *
+     * @var InvoiceSuitePdfAConformanceLevel
+     */
+    private InvoiceSuitePdfAConformanceLevel $pdfAConformanceLevel = InvoiceSuitePdfAConformanceLevel::BASIC;
 
     /**
      * Constructor
@@ -103,13 +111,14 @@ class InvoiceSuitePdfAConverter
     }
 
     /**
-     * Convert a PDF file to a PDF/A-3b candidate without invoice attachments
+     * Convert a PDF file to a PDF/A-3 candidate without invoice attachments
      *
-     * @param  string $sourcePdfFilename
-     * @param  string $destinationPdfFilename
-     * @param  string $title
-     * @param  string $author
-     * @param  string $creatorTool
+     * @param  string                           $sourcePdfFilename
+     * @param  string                           $destinationPdfFilename
+     * @param  string                           $title
+     * @param  string                           $author
+     * @param  string                           $creatorTool
+     * @param  InvoiceSuitePdfAConformanceLevel $pdfAConformanceLevel
      * @return void
      *
      * @throws InvoiceSuiteFileNotFoundException
@@ -124,12 +133,14 @@ class InvoiceSuitePdfAConverter
         string $destinationPdfFilename,
         string $title,
         string $author,
-        string $creatorTool = ''
+        string $creatorTool = '',
+        InvoiceSuitePdfAConformanceLevel $pdfAConformanceLevel = InvoiceSuitePdfAConformanceLevel::BASIC
     ): void {
         static::createFromPdfFile($sourcePdfFilename)
             ->setTitle($title)
             ->setAuthor($author)
             ->setCreatorTool($creatorTool)
+            ->setPdfAConformanceLevel($pdfAConformanceLevel)
             ->generatePdfDocumentAndSaveToFile($destinationPdfFilename);
     }
 
@@ -206,7 +217,31 @@ class InvoiceSuitePdfAConverter
     }
 
     /**
-     * Generate PDF/A-3b candidate and return its content
+     * Returns the PDF/A conformance level
+     *
+     * @return InvoiceSuitePdfAConformanceLevel
+     */
+    public function getPdfAConformanceLevel(): InvoiceSuitePdfAConformanceLevel
+    {
+        return $this->pdfAConformanceLevel;
+    }
+
+    /**
+     * Set the PDF/A conformance level
+     *
+     * @param  InvoiceSuitePdfAConformanceLevel $newPdfAConformanceLevel
+     * @return static
+     */
+    public function setPdfAConformanceLevel(
+        InvoiceSuitePdfAConformanceLevel $newPdfAConformanceLevel
+    ): static {
+        $this->pdfAConformanceLevel = $newPdfAConformanceLevel;
+
+        return $this;
+    }
+
+    /**
+     * Generate PDF/A-3 candidate and return its content
      *
      * @return string
      *
@@ -221,7 +256,7 @@ class InvoiceSuitePdfAConverter
     }
 
     /**
-     * Generate PDF/A-3b candidate and save it to a file
+     * Generate PDF/A-3 candidate and save it to a file
      *
      * @param  string $destinationPdfFilename
      * @return static
@@ -297,21 +332,26 @@ class InvoiceSuitePdfAConverter
 
         // PDF/A identification (omit Factur-X properties and extension schema)
 
-        $pdfWriter->addMetadataDescriptionNode($descriptionNodes[2]->asXML());
+        $descPdfAid = $descriptionNodes[2];
+        $descPdfAid->children('pdfaid', true)->{'conformance'} = $this->getPdfAConformanceLevel()->value;
+
+        $pdfWriter->addMetadataDescriptionNode($descPdfAid->asXML());
 
         // Dublin Core metadata
 
         $descDc = $descriptionNodes[3];
         $descNodes = $descDc->children('dc', true);
-        $descNodes->title->children('rdf', true)->Alt->li = $this->getTitle();
-        $descNodes->creator->children('rdf', true)->Seq->li = $this->getAuthor();
+        $descNodes->title->children('rdf', true)->Alt->li = $pdfMetadata['title'];
+        $descNodes->creator->children('rdf', true)->Seq->li = $pdfMetadata['author'];
         $descNodes->description->children('rdf', true)->Alt->li = '';
+
         $pdfWriter->addMetadataDescriptionNode($descDc->asXML());
 
         // Adobe PDF metadata
 
         $descAdobe = $descriptionNodes[4];
         $descAdobe->children('pdf', true)->{'Producer'} = 'FPDF';
+
         $pdfWriter->addMetadataDescriptionNode($descAdobe->asXML());
 
         // XMP creation metadata
@@ -321,12 +361,13 @@ class InvoiceSuitePdfAConverter
         $xmpNodes->{'CreatorTool'} = $this->getCreatorTool();
         $xmpNodes->{'CreateDate'} = $pdfMetadata['createdDate'];
         $xmpNodes->{'ModifyDate'} = $pdfMetadata['modifiedDate'];
+
         $pdfWriter->addMetadataDescriptionNode($descXmp->asXML());
 
         // Keep the PDF information dictionary consistent with XMP
 
-        $pdfWriter->SetAuthor($this->getAuthor(), true);
-        $pdfWriter->SetTitle($this->getTitle(), true);
+        $pdfWriter->SetAuthor($pdfMetadata['author'], true);
+        $pdfWriter->SetTitle($pdfMetadata['title'], true);
         $pdfWriter->SetSubject('', true);
         $pdfWriter->SetKeywords('', true);
         $pdfWriter->SetCreator($this->getCreatorTool(), true);

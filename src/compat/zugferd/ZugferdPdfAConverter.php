@@ -14,7 +14,7 @@ namespace horstoeko\zugferd;
 use horstoeko\invoicesuite\pdfs\convert\InvoiceSuitePdfAConverter;
 
 /**
- * Legacy-class for converting PDF documents to PDF/A-3b candidates
+ * Legacy-class for converting PDF documents to PDF/A-3 candidates
  *
  * @category Zugferd
  * @author   D. Erling <horstoeko@erling.com.de>
