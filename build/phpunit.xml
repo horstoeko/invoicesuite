@@ -161,6 +161,7 @@
             <file>../tests/testcases/pdf/InvoiceSuitePdfDocumentReaderTest.php</file>
             <file>../tests/testcases/pdf/InvoiceSuitePdfDocumentBuilderTest.php</file>
             <file>../tests/testcases/pdf/InvoiceSuitePdfMergerTest.php</file>
+            <file>../tests/testcases/pdf/InvoiceSuitePdfAConverterTest.php</file>
         </testsuite>
         <testsuite name="visualizer">
             <file>../tests/testcases/visualizers/InvoiceSuiteVisualizerTest.php</file>
@@ -192,6 +193,8 @@
             <!-- Document PDF Builder -->
             <file>../tests/testcases/compat/zugferd/ZugferdDocumentPdfBuilderTest.php</file>
             <file>../tests/testcases/compat/zugferd/ZugferdDocumentPdfMergerTest.php</file>
+            <!-- Document PDF/A Converter -->
+            <file>../tests/testcases/compat/zugferd/ZugferdPdfAConverterTest.php</file>
         </testsuite>
         <testsuite name="console">
             <file>../tests/testcases/console/InvoiceSuiteDetectCommandTest.php</file>
