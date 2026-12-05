@@ -12,7 +12,7 @@
     ],
     "finder": [
         {
-            "name": ["*.php", "*.xsd"],
+            "name": ["*.php", "*.xsd", "*.xmp", "*.icc"],
             "in": "src"
         }
     ],
