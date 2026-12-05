@@ -25,7 +25,7 @@ final class InvoiceSuitePdfAConverterTest extends TestCase
      */
     public function testFluentConfigurationAndPdfContent(): void
     {
-        $sourcePdfFilename = __DIR__ . '/../../../assets/pdf_plain.pdf';
+        $sourcePdfFilename = __DIR__ . '/../../assets/pdf_plain.pdf';
         $sourcePdfContent = file_get_contents($sourcePdfFilename);
 
         $this->assertIsString($sourcePdfContent);
@@ -75,7 +75,7 @@ final class InvoiceSuitePdfAConverterTest extends TestCase
      */
     public function testFluentFileOutput(): void
     {
-        $sourcePdfFilename = __DIR__ . '/../../../assets/pdf_plain.pdf';
+        $sourcePdfFilename = __DIR__ . '/../../assets/pdf_plain.pdf';
         $destinationPdfFilename = tempnam(sys_get_temp_dir(), 'invoicesuite-pdfa-');
 
         $this->registerFileForTestMethodTeardown($destinationPdfFilename);
@@ -134,7 +134,7 @@ final class InvoiceSuitePdfAConverterTest extends TestCase
      */
     public function testConvertPdfFile(): void
     {
-        $sourcePdfFilename = __DIR__ . '/../../../assets/pdf_plain.pdf';
+        $sourcePdfFilename = __DIR__ . '/../../assets/pdf_plain.pdf';
         $destinationPdfFilename = tempnam(sys_get_temp_dir(), 'invoicesuite-pdfa-wrapper-');
 
         $this->registerFileForTestMethodTeardown($destinationPdfFilename);
