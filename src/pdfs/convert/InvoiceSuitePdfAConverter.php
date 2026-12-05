@@ -72,6 +72,13 @@ class InvoiceSuitePdfAConverter
     private InvoiceSuitePdfAConformanceLevel $pdfAConformanceLevel = InvoiceSuitePdfAConformanceLevel::BASIC;
 
     /**
+     * Whether imported PDF pages use transparency groups
+     *
+     * @var bool
+     */
+    private bool $importPagesAsTransparencyGroup = true;
+
+    /**
      * Constructor
      *
      * @param  string $pdfContent
@@ -119,6 +126,7 @@ class InvoiceSuitePdfAConverter
      * @param  string                           $author
      * @param  string                           $creatorTool
      * @param  InvoiceSuitePdfAConformanceLevel $pdfAConformanceLevel
+     * @param  bool                             $importPagesAsTransparencyGroup
      * @return void
      *
      * @throws InvoiceSuiteFileNotFoundException
@@ -134,13 +142,15 @@ class InvoiceSuitePdfAConverter
         string $title,
         string $author,
         string $creatorTool = '',
-        InvoiceSuitePdfAConformanceLevel $pdfAConformanceLevel = InvoiceSuitePdfAConformanceLevel::BASIC
+        InvoiceSuitePdfAConformanceLevel $pdfAConformanceLevel = InvoiceSuitePdfAConformanceLevel::BASIC,
+        bool $importPagesAsTransparencyGroup = true
     ): void {
         static::createFromPdfFile($sourcePdfFilename)
             ->setTitle($title)
             ->setAuthor($author)
             ->setCreatorTool($creatorTool)
             ->setPdfAConformanceLevel($pdfAConformanceLevel)
+            ->setImportPagesAsTransparencyGroup($importPagesAsTransparencyGroup)
             ->generatePdfDocumentAndSaveToFile($destinationPdfFilename);
     }
 
@@ -241,6 +251,30 @@ class InvoiceSuitePdfAConverter
     }
 
     /**
+     * Get whether imported PDF pages use transparency groups
+     *
+     * @return bool
+     */
+    public function getImportPagesAsTransparencyGroup(): bool
+    {
+        return $this->importPagesAsTransparencyGroup;
+    }
+
+    /**
+     * Set whether imported PDF pages use transparency groups
+     *
+     * @param  bool   $importPagesAsTransparencyGroup
+     * @return static
+     */
+    public function setImportPagesAsTransparencyGroup(
+        bool $importPagesAsTransparencyGroup
+    ): static {
+        $this->importPagesAsTransparencyGroup = $importPagesAsTransparencyGroup;
+
+        return $this;
+    }
+
+    /**
      * Generate PDF/A-3 candidate and return its content
      *
      * @return string
@@ -293,7 +327,7 @@ class InvoiceSuitePdfAConverter
         $pageCount = $pdfWriter->setSourceFile(PdfStreamReader::createByString($this->pdfContent));
 
         for ($pageNumber = 1; $pageNumber <= $pageCount; ++$pageNumber) {
-            $pageContent = $pdfWriter->importPage($pageNumber, '/MediaBox');
+            $pageContent = $pdfWriter->importPage($pageNumber, '/MediaBox', $this->getImportPagesAsTransparencyGroup(), true);
             $pdfWriter->AddPage();
             $pdfWriter->useTemplate($pageContent, 0, 0, null, null, true);
         }
