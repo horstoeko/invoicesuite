@@ -12,6 +12,8 @@ use horstoeko\invoicesuite\documents\providers\nlcius\InvoiceSuiteNlciusUBLCredi
 use horstoeko\invoicesuite\documents\providers\nlcius\InvoiceSuiteNlciusUBLInvoiceProvider;
 use horstoeko\invoicesuite\documents\providers\peppol\InvoiceSuitePeppol30CreditNoteProvider;
 use horstoeko\invoicesuite\documents\providers\peppol\InvoiceSuitePeppol30InvoiceProvider;
+use horstoeko\invoicesuite\documents\providers\peppolciusat\InvoiceSuitePeppol30CiusAtCreditNoteProvider;
+use horstoeko\invoicesuite\documents\providers\peppolciusat\InvoiceSuitePeppol30CiusAtInvoiceProvider;
 use horstoeko\invoicesuite\documents\providers\zffx\InvoiceSuiteZfFxComfortProvider;
 use horstoeko\invoicesuite\exceptions\InvoiceSuiteFileNotFoundException;
 use horstoeko\invoicesuite\exceptions\InvoiceSuiteInvalidArgumentException;
@@ -1266,11 +1268,13 @@ final class UtilsTest extends TestCase
 
             $defaultProviderClasses = $classFinder->getClassesWhenItsSubClassOf(InvoiceSuiteAbstractDocumentFormatProvider::class, true);
 
-            $this->assertCount(20, $defaultProviderClasses);
+            $this->assertCount(22, $defaultProviderClasses);
             $this->assertContains(InvoiceSuitePeppol30InvoiceProvider::class, $defaultProviderClasses);
             $this->assertContains(InvoiceSuiteZfFxComfortProvider::class, $defaultProviderClasses);
             $this->assertContains(InvoiceSuiteNlciusUBLInvoiceProvider::class, $defaultProviderClasses);
             $this->assertContains(InvoiceSuiteNlciusUBLCreditNoteProvider::class, $defaultProviderClasses);
+            $this->assertContains(InvoiceSuitePeppol30CiusAtInvoiceProvider::class, $defaultProviderClasses);
+            $this->assertContains(InvoiceSuitePeppol30CiusAtCreditNoteProvider::class, $defaultProviderClasses);
             $this->assertFileDoesNotExist($cacheFullFilename);
 
             // Clearing the finder removes its class list and in-memory results
