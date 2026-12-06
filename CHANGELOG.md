@@ -1,3 +1,14 @@
+## v0.1.3
+
+``Previous version v0.1.2``
+
+| Type | Hash    | Date    | Author  | Subject  | Issue(s)
+| :--- | :------ | :------ | :------ | :------- | :-----------: 
+| :new:  | [b3c7d390](https://github.com/horstoeko/invoicesuite/commit/b3c7d390) | 2026-12-06 15:31:18 CET | HorstOeko | [ENH] Refactor NLCIUS providers into the peppolciusnl namespace () | [#73](https://github.com/horstoeko/invoicesuite/issues/73)
+| :new:  | [2ac8ac04](https://github.com/horstoeko/invoicesuite/commit/2ac8ac04) | 2026-12-06 14:40:44 CET | HorstOeko | [ENH] Add Austrian CIUS-AT-GOV UBL invoice and credit note support () | [#72](https://github.com/horstoeko/invoicesuite/issues/72)
+
+:exclamation: _There is one internal commit_
+
 ## v0.1.2
 
 ``Previous version v0.1.1``
