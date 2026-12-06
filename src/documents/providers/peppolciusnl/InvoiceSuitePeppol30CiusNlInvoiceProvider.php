@@ -9,20 +9,20 @@ declare(strict_types=1);
  * file that was distributed with this source code.
  */
 
-namespace horstoeko\invoicesuite\documents\providers\nlcius;
+namespace horstoeko\invoicesuite\documents\providers\peppolciusnl;
 
 use horstoeko\invoicesuite\documents\providers\peppol\InvoiceSuitePeppol30InvoiceProvider;
 use horstoeko\invoicesuite\utils\InvoiceSuiteStringUtils;
 use horstoeko\invoicesuite\utils\InvoiceSuiteXmlUtils;
 
-class InvoiceSuiteNlciusUBLInvoiceProvider extends InvoiceSuitePeppol30InvoiceProvider
+class InvoiceSuitePeppol30CiusNlInvoiceProvider extends InvoiceSuitePeppol30InvoiceProvider
 {
     /**
      * {@inheritDoc}
      */
     public function getUniqueId(): string
     {
-        return 'nlciusublinvoice';
+        return 'peppol30ciusnlinvoice';
     }
 
     /**
@@ -52,7 +52,7 @@ class InvoiceSuiteNlciusUBLInvoiceProvider extends InvoiceSuitePeppol30InvoicePr
      */
     public function getSerializerHandlers(): array
     {
-        return [InvoiceSuiteNlciusUBLInvoiceSerializerHandler::class];
+        return [InvoiceSuitePeppol30CiusNlInvoiceSerializerHandler::class];
     }
 
     /**
@@ -92,7 +92,7 @@ class InvoiceSuiteNlciusUBLInvoiceProvider extends InvoiceSuitePeppol30InvoicePr
      */
     public function getReaderClassName(): string
     {
-        return InvoiceSuiteNlciusUBLInvoiceProviderReader::class;
+        return InvoiceSuitePeppol30CiusNlInvoiceProviderReader::class;
     }
 
     /**
@@ -100,6 +100,6 @@ class InvoiceSuiteNlciusUBLInvoiceProvider extends InvoiceSuitePeppol30InvoicePr
      */
     public function getBuilderClassName(): string
     {
-        return InvoiceSuiteNlciusUBLInvoiceProviderBuilder::class;
+        return InvoiceSuitePeppol30CiusNlInvoiceProviderBuilder::class;
     }
 }

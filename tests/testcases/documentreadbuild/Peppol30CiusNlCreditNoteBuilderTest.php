@@ -43,9 +43,9 @@ use horstoeko\invoicesuite\documents\dto\InvoiceSuiteSpecifiedAdvancePaymentDTO;
 use horstoeko\invoicesuite\documents\dto\InvoiceSuiteSummationDTO;
 use horstoeko\invoicesuite\documents\dto\InvoiceSuitesummationLineDTO;
 use horstoeko\invoicesuite\documents\dto\InvoiceSuiteTaxDTO;
-use horstoeko\invoicesuite\documents\providers\nlcius\InvoiceSuiteNlciusUBLCreditNoteProviderBuilder;
-use horstoeko\invoicesuite\documents\providers\nlcius\InvoiceSuiteNlciusUBLCreditNoteProviderReader;
 use horstoeko\invoicesuite\documents\providers\peppol\models\main\CreditNote;
+use horstoeko\invoicesuite\documents\providers\peppolciusnl\InvoiceSuitePeppol30CiusNlCreditNoteProviderBuilder;
+use horstoeko\invoicesuite\documents\providers\peppolciusnl\InvoiceSuitePeppol30CiusNlCreditNoteProviderReader;
 use horstoeko\invoicesuite\InvoiceSuiteDocumentBuilder;
 use horstoeko\invoicesuite\InvoiceSuiteDocumentReader;
 use horstoeko\invoicesuite\tests\TestCase;
@@ -55,21 +55,21 @@ use horstoeko\invoicesuite\utils\InvoiceSuiteContentType;
 use horstoeko\invoicesuite\utils\InvoiceSuiteContentTypeResolver;
 use horstoeko\invoicesuite\utils\InvoiceSuitePathUtils;
 
-final class NlciusUBLCreditNoteBuilderTest extends TestCase
+final class Peppol30CiusNlCreditNoteBuilderTest extends TestCase
 {
     use HandlesXmlTests;
 
     public static function setUpBeforeClass(): void
     {
-        static::$document = InvoiceSuiteDocumentBuilder::createByProviderUniqueId('nlciusublcreditnote');
+        static::$document = InvoiceSuiteDocumentBuilder::createByProviderUniqueId('peppol30ciusnlcreditnote');
     }
 
     public function testHasCurrentDocumentProvider(): void
     {
         $this->assertTrue(static::$document->hasCurrentDocumentFormatProvider());
-        $this->assertSame('nlciusublcreditnote', static::$document->getCurrentDocumentFormatProvider()->getUniqueId());
+        $this->assertSame('peppol30ciusnlcreditnote', static::$document->getCurrentDocumentFormatProvider()->getUniqueId());
         $this->assertNotNull(static::$document->getCurrentDocumentFormatProvider()->getBuilder());
-        $this->assertInstanceOf(InvoiceSuiteNlciusUBLCreditNoteProviderBuilder::class, static::$document->getCurrentDocumentFormatProvider()->getBuilder());
+        $this->assertInstanceOf(InvoiceSuitePeppol30CiusNlCreditNoteProviderBuilder::class, static::$document->getCurrentDocumentFormatProvider()->getBuilder());
         $this->assertInstanceOf(InvoiceSuiteAbstractDocumentFormatBuilder::class, static::$document->getCurrentDocumentFormatProvider()->getBuilder());
         $this->assertNotNull(static::$document->getCurrentDocumentFormatProvider()->getBuilder()->getDocumentRootObject());
         $this->assertInstanceOf(CreditNote::class, static::$document->getCurrentDocumentFormatProvider()->getBuilder()->getDocumentRootObject());
@@ -10032,13 +10032,13 @@ final class NlciusUBLCreditNoteBuilderTest extends TestCase
         $documentReader = static::$document->copyToReader();
 
         $this->assertInstanceOf(InvoiceSuiteDocumentReader::class, $documentReader);
-        $this->assertSame('nlciusublcreditnote', $documentReader->getCurrentDocumentFormatProvider()->getUniqueId());
-        $this->assertInstanceOf(InvoiceSuiteNlciusUBLCreditNoteProviderReader::class, $documentReader->getCurrentDocumentFormatProvider()->getReader());
+        $this->assertSame('peppol30ciusnlcreditnote', $documentReader->getCurrentDocumentFormatProvider()->getUniqueId());
+        $this->assertInstanceOf(InvoiceSuitePeppol30CiusNlCreditNoteProviderReader::class, $documentReader->getCurrentDocumentFormatProvider()->getReader());
     }
 
     public function testCreateFromDTO(): void
     {
-        static::$document = InvoiceSuiteDocumentBuilder::createByProviderUniqueId('nlciusublcreditnote');
+        static::$document = InvoiceSuiteDocumentBuilder::createByProviderUniqueId('peppol30ciusnlcreditnote');
 
         $documentDTO = new InvoiceSuiteDocumentHeaderDTO();
         $documentDTO

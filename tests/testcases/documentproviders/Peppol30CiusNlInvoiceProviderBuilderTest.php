@@ -8,27 +8,27 @@ use DateTime;
 use horstoeko\invoicesuite\codelists\InvoiceSuiteCodelistCurrencyCodes;
 use horstoeko\invoicesuite\codelists\InvoiceSuiteCodelistDocumentTypes;
 use horstoeko\invoicesuite\codelists\InvoiceSuiteCodelistPaymentMeans;
-use horstoeko\invoicesuite\documents\providers\nlcius\InvoiceSuiteNlciusUBLInvoiceProvider;
-use horstoeko\invoicesuite\documents\providers\nlcius\InvoiceSuiteNlciusUBLInvoiceProviderBuilder;
 use horstoeko\invoicesuite\documents\providers\peppol\models\main\Invoice;
+use horstoeko\invoicesuite\documents\providers\peppolciusnl\InvoiceSuitePeppol30CiusNlInvoiceProvider;
+use horstoeko\invoicesuite\documents\providers\peppolciusnl\InvoiceSuitePeppol30CiusNlInvoiceProviderBuilder;
 use horstoeko\invoicesuite\tests\TestCase;
 use horstoeko\invoicesuite\tests\traits\HandlesXmlTests;
 use horstoeko\invoicesuite\utils\InvoiceSuiteAttachment;
 
-final class NlciusUBLInvoiceProviderBuilderTest extends TestCase
+final class Peppol30CiusNlInvoiceProviderBuilderTest extends TestCase
 {
     use HandlesXmlTests;
 
     public static function setUpBeforeClass(): void
     {
-        static::$document = new InvoiceSuiteNlciusUBLInvoiceProviderBuilder(new InvoiceSuiteNlciusUBLInvoiceProvider());
+        static::$document = new InvoiceSuitePeppol30CiusNlInvoiceProviderBuilder(new InvoiceSuitePeppol30CiusNlInvoiceProvider());
     }
 
     public function testHasCurrentDocumentProvider(): void
     {
         $this->assertTrue(static::$document->hasCurrentDocumentFormatProvider());
         $this->assertFalse(static::$document->hasNotCurrentDocumentFormatProvider());
-        $this->assertInstanceOf(InvoiceSuiteNlciusUBLInvoiceProvider::class, static::$document->getCurrentDocumentFormatProvider());
+        $this->assertInstanceOf(InvoiceSuitePeppol30CiusNlInvoiceProvider::class, static::$document->getCurrentDocumentFormatProvider());
     }
 
     public function testInitDocumentRootObject(): void

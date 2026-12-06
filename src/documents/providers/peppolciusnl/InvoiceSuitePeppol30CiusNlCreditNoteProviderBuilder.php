@@ -9,8 +9,8 @@ declare(strict_types=1);
  * file that was distributed with this source code.
  */
 
-namespace horstoeko\invoicesuite\documents\providers\nlcius;
+namespace horstoeko\invoicesuite\documents\providers\peppolciusnl;
 
 use horstoeko\invoicesuite\documents\providers\peppol\InvoiceSuitePeppol30CreditNoteProviderBuilder;
 
-class InvoiceSuiteNlciusUBLCreditNoteProviderBuilder extends InvoiceSuitePeppol30CreditNoteProviderBuilder {}
+class InvoiceSuitePeppol30CiusNlCreditNoteProviderBuilder extends InvoiceSuitePeppol30CreditNoteProviderBuilder {}

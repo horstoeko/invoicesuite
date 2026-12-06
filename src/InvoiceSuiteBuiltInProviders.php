@@ -149,14 +149,14 @@ final class InvoiceSuiteBuiltInProviders
      *
      * @var string
      */
-    public const NLCIUS_UBL_INVOICE = 'nlciusublinvoice';
+    public const PEPPOL_30_CIUS_NL_GOV_INVOICE = 'peppol30ciusnlinvoice';
 
     /**
      * Provider unique ID for SI-UBL 2.0 / NLCIUS credit note documents.
      *
      * @var string
      */
-    public const NLCIUS_UBL_CREDIT_NOTE = 'nlciusublcreditnote';
+    public const PEPPOL_30_CIUS_NL_GOV_CREDIT_NOTE = 'peppol30ciusnlcreditnote';
 
     /**
      * Provider unique ID for Austrian CIUS-AT-GOV UBL invoice documents.
@@ -209,8 +209,8 @@ final class InvoiceSuiteBuiltInProviders
             self::PINT_EU_CREDIT_NOTE,
             self::CTC_FR_UBL_INVOICE,
             self::CTC_FR_UBL_CREDIT_NOTE,
-            self::NLCIUS_UBL_INVOICE,
-            self::NLCIUS_UBL_CREDIT_NOTE,
+            self::PEPPOL_30_CIUS_NL_GOV_INVOICE,
+            self::PEPPOL_30_CIUS_NL_GOV_CREDIT_NOTE,
             self::PEPPOL_30_CIUS_AT_GOV_INVOICE,
             self::PEPPOL_30_CIUS_AT_GOV_CREDIT_NOTE,
             self::FATTURA_PA,

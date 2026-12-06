@@ -108,12 +108,12 @@
             <file>../tests/testcases/documentproviders/XRechnungUBLCreditNoteProviderTest.php</file>
             <file>../tests/testcases/documentproviders/XRechnungUBLCreditNoteProviderBuilderTest.php</file>
             <file>../tests/testcases/documentproviders/XRechnungUBLCreditNoteProviderReaderTest.php</file>
-            <file>../tests/testcases/documentproviders/NlciusUBLInvoiceProviderTest.php</file>
-            <file>../tests/testcases/documentproviders/NlciusUBLInvoiceProviderBuilderTest.php</file>
-            <file>../tests/testcases/documentproviders/NlciusUBLInvoiceProviderReaderTest.php</file>
-            <file>../tests/testcases/documentproviders/NlciusUBLCreditNoteProviderTest.php</file>
-            <file>../tests/testcases/documentproviders/NlciusUBLCreditNoteProviderBuilderTest.php</file>
-            <file>../tests/testcases/documentproviders/NlciusUBLCreditNoteProviderReaderTest.php</file>
+            <file>../tests/testcases/documentproviders/Peppol30CiusNlInvoiceProviderTest.php</file>
+            <file>../tests/testcases/documentproviders/Peppol30CiusNlInvoiceProviderBuilderTest.php</file>
+            <file>../tests/testcases/documentproviders/Peppol30CiusNlInvoiceProviderReaderTest.php</file>
+            <file>../tests/testcases/documentproviders/Peppol30CiusNlCreditNoteProviderTest.php</file>
+            <file>../tests/testcases/documentproviders/Peppol30CiusNlCreditNoteProviderBuilderTest.php</file>
+            <file>../tests/testcases/documentproviders/Peppol30CiusNlCreditNoteProviderReaderTest.php</file>
             <file>../tests/testcases/documentproviders/Peppol30CiusAtInvoiceProviderTest.php</file>
             <file>../tests/testcases/documentproviders/Peppol30CiusAtInvoiceProviderBuilderTest.php</file>
             <file>../tests/testcases/documentproviders/Peppol30CiusAtInvoiceProviderReaderTest.php</file>
@@ -134,8 +134,8 @@
             <file>../tests/testcases/documentreadbuild/XRechnungCIIInvoiceBuilderTest.php</file>
             <file>../tests/testcases/documentreadbuild/XRechnungUBLInvoiceBuilderTest.php</file>
             <file>../tests/testcases/documentreadbuild/XRechnungUBLCreditNoteBuilderTest.php</file>
-            <file>../tests/testcases/documentreadbuild/NlciusUBLInvoiceBuilderTest.php</file>
-            <file>../tests/testcases/documentreadbuild/NlciusUBLCreditNoteBuilderTest.php</file>
+            <file>../tests/testcases/documentreadbuild/Peppol30CiusNlInvoiceBuilderTest.php</file>
+            <file>../tests/testcases/documentreadbuild/Peppol30CiusNlCreditNoteBuilderTest.php</file>
             <file>../tests/testcases/documentreadbuild/Peppol30CiusAtInvoiceBuilderTest.php</file>
             <file>../tests/testcases/documentreadbuild/Peppol30CiusAtCreditNoteBuilderTest.php</file>
             <file>../tests/testcases/documentreadbuild/FatturaPaDocumentBuilderTest.php</file>
@@ -148,8 +148,8 @@
             <file>../tests/testcases/documentreadbuild/XRechnungCIIInvoiceReaderTest.php</file>
             <file>../tests/testcases/documentreadbuild/XRechnungUBLInvoiceReaderTest.php</file>
             <file>../tests/testcases/documentreadbuild/XRechnungUBLCreditNoteReaderTest.php</file>
-            <file>../tests/testcases/documentreadbuild/NlciusUBLInvoiceReaderTest.php</file>
-            <file>../tests/testcases/documentreadbuild/NlciusUBLCreditNoteReaderTest.php</file>
+            <file>../tests/testcases/documentreadbuild/Peppol30CiusNlInvoiceReaderTest.php</file>
+            <file>../tests/testcases/documentreadbuild/Peppol30CiusNlCreditNoteReaderTest.php</file>
             <file>../tests/testcases/documentreadbuild/Peppol30CiusAtInvoiceReaderTest.php</file>
             <file>../tests/testcases/documentreadbuild/Peppol30CiusAtCreditNoteReaderTest.php</file>
             <file>../tests/testcases/documentreadbuild/FatturaPaDocumentReaderTest.php</file>
