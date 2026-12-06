@@ -10,11 +10,11 @@ use horstoeko\invoicesuite\InvoiceSuiteDocumentBuilder;
 use horstoeko\invoicesuite\InvoiceSuiteDocumentReader;
 
 $invoice = InvoiceSuiteDocumentBuilder::createByProviderUniqueId(
-    InvoiceSuiteBuiltInProviders::CIUS_AT_GOV_UBL_INVOICE
+    InvoiceSuiteBuiltInProviders::PEPPOL_30_CIUS_AT_GOV_INVOICE
 );
 
 $creditNote = InvoiceSuiteDocumentBuilder::createByProviderUniqueId(
-    InvoiceSuiteBuiltInProviders::CIUS_AT_GOV_UBL_CREDIT_NOTE
+    InvoiceSuiteBuiltInProviders::PEPPOL_30_CIUS_AT_GOV_CREDIT_NOTE
 );
 
 $reader = InvoiceSuiteDocumentReader::createFromFile('invoice.xml');

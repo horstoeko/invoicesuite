@@ -9,20 +9,20 @@ declare(strict_types=1);
  * file that was distributed with this source code.
  */
 
-namespace horstoeko\invoicesuite\documents\providers\nlcius;
+namespace horstoeko\invoicesuite\documents\providers\peppolciusnl;
 
 use horstoeko\invoicesuite\documents\providers\peppol\InvoiceSuitePeppol30CreditNoteProvider;
 use horstoeko\invoicesuite\utils\InvoiceSuiteStringUtils;
 use horstoeko\invoicesuite\utils\InvoiceSuiteXmlUtils;
 
-class InvoiceSuiteNlciusUBLCreditNoteProvider extends InvoiceSuitePeppol30CreditNoteProvider
+class InvoiceSuitePeppol30CiusNlCreditNoteProvider extends InvoiceSuitePeppol30CreditNoteProvider
 {
     /**
      * {@inheritDoc}
      */
     public function getUniqueId(): string
     {
-        return 'nlciusublcreditnote';
+        return 'peppol30ciusnlcreditnote';
     }
 
     /**
@@ -52,7 +52,7 @@ class InvoiceSuiteNlciusUBLCreditNoteProvider extends InvoiceSuitePeppol30Credit
      */
     public function getSerializerHandlers(): array
     {
-        return [InvoiceSuiteNlciusUBLCreditNoteSerializerHandler::class];
+        return [InvoiceSuitePeppol30CiusNlCreditNoteSerializerHandler::class];
     }
 
     /**
@@ -92,7 +92,7 @@ class InvoiceSuiteNlciusUBLCreditNoteProvider extends InvoiceSuitePeppol30Credit
      */
     public function getReaderClassName(): string
     {
-        return InvoiceSuiteNlciusUBLCreditNoteProviderReader::class;
+        return InvoiceSuitePeppol30CiusNlCreditNoteProviderReader::class;
     }
 
     /**
@@ -100,6 +100,6 @@ class InvoiceSuiteNlciusUBLCreditNoteProvider extends InvoiceSuitePeppol30Credit
      */
     public function getBuilderClassName(): string
     {
-        return InvoiceSuiteNlciusUBLCreditNoteProviderBuilder::class;
+        return InvoiceSuitePeppol30CiusNlCreditNoteProviderBuilder::class;
     }
 }

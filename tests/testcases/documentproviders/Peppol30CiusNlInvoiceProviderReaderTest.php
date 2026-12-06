@@ -25,6 +25,7 @@ use horstoeko\invoicesuite\documents\dto\InvoiceSuitePriceNetDTO;
 use horstoeko\invoicesuite\documents\dto\InvoiceSuiteProductCharacteristicDTO;
 use horstoeko\invoicesuite\documents\dto\InvoiceSuiteProductClassificationDTO;
 use horstoeko\invoicesuite\documents\dto\InvoiceSuiteProductDTO;
+use horstoeko\invoicesuite\documents\dto\InvoiceSuiteProjectDTO;
 use horstoeko\invoicesuite\documents\dto\InvoiceSuiteQuantityDTO;
 use horstoeko\invoicesuite\documents\dto\InvoiceSuiteReferenceDocumentDTO;
 use horstoeko\invoicesuite\documents\dto\InvoiceSuiteReferenceDocumentExtDTO;
@@ -32,13 +33,13 @@ use horstoeko\invoicesuite\documents\dto\InvoiceSuiteReferenceDocumentLineDTO;
 use horstoeko\invoicesuite\documents\dto\InvoiceSuiteSummationDTO;
 use horstoeko\invoicesuite\documents\dto\InvoiceSuitesummationLineDTO;
 use horstoeko\invoicesuite\documents\dto\InvoiceSuiteTaxDTO;
-use horstoeko\invoicesuite\documents\providers\nlcius\InvoiceSuiteNlciusUBLCreditNoteProvider;
-use horstoeko\invoicesuite\documents\providers\nlcius\InvoiceSuiteNlciusUBLCreditNoteProviderReader;
+use horstoeko\invoicesuite\documents\providers\peppolciusnl\InvoiceSuitePeppol30CiusNlInvoiceProvider;
+use horstoeko\invoicesuite\documents\providers\peppolciusnl\InvoiceSuitePeppol30CiusNlInvoiceProviderReader;
 use horstoeko\invoicesuite\tests\TestCase;
 use horstoeko\invoicesuite\utils\InvoiceSuiteAttachment;
 use horstoeko\invoicesuite\utils\InvoiceSuitePathUtils;
 
-final class NlciusUBLCreditNoteProviderReaderTest extends TestCase
+final class Peppol30CiusNlInvoiceProviderReaderTest extends TestCase
 {
     /**
      * The reader
@@ -49,13 +50,13 @@ final class NlciusUBLCreditNoteProviderReaderTest extends TestCase
 
     public static function setUpBeforeClass(): void
     {
-        static::$document = new InvoiceSuiteNlciusUBLCreditNoteProviderReader(new InvoiceSuiteNlciusUBLCreditNoteProvider());
+        static::$document = new InvoiceSuitePeppol30CiusNlInvoiceProviderReader(new InvoiceSuitePeppol30CiusNlInvoiceProvider());
 
         static::$document->deserializeFromContent(
             file_get_contents(
                 InvoiceSuitePathUtils::combinePathWithFile(
                     InvoiceSuitePathUtils::combineAllPaths(__DIR__, '..', '..', 'assets'),
-                    '02_technical_xml_nlcius_ubl_creditnote.xml'
+                    '02_technical_xml_nlcius_ubl_invoice.xml'
                 )
             )
         );
@@ -72,7 +73,7 @@ final class NlciusUBLCreditNoteProviderReaderTest extends TestCase
     {
         static::$document->getDocumentType($newDocumentType);
 
-        $this->assertSame('384', $newDocumentType);
+        $this->assertSame('380', $newDocumentType);
     }
 
     public function testGetDocumentDescription(): void
@@ -330,14 +331,18 @@ final class NlciusUBLCreditNoteProviderReaderTest extends TestCase
 
     public function testFirstNextGetDocumentProjectReference(): void
     {
-        $this->assertFalse(static::$document->firstDocumentProjectReference());
+        $this->assertTrue(static::$document->firstDocumentProjectReference());
 
         static::$document->getDocumentProjectReference($newReferenceNumber, $newName);
 
-        $this->assertNull($newReferenceNumber);
+        $this->assertSame('PROJECT-1', $newReferenceNumber);
         $this->assertNull($newName);
 
         $this->assertFalse(static::$document->nextDocumentProjectReference());
+
+        $this->expectNoticeOrWarningExt(static function (): void {
+            static::$document->getDocumentProjectReference($newReferenceNumber, $newName);
+        }, '/Undefined (array key|index)/');
     }
 
     public function testFirstNextGetDocumentUltimateCustomerOrderReference(): void
@@ -2426,8 +2431,7 @@ final class NlciusUBLCreditNoteProviderReaderTest extends TestCase
         static::$document->getDocumentPaymentTerm($newDescription, $newDueDate, $newMandate);
 
         $this->assertSame('Payment Term Description 1', $newDescription);
-        $this->assertInstanceOf(DateTimeInterface::class, $newDueDate);
-        $this->assertSame('19700201', $newDueDate?->format('Ymd'));
+        $this->assertSame('19700131', $newDueDate?->format('Ymd'));
         $this->assertSame('mandate', $newMandate);
 
         // Second Payment Term
@@ -3737,7 +3741,7 @@ final class NlciusUBLCreditNoteProviderReaderTest extends TestCase
         // General information
 
         $this->assertSame('2025-04-000001', $documentDTO->getNumber());
-        $this->assertSame('384', $documentDTO->getType());
+        $this->assertSame('380', $documentDTO->getType());
         $this->assertNull($documentDTO->getDescription());
         $this->assertNull($documentDTO->getLanguage());
         $this->assertInstanceOf(DateTimeInterface::class, $documentDTO->getDate());
@@ -3883,7 +3887,13 @@ final class NlciusUBLCreditNoteProviderReaderTest extends TestCase
 
         // Project references
 
-        $this->assertSame([], $documentDTO->getProjectReferences());
+        $this->assertCount(1, $documentDTO->getProjectReferences());
+
+        $projectReference = $documentDTO->getProjectReferences()[0];
+
+        $this->assertInstanceOf(InvoiceSuiteProjectDTO::class, $projectReference);
+        $this->assertSame('PROJECT-1', $projectReference->getProjectNumber());
+        $this->assertNull($projectReference->getProjectName());
 
         // Ultimate customer order references
 
@@ -4203,7 +4213,7 @@ final class NlciusUBLCreditNoteProviderReaderTest extends TestCase
         $this->assertInstanceOf(InvoiceSuiteAddressDTO::class, $address);
         $this->assertSame('Line 1', $address->getAddressLine1());
         $this->assertSame('Line 2', $address->getAddressLine2());
-        $this->assertSame('Line 3', $address->getAddressLine3());
+        $this->assertNull($address->getAddressLine3());
         $this->assertSame('06108', $address->getPostcode());
         $this->assertSame('City', $address->getCity());
         $this->assertSame('DE', $address->getCountry());
@@ -4339,7 +4349,7 @@ final class NlciusUBLCreditNoteProviderReaderTest extends TestCase
         $this->assertSame('payeeaccountname', $paymentMean->getPayeeAccountName());
         $this->assertNull($paymentMean->getPayeeProprietaryId());
         $this->assertSame('payeeBic', $paymentMean->getPayeeBic());
-        $this->assertNull($paymentMean->getPaymentReference());
+        $this->assertSame('paymentReference', $paymentMean->getPaymentReference());
         $this->assertSame('mandate', $paymentMean->getMandate());
         $this->assertSame('buyeraccountname', $paymentMean->getBuyerAccountName());
 
@@ -4352,7 +4362,7 @@ final class NlciusUBLCreditNoteProviderReaderTest extends TestCase
         $this->assertInstanceOf(InvoiceSuitePaymentTermDTO::class, $paymentTerm);
         $this->assertSame('Payment Term Description 1', $paymentTerm->getDescription());
         $this->assertInstanceOf(DateTimeInterface::class, $paymentTerm->getDueDate());
-        $this->assertSame('19700201', $paymentTerm->getDueDate()->format('Ymd'));
+        $this->assertSame('19700131', $paymentTerm->getDueDate()->format('Ymd'));
         $this->assertSame([], $paymentTerm->getDiscountTerms());
         $this->assertSame([], $paymentTerm->getPenaltyTerms());
         $this->assertSame('mandate', $paymentTerm->getMandate());

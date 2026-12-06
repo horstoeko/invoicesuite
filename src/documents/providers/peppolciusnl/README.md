@@ -2,6 +2,8 @@
 
 The invoice and credit note providers implement the UBL 2.1 binding of NLCIUS 1.0.3. They reuse the existing UBL models, fluent builder methods, readers and serializers.
 
+The provider classes use the namespace `horstoeko\invoicesuite\documents\providers\peppolciusnl` and the class prefix `InvoiceSuitePeppol30CiusNl`.
+
 ## Creating and reading documents
 
 ```php
@@ -10,11 +12,11 @@ use horstoeko\invoicesuite\InvoiceSuiteDocumentBuilder;
 use horstoeko\invoicesuite\InvoiceSuiteDocumentReader;
 
 $invoice = InvoiceSuiteDocumentBuilder::createByProviderUniqueId(
-    InvoiceSuiteBuiltInProviders::NLCIUS_UBL_INVOICE
+    InvoiceSuiteBuiltInProviders::PEPPOL_30_CIUS_NL_GOV_INVOICE
 );
 
 $creditNote = InvoiceSuiteDocumentBuilder::createByProviderUniqueId(
-    InvoiceSuiteBuiltInProviders::NLCIUS_UBL_CREDIT_NOTE
+    InvoiceSuiteBuiltInProviders::PEPPOL_30_CIUS_NL_GOV_CREDIT_NOTE
 );
 
 $reader = InvoiceSuiteDocumentReader::createFromFile('invoice.xml');
@@ -23,7 +25,15 @@ $rebuiltInvoice = $reader->copyToBuilder();
 
 Fill new documents with the normal builder methods. For Dutch suppliers, invoice type codes are `380`, `384` or `389`; credit notes use `381` and the `CreditNote` root. A corrective invoice (`384`) must reference the preceding invoice.
 
-After adding these providers to an existing checkout, run `composer dump-autoload` to refresh automatic provider discovery.
+For an existing checkout, copy the updated files first. Then run the cleanup script from the library root and refresh automatic provider discovery:
+
+```powershell
+.\Remove-Obsolete-NlciusFiles.ps1 -WhatIf
+.\Remove-Obsolete-NlciusFiles.ps1
+composer dump-autoload
+```
+
+The cleanup script checks that replacement files exist before removing the explicitly listed old provider and test files. It retains other files and removes the old provider directory only when empty.
 
 ## Profile and Dutch data
 

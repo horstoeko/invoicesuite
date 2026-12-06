@@ -37,7 +37,7 @@ use horstoeko\invoicesuite\tests\TestCase;
 use horstoeko\invoicesuite\utils\InvoiceSuiteAttachment;
 use horstoeko\invoicesuite\utils\InvoiceSuitePathUtils;
 
-final class NlciusUBLCreditNoteReaderTest extends TestCase
+final class Peppol30CiusNlCreditNoteReaderTest extends TestCase
 {
     /**
      * The reader
@@ -59,7 +59,7 @@ final class NlciusUBLCreditNoteReaderTest extends TestCase
     public function testDocumentCurrentFormatProvider(): void
     {
         $this->assertInstanceOf(InvoiceSuiteDocumentReader::class, static::$document);
-        $this->assertSame('nlciusublcreditnote', static::$document->getCurrentDocumentFormatProvider()->getUniqueId());
+        $this->assertSame('peppol30ciusnlcreditnote', static::$document->getCurrentDocumentFormatProvider()->getUniqueId());
     }
 
     public function testGetDocumentNo(): void
@@ -4746,6 +4746,6 @@ final class NlciusUBLCreditNoteReaderTest extends TestCase
         $builder = static::$document->copyToBuilder();
 
         $this->assertInstanceOf(InvoiceSuiteDocumentBuilder::class, $builder);
-        $this->assertSame('nlciusublcreditnote', $builder->getCurrentDocumentFormatProvider()->getUniqueId());
+        $this->assertSame('peppol30ciusnlcreditnote', $builder->getCurrentDocumentFormatProvider()->getUniqueId());
     }
 }

@@ -4,34 +4,34 @@ declare(strict_types=1);
 
 namespace horstoeko\invoicesuite\tests\testcases\documentproviders;
 
-use horstoeko\invoicesuite\documents\providers\nlcius\InvoiceSuiteNlciusUBLCreditNoteProvider;
-use horstoeko\invoicesuite\documents\providers\nlcius\InvoiceSuiteNlciusUBLCreditNoteProviderBuilder;
-use horstoeko\invoicesuite\documents\providers\nlcius\InvoiceSuiteNlciusUBLCreditNoteProviderReader;
-use horstoeko\invoicesuite\documents\providers\nlcius\InvoiceSuiteNlciusUBLCreditNoteSerializerHandler;
-use horstoeko\invoicesuite\documents\providers\nlcius\InvoiceSuiteNlciusUBLInvoiceProvider;
-use horstoeko\invoicesuite\documents\providers\peppol\InvoiceSuitePeppol30CreditNoteProvider;
-use horstoeko\invoicesuite\documents\providers\peppol\models\main\CreditNote;
+use horstoeko\invoicesuite\documents\providers\peppol\InvoiceSuitePeppol30InvoiceProvider;
+use horstoeko\invoicesuite\documents\providers\peppol\models\main\Invoice;
+use horstoeko\invoicesuite\documents\providers\peppolciusnl\InvoiceSuitePeppol30CiusNlCreditNoteProvider;
+use horstoeko\invoicesuite\documents\providers\peppolciusnl\InvoiceSuitePeppol30CiusNlInvoiceProvider;
+use horstoeko\invoicesuite\documents\providers\peppolciusnl\InvoiceSuitePeppol30CiusNlInvoiceProviderBuilder;
+use horstoeko\invoicesuite\documents\providers\peppolciusnl\InvoiceSuitePeppol30CiusNlInvoiceProviderReader;
+use horstoeko\invoicesuite\documents\providers\peppolciusnl\InvoiceSuitePeppol30CiusNlInvoiceSerializerHandler;
 use horstoeko\invoicesuite\InvoiceSuiteBuiltInProviders;
 use horstoeko\invoicesuite\tests\TestCase;
 use horstoeko\invoicesuite\utils\InvoiceSuiteContentType;
 
-final class NlciusUBLCreditNoteProviderTest extends TestCase
+final class Peppol30CiusNlInvoiceProviderTest extends TestCase
 {
     public function testGetUniqueId(): void
     {
-        $provider = new InvoiceSuiteNlciusUBLCreditNoteProvider();
-        $this->assertSame('nlciusublcreditnote', $provider->getUniqueId());
+        $provider = new InvoiceSuitePeppol30CiusNlInvoiceProvider();
+        $this->assertSame('peppol30ciusnlinvoice', $provider->getUniqueId());
     }
 
     public function testGetDescription(): void
     {
-        $provider = new InvoiceSuiteNlciusUBLCreditNoteProvider();
+        $provider = new InvoiceSuitePeppol30CiusNlInvoiceProvider();
         $this->assertNotEmpty($provider->getDescription());
     }
 
     public function testGetParameters(): void
     {
-        $provider = new InvoiceSuiteNlciusUBLCreditNoteProvider();
+        $provider = new InvoiceSuitePeppol30CiusNlInvoiceProvider();
 
         $this->assertArrayNotHasKey('ContextParameter', $provider->getParameters());
         $this->assertArrayNotHasKey('AlternativeContextParameters', $provider->getParameters());
@@ -50,7 +50,7 @@ final class NlciusUBLCreditNoteProviderTest extends TestCase
 
     public function testPdfParameters(): void
     {
-        $provider = new InvoiceSuiteNlciusUBLCreditNoteProvider();
+        $provider = new InvoiceSuitePeppol30CiusNlInvoiceProvider();
 
         $this->assertFalse($provider->getIsPdfSupportAvailable());
         $this->assertEmpty($provider->getPdfAllowedAttachmentFilenames());
@@ -60,36 +60,36 @@ final class NlciusUBLCreditNoteProviderTest extends TestCase
 
     public function testGetSerializerMetadataDirectories(): void
     {
-        $provider = new InvoiceSuiteNlciusUBLCreditNoteProvider();
+        $provider = new InvoiceSuitePeppol30CiusNlInvoiceProvider();
 
         $this->assertEmpty($provider->getSerializerMetadataDirectories());
     }
 
     public function testGetSerializerHandlers(): void
     {
-        $provider = new InvoiceSuiteNlciusUBLCreditNoteProvider();
+        $provider = new InvoiceSuitePeppol30CiusNlInvoiceProvider();
 
         $this->assertCount(1, $provider->getSerializerHandlers());
-        $this->assertContains(InvoiceSuiteNlciusUBLCreditNoteSerializerHandler::class, $provider->getSerializerHandlers());
+        $this->assertContains(InvoiceSuitePeppol30CiusNlInvoiceSerializerHandler::class, $provider->getSerializerHandlers());
     }
 
     public function testGetSerializerListeners(): void
     {
-        $provider = new InvoiceSuiteNlciusUBLCreditNoteProvider();
+        $provider = new InvoiceSuitePeppol30CiusNlInvoiceProvider();
 
         $this->assertEmpty($provider->getSerializerListeners());
     }
 
     public function testGetSerializerSubscribers(): void
     {
-        $provider = new InvoiceSuiteNlciusUBLCreditNoteProvider();
+        $provider = new InvoiceSuitePeppol30CiusNlInvoiceProvider();
 
         $this->assertEmpty($provider->getSerializerSubscribers());
     }
 
     public function testGetSerializerGroups(): void
     {
-        $provider = new InvoiceSuiteNlciusUBLCreditNoteProvider();
+        $provider = new InvoiceSuitePeppol30CiusNlInvoiceProvider();
 
         $this->assertCount(1, $provider->getSerializerGroups());
         $this->assertContains('ubl', $provider->getSerializerGroups());
@@ -97,38 +97,38 @@ final class NlciusUBLCreditNoteProviderTest extends TestCase
 
     public function testIsSatisfiableBy(): void
     {
-        $provider = new InvoiceSuiteNlciusUBLCreditNoteProvider();
+        $provider = new InvoiceSuitePeppol30CiusNlInvoiceProvider();
 
         $xml = <<<'XML_WRAP'
         <?xml version="1.0" encoding="UTF-8"?>
-        <CreditNote xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2" xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2" xmlns="urn:oasis:names:specification:ubl:schema:xsd:CreditNote-2">
+        <Invoice xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2" xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2" xmlns="urn:oasis:names:specification:ubl:schema:xsd:Invoice-2">
             <cbc:CustomizationID>urn:cen.eu:en16931:2017#compliant#urn:fdc:nen.nl:nlcius:v1.0</cbc:CustomizationID>
             <cbc:ProfileID>urn:fdc:peppol.eu:2017:poacc:billing:01:1.0</cbc:ProfileID>
             <cbc:ID>Snippet1</cbc:ID>
             <cbc:IssueDate>2017-11-13</cbc:IssueDate>
             <cbc:DueDate>2017-12-01</cbc:DueDate>
-            <cbc:CreditNoteTypeCode>381</cbc:CreditNoteTypeCode>
+            <cbc:InvoiceTypeCode>380</cbc:InvoiceTypeCode>
             <cbc:DocumentCurrencyCode>EUR</cbc:DocumentCurrencyCode>
             <cbc:AccountingCost>4025:123:4343</cbc:AccountingCost>
             <cbc:BuyerReference>0150abc</cbc:BuyerReference>
-        </CreditNote>
+        </Invoice>
         XML_WRAP;
 
         $this->assertTrue($provider->getIsSatisfiableBySerializedContent($xml));
 
         $xml = <<<'XML_WRAP'
         <?xml version="1.0" encoding="UTF-8"?>
-        <CreditNote xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2" xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2" xmlns="urn:oasis:names:specification:ubl:schema:xsd:CreditNote-2">
+        <Invoice xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2" xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2" xmlns="urn:oasis:names:specification:ubl:schema:xsd:Invoice-2">
             <cbc:CustomizationID>urn:cen.eu:en16931:2017</cbc:CustomizationID>
             <cbc:ProfileID>urn:fdc:peppol.eu:2017:poacc:billing:01:1.0</cbc:ProfileID>
             <cbc:ID>Snippet1</cbc:ID>
             <cbc:IssueDate>2017-11-13</cbc:IssueDate>
             <cbc:DueDate>2017-12-01</cbc:DueDate>
-            <cbc:CreditNoteTypeCode>381</cbc:CreditNoteTypeCode>
+            <cbc:InvoiceTypeCode>380</cbc:InvoiceTypeCode>
             <cbc:DocumentCurrencyCode>EUR</cbc:DocumentCurrencyCode>
             <cbc:AccountingCost>4025:123:4343</cbc:AccountingCost>
             <cbc:BuyerReference>0150abc</cbc:BuyerReference>
-        </CreditNote>
+        </Invoice>
         XML_WRAP;
 
         $this->assertFalse($provider->getIsSatisfiableBySerializedContent($xml));
@@ -161,51 +161,51 @@ final class NlciusUBLCreditNoteProviderTest extends TestCase
 
     public function testGetRootClassName(): void
     {
-        $provider = new InvoiceSuiteNlciusUBLCreditNoteProvider();
+        $provider = new InvoiceSuitePeppol30CiusNlInvoiceProvider();
 
-        $this->assertsame(CreditNote::class, $provider->getRootClassName());
+        $this->assertsame(Invoice::class, $provider->getRootClassName());
     }
 
     public function testGetReaderClassName(): void
     {
-        $provider = new InvoiceSuiteNlciusUBLCreditNoteProvider();
+        $provider = new InvoiceSuitePeppol30CiusNlInvoiceProvider();
 
-        $this->assertsame(InvoiceSuiteNlciusUBLCreditNoteProviderReader::class, $provider->getReaderClassName());
+        $this->assertsame(InvoiceSuitePeppol30CiusNlInvoiceProviderReader::class, $provider->getReaderClassName());
     }
 
     public function testGetBuilderClassName(): void
     {
-        $provider = new InvoiceSuiteNlciusUBLCreditNoteProvider();
+        $provider = new InvoiceSuitePeppol30CiusNlInvoiceProvider();
 
-        $this->assertsame(InvoiceSuiteNlciusUBLCreditNoteProviderBuilder::class, $provider->getBuilderClassName());
+        $this->assertsame(InvoiceSuitePeppol30CiusNlInvoiceProviderBuilder::class, $provider->getBuilderClassName());
     }
 
-    public function testNlciusCreditNoteProvider(): void
+    public function testNlciusInvoiceProvider(): void
     {
-        $provider = new InvoiceSuiteNlciusUBLCreditNoteProvider();
+        $provider = new InvoiceSuitePeppol30CiusNlInvoiceProvider();
 
-        $this->assertSame(InvoiceSuiteBuiltInProviders::NLCIUS_UBL_CREDIT_NOTE, $provider->getUniqueId());
+        $this->assertSame(InvoiceSuiteBuiltInProviders::PEPPOL_30_CIUS_NL_GOV_INVOICE, $provider->getUniqueId());
         $this->assertContains($provider->getUniqueId(), InvoiceSuiteBuiltInProviders::all());
         $this->assertSame('urn:cen.eu:en16931:2017#compliant#urn:fdc:nen.nl:nlcius:v1.0', $provider->getParameters()['CustomizationId']);
         $this->assertSame('urn:fdc:peppol.eu:2017:poacc:billing:01:1.0', $provider->getParameters()['ProfileId']);
         $this->assertFalse($provider->getParameters()['AllowInvoiceDocumentReferenceDocumentType']);
         $this->assertFalse($provider->getParameters()['AllowBuyerOrderReferenceIssueDate']);
         $this->assertFalse($provider->getParameters()['UseDefaultPaymentMeansCodeName']);
-        $this->assertSame(CreditNote::class, $provider->getRootClassName());
-        $this->assertSame(InvoiceSuiteNlciusUBLCreditNoteProviderReader::class, $provider->getReaderClassName());
-        $this->assertSame(InvoiceSuiteNlciusUBLCreditNoteProviderBuilder::class, $provider->getBuilderClassName());
-        $this->assertSame([InvoiceSuiteNlciusUBLCreditNoteSerializerHandler::class], $provider->getSerializerHandlers());
-        $this->assertSame((new InvoiceSuitePeppol30CreditNoteProvider())->getValidationXsdFilename(), $provider->getValidationXsdFilename());
+        $this->assertSame(Invoice::class, $provider->getRootClassName());
+        $this->assertSame(InvoiceSuitePeppol30CiusNlInvoiceProviderReader::class, $provider->getReaderClassName());
+        $this->assertSame(InvoiceSuitePeppol30CiusNlInvoiceProviderBuilder::class, $provider->getBuilderClassName());
+        $this->assertSame([InvoiceSuitePeppol30CiusNlInvoiceSerializerHandler::class], $provider->getSerializerHandlers());
+        $this->assertSame((new InvoiceSuitePeppol30InvoiceProvider())->getValidationXsdFilename(), $provider->getValidationXsdFilename());
     }
 
-    public function testNlciusCreditNoteRecognition(): void
+    public function testNlciusInvoiceRecognition(): void
     {
-        $provider = new InvoiceSuiteNlciusUBLCreditNoteProvider();
-        $builder = new InvoiceSuiteNlciusUBLCreditNoteProviderBuilder($provider);
+        $provider = new InvoiceSuitePeppol30CiusNlInvoiceProvider();
+        $builder = new InvoiceSuitePeppol30CiusNlInvoiceProviderBuilder($provider);
 
         $this->assertTrue($provider->getIsSatisfiableBySerializedContent($builder->getContent()));
-        $this->assertFalse((new InvoiceSuitePeppol30CreditNoteProvider())->getIsSatisfiableBySerializedContent($builder->getContent()));
-        $this->assertFalse((new InvoiceSuiteNlciusUBLInvoiceProvider())->getIsSatisfiableBySerializedContent($builder->getContent()));
+        $this->assertFalse((new InvoiceSuitePeppol30InvoiceProvider())->getIsSatisfiableBySerializedContent($builder->getContent()));
+        $this->assertFalse((new InvoiceSuitePeppol30CiusNlCreditNoteProvider())->getIsSatisfiableBySerializedContent($builder->getContent()));
 
         $builder->setContextParameterProfileID('');
 
@@ -228,43 +228,43 @@ final class NlciusUBLCreditNoteProviderTest extends TestCase
 
     public function testGetContentType(): void
     {
-        $provider = new InvoiceSuiteNlciusUBLCreditNoteProvider();
+        $provider = new InvoiceSuitePeppol30CiusNlInvoiceProvider();
 
         $this->assertSame(InvoiceSuiteContentType::XML, $provider->getContentType());
     }
 
     public function testGetVersion(): void
     {
-        $provider = new InvoiceSuiteNlciusUBLCreditNoteProvider();
+        $provider = new InvoiceSuitePeppol30CiusNlInvoiceProvider();
 
         $this->assertSame('1.0.0', (string) $provider->getVersion());
     }
 
     public function testGetValidationXsdFilename(): void
     {
-        $provider = new InvoiceSuiteNlciusUBLCreditNoteProvider();
+        $provider = new InvoiceSuitePeppol30CiusNlInvoiceProvider();
 
         $this->assertTrue($provider->getValidationXsdAvailable());
         $this->assertFileIsReadable($provider->getValidationXsdFilename());
-        $this->assertSame('UBL-CreditNote-2.1.xsd', basename($provider->getValidationXsdFilename()));
+        $this->assertSame('UBL-Invoice-2.1.xsd', basename($provider->getValidationXsdFilename()));
     }
 
     public function testGetReader(): void
     {
-        $provider = new InvoiceSuiteNlciusUBLCreditNoteProvider();
+        $provider = new InvoiceSuitePeppol30CiusNlInvoiceProvider();
         $reader = $provider->getReader();
 
-        $this->assertInstanceOf(InvoiceSuiteNlciusUBLCreditNoteProviderReader::class, $reader);
+        $this->assertInstanceOf(InvoiceSuitePeppol30CiusNlInvoiceProviderReader::class, $reader);
         $this->assertSame($provider, $reader->getCurrentDocumentFormatProvider());
         $this->assertSame($reader, $provider->getReader());
     }
 
     public function testGetBuilder(): void
     {
-        $provider = new InvoiceSuiteNlciusUBLCreditNoteProvider();
+        $provider = new InvoiceSuitePeppol30CiusNlInvoiceProvider();
         $builder = $provider->getBuilder();
 
-        $this->assertInstanceOf(InvoiceSuiteNlciusUBLCreditNoteProviderBuilder::class, $builder);
+        $this->assertInstanceOf(InvoiceSuitePeppol30CiusNlInvoiceProviderBuilder::class, $builder);
         $this->assertSame($provider, $builder->getCurrentDocumentFormatProvider());
         $this->assertSame($builder, $provider->getBuilder());
     }
