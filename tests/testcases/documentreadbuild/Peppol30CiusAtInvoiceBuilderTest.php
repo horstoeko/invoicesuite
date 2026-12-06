@@ -54,7 +54,6 @@ use horstoeko\invoicesuite\utils\InvoiceSuiteAttachment;
 use horstoeko\invoicesuite\utils\InvoiceSuiteContentType;
 use horstoeko\invoicesuite\utils\InvoiceSuiteContentTypeResolver;
 use horstoeko\invoicesuite\utils\InvoiceSuitePathUtils;
-use horstoeko\invoicesuite\validators\InvoiceSuiteXsdDocumentValidator;
 
 final class Peppol30CiusAtInvoiceBuilderTest extends TestCase
 {
