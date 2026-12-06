@@ -114,6 +114,12 @@
             <file>../tests/testcases/documentproviders/NlciusUBLCreditNoteProviderTest.php</file>
             <file>../tests/testcases/documentproviders/NlciusUBLCreditNoteProviderBuilderTest.php</file>
             <file>../tests/testcases/documentproviders/NlciusUBLCreditNoteProviderReaderTest.php</file>
+            <file>../tests/testcases/documentproviders/Peppol30CiusAtInvoiceProviderTest.php</file>
+            <file>../tests/testcases/documentproviders/Peppol30CiusAtInvoiceProviderBuilderTest.php</file>
+            <file>../tests/testcases/documentproviders/Peppol30CiusAtInvoiceProviderReaderTest.php</file>
+            <file>../tests/testcases/documentproviders/Peppol30CiusAtCreditNoteProviderTest.php</file>
+            <file>../tests/testcases/documentproviders/Peppol30CiusAtCreditNoteProviderBuilderTest.php</file>
+            <file>../tests/testcases/documentproviders/Peppol30CiusAtCreditNoteProviderReaderTest.php</file>
             <file>../tests/testcases/documentproviders/FatturaPaProviderTest.php</file>
             <file>../tests/testcases/documentproviders/FatturaPaProviderBuilderTest.php</file>
             <file>../tests/testcases/documentproviders/FatturaPaProviderReaderTest.php</file>
@@ -130,6 +136,8 @@
             <file>../tests/testcases/documentreadbuild/XRechnungUBLCreditNoteBuilderTest.php</file>
             <file>../tests/testcases/documentreadbuild/NlciusUBLInvoiceBuilderTest.php</file>
             <file>../tests/testcases/documentreadbuild/NlciusUBLCreditNoteBuilderTest.php</file>
+            <file>../tests/testcases/documentreadbuild/Peppol30CiusAtInvoiceBuilderTest.php</file>
+            <file>../tests/testcases/documentreadbuild/Peppol30CiusAtCreditNoteBuilderTest.php</file>
             <file>../tests/testcases/documentreadbuild/FatturaPaDocumentBuilderTest.php</file>
             <!-- Reader -->
             <file>../tests/testcases/documentreadbuild/ZfFxExtendedDocumentReaderTest.php</file>
@@ -142,6 +150,8 @@
             <file>../tests/testcases/documentreadbuild/XRechnungUBLCreditNoteReaderTest.php</file>
             <file>../tests/testcases/documentreadbuild/NlciusUBLInvoiceReaderTest.php</file>
             <file>../tests/testcases/documentreadbuild/NlciusUBLCreditNoteReaderTest.php</file>
+            <file>../tests/testcases/documentreadbuild/Peppol30CiusAtInvoiceReaderTest.php</file>
+            <file>../tests/testcases/documentreadbuild/Peppol30CiusAtCreditNoteReaderTest.php</file>
             <file>../tests/testcases/documentreadbuild/FatturaPaDocumentReaderTest.php</file>
         </testsuite>
         <testsuite name="documentcase">
