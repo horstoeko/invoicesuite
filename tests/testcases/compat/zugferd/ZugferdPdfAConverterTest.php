@@ -6,6 +6,7 @@ namespace horstoeko\invoicesuite\tests\testcases\compat\zugferd;
 
 use horstoeko\invoicesuite\pdfs\enum\InvoiceSuitePdfAConformanceLevel;
 use horstoeko\invoicesuite\tests\TestCase;
+use horstoeko\invoicesuite\utils\InvoiceSuitePackageVersion;
 use horstoeko\zugferd\ZugferdPdfAConverter;
 use Smalot\PdfParser\Parser as PdfParser;
 
@@ -67,7 +68,8 @@ final class ZugferdPdfAConverterTest extends TestCase
 
         $this->assertSame('Fluent Test', $pdfDetails['Title'] ?? null);
         $this->assertSame('InvoiceSuite', $pdfDetails['Author'] ?? null);
-        $this->assertSame('InvoiceSuite PHPUnit', $pdfDetails['Creator'] ?? null);
+        $this->assertSame('InvoiceSuite PHPUnit / InvoiceSuite PHP library v' . InvoiceSuitePackageVersion::getInstalledVersion() . ' by HorstOeko', $pdfDetails['Creator'] ?? null);
+        $this->assertSame('InvoiceSuite PHPUnit / InvoiceSuite PHP library v' . InvoiceSuitePackageVersion::getInstalledVersion() . ' by HorstOeko', $pdfDetails['xmp:creatortool'] ?? null);
 
         foreach (InvoiceSuitePdfAConformanceLevel::cases() as $pdfAConformanceLevel) {
             $this->assertSame($converter, $converter->setPdfAConformanceLevel($pdfAConformanceLevel));
@@ -140,7 +142,8 @@ final class ZugferdPdfAConverterTest extends TestCase
 
         $this->assertSame('File Test', $pdfDetails['Title'] ?? null);
         $this->assertSame('InvoiceSuite', $pdfDetails['Author'] ?? null);
-        $this->assertSame('InvoiceSuite PHPUnit', $pdfDetails['Creator'] ?? null);
+        $this->assertSame('InvoiceSuite PHPUnit / InvoiceSuite PHP library v' . InvoiceSuitePackageVersion::getInstalledVersion() . ' by HorstOeko', $pdfDetails['Creator'] ?? null);
+        $this->assertSame('InvoiceSuite PHPUnit / InvoiceSuite PHP library v' . InvoiceSuitePackageVersion::getInstalledVersion() . ' by HorstOeko', $pdfDetails['xmp:creatortool'] ?? null);
     }
 
     /**
@@ -188,7 +191,8 @@ final class ZugferdPdfAConverterTest extends TestCase
 
         $this->assertSame('Wrapper Test', $pdfDetails['Title'] ?? null);
         $this->assertSame('InvoiceSuite', $pdfDetails['Author'] ?? null);
-        $this->assertSame('InvoiceSuite PHPUnit', $pdfDetails['Creator'] ?? null);
+        $this->assertSame('InvoiceSuite PHPUnit / InvoiceSuite PHP library v' . InvoiceSuitePackageVersion::getInstalledVersion() . ' by HorstOeko', $pdfDetails['Creator'] ?? null);
+        $this->assertSame('InvoiceSuite PHPUnit / InvoiceSuite PHP library v' . InvoiceSuitePackageVersion::getInstalledVersion() . ' by HorstOeko', $pdfDetails['xmp:creatortool'] ?? null);
 
         foreach (InvoiceSuitePdfAConformanceLevel::cases() as $pdfAConformanceLevel) {
             ZugferdPdfAConverter::convertPdfFile(

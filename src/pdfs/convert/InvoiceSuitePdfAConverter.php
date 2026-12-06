@@ -16,7 +16,9 @@ use horstoeko\invoicesuite\exceptions\InvoiceSuiteFileNotReadableException;
 use horstoeko\invoicesuite\pdfs\enum\InvoiceSuitePdfAConformanceLevel;
 use horstoeko\invoicesuite\pdfs\zffx\InvoiceSuiteZffxPdfWriter;
 use horstoeko\invoicesuite\utils\InvoiceSuiteFileUtils;
+use horstoeko\invoicesuite\utils\InvoiceSuitePackageVersion;
 use horstoeko\invoicesuite\utils\InvoiceSuitePathUtils;
+use horstoeko\invoicesuite\utils\InvoiceSuiteStringUtils;
 use horstoeko\invoicesuite\utils\InvoiceSuiteXmlUtils;
 use Random\RandomException;
 use RuntimeException;
@@ -203,7 +205,7 @@ class InvoiceSuitePdfAConverter
     }
 
     /**
-     * Get the creator tool
+     * Get the configured creator tool
      *
      * @return string
      */
@@ -214,6 +216,8 @@ class InvoiceSuitePdfAConverter
 
     /**
      * Set the creator tool
+     *
+     * The InvoiceSuite library information is appended when generating the PDF.
      *
      * @param  string $creatorTool
      * @return static
@@ -340,6 +344,12 @@ class InvoiceSuitePdfAConverter
 
         $createdDate = gmdate('Y-m-d\TH:i:s+00:00');
 
+        $creatorToolName = InvoiceSuiteStringUtils::sprintf('InvoiceSuite PHP library v%s by HorstOeko', InvoiceSuitePackageVersion::getInstalledVersion());
+
+        if (!InvoiceSuiteStringUtils::stringIsNullOrEmpty($this->getCreatorTool())) {
+            $creatorToolName = InvoiceSuiteStringUtils::sprintf('%s / %s', $this->getCreatorTool(), $creatorToolName);
+        }
+
         $pdfMetadata = [
             'author' => $this->getAuthor(),
             'keywords' => '',
@@ -390,7 +400,7 @@ class InvoiceSuitePdfAConverter
 
         $descXmp = $descriptionNodes[5];
         $xmpNodes = $descXmp->children('xmp', true);
-        $xmpNodes->{'CreatorTool'} = $this->getCreatorTool();
+        $xmpNodes->{'CreatorTool'} = $creatorToolName;
         $xmpNodes->{'CreateDate'} = $pdfMetadata['createdDate'];
         $xmpNodes->{'ModifyDate'} = $pdfMetadata['modifiedDate'];
 
@@ -402,7 +412,7 @@ class InvoiceSuitePdfAConverter
         $pdfWriter->SetTitle($pdfMetadata['title'], true);
         $pdfWriter->SetSubject('', true);
         $pdfWriter->SetKeywords('', true);
-        $pdfWriter->SetCreator($this->getCreatorTool(), true);
+        $pdfWriter->SetCreator($creatorToolName, true);
 
         return $pdfWriter;
     }
