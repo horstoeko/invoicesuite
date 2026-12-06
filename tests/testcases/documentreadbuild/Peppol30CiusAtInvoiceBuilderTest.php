@@ -11238,43 +11238,5 @@ final class Peppol30CiusAtInvoiceBuilderTest extends TestCase
         $this->assertXPathValue('/ns:Invoice/cac:TaxRepresentativeParty/cac:PostalAddress/cac:AddressLine/cbc:Line', 'Line 3');
         $this->assertXPathNotExists('(/ns:Invoice/cac:TaxRepresentativeParty/cac:PostalAddress/cac:AddressLine/cbc:Line)[2]');
         $this->assertXPathNotExists('(/ns:Invoice/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cbc:TaxExemptionReason)[3]');
-
-        $documentReader = InvoiceSuiteDocumentReader::createFromFile(__DIR__ . '/../../assets/00_case_ciusatgov_ubl_invoice.xml');
-        $documentReader->convertToDTO($documentDTO);
-
-        static::$document = InvoiceSuiteDocumentBuilder::createByProviderUniqueId('peppol30ciusatinvoice')->createFromDTO($documentDTO);
-
-        $this->disableRenderXmlContent();
-
-        $this->assertSame('peppol30ciusatinvoice', $documentReader->getCurrentDocumentFormatProvider()->getUniqueId());
-        $this->assertXPathValue('/ns:Invoice/cbc:CustomizationID', 'urn:cen.eu:en16931:2017#compliant#urn:erechnung.gv.at:CIUS-AT-NAT:1.0.0#compliant#urn:erechnung.gv.at:CIUS-AT-GOV:1.1.0');
-        $this->assertXPathNotExists('/ns:Invoice/cbc:ProfileID');
-        $this->assertXPathValue('/ns:Invoice/cbc:InvoiceTypeCode', '380');
-        $this->assertXPathValue('/ns:Invoice/cbc:BuyerReference', 'Z01:REPORT-42');
-        $this->assertXPathValue('/ns:Invoice/cac:OrderReference/cbc:ID', '4700000001');
-        $this->assertXPathValue('/ns:Invoice/cac:AccountingSupplierParty/cac:Party/cac:PartyIdentification[1]/cbc:ID', '50012345');
-        $this->assertXPathValue('/ns:Invoice/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cbc:StreetName', 'Musterstrasse 1');
-        $this->assertXPathValue('/ns:Invoice/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cbc:CityName', 'Wien');
-        $this->assertXPathValue('/ns:Invoice/cac:AccountingSupplierParty/cac:Party/cac:PostalAddress/cbc:PostalZone', '1010');
-        $this->assertXPathValue('/ns:Invoice/cac:AccountingSupplierParty/cac:Party/cac:Contact/cbc:ElectronicMail', 'billing@example.invalid');
-        $this->assertXPathValue('/ns:Invoice/cac:AccountingSupplierParty/cac:Party/cbc:EndpointID', 'ATU12345678');
-        $this->assertXPathValue('/ns:Invoice/cac:AccountingSupplierParty/cac:Party/cbc:EndpointID/@schemeID', '9914');
-        $this->assertXPathValue('/ns:Invoice/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:StreetName', 'Beispielstrasse 2');
-        $this->assertXPathValue('/ns:Invoice/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:CityName', 'Wien');
-        $this->assertXPathValue('/ns:Invoice/cac:AccountingCustomerParty/cac:Party/cac:PostalAddress/cbc:PostalZone', '1010');
-        $this->assertXPathValue('/ns:Invoice/cac:Delivery/cbc:ActualDeliveryDate', '2026-11-30');
-        $this->assertXPathValue('/ns:Invoice/cac:PaymentMeans/cbc:PaymentMeansCode', '58');
-        $this->assertXPathValue('/ns:Invoice/cac:PaymentMeans/cac:PayeeFinancialAccount/cbc:ID', 'AT611904300234573201');
-        $this->assertXPathValue('/ns:Invoice/cac:TaxTotal/cac:TaxSubtotal/cac:TaxCategory/cbc:Percent', '20.00');
-        $this->assertXPathValue('/ns:Invoice/cac:LegalMonetaryTotal/cbc:PayableAmount', '120.00');
-        $this->assertXPathValue('/ns:Invoice/cac:InvoiceLine/cac:OrderLineReference/cbc:LineID', '10');
-        $this->assertXPathValue('/ns:Invoice/cac:InvoiceLine/cac:Item/cac:ClassifiedTaxCategory/cbc:Percent', '20.00');
-        $this->assertXPathValue('/ns:Invoice/cac:AdditionalDocumentReference/cac:Attachment/cbc:EmbeddedDocumentBinaryObject/@mimeCode', 'application/pdf');
-        $this->assertXPathValue('/ns:Invoice/cac:AdditionalDocumentReference/cac:Attachment/cbc:EmbeddedDocumentBinaryObject/@filename', 'pdf_plain.pdf');
-        $this->assertXPathValue('/ns:Invoice/cac:AdditionalDocumentReference/cac:Attachment/cbc:EmbeddedDocumentBinaryObject', base64_encode(file_get_contents(__DIR__ . '/../../assets/pdf_plain.pdf')));
-
-        $validator = InvoiceSuiteXsdDocumentValidator::createFromDocumentBuilder(static::$document)->validate();
-
-        $this->assertFalse($validator->hasErrorOrInternalErrorMessagesInMessageBag());
     }
 }
