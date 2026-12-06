@@ -1,3 +1,13 @@
+## v0.1.2
+
+``Previous version v0.1.1``
+
+| Type | Hash    | Date    | Author  | Subject  | Issue(s)
+| :--- | :------ | :------ | :------ | :------- | :-----------: 
+| :new:  | [8950b712](https://github.com/horstoeko/invoicesuite/commit/8950b712) | 2026-12-06 11:23:12 CET | HorstOeko | [ENH] Align PDF/A converter CreatorTool metadata with PDF merger () () | [#68](https://github.com/horstoeko/invoicesuite/issues/68), [#69](https://github.com/horstoeko/invoicesuite/issues/69)
+
+:exclamation: _There is one internal commit_
+
 ## v0.1.1
 
 ``Previous version v0.1.0``
