@@ -49,31 +49,38 @@ jobs:
         run: |
           if tag=$(git describe --tags --exact-match --match 'v[0-9]*' 2>/dev/null); then
             version="${tag#v}"
-          elif [ "$EVENT_NAME" = 'workflow_dispatch' ]; then
-            version='dev'
+          elif [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            version="dev"
           else
             echo "::error::No release tag found for the current commit."
             exit 1
           fi
 
-          VERSION="$version" php <<'PHP'
-          <?php
-          $filename = 'src/utils/InvoiceSuitePackageVersion.php';
-          $content = file_get_contents($filename);
-          $search = "return static::getInstalledVersionByName('horstoeko/invoicesuite');";
+          if [[ ! "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+([.-][a-zA-Z0-9.-]+)?$ && "$version" != "dev" ]]; then
+            echo "::error::Invalid PHAR version: $version"
+            exit 1
+          fi
 
-          if ($content === false || substr_count($content, $search) !== 1) {
-              fwrite(STDERR, "Unable to locate the PHAR version expression exactly once\n");
-              exit(1);
-          }
+          sourceFile="src/utils/InvoiceSuitePackageVersion.php"
+          search="return static::getInstalledVersionByName('horstoeko/invoicesuite');"
+          replacement="return '$version';"
 
-          $replacement = 'return ' . var_export(getenv('VERSION'), true) . ';';
+          IFS= read -r -d '' content < "$sourceFile" || true
 
-          if (file_put_contents($filename, str_replace($search, $replacement, $content)) === false) {
-              fwrite(STDERR, "Unable to embed the PHAR version\n");
-              exit(1);
-          }
-          PHP
+          if [[ "$content" != *"$search"* ]]; then
+            echo "::error::Version expression not found."
+            exit 1
+          fi
+
+          prefix="${content%%"$search"*}"
+          suffix="${content#*"$search"}"
+
+          if [[ "$suffix" == *"$search"* ]]; then
+            echo "::error::Version expression found more than once."
+            exit 1
+          fi
+
+          printf '%s' "${prefix}${replacement}${suffix}" > "$sourceFile"
 
           echo "version=$version" >> "$GITHUB_OUTPUT"
 
@@ -99,6 +106,8 @@ jobs:
             if ($actualVersion !== getenv("EXPECTED_VERSION")) {
                 fwrite(STDERR, "Smoke test failed: incorrect PHAR version: " . $actualVersion . "\n");
                 exit(1);
+            } else {
+                echo "Version in PHAR is " . \horstoeko\invoicesuite\utils\InvoiceSuitePackageVersion::getInstalledVersion();
             }
             foreach ([
                 "tests/assets/03_zugferddocumentreader_2.xml" => 0,
