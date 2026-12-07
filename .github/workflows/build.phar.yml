@@ -28,7 +28,7 @@ jobs:
         uses: shivammathur/setup-php@v2
         with:
           php-version: '8.5'
-          extensions: amqp, apcu, ast, bcmath, bz2, calendar, ctype, curl, dba, dom, ds, enchant, exif, fileinfo, ftp, gd, gettext, gmp, iconv, igbinary, imagick, imap, intl, json, ldap, libxml, mbstring, memcache, memcached, mongodb, msgpack, mysqli, mysqlnd, odbc, openssl, pcntl, pcre, pdo, pdo_dblib, pdo_firebird, pdo_mysql, pdo_odbc, pdo_pgsql, pdo_sqlite, pdo_sqlsrv, pgsql, posix, readline, redis, shmop, simplexml, snmp, soap, sockets, sqlite3, sqlsrv, sysvmsg, sysvshm, tidy, tokenizer, xml, xmlreader, xmlwriter, xsl, yaml, opcache, zip, zmq
+          extensions: amqp, apcu, ast, bcmath, bz2, calendar, ctype, curl, dba, dom, ds, enchant, exif, fileinfo, ftp, gd, gettext, gmp, iconv, igbinary, imagick, imap, intl, json, ldap, libxml, mbstring, memcache, memcached, mongodb, msgpack, mysqli, mysqlnd, odbc, openssl, pcntl, pcre, pdo, pdo_dblib, pdo_firebird, pdo_mysql, pdo_odbc, pdo_pgsql, pdo_sqlite, pdo_sqlsrv, pgsql, posix, readline, redis, shmop, simplexml, snmp, soap, sockets, sqlite3, sqlsrv, sysvmsg, sysvsem, sysvshm, tidy, tokenizer, xml, xmlreader, xmlwriter, xsl, yaml, opcache, zip, zmq
           tools: composer:v2, box
           coverage: none
           ini-values: memory_limit=-1
@@ -47,20 +47,35 @@ jobs:
         env:
           EVENT_NAME: ${{ github.event_name }}
         run: |
-          if [ "$EVENT_NAME" = 'workflow_dispatch' ]; then
+          if tag=$(git describe --tags --exact-match --match 'v[0-9]*' 2>/dev/null); then
+            version="${tag#v}"
+          elif [ "$EVENT_NAME" = 'workflow_dispatch' ]; then
             version='dev'
           else
-            tag=$(git describe --tags --exact-match --match 'v[0-9]*')
-            version="${tag#v}"
+            echo "::error::No release tag found for the current commit."
+            exit 1
           fi
 
+          VERSION="$version" php <<'PHP'
+          <?php
+          $filename = 'src/utils/InvoiceSuitePackageVersion.php';
+          $content = file_get_contents($filename);
+          $search = "return static::getInstalledVersionByName('horstoeko/invoicesuite');";
+
+          if ($content === false || substr_count($content, $search) !== 1) {
+              fwrite(STDERR, "Unable to locate the PHAR version expression exactly once\n");
+              exit(1);
+          }
+
+          $replacement = 'return ' . var_export(getenv('VERSION'), true) . ';';
+
+          if (file_put_contents($filename, str_replace($search, $replacement, $content)) === false) {
+              fwrite(STDERR, "Unable to embed the PHAR version\n");
+              exit(1);
+          }
+          PHP
+
           echo "version=$version" >> "$GITHUB_OUTPUT"
-          VERSION="$version" php -r '
-            file_put_contents(
-                "src/utils/InvoiceSuiteBuildVersion.php",
-                "<?php\nreturn " . var_export(getenv("VERSION"), true) . ";\n"
-            );
-          '
 
       - name: Build PHAR
         id: build_phar

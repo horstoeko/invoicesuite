@@ -32,12 +32,6 @@ final class InvoiceSuitePackageVersion
      */
     public static function getInstalledVersion(): string
     {
-        $versionFile = __DIR__ . '/InvoiceSuiteBuildVersion.php';
-
-        if (InvoiceSuiteFileUtils::isReadableFile($versionFile)) {
-            return require $versionFile;
-        }
-
         return static::getInstalledVersionByName('horstoeko/invoicesuite');
     }
 
