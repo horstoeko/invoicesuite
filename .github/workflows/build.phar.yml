@@ -107,7 +107,7 @@ jobs:
                 fwrite(STDERR, "Smoke test failed: incorrect PHAR version: " . $actualVersion . "\n");
                 exit(1);
             } else {
-                echo "Version in PHAR is " . \horstoeko\invoicesuite\utils\InvoiceSuitePackageVersion::getInstalledVersion();
+                echo "Version in PHAR is " . \horstoeko\invoicesuite\utils\InvoiceSuitePackageVersion::getInstalledVersion() . "\n";
             }
             foreach ([
                 "tests/assets/03_zugferddocumentreader_2.xml" => 0,
