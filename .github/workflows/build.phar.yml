@@ -21,6 +21,7 @@ jobs:
         uses: actions/checkout@v7
         with:
           ref: ${{ github.event.workflow_run.head_sha || github.ref }}
+          fetch-depth: 0
           persist-credentials: false
 
       - name: Set up PHP
@@ -41,6 +42,48 @@ jobs:
       - name: Validate box.json
         run: box validate
 
+      - name: Embed PHAR version
+        id: phar_version
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          if tag=$(git describe --tags --exact-match --match 'v[0-9]*' 2>/dev/null); then
+            version="${tag#v}"
+          elif [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            version="dev"
+          else
+            echo "::error::No release tag found for the current commit."
+            exit 1
+          fi
+
+          if [[ ! "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+([.-][a-zA-Z0-9.-]+)?$ && "$version" != "dev" ]]; then
+            echo "::error::Invalid PHAR version: $version"
+            exit 1
+          fi
+
+          sourceFile="src/utils/InvoiceSuitePackageVersion.php"
+          search="return static::getInstalledVersionByName('horstoeko/invoicesuite');"
+          replacement="return '$version';"
+
+          IFS= read -r -d '' content < "$sourceFile" || true
+
+          if [[ "$content" != *"$search"* ]]; then
+            echo "::error::Version expression not found."
+            exit 1
+          fi
+
+          prefix="${content%%"$search"*}"
+          suffix="${content#*"$search"}"
+
+          if [[ "$suffix" == *"$search"* ]]; then
+            echo "::error::Version expression found more than once."
+            exit 1
+          fi
+
+          printf '%s' "${prefix}${replacement}${suffix}" > "$sourceFile"
+
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
       - name: Build PHAR
         id: build_phar
         continue-on-error: true
@@ -50,12 +93,21 @@ jobs:
         id: verify_phar
         if: steps.build_phar.outcome == 'success'
         continue-on-error: true
+        env:
+          EXPECTED_VERSION: ${{ steps.phar_version.outputs.version }}
         run: |
             php -r '
             require "phar://build/invoicesuite.phar/vendor/autoload.php";
             if (!class_exists("horstoeko\\invoicesuite\\documents\\abstracts\\InvoiceSuiteAbstractDocumentBaseBuilder")) {
                 fwrite(STDERR, "Smoke test failed: core class not found in PHAR\n");
                 exit(1);
+            }
+            $actualVersion = \horstoeko\invoicesuite\utils\InvoiceSuitePackageVersion::getInstalledVersion();
+            if ($actualVersion !== getenv("EXPECTED_VERSION")) {
+                fwrite(STDERR, "Smoke test failed: incorrect PHAR version: " . $actualVersion . "\n");
+                exit(1);
+            } else {
+                echo "Version in PHAR is " . \horstoeko\invoicesuite\utils\InvoiceSuitePackageVersion::getInstalledVersion() . "\n";
             }
             foreach ([
                 "tests/assets/03_zugferddocumentreader_2.xml" => 0,
