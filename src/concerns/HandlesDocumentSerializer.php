@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace horstoeko\invoicesuite\concerns;
 
 use GoetasWebservices\Xsd\XsdToPhpRuntime\Jms\Handler\BaseTypesHandler;
-use GoetasWebservices\Xsd\XsdToPhpRuntime\Jms\Handler\XmlSchemaDateHandler;
+use horstoeko\invoicesuite\documents\serializers\InvoiceSuiteDateTimeSerializerHandler;
 use horstoeko\invoicesuite\utils\InvoiceSuiteCacheUtils;
 use JMS\Serializer\EventDispatcher\EventDispatcher;
 use JMS\Serializer\Handler\EnumHandler;
@@ -50,7 +50,7 @@ trait HandlesDocumentSerializer
 
         $this->documentSerializerBuilder->configureHandlers(function (HandlerRegistryInterface $handlerRegistry): void {
             $handlerRegistry->registerSubscribingHandler(new BaseTypesHandler());
-            $handlerRegistry->registerSubscribingHandler(new XmlSchemaDateHandler());
+            $handlerRegistry->registerSubscribingHandler(new InvoiceSuiteDateTimeSerializerHandler());
             $handlerRegistry->registerSubscribingHandler(new EnumHandler());
             foreach ($this->getCurrentDocumentFormatProvider()->getSerializerHandlers() as $handlerClassname) {
                 $handlerRegistry->registerSubscribingHandler(new $handlerClassname());

@@ -11,47 +11,26 @@ declare(strict_types=1);
 
 namespace horstoeko\invoicesuite\documents\providers\peppol;
 
-use DateTime;
-use DateTimeZone;
 use DOMElement;
 use DOMException;
 use DOMText;
-use Exception;
+use horstoeko\invoicesuite\documents\serializers\InvoiceSuiteDateTimeSerializerHandler;
 use horstoeko\invoicesuite\InvoiceSuiteSettings;
 use horstoeko\invoicesuite\utils\InvoiceSuiteStringUtils;
 use JMS\Serializer\GraphNavigator;
-use JMS\Serializer\Handler\SubscribingHandlerInterface;
 use JMS\Serializer\JsonDeserializationVisitor;
 use JMS\Serializer\JsonSerializationVisitor;
 use JMS\Serializer\XmlSerializationVisitor;
 use TypeError;
 
-class InvoiceSuitePeppol30CreditNoteSerializerHandler implements SubscribingHandlerInterface
+class InvoiceSuitePeppol30CreditNoteSerializerHandler extends InvoiceSuiteDateTimeSerializerHandler
 {
-    /**
-     * @var DateTimeZone
-     */
-    protected $defaultTimezone;
-
-    /**
-     * Constructor
-     *
-     * @param string $defaultTimezone
-     *
-     * @throws Exception
-     */
-    public function __construct(
-        string $defaultTimezone = 'UTC'
-    ) {
-        $this->defaultTimezone = new DateTimeZone($defaultTimezone);
-    }
-
     /**
      * Get subscribing methods
      *
      * @return array<int, array{direction: 1|2, format: string, type: string, method: string}>
      */
-    public static function getSubscribingMethods()
+    public static function getSubscribingMethods(): array
     {
         return [
             [
@@ -161,42 +140,6 @@ class InvoiceSuitePeppol30CreditNoteSerializerHandler implements SubscribingHand
                 'format' => 'xml',
                 'type' => 'horstoeko\invoicesuite\documents\providers\peppol\models\cbc\Percent',
                 'method' => 'serializePercentType',
-            ],
-            [
-                'direction' => GraphNavigator::DIRECTION_DESERIALIZATION,
-                'format' => 'json',
-                'type' => 'GoetasWebservices\Xsd\XsdToPhp\XMLSchema\Date',
-                'method' => 'deserializeJsonDate',
-            ],
-            [
-                'direction' => GraphNavigator::DIRECTION_SERIALIZATION,
-                'format' => 'json',
-                'type' => 'GoetasWebservices\Xsd\XsdToPhp\XMLSchema\Date',
-                'method' => 'serializeJsonDate',
-            ],
-            [
-                'direction' => GraphNavigator::DIRECTION_DESERIALIZATION,
-                'format' => 'json',
-                'type' => 'GoetasWebservices\Xsd\XsdToPhp\XMLSchema\DateTime',
-                'method' => 'deserializeJsonDateTime',
-            ],
-            [
-                'direction' => GraphNavigator::DIRECTION_SERIALIZATION,
-                'format' => 'json',
-                'type' => 'GoetasWebservices\Xsd\XsdToPhp\XMLSchema\DateTime',
-                'method' => 'serializeJsonDateTime',
-            ],
-            [
-                'direction' => GraphNavigator::DIRECTION_DESERIALIZATION,
-                'format' => 'json',
-                'type' => 'GoetasWebservices\Xsd\XsdToPhp\XMLSchema\Time',
-                'method' => 'deserializeJsonTime',
-            ],
-            [
-                'direction' => GraphNavigator::DIRECTION_SERIALIZATION,
-                'format' => 'json',
-                'type' => 'GoetasWebservices\Xsd\XsdToPhp\XMLSchema\Time',
-                'method' => 'serializeJsonTime',
             ],
             [
                 'direction' => GraphNavigator::DIRECTION_DESERIALIZATION,
@@ -350,108 +293,6 @@ class InvoiceSuitePeppol30CreditNoteSerializerHandler implements SubscribingHand
         $data
     ): DOMElement {
         return $visitor->getDocument()->createElement('udt:Indicator', false === $data->getIndicator() ? 'false' : 'true');
-    }
-
-    /**
-     * Deserialize JSON date
-     *
-     * @param  JsonDeserializationVisitor $visitor
-     * @param  null|string                $data
-     * @return null|DateTime
-     *
-     * @throws Exception
-     */
-    public function deserializeJsonDate(
-        JsonDeserializationVisitor $visitor,
-        $data
-    ): ?DateTime {
-        return InvoiceSuiteStringUtils::stringIsNullOrEmpty($data) ? null : new DateTime((string) $data, $this->defaultTimezone);
-    }
-
-    /**
-     * Serialze JSON date
-     *
-     * @param  JsonSerializationVisitor                       $visitor
-     * @param  DateTime                                       $date
-     * @param  array{name: string, params: array<int, mixed>} $type
-     * @return string
-     */
-    public function serializeJsonDate(
-        JsonSerializationVisitor $visitor,
-        DateTime $date,
-        array $type
-    ): string {
-        return $visitor->visitString($date->format('Y-m-d'), $type);
-    }
-
-    /**
-     * Deserialze JSON Date/Time
-     *
-     * @param  JsonDeserializationVisitor $visitor
-     * @param  null|string                $data
-     * @return null|DateTime
-     *
-     * @throws Exception
-     */
-    public function deserializeJsonDateTime(
-        JsonDeserializationVisitor $visitor,
-        $data
-    ): ?DateTime {
-        return InvoiceSuiteStringUtils::stringIsNullOrEmpty($data) ? null : new DateTime((string) $data, $this->defaultTimezone);
-    }
-
-    /**
-     * Serialze JSON Date/Time
-     *
-     * @param  JsonSerializationVisitor                       $visitor
-     * @param  DateTime                                       $date
-     * @param  array{name: string, params: array<int, mixed>} $type
-     * @return string
-     */
-    public function serializeJsonDateTime(
-        JsonSerializationVisitor $visitor,
-        DateTime $date,
-        array $type
-    ): string {
-        return $visitor->visitString($date->format(DateTime::ATOM), $type);
-    }
-
-    /**
-     * Deserialize JSON time
-     *
-     * @param  JsonDeserializationVisitor $visitor
-     * @param  null|string                $data
-     * @return null|DateTime
-     *
-     * @throws Exception
-     */
-    public function deserializeJsonTime(
-        JsonDeserializationVisitor $visitor,
-        $data
-    ): ?DateTime {
-        return InvoiceSuiteStringUtils::stringIsNullOrEmpty($data) ? null : new DateTime($data, $this->defaultTimezone);
-    }
-
-    /**
-     * Serialize JSON time
-     *
-     * @param  JsonSerializationVisitor                       $visitor
-     * @param  DateTime                                       $date
-     * @param  array{name: string, params: array<int, mixed>} $type
-     * @return string
-     */
-    public function serializeJsonTime(
-        JsonSerializationVisitor $visitor,
-        DateTime $date,
-        array $type
-    ): string {
-        $formattedDate = $date->format('H:i:s');
-
-        if ($date->getTimezone()->getOffset($date) !== $this->defaultTimezone->getOffset($date)) {
-            $formattedDate .= $date->format('P');
-        }
-
-        return $visitor->visitString($formattedDate, $type);
     }
 
     /**
