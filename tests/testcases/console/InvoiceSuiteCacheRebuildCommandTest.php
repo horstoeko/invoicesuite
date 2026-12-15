@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace horstoeko\invoicesuite\tests\testcases\console;
 
+use horstoeko\invoicesuite\documents\abstracts\InvoiceSuiteAbstractDocumentFormatProvider;
 use horstoeko\invoicesuite\InvoiceSuiteSettings;
+use horstoeko\invoicesuite\tests\traits\HandlesCacheTests;
 use horstoeko\invoicesuite\utils\InvoiceSuiteCacheUtils;
 use horstoeko\invoicesuite\utils\InvoiceSuiteClassFinder;
 use horstoeko\invoicesuite\utils\InvoiceSuitePathUtils;
@@ -12,6 +14,8 @@ use Symfony\Component\Console\Command\Command;
 
 final class InvoiceSuiteCacheRebuildCommandTest extends InvoiceSuiteConsoleCommandTestCase
 {
+    use HandlesCacheTests;
+
     /**
      * Test that the command rebuilds InvoiceSuite cache files.
      *
@@ -20,7 +24,7 @@ final class InvoiceSuiteCacheRebuildCommandTest extends InvoiceSuiteConsoleComma
     public function testCommandRebuildsCacheFiles(): void
     {
         $cacheDirectory = InvoiceSuiteCacheUtils::getClassFinderCacheDirectory();
-        $cacheFilename = InvoiceSuitePathUtils::combinePathWithFile($cacheDirectory, '0660b1d1e91ef69c1c64a343f40429ba.cache');
+        $cacheFilename = $this->getClassFinderCacheFilename(InvoiceSuiteAbstractDocumentFormatProvider::class, ['horstoeko\invoicesuite']);
         $obsoleteCacheFilename = InvoiceSuitePathUtils::combinePathWithFile($cacheDirectory, 'console-command-test.cache');
 
         $this->registerFileForTestMethodTeardown($cacheFilename);
@@ -55,7 +59,7 @@ final class InvoiceSuiteCacheRebuildCommandTest extends InvoiceSuiteConsoleComma
     public function testCommandRebuildsCacheFilesWithNamespaceFilter(): void
     {
         $namespace = 'horstoeko\invoicesuite\documents\providers\peppol';
-        $cacheFilename = InvoiceSuitePathUtils::combinePathWithFile(InvoiceSuiteCacheUtils::getClassFinderCacheDirectory(), 'd6de4b6b8bd85fc2e85c9e63db10674b.cache');
+        $cacheFilename = $this->getClassFinderCacheFilename(InvoiceSuiteAbstractDocumentFormatProvider::class, [$namespace]);
 
         $this->registerFileForTestMethodTeardown($cacheFilename);
 

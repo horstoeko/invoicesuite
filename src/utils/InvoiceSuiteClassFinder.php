@@ -108,7 +108,7 @@ class InvoiceSuiteClassFinder
             return $this->subClassNames[$cacheKey];
         }
 
-        $cacheFilename = InvoiceSuiteStringUtils::md5((string) preg_replace('/[^a-zA-Z0-9]/', '', InvoiceSuiteStringUtils::sprintf('invoicesuite-cf-%s', $cacheKey))) . '.cache';
+        $cacheFilename = InvoiceSuiteStringUtils::md5(InvoiceSuiteStringUtils::sprintf('invoicesuite-cf-%s', $cacheKey)) . '.cache';
         $cacheFilepath = InvoiceSuiteCacheUtils::getClassFinderCacheDirectory();
         $cacheFilenameFq = InvoiceSuitePathUtils::combinePathWithFile($cacheFilepath, $cacheFilename);
 
@@ -233,11 +233,7 @@ class InvoiceSuiteClassFinder
      */
     private function buildCacheKey(string $isSubClassOf, array $discoveryNamespaces): string
     {
-        if (InvoiceSuiteArrayUtils::empty($discoveryNamespaces)) {
-            return $isSubClassOf;
-        }
-
-        return $isSubClassOf . '|' . implode(',', $discoveryNamespaces);
+        return InvoiceSuitePackageVersion::getInstalledVersion() . '|' . $isSubClassOf . '|' . implode(',', $discoveryNamespaces);
     }
 
     /**

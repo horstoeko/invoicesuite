@@ -19,6 +19,7 @@ use horstoeko\invoicesuite\exceptions\InvoiceSuiteFileNotFoundException;
 use horstoeko\invoicesuite\exceptions\InvoiceSuiteInvalidArgumentException;
 use horstoeko\invoicesuite\InvoiceSuiteSettings;
 use horstoeko\invoicesuite\tests\TestCase;
+use horstoeko\invoicesuite\tests\traits\HandlesCacheTests;
 use horstoeko\invoicesuite\utils\InvoiceSuiteArrayUtils;
 use horstoeko\invoicesuite\utils\InvoiceSuiteAttachment;
 use horstoeko\invoicesuite\utils\InvoiceSuiteCacheUtils;
@@ -34,6 +35,8 @@ use horstoeko\invoicesuite\utils\InvoiceSuiteStringUtils;
 
 final class UtilsTest extends TestCase
 {
+    use HandlesCacheTests;
+
     public function testInvoiceSuiteArrayUtilsEnsureGivenString(): void
     {
         $variable = 'X';
@@ -1244,8 +1247,8 @@ final class UtilsTest extends TestCase
     public function testInvoiceSuiteClassFinderFactory(): void
     {
         $previousDiscoveryNamespaces = InvoiceSuiteSettings::getDiscoveryNamespaces();
-        $cacheFullFilename = InvoiceSuitePathUtils::combinePathWithFile(InvoiceSuiteCacheUtils::getClassFinderCacheDirectory(), '0660b1d1e91ef69c1c64a343f40429ba.cache');
-        $peppolCacheFullFilename = InvoiceSuitePathUtils::combinePathWithFile(InvoiceSuiteCacheUtils::getClassFinderCacheDirectory(), 'd6de4b6b8bd85fc2e85c9e63db10674b.cache');
+        $cacheFullFilename = $this->getClassFinderCacheFilename(InvoiceSuiteAbstractDocumentFormatProvider::class, ['horstoeko\invoicesuite']);
+        $peppolCacheFullFilename = $this->getClassFinderCacheFilename(InvoiceSuiteAbstractDocumentFormatProvider::class, ['horstoeko\invoicesuite\documents\providers\peppol']);
         $classFinder = InvoiceSuiteClassFinder::factory();
 
         $this->registerFileForTestMethodTeardown($cacheFullFilename);
