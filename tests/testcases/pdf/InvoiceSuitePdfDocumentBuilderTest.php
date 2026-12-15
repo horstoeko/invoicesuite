@@ -446,6 +446,15 @@ final class InvoiceSuitePdfDocumentBuilderTest extends TestCase
         $this->assertSame('image/jpeg', ltrim($fileSpecs[1]->getEmbeddedFile()->getSubType()->getText() ?? '', '/'));
         $this->assertSame('pdf.pdf', $fileSpecs[2]->getFileSpecificationString());
         $this->assertSame('application/pdf', ltrim($fileSpecs[2]->getEmbeddedFile()->getSubType()->getText() ?? '', '/'));
+
+        foreach ($fileSpecs as $fileSpec) {
+            $embeddedFile = $fileSpec->getEmbeddedFile();
+
+            $this->assertNotNull($embeddedFile->getFileSpecificInformation());
+            $this->assertInstanceOf(DateTimeInterface::class, $embeddedFile->getModificationDate());
+            $this->assertSame($embeddedFile->getContent()->getSizeInBytes(), $embeddedFile->getSize());
+        }
+
         $this->assertSame('Invoice 2025-04-000001 issued by Lieferant GmbH', $pdfParsed->getInformationDictionary()?->getTitle());
         $this->assertSame('Lieferant GmbH', $pdfParsed->getInformationDictionary()->getAuthor());
         $this->assertStringContainsString('FPDF', (string) $pdfParsed->getInformationDictionary()->getProducer());

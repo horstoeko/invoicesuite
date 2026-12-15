@@ -303,10 +303,11 @@ class InvoiceSuiteZffxPdfWriter extends PdfFpdi
             $md = @date('YmdHis');
         }
 
+        $fcLength = InvoiceSuiteStringUtils::length($fc);
         $fc = gzcompress($fc);
 
         $this->_put('/Length ' . InvoiceSuiteStringUtils::length($fc));
-        $this->_put(InvoiceSuiteStringUtils::sprintf('/Params <</ModDate (D:%s)>>', $md));
+        $this->_put(InvoiceSuiteStringUtils::sprintf('/Params <</ModDate (D:%s) /Size %d>>', $md, $fcLength));
         $this->_put('>>');
         $this->_putstream($fc);
         $this->_put('endobj');
