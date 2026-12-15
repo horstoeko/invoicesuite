@@ -1,3 +1,15 @@
+## v0.1.5
+
+``Previous version v0.1.4``
+
+| Type | Hash    | Date    | Author  | Subject  | Issue(s)
+| :--- | :------ | :------ | :------ | :------- | :-----------: 
+| :bug:  | [bb15f932](https://github.com/horstoeko/invoicesuite/commit/bb15f932) | 2026-12-15 17:26:27 CET | HorstOeko | [FIX] Include the InvoiceSuite version in ClassFinder cache keys () () | [#78](https://github.com/horstoeko/invoicesuite/issues/78), [#79](https://github.com/horstoeko/invoicesuite/issues/79)
+| :bug:  | [464b5d79](https://github.com/horstoeko/invoicesuite/commit/464b5d79) | 2026-12-15 16:12:47 CET | HorstOeko | [FIX] Include uncompressed file size in embedded PDF attachment parameters (horstoeko/zugferd) | [#405](https://github.com/horstoeko/invoicesuite/issues/405)
+| :new:  | [b1208eea](https://github.com/horstoeko/invoicesuite/commit/b1208eea) | 2026-12-14 19:13:01 CET | HorstOeko | [ENH] Centralize DateTime serialization for XML and JSON | 
+
+:exclamation: _There is one internal commit_
+
 ## v0.1.4
 
 :exclamation: _There are 2 internal commit(s)_
