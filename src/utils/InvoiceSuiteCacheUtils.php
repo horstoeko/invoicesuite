@@ -24,18 +24,6 @@ use horstoeko\invoicesuite\InvoiceSuiteSettings;
 class InvoiceSuiteCacheUtils
 {
     /**
-     * Get the default cache directory in the system temporary directory.
-     *
-     * @return string
-     */
-    private static function getCacheDirectory(): string
-    {
-        return InvoiceSuiteSettings::hasCacheRootDirectory()
-            ? InvoiceSuiteSettings::getCacheRootDirectory()
-            : InvoiceSuitePathUtils::combineAllPaths(InvoiceSuitePathUtils::getTempDirectory(), 'invoicesuite', 'cache');
-    }
-
-    /**
      * Get the resolved class finder cache directory.
      *
      * @return string
@@ -57,5 +45,17 @@ class InvoiceSuiteCacheUtils
         return InvoiceSuiteSettings::hasSerializerCacheDirectory()
             ? InvoiceSuiteSettings::getSerializerCacheDirectory()
             : InvoiceSuitePathUtils::combineAllPaths(self::getCacheDirectory(), 'jms');
+    }
+
+    /**
+     * Get the default cache directory in the system temporary directory.
+     *
+     * @return string
+     */
+    private static function getCacheDirectory(): string
+    {
+        return InvoiceSuiteSettings::hasCacheRootDirectory()
+            ? InvoiceSuiteSettings::getCacheRootDirectory()
+            : InvoiceSuitePathUtils::combineAllPaths(InvoiceSuitePathUtils::getTempDirectory(), 'invoicesuite', 'cache');
     }
 }
