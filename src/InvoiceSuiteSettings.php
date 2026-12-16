@@ -74,11 +74,25 @@ class InvoiceSuiteSettings
     protected static $specialDecimalPlacesMaps = [];
 
     /**
+     * The configured cache root directory for all caches
+     *
+     * @var string
+     */
+    protected static $cacheRootDirectory = '';
+
+    /**
      * The configured cache directory for the serializer
      *
      * @var string
      */
     protected static $serializerCacheDirectory = '';
+
+    /**
+     * The configured cache directory for the InvoiceSuiteClassFinder
+     *
+     * @var string
+     */
+    protected static $classFinderCacheDirectory = '';
 
     /**
      * Namespaces to restrict class discovery to. Defaults to the InvoiceSuite namespace.
@@ -298,15 +312,47 @@ class InvoiceSuiteSettings
     }
 
     /**
+     * Set the cache root directory for all caches
+     *
+     * @param  string $cacheRootDirectory
+     * @return void
+     */
+    public static function setCacheRootDirectory(
+        string $cacheRootDirectory
+    ): void {
+        static::$cacheRootDirectory = $cacheRootDirectory;
+    }
+
+    /**
+     * Get the cache root directory for all caches. This might be empty
+     *
+     * @return string
+     */
+    public static function getCacheRootDirectory(): string
+    {
+        return static::$cacheRootDirectory;
+    }
+
+    /**
+     * Returns true if a cache root directory is configured, otherwise false
+     *
+     * @return bool
+     */
+    public static function hasCacheRootDirectory(): bool
+    {
+        return false === InvoiceSuiteStringUtils::stringIsNullOrEmpty(static::$cacheRootDirectory);
+    }
+
+    /**
      * Set the cache directory for the internal serializer
      *
-     * @param  string $serializerCacheDirectoty
+     * @param  string $serializerCacheDirectory
      * @return void
      */
     public static function setSerializerCacheDirectory(
-        string $serializerCacheDirectoty
+        string $serializerCacheDirectory
     ): void {
-        static::$serializerCacheDirectory = $serializerCacheDirectoty;
+        static::$serializerCacheDirectory = $serializerCacheDirectory;
     }
 
     /**
@@ -327,6 +373,38 @@ class InvoiceSuiteSettings
     public static function hasSerializerCacheDirectory(): bool
     {
         return false === InvoiceSuiteStringUtils::stringIsNullOrEmpty(static::$serializerCacheDirectory);
+    }
+
+    /**
+     * Set the cache directory for the InvoiceSuiteClassFinder
+     *
+     * @param  string $classFinderCacheDirectory
+     * @return void
+     */
+    public static function setClassFinderCacheDirectory(
+        string $classFinderCacheDirectory
+    ): void {
+        static::$classFinderCacheDirectory = $classFinderCacheDirectory;
+    }
+
+    /**
+     * Returns the cache directory for the InvoiceSuiteClassFinder. This might be empty
+     *
+     * @return string
+     */
+    public static function getClassFinderCacheDirectory(): string
+    {
+        return static::$classFinderCacheDirectory;
+    }
+
+    /**
+     * Returns true if a cache directory for the InvoiceSuiteClassFinder is configured, otherwise false
+     *
+     * @return bool
+     */
+    public static function hasClassFinderCacheDirectory(): bool
+    {
+        return false === InvoiceSuiteStringUtils::stringIsNullOrEmpty(static::$classFinderCacheDirectory);
     }
 
     /**

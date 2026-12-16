@@ -280,15 +280,47 @@ class ZugferdSettings
     }
 
     /**
+     * Set the cache root directory for all caches
+     *
+     * @param  string $cacheRootDirectory
+     * @return void
+     */
+    public static function setCacheRootDirectory(
+        string $cacheRootDirectory
+    ): void {
+        InvoiceSuiteSettings::setCacheRootDirectory($cacheRootDirectory);
+    }
+
+    /**
+     * Get the cache root directory for all caches. This might be empty
+     *
+     * @return string
+     */
+    public static function getCacheRootDirectory(): string
+    {
+        return InvoiceSuiteSettings::getCacheRootDirectory();
+    }
+
+    /**
+     * Returns true if a cache root directory is configured, otherwise false
+     *
+     * @return bool
+     */
+    public static function hasCacheRootDirectory(): bool
+    {
+        return false === InvoiceSuiteStringUtils::stringIsNullOrEmpty(static::getCacheRootDirectory());
+    }
+
+    /**
      * Set the cache directory for the internal serializer
      *
-     * @param  string $serializerCacheDirectoty
+     * @param  string $serializerCacheDirectory
      * @return void
      */
     public static function setSerializerCacheDirectory(
-        string $serializerCacheDirectoty
+        string $serializerCacheDirectory
     ): void {
-        InvoiceSuiteSettings::setSerializerCacheDirectory($serializerCacheDirectoty);
+        InvoiceSuiteSettings::setSerializerCacheDirectory($serializerCacheDirectory);
     }
 
     /**
@@ -309,6 +341,38 @@ class ZugferdSettings
     public static function hasSerializerCacheDirectory(): bool
     {
         return false === InvoiceSuiteStringUtils::stringIsNullOrEmpty(static::getSerializerCacheDirectory());
+    }
+
+    /**
+     * Set the cache directory for the InvoiceSuiteClassFinder
+     *
+     * @param  string $classFinderCacheDirectory
+     * @return void
+     */
+    public static function setClassFinderCacheDirectory(
+        string $classFinderCacheDirectory
+    ): void {
+        InvoiceSuiteSettings::setClassFinderCacheDirectory($classFinderCacheDirectory);
+    }
+
+    /**
+     * Returns the cache directory for the InvoiceSuiteClassFinder. This might be empty
+     *
+     * @return string
+     */
+    public static function getClassFinderCacheDirectory(): string
+    {
+        return InvoiceSuiteSettings::getClassFinderCacheDirectory();
+    }
+
+    /**
+     * Returns true if a cache directory for the InvoiceSuiteClassFinder is configured, otherwise false
+     *
+     * @return bool
+     */
+    public static function hasClassFinderCacheDirectory(): bool
+    {
+        return false === InvoiceSuiteStringUtils::stringIsNullOrEmpty(static::getClassFinderCacheDirectory());
     }
 
     /**
