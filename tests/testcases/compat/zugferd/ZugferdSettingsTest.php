@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace horstoeko\invoicesuite\tests\testcases\compat\zugferd;
 
+use horstoeko\invoicesuite\InvoiceSuiteSettings;
 use horstoeko\invoicesuite\tests\TestCase;
 use horstoeko\invoicesuite\utils\InvoiceSuitePathUtils;
 use horstoeko\zugferd\ZugferdSettings;
@@ -216,6 +217,31 @@ final class ZugferdSettingsTest extends TestCase
 
         $this->assertSame('', ZugferdSettings::getSerializerCacheDirectory());
         $this->assertFalse(ZugferdSettings::hasSerializerCacheDirectory());
+    }
+
+    public function testVisualizerCacheDirectory(): void
+    {
+        $this->assertSame('', ZugferdSettings::getVisualizerCacheDirectory());
+        $this->assertFalse(ZugferdSettings::hasVisualizerCacheDirectory());
+        $this->assertSame('', InvoiceSuiteSettings::getVisualizerCacheDirectory());
+        $this->assertFalse(InvoiceSuiteSettings::hasVisualizerCacheDirectory());
+
+        ZugferdSettings::setVisualizerCacheDirectory(sys_get_temp_dir());
+
+        $this->assertSame(sys_get_temp_dir(), ZugferdSettings::getVisualizerCacheDirectory());
+        $this->assertTrue(ZugferdSettings::hasVisualizerCacheDirectory());
+        $this->assertSame(sys_get_temp_dir(), InvoiceSuiteSettings::getVisualizerCacheDirectory());
+        $this->assertTrue(InvoiceSuiteSettings::hasVisualizerCacheDirectory());
+
+        InvoiceSuiteSettings::setVisualizerCacheDirectory('custom-visualizer-cache');
+
+        $this->assertSame('custom-visualizer-cache', ZugferdSettings::getVisualizerCacheDirectory());
+        $this->assertTrue(ZugferdSettings::hasVisualizerCacheDirectory());
+
+        InvoiceSuiteSettings::setVisualizerCacheDirectory('');
+
+        $this->assertSame('', ZugferdSettings::getVisualizerCacheDirectory());
+        $this->assertFalse(ZugferdSettings::hasVisualizerCacheDirectory());
     }
 
     public function testXmpMetaDataFilename(): void

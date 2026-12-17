@@ -13,7 +13,6 @@ namespace horstoeko\zugferd;
 
 use horstoeko\invoicesuite\InvoiceSuiteSettings;
 use horstoeko\invoicesuite\utils\InvoiceSuitePathUtils;
-use horstoeko\invoicesuite\utils\InvoiceSuiteStringUtils;
 
 /**
  * Class representing the general settings
@@ -308,7 +307,7 @@ class ZugferdSettings
      */
     public static function hasCacheRootDirectory(): bool
     {
-        return false === InvoiceSuiteStringUtils::stringIsNullOrEmpty(static::getCacheRootDirectory());
+        return InvoiceSuiteSettings::hasCacheRootDirectory();
     }
 
     /**
@@ -340,7 +339,7 @@ class ZugferdSettings
      */
     public static function hasSerializerCacheDirectory(): bool
     {
-        return false === InvoiceSuiteStringUtils::stringIsNullOrEmpty(static::getSerializerCacheDirectory());
+        return InvoiceSuiteSettings::hasSerializerCacheDirectory();
     }
 
     /**
@@ -372,7 +371,39 @@ class ZugferdSettings
      */
     public static function hasClassFinderCacheDirectory(): bool
     {
-        return false === InvoiceSuiteStringUtils::stringIsNullOrEmpty(static::getClassFinderCacheDirectory());
+        return InvoiceSuiteSettings::hasClassFinderCacheDirectory();
+    }
+
+    /**
+     * Set the cache directory for the visualizer
+     *
+     * @param  string $visualizerCacheDirectory
+     * @return void
+     */
+    public static function setVisualizerCacheDirectory(
+        string $visualizerCacheDirectory
+    ): void {
+        InvoiceSuiteSettings::setVisualizerCacheDirectory($visualizerCacheDirectory);
+    }
+
+    /**
+     * Returns the cache directory for the visualizer. This might be empty
+     *
+     * @return string
+     */
+    public static function getVisualizerCacheDirectory(): string
+    {
+        return InvoiceSuiteSettings::getVisualizerCacheDirectory();
+    }
+
+    /**
+     * Returns true if a cache directory for the visualizer is configured, otherwise false
+     *
+     * @return bool
+     */
+    public static function hasVisualizerCacheDirectory(): bool
+    {
+        return InvoiceSuiteSettings::hasVisualizerCacheDirectory();
     }
 
     /**
