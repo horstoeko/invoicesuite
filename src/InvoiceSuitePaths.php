@@ -11,10 +11,8 @@ declare(strict_types=1);
 
 namespace horstoeko\invoicesuite;
 
-use Composer\InstalledVersions as ComposerInstalledVersions;
 use horstoeko\invoicesuite\utils\InvoiceSuitePathUtils;
 use horstoeko\invoicesuite\utils\InvoiceSuiteStringUtils;
-use Throwable;
 
 /**
  * Class representing the internal InvoiceSuite path configuration and resolution
@@ -74,53 +72,6 @@ final class InvoiceSuitePaths
     public static function getSourceDirectory(): string
     {
         return InvoiceSuitePathUtils::combineAllPaths(self::getRootDirectory(), 'src');
-    }
-
-    /**
-     * Get my installation path
-     *
-     * @return string
-     */
-    public static function getInstallationPath(): string
-    {
-        return self::getInstallationPathByName('horstoeko/invoicesuite');
-    }
-
-    /**
-     * Get vendor directory
-     *
-     * @return string
-     */
-    public static function getVendorPackagePath(): string
-    {
-        return dirname(self::getInstallationPath(), 2);
-    }
-
-    /**
-     * Get the root path of the project which uses this project
-     *
-     * @return string
-     */
-    public static function getProjectRootPath(): string
-    {
-        return dirname(self::getVendorPackagePath());
-    }
-
-    /**
-     * Get installation path of a package with name $packageName
-     *
-     * @param  string $packageName
-     * @return string
-     */
-    public static function getInstallationPathByName(
-        string $packageName
-    ): string {
-        try {
-            return ComposerInstalledVersions::getInstallPath($packageName) ?? '';
-            // @phpstan-ignore catch.neverThrown
-        } catch (Throwable) {
-            return '';
-        }
     }
 
     /**
@@ -252,15 +203,15 @@ final class InvoiceSuitePaths
     }
 
     /**
-     * Get the resolved class finder cache directory.
+     * Get the resolved cache root directory, respecting the configured root.
      *
      * @return string
      */
-    public static function resolveClassFinderCacheDirectory(): string
+    public static function resolveCacheRootDirectory(): string
     {
-        return self::hasClassFinderCacheDirectory()
-            ? self::getClassFinderCacheDirectory()
-            : InvoiceSuitePathUtils::combineAllPaths(self::resolveCacheRootDirectory(), 'classfinder');
+        return self::hasCacheRootDirectory()
+            ? self::getCacheRootDirectory()
+            : InvoiceSuitePathUtils::combineAllPaths(InvoiceSuitePathUtils::getTempDirectory(), 'invoicesuite', 'cache');
     }
 
     /**
@@ -276,6 +227,18 @@ final class InvoiceSuitePaths
     }
 
     /**
+     * Get the resolved class finder cache directory.
+     *
+     * @return string
+     */
+    public static function resolveClassFinderCacheDirectory(): string
+    {
+        return self::hasClassFinderCacheDirectory()
+            ? self::getClassFinderCacheDirectory()
+            : InvoiceSuitePathUtils::combineAllPaths(self::resolveCacheRootDirectory(), 'classfinder');
+    }
+
+    /**
      * Get the resolved visualizer cache directory, respecting explicit settings.
      *
      * @return string
@@ -285,17 +248,5 @@ final class InvoiceSuitePaths
         return self::hasVisualizerCacheDirectory()
             ? self::getVisualizerCacheDirectory()
             : InvoiceSuitePathUtils::combineAllPaths(self::resolveCacheRootDirectory(), 'visualizer');
-    }
-
-    /**
-     * Get the resolved cache root directory, respecting the configured root.
-     *
-     * @return string
-     */
-    public static function resolveCacheRootDirectory(): string
-    {
-        return self::hasCacheRootDirectory()
-            ? self::getCacheRootDirectory()
-            : InvoiceSuitePathUtils::combineAllPaths(InvoiceSuitePathUtils::getTempDirectory(), 'invoicesuite', 'cache');
     }
 }
