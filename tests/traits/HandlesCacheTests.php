@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace horstoeko\invoicesuite\tests\traits;
 
-use horstoeko\invoicesuite\utils\InvoiceSuiteCacheUtils;
+use horstoeko\invoicesuite\InvoiceSuitePaths;
 use horstoeko\invoicesuite\utils\InvoiceSuitePackageVersion;
 use horstoeko\invoicesuite\utils\InvoiceSuitePathUtils;
 use horstoeko\invoicesuite\utils\InvoiceSuiteStringUtils;
@@ -30,7 +30,7 @@ trait HandlesCacheTests
         );
 
         return InvoiceSuitePathUtils::combinePathWithFile(
-            InvoiceSuiteCacheUtils::getClassFinderCacheDirectory(),
+            InvoiceSuitePaths::resolveClassFinderCacheDirectory(),
             InvoiceSuiteStringUtils::md5($cacheKey) . '.cache'
         );
     }

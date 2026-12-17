@@ -11,7 +11,6 @@ declare(strict_types=1);
 
 namespace horstoeko\invoicesuite;
 
-use horstoeko\invoicesuite\utils\InvoiceSuitePathUtils;
 use horstoeko\invoicesuite\utils\InvoiceSuiteStringUtils;
 
 /**
@@ -72,27 +71,6 @@ class InvoiceSuiteSettings
      * @var array<string,int>
      */
     protected static $specialDecimalPlacesMaps = [];
-
-    /**
-     * The configured cache root directory for all caches
-     *
-     * @var string
-     */
-    protected static $cacheRootDirectory = '';
-
-    /**
-     * The configured cache directory for the serializer
-     *
-     * @var string
-     */
-    protected static $serializerCacheDirectory = '';
-
-    /**
-     * The configured cache directory for the InvoiceSuiteClassFinder
-     *
-     * @var string
-     */
-    protected static $classFinderCacheDirectory = '';
 
     /**
      * Namespaces to restrict class discovery to. Defaults to the InvoiceSuite namespace.
@@ -320,7 +298,7 @@ class InvoiceSuiteSettings
     public static function setCacheRootDirectory(
         string $cacheRootDirectory
     ): void {
-        static::$cacheRootDirectory = $cacheRootDirectory;
+        InvoiceSuitePaths::setCacheRootDirectory($cacheRootDirectory);
     }
 
     /**
@@ -330,7 +308,7 @@ class InvoiceSuiteSettings
      */
     public static function getCacheRootDirectory(): string
     {
-        return static::$cacheRootDirectory;
+        return InvoiceSuitePaths::getCacheRootDirectory();
     }
 
     /**
@@ -340,7 +318,7 @@ class InvoiceSuiteSettings
      */
     public static function hasCacheRootDirectory(): bool
     {
-        return false === InvoiceSuiteStringUtils::stringIsNullOrEmpty(static::$cacheRootDirectory);
+        return InvoiceSuitePaths::hasCacheRootDirectory();
     }
 
     /**
@@ -352,7 +330,7 @@ class InvoiceSuiteSettings
     public static function setSerializerCacheDirectory(
         string $serializerCacheDirectory
     ): void {
-        static::$serializerCacheDirectory = $serializerCacheDirectory;
+        InvoiceSuitePaths::setSerializerCacheDirectory($serializerCacheDirectory);
     }
 
     /**
@@ -362,7 +340,7 @@ class InvoiceSuiteSettings
      */
     public static function getSerializerCacheDirectory(): string
     {
-        return static::$serializerCacheDirectory;
+        return InvoiceSuitePaths::getSerializerCacheDirectory();
     }
 
     /**
@@ -372,7 +350,7 @@ class InvoiceSuiteSettings
      */
     public static function hasSerializerCacheDirectory(): bool
     {
-        return false === InvoiceSuiteStringUtils::stringIsNullOrEmpty(static::$serializerCacheDirectory);
+        return InvoiceSuitePaths::hasSerializerCacheDirectory();
     }
 
     /**
@@ -384,7 +362,7 @@ class InvoiceSuiteSettings
     public static function setClassFinderCacheDirectory(
         string $classFinderCacheDirectory
     ): void {
-        static::$classFinderCacheDirectory = $classFinderCacheDirectory;
+        InvoiceSuitePaths::setClassFinderCacheDirectory($classFinderCacheDirectory);
     }
 
     /**
@@ -394,7 +372,7 @@ class InvoiceSuiteSettings
      */
     public static function getClassFinderCacheDirectory(): string
     {
-        return static::$classFinderCacheDirectory;
+        return InvoiceSuitePaths::getClassFinderCacheDirectory();
     }
 
     /**
@@ -404,7 +382,39 @@ class InvoiceSuiteSettings
      */
     public static function hasClassFinderCacheDirectory(): bool
     {
-        return false === InvoiceSuiteStringUtils::stringIsNullOrEmpty(static::$classFinderCacheDirectory);
+        return InvoiceSuitePaths::hasClassFinderCacheDirectory();
+    }
+
+    /**
+     * Set the cache directory for the visualizer
+     *
+     * @param  string $visualizerCacheDirectory
+     * @return void
+     */
+    public static function setVisualizerCacheDirectory(
+        string $visualizerCacheDirectory
+    ): void {
+        InvoiceSuitePaths::setVisualizerCacheDirectory($visualizerCacheDirectory);
+    }
+
+    /**
+     * Returns the cache directory for the visualizer. This might be empty
+     *
+     * @return string
+     */
+    public static function getVisualizerCacheDirectory(): string
+    {
+        return InvoiceSuitePaths::getVisualizerCacheDirectory();
+    }
+
+    /**
+     * Returns true if a cache directory for the visualizer is configured, otherwise false
+     *
+     * @return bool
+     */
+    public static function hasVisualizerCacheDirectory(): bool
+    {
+        return InvoiceSuitePaths::hasVisualizerCacheDirectory();
     }
 
     /**
@@ -484,7 +494,7 @@ class InvoiceSuiteSettings
      */
     public static function getRootDirectory(): string
     {
-        return InvoiceSuitePathUtils::combineAllPaths(__DIR__, '..');
+        return InvoiceSuitePaths::getRootDirectory();
     }
 
     /**
@@ -494,7 +504,7 @@ class InvoiceSuiteSettings
      */
     public static function getSourceDirectory(): string
     {
-        return InvoiceSuitePathUtils::combineAllPaths(static::getRootDirectory(), 'src');
+        return InvoiceSuitePaths::getSourceDirectory();
     }
 
     /**

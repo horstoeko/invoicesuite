@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace horstoeko\invoicesuite\utils;
 
 use Composer\Autoload\ClassLoader;
+use horstoeko\invoicesuite\InvoiceSuitePaths;
 use horstoeko\invoicesuite\InvoiceSuiteSettings;
 use Throwable;
 
@@ -109,7 +110,7 @@ class InvoiceSuiteClassFinder
         }
 
         $cacheFilename = InvoiceSuiteStringUtils::md5(InvoiceSuiteStringUtils::sprintf('invoicesuite-cf-%s', $cacheKey)) . '.cache';
-        $cacheFilepath = InvoiceSuiteCacheUtils::getClassFinderCacheDirectory();
+        $cacheFilepath = InvoiceSuitePaths::resolveClassFinderCacheDirectory();
         $cacheFilenameFq = InvoiceSuitePathUtils::combinePathWithFile($cacheFilepath, $cacheFilename);
 
         if (!$disableCache && InvoiceSuiteFileUtils::isReadableFile($cacheFilenameFq)) {
@@ -181,7 +182,7 @@ class InvoiceSuiteClassFinder
      */
     public static function clearCache(): void
     {
-        $cacheFiles = glob(InvoiceSuitePathUtils::combinePathWithFile(InvoiceSuiteCacheUtils::getClassFinderCacheDirectory(), '*.cache'));
+        $cacheFiles = glob(InvoiceSuitePathUtils::combinePathWithFile(InvoiceSuitePaths::resolveClassFinderCacheDirectory(), '*.cache'));
         $cacheFiles = false === $cacheFiles ? [] : $cacheFiles;
 
         foreach ($cacheFiles as $cacheFile) {

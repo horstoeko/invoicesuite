@@ -12,6 +12,7 @@ use horstoeko\invoicesuite\exceptions\InvoiceSuiteTemplateNotFoundException;
 use horstoeko\invoicesuite\exceptions\InvoiceSuiteTemplateNotSpecifiedException;
 use horstoeko\invoicesuite\InvoiceSuiteDocumentBuilder;
 use horstoeko\invoicesuite\InvoiceSuiteDocumentReader;
+use horstoeko\invoicesuite\InvoiceSuitePaths;
 use horstoeko\invoicesuite\tests\TestCase;
 use horstoeko\invoicesuite\visualizers\abstracts\InvoiceSuiteVisualizerAbstractRenderer;
 use horstoeko\invoicesuite\visualizers\InvoiceSuiteVisualizer;
@@ -410,6 +411,7 @@ TMPL;
 
         $this->assertStringStartsWith('%PDF-', $pdfContent);
         $this->assertIsArray($capturedConfig);
+        $this->assertSame(InvoiceSuitePaths::resolveVisualizerCacheDirectory(), $capturedConfig['tempDir']);
         $this->assertContains(self::TEST_ASSET_DIRECTORY, $capturedConfig['fontDir']);
         $this->assertSame(
             ['R' => 'unused-test-font.ttf'],

@@ -17,12 +17,12 @@ use horstoeko\invoicesuite\documents\providers\peppolciusnl\InvoiceSuitePeppol30
 use horstoeko\invoicesuite\documents\providers\zffx\InvoiceSuiteZfFxComfortProvider;
 use horstoeko\invoicesuite\exceptions\InvoiceSuiteFileNotFoundException;
 use horstoeko\invoicesuite\exceptions\InvoiceSuiteInvalidArgumentException;
+use horstoeko\invoicesuite\InvoiceSuitePaths;
 use horstoeko\invoicesuite\InvoiceSuiteSettings;
 use horstoeko\invoicesuite\tests\TestCase;
 use horstoeko\invoicesuite\tests\traits\HandlesCacheTests;
 use horstoeko\invoicesuite\utils\InvoiceSuiteArrayUtils;
 use horstoeko\invoicesuite\utils\InvoiceSuiteAttachment;
-use horstoeko\invoicesuite\utils\InvoiceSuiteCacheUtils;
 use horstoeko\invoicesuite\utils\InvoiceSuiteClassFinder;
 use horstoeko\invoicesuite\utils\InvoiceSuiteContentType;
 use horstoeko\invoicesuite\utils\InvoiceSuiteContentTypeResolver;
@@ -1359,21 +1359,53 @@ final class UtilsTest extends TestCase
      *
      * @return void
      */
-    public function testInvoiceSuiteCacheUtils(): void
+    public function testInvoiceSuitePaths(): void
     {
+        $previousCacheRootDirectory = InvoiceSuiteSettings::getCacheRootDirectory();
+        $previousClassFinderCacheDirectory = InvoiceSuiteSettings::getClassFinderCacheDirectory();
+        $previousVisualizerCacheDirectory = InvoiceSuiteSettings::getVisualizerCacheDirectory();
         $previousSerializerCacheDirectory = InvoiceSuiteSettings::getSerializerCacheDirectory();
 
         try {
+            InvoiceSuiteSettings::setCacheRootDirectory('');
+            InvoiceSuiteSettings::setClassFinderCacheDirectory('');
             InvoiceSuiteSettings::setSerializerCacheDirectory('');
+            InvoiceSuiteSettings::setVisualizerCacheDirectory('');
 
-            $this->assertSame(InvoiceSuitePathUtils::combineAllPaths(sys_get_temp_dir(), 'invoicesuite', 'cache', 'classfinder'), InvoiceSuiteCacheUtils::getClassFinderCacheDirectory());
-            $this->assertSame(InvoiceSuitePathUtils::combineAllPaths(sys_get_temp_dir(), 'invoicesuite', 'cache', 'jms'), InvoiceSuiteCacheUtils::getSerializerCacheDirectory());
+            $this->assertSame(InvoiceSuitePathUtils::combineAllPaths(sys_get_temp_dir(), 'invoicesuite', 'cache', 'classfinder'), InvoiceSuitePaths::resolveClassFinderCacheDirectory());
+            $this->assertSame(InvoiceSuitePathUtils::combineAllPaths(sys_get_temp_dir(), 'invoicesuite', 'cache', 'jms'), InvoiceSuitePaths::resolveSerializerCacheDirectory());
+
+            $this->assertSame('', InvoiceSuiteSettings::getVisualizerCacheDirectory());
+            $this->assertFalse(InvoiceSuiteSettings::hasVisualizerCacheDirectory());
+            $this->assertSame(InvoiceSuitePathUtils::combineAllPaths(sys_get_temp_dir(), 'invoicesuite', 'cache', 'visualizer'), InvoiceSuitePaths::resolveVisualizerCacheDirectory());
 
             InvoiceSuiteSettings::setSerializerCacheDirectory('custom-serializer-cache');
 
-            $this->assertSame('custom-serializer-cache', InvoiceSuiteCacheUtils::getSerializerCacheDirectory());
-            $this->assertSame(InvoiceSuitePathUtils::combineAllPaths(sys_get_temp_dir(), 'invoicesuite', 'cache', 'classfinder'), InvoiceSuiteCacheUtils::getClassFinderCacheDirectory());
+            $this->assertSame('custom-serializer-cache', InvoiceSuitePaths::resolveSerializerCacheDirectory());
+            $this->assertSame(InvoiceSuitePathUtils::combineAllPaths(sys_get_temp_dir(), 'invoicesuite', 'cache', 'classfinder'), InvoiceSuitePaths::resolveClassFinderCacheDirectory());
+
+            InvoiceSuiteSettings::setCacheRootDirectory('custom-cache-root');
+
+            $this->assertSame(InvoiceSuitePathUtils::combineAllPaths('custom-cache-root', 'visualizer'), InvoiceSuitePaths::resolveVisualizerCacheDirectory());
+            $this->assertSame(InvoiceSuitePathUtils::combineAllPaths('custom-cache-root', 'classfinder'), InvoiceSuitePaths::resolveClassFinderCacheDirectory());
+            $this->assertSame('custom-serializer-cache', InvoiceSuitePaths::resolveSerializerCacheDirectory());
+
+            InvoiceSuiteSettings::setVisualizerCacheDirectory('custom-visualizer-cache');
+
+            $this->assertSame('custom-visualizer-cache', InvoiceSuiteSettings::getVisualizerCacheDirectory());
+            $this->assertTrue(InvoiceSuiteSettings::hasVisualizerCacheDirectory());
+            $this->assertSame('custom-visualizer-cache', InvoiceSuitePaths::resolveVisualizerCacheDirectory());
+            $this->assertSame(InvoiceSuitePathUtils::combineAllPaths('custom-cache-root', 'classfinder'), InvoiceSuitePaths::resolveClassFinderCacheDirectory());
+            $this->assertSame('custom-serializer-cache', InvoiceSuitePaths::resolveSerializerCacheDirectory());
+
+            InvoiceSuiteSettings::setVisualizerCacheDirectory('');
+
+            $this->assertFalse(InvoiceSuiteSettings::hasVisualizerCacheDirectory());
+            $this->assertSame(InvoiceSuitePathUtils::combineAllPaths('custom-cache-root', 'visualizer'), InvoiceSuitePaths::resolveVisualizerCacheDirectory());
         } finally {
+            InvoiceSuiteSettings::setCacheRootDirectory($previousCacheRootDirectory);
+            InvoiceSuiteSettings::setClassFinderCacheDirectory($previousClassFinderCacheDirectory);
+            InvoiceSuiteSettings::setVisualizerCacheDirectory($previousVisualizerCacheDirectory);
             InvoiceSuiteSettings::setSerializerCacheDirectory($previousSerializerCacheDirectory);
         }
     }

@@ -6,7 +6,7 @@ namespace horstoeko\invoicesuite\concerns;
 
 use GoetasWebservices\Xsd\XsdToPhpRuntime\Jms\Handler\BaseTypesHandler;
 use horstoeko\invoicesuite\documents\serializers\InvoiceSuiteDateTimeSerializerHandler;
-use horstoeko\invoicesuite\utils\InvoiceSuiteCacheUtils;
+use horstoeko\invoicesuite\InvoiceSuitePaths;
 use JMS\Serializer\EventDispatcher\EventDispatcher;
 use JMS\Serializer\Handler\EnumHandler;
 use JMS\Serializer\Handler\HandlerRegistryInterface;
@@ -46,7 +46,7 @@ trait HandlesDocumentSerializer
         $this->documentSerializerBuilder->addDefaultListeners();
         $this->documentSerializerBuilder->addDefaultHandlers();
         $this->documentSerializerBuilder->enableEnumSupport();
-        $this->documentSerializerBuilder->setCacheDir(InvoiceSuiteCacheUtils::getSerializerCacheDirectory());
+        $this->documentSerializerBuilder->setCacheDir(InvoiceSuitePaths::resolveSerializerCacheDirectory());
 
         $this->documentSerializerBuilder->configureHandlers(function (HandlerRegistryInterface $handlerRegistry): void {
             $handlerRegistry->registerSubscribingHandler(new BaseTypesHandler());

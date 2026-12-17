@@ -20,6 +20,7 @@ use horstoeko\invoicesuite\exceptions\InvoiceSuiteTemplateNotSpecifiedException;
 use horstoeko\invoicesuite\exceptions\InvoiceSuiteUnknownContentException;
 use horstoeko\invoicesuite\InvoiceSuiteDocumentBuilder;
 use horstoeko\invoicesuite\InvoiceSuiteDocumentReader;
+use horstoeko\invoicesuite\InvoiceSuitePaths;
 use horstoeko\invoicesuite\utils\InvoiceSuiteArrayUtils;
 use horstoeko\invoicesuite\utils\InvoiceSuiteFileUtils;
 use horstoeko\invoicesuite\utils\InvoiceSuitePathUtils;
@@ -573,7 +574,7 @@ class InvoiceSuiteVisualizer
         $defaultFontData = $defaultFontConfig['fontdata'];
 
         $config = [
-            'tempDir' => InvoiceSuitePathUtils::getTempDirectory() . '/mpdf',
+            'tempDir' => InvoiceSuitePaths::resolveVisualizerCacheDirectory(),
             'fontDir' => InvoiceSuiteArrayUtils::merge($defaultFontDirs, $this->pdfFontDirectories),
             'fontdata' => $defaultFontData + $this->pdfFontData,
             'default_font' => $this->pdfFontDefault,

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace horstoeko\invoicesuite\tests\testcases\console;
 
-use horstoeko\invoicesuite\utils\InvoiceSuiteCacheUtils;
+use horstoeko\invoicesuite\InvoiceSuitePaths;
 use horstoeko\invoicesuite\utils\InvoiceSuitePathUtils;
 use Symfony\Component\Console\Command\Command;
 
@@ -17,7 +17,7 @@ final class InvoiceSuiteCacheClearCommandTest extends InvoiceSuiteConsoleCommand
      */
     public function testCommandClearsCacheFiles(): void
     {
-        $cacheDirectory = InvoiceSuiteCacheUtils::getClassFinderCacheDirectory();
+        $cacheDirectory = InvoiceSuitePaths::resolveClassFinderCacheDirectory();
         $cacheFilename = InvoiceSuitePathUtils::combinePathWithFile($cacheDirectory, 'console-command-test.cache');
 
         $this->registerFileForTestMethodTeardown($cacheFilename);
