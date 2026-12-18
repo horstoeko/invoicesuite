@@ -44,10 +44,8 @@ class InvoiceSuiteVisualizer
 {
     /**
      * The internal document reaader instance
-     *
-     * @var InvoiceSuiteDocumentReader
      */
-    private $documentReader;
+    private readonly InvoiceSuiteDocumentReader $documentReader;
 
     /**
      * The renderer to use

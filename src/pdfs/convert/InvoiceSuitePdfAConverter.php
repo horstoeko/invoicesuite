@@ -43,7 +43,7 @@ class InvoiceSuitePdfAConverter
      *
      * @var string
      */
-    private string $pdfContent;
+    private readonly string $pdfContent;
 
     /**
      * Document title
@@ -84,7 +84,6 @@ class InvoiceSuitePdfAConverter
      * Constructor
      *
      * @param  string $pdfContent
-     * @return void
      */
     final protected function __construct(
         string $pdfContent

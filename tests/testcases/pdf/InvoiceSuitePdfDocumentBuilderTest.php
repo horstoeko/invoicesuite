@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace horstoeko\invoicesuite\tests\testcases\pdf;
 
+use PrinsFrank\PdfParser\Document\Dictionary\Decorator\EmbeddedFile;
+use PrinsFrank\PdfParser\Document\Dictionary\Dictionary;
 use Closure;
 use DateTime;
 use DateTimeInterface;
@@ -449,8 +451,8 @@ final class InvoiceSuitePdfDocumentBuilderTest extends TestCase
 
         foreach ($fileSpecs as $fileSpec) {
             $embeddedFile = $fileSpec->getEmbeddedFile();
-
-            $this->assertNotNull($embeddedFile->getFileSpecificInformation());
+            $this->assertInstanceOf(EmbeddedFile::class, $embeddedFile);
+            $this->assertInstanceOf(Dictionary::class, $embeddedFile->getFileSpecificInformation());
             $this->assertInstanceOf(DateTimeInterface::class, $embeddedFile->getModificationDate());
             $this->assertSame($embeddedFile->getContent()->getSizeInBytes(), $embeddedFile->getSize());
         }
