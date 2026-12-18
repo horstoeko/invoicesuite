@@ -83,7 +83,7 @@ class InvoiceSuitePdfAConverter
     /**
      * Constructor
      *
-     * @param  string $pdfContent
+     * @param string $pdfContent
      */
     final protected function __construct(
         string $pdfContent

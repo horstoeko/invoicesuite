@@ -4,8 +4,6 @@ declare(strict_types=1);
 
 namespace horstoeko\invoicesuite\tests\testcases\pdf;
 
-use PrinsFrank\PdfParser\Document\Dictionary\Decorator\EmbeddedFile;
-use PrinsFrank\PdfParser\Document\Dictionary\Dictionary;
 use Closure;
 use DateTime;
 use DateTimeInterface;
@@ -22,6 +20,8 @@ use horstoeko\invoicesuite\tests\TestCase;
 use horstoeko\invoicesuite\utils\InvoiceSuitePathUtils;
 use Iterator;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PrinsFrank\PdfParser\Document\Dictionary\Decorator\EmbeddedFile;
+use PrinsFrank\PdfParser\Document\Dictionary\Dictionary;
 use PrinsFrank\PdfParser\PdfParser;
 
 final class InvoiceSuitePdfDocumentBuilderTest extends TestCase
