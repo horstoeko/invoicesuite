@@ -412,7 +412,7 @@ class ZugferdSettings
      */
     public static function getRootDirectory(): string
     {
-        return InvoiceSuitePathUtils::combineAllPaths(__DIR__, '..', '..', '..');
+        return InvoiceSuiteSettings::getRootDirectory();
     }
 
     /**
