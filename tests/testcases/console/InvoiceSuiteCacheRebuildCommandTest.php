@@ -5,10 +5,10 @@ declare(strict_types=1);
 namespace horstoeko\invoicesuite\tests\testcases\console;
 
 use horstoeko\invoicesuite\documents\abstracts\InvoiceSuiteAbstractDocumentFormatProvider;
-use horstoeko\invoicesuite\InvoiceSuitePaths;
 use horstoeko\invoicesuite\InvoiceSuiteSettings;
 use horstoeko\invoicesuite\tests\traits\HandlesCacheTests;
 use horstoeko\invoicesuite\utils\InvoiceSuiteClassFinder;
+use horstoeko\invoicesuite\utils\InvoiceSuitePaths;
 use horstoeko\invoicesuite\utils\InvoiceSuitePathUtils;
 use Symfony\Component\Console\Command\Command;
 

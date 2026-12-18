@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace horstoeko\invoicesuite\tests\traits;
 
-use horstoeko\invoicesuite\InvoiceSuitePaths;
 use horstoeko\invoicesuite\utils\InvoiceSuitePackageVersion;
+use horstoeko\invoicesuite\utils\InvoiceSuitePaths;
 use horstoeko\invoicesuite\utils\InvoiceSuitePathUtils;
 use horstoeko\invoicesuite\utils\InvoiceSuiteStringUtils;
 

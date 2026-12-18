@@ -6,7 +6,7 @@ namespace horstoeko\invoicesuite\concerns;
 
 use GoetasWebservices\Xsd\XsdToPhpRuntime\Jms\Handler\BaseTypesHandler;
 use horstoeko\invoicesuite\documents\serializers\InvoiceSuiteDateTimeSerializerHandler;
-use horstoeko\invoicesuite\InvoiceSuitePaths;
+use horstoeko\invoicesuite\utils\InvoiceSuitePaths;
 use JMS\Serializer\EventDispatcher\EventDispatcher;
 use JMS\Serializer\Handler\EnumHandler;
 use JMS\Serializer\Handler\HandlerRegistryInterface;

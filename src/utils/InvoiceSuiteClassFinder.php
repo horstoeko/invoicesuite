@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace horstoeko\invoicesuite\utils;
 
 use Composer\Autoload\ClassLoader;
-use horstoeko\invoicesuite\InvoiceSuitePaths;
 use horstoeko\invoicesuite\InvoiceSuiteSettings;
 use Throwable;
 

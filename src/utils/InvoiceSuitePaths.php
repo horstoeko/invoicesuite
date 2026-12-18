@@ -9,10 +9,7 @@ declare(strict_types=1);
  * file that was distributed with this source code.
  */
 
-namespace horstoeko\invoicesuite;
-
-use horstoeko\invoicesuite\utils\InvoiceSuitePathUtils;
-use horstoeko\invoicesuite\utils\InvoiceSuiteStringUtils;
+namespace horstoeko\invoicesuite\utils;
 
 /**
  * Class representing the internal InvoiceSuite path configuration and resolution
@@ -61,7 +58,7 @@ final class InvoiceSuitePaths
      */
     public static function getRootDirectory(): string
     {
-        return InvoiceSuitePathUtils::combineAllPaths(__DIR__, '..');
+        return InvoiceSuitePathUtils::combineAllPaths(__DIR__, '..', '..');
     }
 
     /**

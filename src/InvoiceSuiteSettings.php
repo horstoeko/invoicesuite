@@ -11,6 +11,7 @@ declare(strict_types=1);
 
 namespace horstoeko\invoicesuite;
 
+use horstoeko\invoicesuite\utils\InvoiceSuitePaths;
 use horstoeko\invoicesuite\utils\InvoiceSuiteStringUtils;
 
 /**
