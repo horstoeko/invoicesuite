@@ -1,3 +1,20 @@
+## v0.1.6
+
+``Previous version v0.1.5``
+
+| Type | Hash    | Date    | Author  | Subject  | Issue(s)
+| :--- | :------ | :------ | :------ | :------- | :-----------: 
+| :new:  | [e79d9cdd](https://github.com/horstoeko/invoicesuite/commit/e79d9cdd) | 2026-12-18 13:03:26 CET | HorstOeko | [ENH] Move InvoiceSuitePaths to the utils namespace | 
+| :new:  | [bffac4f8](https://github.com/horstoeko/invoicesuite/commit/bffac4f8) | 2026-12-18 05:01:11 CET | HorstOeko | [ENH] Delegate ZugferdSettings::getRootDirectory() to InvoiceSuiteSettings | 
+| :new:  | [2b9a31a0](https://github.com/horstoeko/invoicesuite/commit/2b9a31a0) | 2026-12-17 19:09:20 CET | HorstOeko | [ENH] Consolidate legacy settings delegation and preserve compatibility boundaries | 
+| :new:  | [60ebc716](https://github.com/horstoeko/invoicesuite/commit/60ebc716) | 2026-12-17 19:02:06 CET | HorstOeko | [ENH] Use ZugferdSettings as a facade for InvoiceSuiteSettings | 
+| :new_moon:  | [fb485389](https://github.com/horstoeko/invoicesuite/commit/fb485389) | 2026-12-17 17:53:42 CET | HorstOeko | [REF] Remove unused Composer-dependent path resolution | 
+| :new:  | [1e1107d8](https://github.com/horstoeko/invoicesuite/commit/1e1107d8) | 2026-12-17 05:47:36 CET | HorstOeko | [ENH] Centralize path management and extend cache configuration | 
+| :new:  | [55e3bf22](https://github.com/horstoeko/invoicesuite/commit/55e3bf22) | 2026-12-16 16:41:06 CET | HorstOeko | [ENH] Add configurable cache directories -> Code Style issues | 
+| :new:  | [53c6dc65](https://github.com/horstoeko/invoicesuite/commit/53c6dc65) | 2026-12-16 16:34:43 CET | HorstOeko | [ENH] Add configurable cache directories | 
+
+:exclamation: _There are 3 internal commit(s)_
+
 ## v0.1.5
 
 ``Previous version v0.1.4``
