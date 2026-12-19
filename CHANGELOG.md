@@ -1,3 +1,13 @@
+## v0.1.7
+
+``Previous version v0.1.6``
+
+| Type | Hash    | Date    | Author  | Subject  | Issue(s)
+| :--- | :------ | :------ | :------ | :------- | :-----------: 
+| :bug:  | [d6e2d629](https://github.com/horstoeko/invoicesuite/commit/d6e2d629) | 2026-12-19 00:59:06 CET | HorstOeko | [FIX] Correct minimum supported symfony/finder version | 
+
+:exclamation: _There is one internal commit_
+
 ## v0.1.6
 
 ``Previous version v0.1.5``
