@@ -80,25 +80,25 @@
         "mpdf/mpdf": "^8",
         "prinsfrank/pdfparser": "^4.1.1",
         "setasign/fpdf": "^1.8.6",
-        "setasign/fpdi": "^2.6.8",
+        "setasign/fpdi": "^2.6.11",
         "symfony/console": "^5.4.46 || ^6.4.14 || ^7.1.7 || ^8",
-        "symfony/finder": "^5.4.45 || ^6.4.14 || ^7.1.7 || ^8",
-        "symfony/process": "^5.4.46 || ^6.4.14 || ^7.1.7 || ^8",
+        "symfony/finder": "^5.4.45 || ^6.4.17 || ^7.1.10 || ^8",
+        "symfony/process": "^5.4.51 || ^6.4.33 || ^7.4.5 || ^8.0.5",
         "z4kn4fein/php-semver": "^3"
     },
     "require-dev": {
         "friendsofphp/php-cs-fixer": "^3",
-        "nette/php-generator": "^4",
+        "nette/php-generator": "^4.2.5",
         "nikic/php-parser": "^5",
         "php-parallel-lint/php-parallel-lint": "^1.4",
         "phpdocumentor/reflection-docblock": "^5 || ^6",
-        "phpstan/phpstan": "^1 || ^2",
+        "phpstan/phpstan": "^2",
         "phpstan/phpstan-deprecation-rules": "^2",
         "phpstan/phpstan-strict-rules": "^2",
-        "phpunit/phpunit": "^11.5 || ^12.5 || ^13.4",
+        "phpunit/phpunit": "^11.5.50 || ^12.5.22 || ^13.4.4",
         "rector/rector": "^2",
         "smalot/pdfparser": "^2.12.3",
-        "squizlabs/php_codesniffer": "^3 || ^4"
+        "squizlabs/php_codesniffer": "^3.13.6 || ^4.0.2"
     },
     "bin": [
         "bin/invoicesuite"
@@ -281,6 +281,7 @@
             "@audit:run"
         ],
         "refactor:run": [
+            "Composer\\Config::disableProcessTimeout",
             "@rector:run",
             "@phpcsfixer:run"
         ],
