@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace horstoeko\invoicesuite\utils;
 
+use Closure;
 use Composer\Autoload\ClassLoader;
 use horstoeko\invoicesuite\InvoiceSuiteSettings;
 use Throwable;
@@ -112,8 +113,8 @@ class InvoiceSuiteClassFinder
         $cacheFilepath = InvoiceSuitePaths::resolveClassFinderCacheDirectory();
         $cacheFilenameFq = InvoiceSuitePathUtils::combinePathWithFile($cacheFilepath, $cacheFilename);
 
-        if (!$disableCache && InvoiceSuiteFileUtils::isReadableFile($cacheFilenameFq)) {
-            $cached = require $cacheFilenameFq;
+        if (!$disableCache) {
+            $cached = $this->readCacheFile($cacheFilenameFq);
 
             if (InvoiceSuiteArrayUtils::is($cached)) {
                 $this->subClassNames[$cacheKey] = $cached;
@@ -162,11 +163,7 @@ class InvoiceSuiteClassFinder
         }
 
         if (!$disableCache) {
-            @InvoiceSuitePathUtils::createDirectory(directory: $cacheFilepath, recursive: true);
-
-            $cacheFilePhpCode = "<?php\ndeclare(strict_types=1);\nreturn " . var_export(InvoiceSuiteArrayUtils::values($classes), true) . ";\n";
-
-            InvoiceSuiteFileUtils::putContentToFile($cacheFilenameFq, $cacheFilePhpCode);
+            $this->writeCacheFile($cacheFilenameFq, $classes);
         }
 
         $this->subClassNames[$cacheKey] = $classes;
@@ -181,14 +178,18 @@ class InvoiceSuiteClassFinder
      */
     public static function clearCache(): void
     {
-        $cacheFiles = glob(InvoiceSuitePathUtils::combinePathWithFile(InvoiceSuitePaths::resolveClassFinderCacheDirectory(), '*.cache'));
-        $cacheFiles = false === $cacheFiles ? [] : $cacheFiles;
+        $cacheDirectory = InvoiceSuitePaths::resolveClassFinderCacheDirectory();
 
-        foreach ($cacheFiles as $cacheFile) {
-            if (InvoiceSuiteFileUtils::isReadableFile($cacheFile)) {
-                unlink($cacheFile);
+        self::withCacheLock($cacheDirectory, LOCK_EX, static function () use ($cacheDirectory): void {
+            $cacheFiles = glob(InvoiceSuitePathUtils::combinePathWithFile($cacheDirectory, '*.cache'));
+            $cacheFiles = false === $cacheFiles ? [] : $cacheFiles;
+
+            foreach ($cacheFiles as $cacheFile) {
+                if (InvoiceSuiteFileUtils::isReadableFile($cacheFile)) {
+                    unlink($cacheFile);
+                }
             }
-        }
+        });
     }
 
     /**
@@ -245,5 +246,83 @@ class InvoiceSuiteClassFinder
     private function isExceptionClass(string $className): bool
     {
         return InvoiceSuiteStringUtils::startsWith($className, 'Symfony\\');
+    }
+
+    /**
+     * Read a cache file while holding a shared directory lock.
+     *
+     * @param  string $cacheFilename
+     * @return mixed
+     */
+    private function readCacheFile(string $cacheFilename): mixed
+    {
+        return self::withCacheLock(dirname($cacheFilename), LOCK_SH, static function () use ($cacheFilename): mixed {
+            clearstatcache(true, $cacheFilename);
+
+            if (!InvoiceSuiteFileUtils::isReadableFile($cacheFilename)) {
+                return null;
+            }
+
+            return require $cacheFilename;
+        });
+    }
+
+    /**
+     * Write a cache file while holding an exclusive directory lock.
+     *
+     * @param  string             $cacheFilename
+     * @param  array<int, string> $classes
+     * @return void
+     */
+    private function writeCacheFile(string $cacheFilename, array $classes): void
+    {
+        $cacheDirectory = dirname($cacheFilename);
+
+        if (!InvoiceSuitePathUtils::isDirectory($cacheDirectory)) {
+            @InvoiceSuitePathUtils::createDirectory(directory: $cacheDirectory, recursive: true);
+        }
+
+        self::withCacheLock($cacheDirectory, LOCK_EX, static function () use ($cacheFilename, $classes): void {
+            $cacheFilePhpCode = "<?php\ndeclare(strict_types=1);\nreturn " . var_export(InvoiceSuiteArrayUtils::values($classes), true) . ";\n";
+
+            InvoiceSuiteFileUtils::putContentToFile($cacheFilename, $cacheFilePhpCode);
+        });
+    }
+
+    /**
+     * Execute a cache operation under a shared or exclusive directory lock.
+     * The lock file must remain in place so that all processes use the same lock.
+     * If locking is unavailable, skip the file cache operation.
+     *
+     * @template T
+     *
+     * @param  string       $cacheDirectory
+     * @param  int          $lockOperation
+     * @param  Closure(): T $cacheOperation
+     * @return null|T
+     */
+    private static function withCacheLock(string $cacheDirectory, int $lockOperation, Closure $cacheOperation): mixed
+    {
+        if (!InvoiceSuitePathUtils::isDirectory($cacheDirectory)) {
+            return null;
+        }
+
+        $lockFilename = InvoiceSuitePathUtils::combinePathWithFile($cacheDirectory, 'classfinder.lock');
+        $lockFileHandle = @fopen($lockFilename, 'c+b');
+
+        if (false === $lockFileHandle) {
+            return null;
+        }
+
+        try {
+            if (!@flock($lockFileHandle, $lockOperation)) {
+                return null;
+            }
+
+            return $cacheOperation();
+        } finally {
+            flock($lockFileHandle, LOCK_UN);
+            fclose($lockFileHandle);
+        }
     }
 }

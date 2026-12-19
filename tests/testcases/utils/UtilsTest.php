@@ -32,6 +32,7 @@ use horstoeko\invoicesuite\utils\InvoiceSuitePaths;
 use horstoeko\invoicesuite\utils\InvoiceSuitePathUtils;
 use horstoeko\invoicesuite\utils\InvoiceSuitePointerUtils;
 use horstoeko\invoicesuite\utils\InvoiceSuiteStringUtils;
+use Symfony\Component\Process\Process;
 
 final class UtilsTest extends TestCase
 {
@@ -1578,5 +1579,147 @@ final class UtilsTest extends TestCase
         }
 
         $this->assertFalse(InvoiceSuitePathUtils::isDirectory($temporaryDirectory));
+    }
+
+    /**
+     * Verify that independent PHP processes honor the same cache directory lock.
+     *
+     * @return void
+     */
+    public function testInvoiceSuiteClassFinderConcurrentCacheAccess(): void
+    {
+        $previousCacheDirectory = InvoiceSuiteSettings::getClassFinderCacheDirectory();
+        $previousDiscoveryNamespaces = InvoiceSuiteSettings::getDiscoveryNamespaces();
+        $cacheDirectory = InvoiceSuitePathUtils::combineAllPaths(sys_get_temp_dir(), 'invoicesuite-classfinder-' . InvoiceSuiteStringUtils::createGuid());
+        $discoveryNamespaces = ['horstoeko\invoicesuite\documents\providers\peppol'];
+        $expectedProviderClasses = [InvoiceSuitePeppol30CreditNoteProvider::class, InvoiceSuitePeppol30InvoiceProvider::class];
+
+        InvoiceSuiteSettings::setClassFinderCacheDirectory($cacheDirectory);
+        InvoiceSuiteSettings::setDiscoveryNamespaces($discoveryNamespaces);
+
+        try {
+            InvoiceSuiteClassFinder::clearCache();
+
+            $this->assertDirectoryDoesNotExist($cacheDirectory);
+
+            $classFinder = InvoiceSuiteClassFinder::factory()->init();
+            $providerClasses = $classFinder->getClassesWhenItsSubClassOf(InvoiceSuiteAbstractDocumentFormatProvider::class);
+            $cacheFilename = $this->getClassFinderCacheFilename(InvoiceSuiteAbstractDocumentFormatProvider::class, $discoveryNamespaces);
+            $lockFilename = InvoiceSuitePathUtils::combinePathWithFile($cacheDirectory, 'classfinder.lock');
+
+            $this->assertSame($expectedProviderClasses, $providerClasses);
+            $this->assertFileExists($cacheFilename);
+            $this->assertFileExists($lockFilename);
+
+            // A reader must wait for an exclusive lock to be released.
+
+            $this->assertClassFinderProcessWaitsForCacheLock('read', LOCK_EX);
+
+            $this->assertFileExists($cacheFilename);
+
+            // A cache clear must wait for an active reader.
+
+            $this->assertClassFinderProcessWaitsForCacheLock('clear', LOCK_SH);
+
+            $this->assertFileDoesNotExist($cacheFilename);
+            $this->assertFileExists($lockFilename);
+
+            // A writer must wait for active readers before creating the cache file.
+
+            $this->assertClassFinderProcessWaitsForCacheLock('write', LOCK_SH);
+
+            $this->assertFileExists($cacheFilename);
+            $this->assertSame($expectedProviderClasses, require $cacheFilename);
+
+            InvoiceSuiteClassFinder::clearCache();
+
+            $this->assertFileDoesNotExist($cacheFilename);
+            $this->assertFileExists($lockFilename);
+        } finally {
+            InvoiceSuiteSettings::setClassFinderCacheDirectory($previousCacheDirectory);
+            InvoiceSuiteSettings::setDiscoveryNamespaces($previousDiscoveryNamespaces);
+            InvoiceSuiteClassFinder::factory()->init();
+
+            if (InvoiceSuitePathUtils::isDirectory($cacheDirectory)) {
+                InvoiceSuitePathUtils::recursiveRemoveDirectory($cacheDirectory);
+            }
+        }
+    }
+
+    /**
+     * Verify that a separate cache operation waits until the held lock is released.
+     *
+     * @param  string $cacheOperation
+     * @param  int    $lockOperation
+     * @return void
+     */
+    private function assertClassFinderProcessWaitsForCacheLock(string $cacheOperation, int $lockOperation): void
+    {
+        $cacheDirectory = InvoiceSuitePaths::resolveClassFinderCacheDirectory();
+        $lockFilename = InvoiceSuitePathUtils::combinePathWithFile($cacheDirectory, 'classfinder.lock');
+        $processCode = <<<'PHP'
+            require $argv[1];
+
+            use horstoeko\invoicesuite\InvoiceSuiteSettings;
+            use horstoeko\invoicesuite\documents\abstracts\InvoiceSuiteAbstractDocumentFormatProvider;
+            use horstoeko\invoicesuite\utils\InvoiceSuiteClassFinder;
+
+            InvoiceSuiteSettings::setClassFinderCacheDirectory($argv[2]);
+            InvoiceSuiteSettings::setDiscoveryNamespaces(['horstoeko\invoicesuite\documents\providers\peppol']);
+
+            $classFinder = InvoiceSuiteClassFinder::factory();
+
+            if ('read' === $argv[3]) {
+                $classFinder->clear();
+            }
+
+            echo "ready\n";
+            flush();
+
+            if ('clear' === $argv[3]) {
+                InvoiceSuiteClassFinder::clearCache();
+            } else {
+                echo json_encode($classFinder->getClassesWhenItsSubClassOf(InvoiceSuiteAbstractDocumentFormatProvider::class)) . "\n";
+            }
+
+            echo "finished\n";
+            PHP;
+
+        $process = new Process([PHP_BINARY, '-r', $processCode, __DIR__ . '/../../../vendor/autoload.php', $cacheDirectory, $cacheOperation]);
+        $process->setTimeout(15);
+        $lockFileHandle = fopen($lockFilename, 'c+b');
+
+        $this->assertIsResource($lockFileHandle);
+
+        try {
+            $this->assertTrue(flock($lockFileHandle, $lockOperation));
+
+            $process->start();
+
+            $this->assertTrue($process->waitUntil(static fn (string $type, string $output): bool => str_contains($output, 'ready')));
+
+            usleep(200000);
+
+            $this->assertTrue($process->isRunning());
+            $this->assertStringNotContainsString('finished', $process->getOutput());
+        } finally {
+            flock($lockFileHandle, LOCK_UN);
+            fclose($lockFileHandle);
+
+            try {
+                if ($process->isStarted()) {
+                    $process->wait();
+                }
+            } finally {
+                $process->stop();
+            }
+        }
+
+        $this->assertTrue($process->isSuccessful(), $process->getErrorOutput());
+        $this->assertStringContainsString('finished', $process->getOutput());
+
+        if ('clear' !== $cacheOperation) {
+            $this->assertStringContainsString(json_encode([InvoiceSuitePeppol30CreditNoteProvider::class, InvoiceSuitePeppol30InvoiceProvider::class]), $process->getOutput());
+        }
     }
 }
