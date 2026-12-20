@@ -13,6 +13,8 @@ namespace horstoeko\invoicesuite\documents\providers\zffx;
 
 use DateTimeInterface;
 use horstoeko\invoicesuite\codelists\InvoiceSuiteCodelistPaymentMeans;
+use horstoeko\invoicesuite\codelists\InvoiceSuiteCodelistVatCategoryCodes;
+use horstoeko\invoicesuite\codelists\InvoiceSuiteCodelistVatTypeCodes;
 use horstoeko\invoicesuite\concerns\HandlesKeyValuePairs;
 use horstoeko\invoicesuite\documents\abstracts\InvoiceSuiteAbstractDocumentFormatBuilder;
 use horstoeko\invoicesuite\documents\dto\InvoiceSuiteAddressDTO;
@@ -19906,7 +19908,16 @@ class InvoiceSuiteZfFxProviderBuilder extends InvoiceSuiteAbstractDocumentFormat
         $tradeTax->getTypeCodeWithCreate()->setValue($newTaxType);
 
         if (
-            !(InvoiceSuiteStringUtils::equalsNoCase('VAT', $newTaxType) && InvoiceSuiteStringUtils::equalsNoCase('O', $newTaxCategory))
+            !(
+                InvoiceSuiteStringUtils::equalsNoCase(
+                    InvoiceSuiteCodelistVatTypeCodes::VALUE_ADDED_TAX->value,
+                    $newTaxType
+                )
+                && InvoiceSuiteStringUtils::equalsNoCase(
+                    InvoiceSuiteCodelistVatCategoryCodes::SERV_OUTS_SCOP_OF_TAX->value,
+                    $newTaxCategory
+                )
+            )
             && !InvoiceSuiteFloatUtils::floatIsNullOrEmpty($newTaxPercent)
         ) {
             $tradeTax->getRateApplicablePercentWithCreate()->setValue($newTaxPercent);
