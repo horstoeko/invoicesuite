@@ -1,3 +1,18 @@
+## v0.1.8
+
+``Previous version v0.1.7``
+
+| Type | Hash    | Date    | Author  | Subject  | Issue(s)
+| :--- | :------ | :------ | :------ | :------- | :-----------: 
+| :bug:  | [19d674bf](https://github.com/horstoeko/invoicesuite/commit/19d674bf) | 2026-12-20 15:38:46 CET | HorstOeko | [FIX] Correct line-level VAT category O handling and ZUGFeRD compatibility tax delegation -> Use Codelists | 
+| :bug:  | [e00e3ed6](https://github.com/horstoeko/invoicesuite/commit/e00e3ed6) | 2026-12-20 15:16:24 CET | HorstOeko | [FIX] Correct line-level VAT category O handling and ZUGFeRD compatibility tax delegation -> Use Utils | 
+| :bug:  | [06be0cca](https://github.com/horstoeko/invoicesuite/commit/06be0cca) | 2026-12-20 14:39:50 CET | HorstOeko | [FIX] Correct line-level VAT category O handling and ZUGFeRD compatibility tax delegation | 
+| :bug:  | [1ad7e516](https://github.com/horstoeko/invoicesuite/commit/1ad7e516) | 2026-12-20 13:45:33 CET | HorstOeko | [FIX] Legacy "addDocumentPositionTax" must call "addDocumentPositionTax" in InvoiceSuiteDocumentBuilder | 
+| :new:  | [99da51de](https://github.com/horstoeko/invoicesuite/commit/99da51de) | 2026-12-19 10:44:49 CET | HorstOeko | [ENH] Improve ClassFinder cache locking and concurrency handling | 
+| :bug:  | [bc42d475](https://github.com/horstoeko/invoicesuite/commit/bc42d475) | 2026-12-19 01:20:54 CET | HorstOeko | [FIX] Harden and normalize Composer version constraints | 
+
+:exclamation: _There is one internal commit_
+
 ## v0.1.7
 
 ``Previous version v0.1.6``
