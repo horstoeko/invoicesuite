@@ -5200,7 +5200,7 @@ class ZugferdDocumentBuilder extends ZugferdDocument implements Stringable
         ?string $exemptionReason = null,
         ?string $exemptionReasonCode = null
     ): static {
-        $this->documentBuilder->setDocumentPositionTax(
+        $this->documentBuilder->addDocumentPositionTax(
             $categoryCode,
             $typeCode,
             $calculatedAmount,
