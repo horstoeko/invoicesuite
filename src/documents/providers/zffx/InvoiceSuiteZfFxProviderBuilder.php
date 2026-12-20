@@ -19905,7 +19905,10 @@ class InvoiceSuiteZfFxProviderBuilder extends InvoiceSuiteAbstractDocumentFormat
         $tradeTax->getCategoryCodeWithCreate()->setValue($newTaxCategory);
         $tradeTax->getTypeCodeWithCreate()->setValue($newTaxType);
 
-        if (!InvoiceSuiteFloatUtils::floatIsNullOrEmpty($newTaxPercent)) {
+        if (
+            !('VAT' === $newTaxType && 'O' === $newTaxCategory)
+            && !InvoiceSuiteFloatUtils::floatIsNullOrEmpty($newTaxPercent)
+        ) {
             $tradeTax->getRateApplicablePercentWithCreate()->setValue($newTaxPercent);
         }
 
