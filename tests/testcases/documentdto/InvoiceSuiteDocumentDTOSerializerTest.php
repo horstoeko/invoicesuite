@@ -644,6 +644,8 @@ final class InvoiceSuiteDocumentDTOSerializerTest extends TestCase
             quantityChargeFree: new InvoiceSuiteQuantityDTO(0.0, 'C62'),
             quantityPackage: new InvoiceSuiteQuantityDTO(1.0, 'XBX'),
             quantityPerPackage: new InvoiceSuiteQuantityDTO(2.0, 'C62'),
+            quantityRequested: new InvoiceSuiteQuantityDTO(5.0, 'MTR'),
+            quantityAgreed: new InvoiceSuiteQuantityDTO(4.0, 'MTR'),
             shipToParty: (clone $party)->addName('Warehouse'),
             ultimateShipToParty: (clone $party)->addName('Final warehouse'),
             supplyChainEvents: [$deliveryDate],

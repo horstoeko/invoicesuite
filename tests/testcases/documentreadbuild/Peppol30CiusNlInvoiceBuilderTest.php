@@ -9434,6 +9434,12 @@ final class Peppol30CiusNlInvoiceBuilderTest extends TestCase
 
         $this->assertXPathNotExists('/ns:Invoice/cac:InvoiceLine/cbc:InvoicedQuantity');
         $this->assertXPathNotExists('(/ns:Invoice/cac:InvoiceLine/cbc:InvoicedQuantity)[2]');
+
+        static::$document->setDocumentPositionQuantities(1.0, 'C62', 2.0, 'MTR', 3.0, 'KTR', 4.0, 'XPP');
+
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->setDocumentPositionQuantities(1.0, 'C62', 2.0, 'MTR', 3.0, 'KTR', 4.0, 'XPP', 5.0, 'C62', 6.0, 'MTR');
+        });
     }
 
     public function testSetAddDocumentPositionBuyerRequisitionerName(): void
@@ -10775,6 +10781,8 @@ final class Peppol30CiusNlInvoiceBuilderTest extends TestCase
                 ->setQuantityChargeFree(new InvoiceSuiteQuantityDTO(2.0, 'C62'))
                 ->setQuantityPackage(new InvoiceSuiteQuantityDTO(3.0, 'C62'))
                 ->setQuantityPerPackage(new InvoiceSuiteQuantityDTO(4.0, 'XPP'))
+                ->setQuantityRequested(new InvoiceSuiteQuantityDTO(5.0, 'C62'))
+                ->setQuantityAgreed(new InvoiceSuiteQuantityDTO(6.0, 'MTR'))
                 ->setShipToParty(
                     (new InvoiceSuitePartyDTO())
                         ->addName('Ship To GmbH')
@@ -11406,6 +11414,14 @@ final class Peppol30CiusNlInvoiceBuilderTest extends TestCase
 
         $this->assertXPathValue('/ns:Invoice/cac:InvoiceLine/cbc:InvoicedQuantity[@unitCode="C62"]', '1.00');
         $this->assertXPathNotExists('(/ns:Invoice/cac:InvoiceLine/cbc:InvoicedQuantity)[2]');
+
+        $this->assertXmlWasNotChanged(static function () use ($documentDTO): void {
+            $documentDTO->getPositions()[0]->setQuantityRequested(null);
+            $documentDTO->getPositions()[0]->setQuantityAgreed(null);
+
+            static::$document = InvoiceSuiteDocumentBuilder::createByProviderUniqueId('peppol30ciusnlinvoice');
+            static::$document->createFromDTO($documentDTO);
+        });
 
         // Position Ship-To Party
 

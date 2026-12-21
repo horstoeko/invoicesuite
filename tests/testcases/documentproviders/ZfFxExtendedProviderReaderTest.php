@@ -4168,7 +4168,11 @@ final class ZfFxExtendedProviderReaderTest extends TestCase
             $newPackageQuantity,
             $newPackageQuantityUnit,
             $newPerPackageUnitQuantity,
-            $newPerPackageUnitQuantityUnit
+            $newPerPackageUnitQuantityUnit,
+            $newRequestedQuantity,
+            $newRequestedQuantityUnit,
+            $newAgreedQuantity,
+            $newAgreedQuantityUnit
         );
 
         $this->assertEqualsWithDelta(1.0, $newQuantity, PHP_FLOAT_EPSILON);
@@ -4179,6 +4183,10 @@ final class ZfFxExtendedProviderReaderTest extends TestCase
         $this->assertSame('XPP', $newPackageQuantityUnit);
         $this->assertEqualsWithDelta(4.0, $newPerPackageUnitQuantity, PHP_FLOAT_EPSILON);
         $this->assertSame('XPP', $newPerPackageUnitQuantityUnit);
+        $this->assertNull($newRequestedQuantity);
+        $this->assertNull($newRequestedQuantityUnit);
+        $this->assertNull($newAgreedQuantity);
+        $this->assertNull($newAgreedQuantityUnit);
 
         // Second position
 
@@ -6647,6 +6655,18 @@ final class ZfFxExtendedProviderReaderTest extends TestCase
         $this->assertInstanceOf(InvoiceSuiteQuantityDTO::class, $quantityPerPackage);
         $this->assertEqualsWithDelta(4.0, $quantityPerPackage->getQuantity(), PHP_FLOAT_EPSILON);
         $this->assertSame('XPP', $quantityPerPackage->getQuantityUnit());
+
+        $quantityRequested = $position->getQuantityRequested();
+
+        $this->assertInstanceOf(InvoiceSuiteQuantityDTO::class, $quantityRequested);
+        $this->assertNull($quantityRequested->getQuantity());
+        $this->assertNull($quantityRequested->getQuantityUnit());
+
+        $quantityAgreed = $position->getQuantityAgreed();
+
+        $this->assertInstanceOf(InvoiceSuiteQuantityDTO::class, $quantityAgreed);
+        $this->assertNull($quantityAgreed->getQuantity());
+        $this->assertNull($quantityAgreed->getQuantityUnit());
 
         $shipToParty = $position->getShipToParty();
 

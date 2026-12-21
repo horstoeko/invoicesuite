@@ -2808,13 +2808,19 @@ class InvoiceSuiteFatturaPaProviderReader extends InvoiceSuiteAbstractDocumentFo
                 $newDocumentPositionPackageQuantity,
                 $newDocumentPositionPackageQuantityUnit,
                 $newDocumentPositionPerPackageQuantity,
-                $newDocumentPositionPerPackageQuantityUnit
+                $newDocumentPositionPerPackageQuantityUnit,
+                $newDocumentPositionRequestedQuantity,
+                $newDocumentPositionRequestedQuantityUnit,
+                $newDocumentPositionAgreedQuantity,
+                $newDocumentPositionAgreedQuantityUnit
             );
 
             $newDocumentPositionDTO->setQuantityBilled(new InvoiceSuiteQuantityDTO($newDocumentPositionQuantity, $newDocumentPositionQuantityUnit));
             $newDocumentPositionDTO->setQuantityChargeFree(new InvoiceSuiteQuantityDTO($newDocumentPositionChargeFreeQuantity, $newDocumentPositionChargeFreeQuantityUnit));
             $newDocumentPositionDTO->setQuantityPackage(new InvoiceSuiteQuantityDTO($newDocumentPositionPackageQuantity, $newDocumentPositionPackageQuantityUnit));
             $newDocumentPositionDTO->setQuantityPerPackage(new InvoiceSuiteQuantityDTO($newDocumentPositionPerPackageQuantity, $newDocumentPositionPerPackageQuantityUnit));
+            $newDocumentPositionDTO->setQuantityRequested(new InvoiceSuiteQuantityDTO($newDocumentPositionRequestedQuantity, $newDocumentPositionRequestedQuantityUnit));
+            $newDocumentPositionDTO->setQuantityAgreed(new InvoiceSuiteQuantityDTO($newDocumentPositionAgreedQuantity, $newDocumentPositionAgreedQuantityUnit));
 
             // Position Ship-To
 
@@ -12745,6 +12751,10 @@ class InvoiceSuiteFatturaPaProviderReader extends InvoiceSuiteAbstractDocumentFo
      * @param  null|string $newPackageQuantityUnit        Package quantity unit
      * @param  null|float  $newPerPackageUnitQuantity     Per Package unit quantity
      * @param  null|string $newPerPackageUnitQuantityUnit Per Package unit quantity unit
+     * @param  null|float  $newRequestedQuantity          Requested quantity
+     * @param  null|string $newRequestedQuantityUnit      Requested quantity unit
+     * @param  null|float  $newAgreedQuantity             Agreed quantity
+     * @param  null|string $newAgreedQuantityUnit         Agreed quantity unit
      * @return static
      *
      * @param-out null|float  $newQuantity
@@ -12755,6 +12765,10 @@ class InvoiceSuiteFatturaPaProviderReader extends InvoiceSuiteAbstractDocumentFo
      * @param-out null|string $newPackageQuantityUnit
      * @param-out null|float  $newPerPackageUnitQuantity
      * @param-out null|string $newPerPackageUnitQuantityUnit
+     * @param-out null|float  $newRequestedQuantity
+     * @param-out null|string $newRequestedQuantityUnit
+     * @param-out null|float  $newAgreedQuantity
+     * @param-out null|string $newAgreedQuantityUnit
      */
     public function getDocumentPositionQuantities(
         ?float &$newQuantity,
@@ -12764,7 +12778,11 @@ class InvoiceSuiteFatturaPaProviderReader extends InvoiceSuiteAbstractDocumentFo
         ?float &$newPackageQuantity,
         ?string &$newPackageQuantityUnit,
         ?float &$newPerPackageUnitQuantity,
-        ?string &$newPerPackageUnitQuantityUnit
+        ?string &$newPerPackageUnitQuantityUnit,
+        ?float &$newRequestedQuantity,
+        ?string &$newRequestedQuantityUnit,
+        ?float &$newAgreedQuantity,
+        ?string &$newAgreedQuantityUnit,
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
@@ -12778,6 +12796,10 @@ class InvoiceSuiteFatturaPaProviderReader extends InvoiceSuiteAbstractDocumentFo
         $newPackageQuantityUnit = null;
         $newPerPackageUnitQuantity = null;
         $newPerPackageUnitQuantityUnit = null;
+        $newRequestedQuantity = null;
+        $newRequestedQuantityUnit = null;
+        $newAgreedQuantity = null;
+        $newAgreedQuantityUnit = null;
 
         $this->traceMethodExit(__METHOD__);
 

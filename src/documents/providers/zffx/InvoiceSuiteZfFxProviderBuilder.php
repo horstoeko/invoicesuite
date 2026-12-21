@@ -1509,7 +1509,11 @@ class InvoiceSuiteZfFxProviderBuilder extends InvoiceSuiteAbstractDocumentFormat
                     $item->getQuantityPackage()?->getQuantity(),
                     $item->getQuantityPackage()?->getQuantityUnit(),
                     $item->getQuantityPerPackage()?->getQuantity(),
-                    $item->getQuantityPerPackage()?->getQuantityUnit()
+                    $item->getQuantityPerPackage()?->getQuantityUnit(),
+                    $item->getQuantityRequested()?->getQuantity(),
+                    $item->getQuantityRequested()?->getQuantityUnit(),
+                    $item->getQuantityAgreed()?->getQuantity(),
+                    $item->getQuantityAgreed()?->getQuantityUnit()
                 );
 
                 // Position Ship-To
@@ -18478,6 +18482,10 @@ class InvoiceSuiteZfFxProviderBuilder extends InvoiceSuiteAbstractDocumentFormat
      * @param  null|string $newPackageQuantityUnit        __BT-X-47-0, From EXTENDED__ Package quantity unit
      * @param  null|float  $newPerPackageUnitQuantity     __BT-X-561, From EXTENDED__ Per Package unit quantity
      * @param  null|string $newPerPackageUnitQuantityUnit __BT-X-561-0, From EXTENDED__ Per Package unit quantity unit
+     * @param  null|float  $newRequestedQuantity          Requested quantity
+     * @param  null|string $newRequestedQuantityUnit      Requested quantity unit
+     * @param  null|float  $newAgreedQuantity             Agreed quantity
+     * @param  null|string $newAgreedQuantityUnit         Agreed quantity unit
      * @return static
      */
     public function setDocumentPositionQuantities(
@@ -18489,6 +18497,10 @@ class InvoiceSuiteZfFxProviderBuilder extends InvoiceSuiteAbstractDocumentFormat
         ?string $newPackageQuantityUnit = null,
         ?float $newPerPackageUnitQuantity = null,
         ?string $newPerPackageUnitQuantityUnit = null,
+        ?float $newRequestedQuantity = null,
+        ?string $newRequestedQuantityUnit = null,
+        ?float $newAgreedQuantity = null,
+        ?string $newAgreedQuantityUnit = null,
     ): static {
         $this->traceMethodEnter(__METHOD__);
 

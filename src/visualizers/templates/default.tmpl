@@ -307,7 +307,7 @@ $document->getDocumentBuyerAddress($buyeraddressline1, $buyeraddressline2, $buye
             $document->getDocumentPositionGrossPrice($newGrossPrice, $newGrossPriceBasisQuantity, $newGrossPriceBasisQuantityUnit);
             $document->getDocumentPositionNetPrice($newNetPrice, $newNetPriceBasisQuantity, $newNetPriceBasisQuantityUnit);
             $document->getDocumentPositionSummation($newNetAmount, $newChargeTotalAmount, $newDiscountTotalAmount, $newTaxTotalAmount, $newGrossAmount);
-            $document->getDocumentPositionQuantities($newQuantity, $newQuantityUnit, $newChargeFreeQuantity, $newChargeFreeQuantityUnit, $newPackageQuantity, $newPackageQuantityUnit, $newPerPackageUnitQuantity, $newPerPackageUnitQuantityUnit);
+            $document->getDocumentPositionQuantities($newQuantity, $newQuantityUnit, $newChargeFreeQuantity, $newChargeFreeQuantityUnit, $newPackageQuantity, $newPackageQuantityUnit, $newPerPackageUnitQuantity, $newPerPackageUnitQuantityUnit, $newRequestedQuantity, $newRequestedQuantityUnit, $newAgreedQuantity, $newAgreedQuantityUnit);
             ?>
 
             <?php if ($document->firstDocumentPositionNote()) { ?>

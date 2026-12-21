@@ -10975,6 +10975,10 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param  null|string $newPackageQuantityUnit        Package quantity unit
      * @param  null|float  $newPerPackageUnitQuantity     Per Package unit quantity
      * @param  null|string $newPerPackageUnitQuantityUnit Per Package unit quantity unit
+     * @param  null|float  $newRequestedQuantity          Requested quantity
+     * @param  null|string $newRequestedQuantityUnit      Requested quantity unit
+     * @param  null|float  $newAgreedQuantity             Agreed quantity
+     * @param  null|string $newAgreedQuantityUnit         Agreed quantity unit
      * @return static
      *
      * @param-out null|float  $newQuantity
@@ -10985,6 +10989,10 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
      * @param-out null|string $newPackageQuantityUnit
      * @param-out null|float  $newPerPackageUnitQuantity
      * @param-out null|string $newPerPackageUnitQuantityUnit
+     * @param-out null|float  $newRequestedQuantity
+     * @param-out null|string $newRequestedQuantityUnit
+     * @param-out null|float  $newAgreedQuantity
+     * @param-out null|string $newAgreedQuantityUnit
      */
     public function getDocumentPositionQuantities(
         ?float &$newQuantity,
@@ -10995,6 +11003,10 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
         ?string &$newPackageQuantityUnit,
         ?float &$newPerPackageUnitQuantity,
         ?string &$newPerPackageUnitQuantityUnit,
+        ?float &$newRequestedQuantity,
+        ?string &$newRequestedQuantityUnit,
+        ?float &$newAgreedQuantity,
+        ?string &$newAgreedQuantityUnit,
     ): static
     {
         $this->traceMethodEnter(__METHOD__);
@@ -11007,6 +11019,10 @@ class {{READER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatReader
         $newPackageQuantityUnit = null;
         $newPerPackageUnitQuantity = null;
         $newPerPackageUnitQuantityUnit = null;
+        $newRequestedQuantity = null;
+        $newRequestedQuantityUnit = null;
+        $newAgreedQuantity = null;
+        $newAgreedQuantityUnit = null;
         // TODO: Implement method.
 
         $this->traceMethodExit(__METHOD__);

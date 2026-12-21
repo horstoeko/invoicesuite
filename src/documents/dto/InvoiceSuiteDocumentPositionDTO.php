@@ -258,6 +258,26 @@ class InvoiceSuiteDocumentPositionDTO implements JsonSerializable
     protected ?InvoiceSuiteQuantityDTO $quantityPerPackage = null;
 
     /**
+     * The requested quantity
+     *
+     * @var null|InvoiceSuiteQuantityDTO
+     */
+    #[JMS\Accessor(getter: 'getQuantityRequested', setter: 'setQuantityRequested')]
+    #[JMS\SerializedName('quantityRequested')]
+    #[JMS\Type('horstoeko\invoicesuite\documents\dto\InvoiceSuiteQuantityDTO')]
+    protected ?InvoiceSuiteQuantityDTO $quantityRequested = null;
+
+    /**
+     * The agreed quantity
+     *
+     * @var null|InvoiceSuiteQuantityDTO
+     */
+    #[JMS\Accessor(getter: 'getQuantityAgreed', setter: 'setQuantityAgreed')]
+    #[JMS\SerializedName('quantityAgreed')]
+    #[JMS\Type('horstoeko\invoicesuite\documents\dto\InvoiceSuiteQuantityDTO')]
+    protected ?InvoiceSuiteQuantityDTO $quantityAgreed = null;
+
+    /**
      * The Ship-To Party
      *
      * @var null|InvoiceSuitePartyDTO
@@ -363,6 +383,8 @@ class InvoiceSuiteDocumentPositionDTO implements JsonSerializable
      * @param null|InvoiceSuiteQuantityDTO                   $quantityChargeFree              The charge-free quantity
      * @param null|InvoiceSuiteQuantityDTO                   $quantityPackage                 The package quantity
      * @param null|InvoiceSuiteQuantityDTO                   $quantityPerPackage              The per-package quantity
+     * @param null|InvoiceSuiteQuantityDTO                   $quantityRequested               The requested quantity
+     * @param null|InvoiceSuiteQuantityDTO                   $quantityAgreed                  The agreed quantity
      * @param null|InvoiceSuitePartyDTO                      $shipToParty                     The Ship-To Party
      * @param null|InvoiceSuitePartyDTO                      $ultimateShipToParty             The Ultimate Ship-To Party
      * @param array<DateTimeInterface>                       $supplyChainEvents               The date of the delivery
@@ -396,6 +418,8 @@ class InvoiceSuiteDocumentPositionDTO implements JsonSerializable
         ?InvoiceSuiteQuantityDTO $quantityChargeFree = null,
         ?InvoiceSuiteQuantityDTO $quantityPackage = null,
         ?InvoiceSuiteQuantityDTO $quantityPerPackage = null,
+        ?InvoiceSuiteQuantityDTO $quantityRequested = null,
+        ?InvoiceSuiteQuantityDTO $quantityAgreed = null,
         ?InvoiceSuitePartyDTO $shipToParty = null,
         ?InvoiceSuitePartyDTO $ultimateShipToParty = null,
         array $supplyChainEvents = [],
@@ -428,6 +452,8 @@ class InvoiceSuiteDocumentPositionDTO implements JsonSerializable
         $this->setQuantityChargeFree($quantityChargeFree);
         $this->setQuantityPackage($quantityPackage);
         $this->setQuantityPerPackage($quantityPerPackage);
+        $this->setQuantityRequested($quantityRequested);
+        $this->setQuantityAgreed($quantityAgreed);
         $this->setShipToParty($shipToParty);
         $this->setUltimateShipToParty($ultimateShipToParty);
         $this->setSupplyChainEvents($supplyChainEvents);
@@ -3780,6 +3806,54 @@ class InvoiceSuiteDocumentPositionDTO implements JsonSerializable
         ?InvoiceSuiteQuantityDTO $quantityPerPackage
     ): static {
         $this->quantityPerPackage = $quantityPerPackage;
+
+        return $this;
+    }
+
+    /**
+     * Returns the requested quantity
+     *
+     * @return null|InvoiceSuiteQuantityDTO
+     */
+    public function getQuantityRequested(): ?InvoiceSuiteQuantityDTO
+    {
+        return $this->quantityRequested;
+    }
+
+    /**
+     * Sets the requested quantity
+     *
+     * @param  null|InvoiceSuiteQuantityDTO $quantityRequested The requested quantity
+     * @return static
+     */
+    public function setQuantityRequested(
+        ?InvoiceSuiteQuantityDTO $quantityRequested
+    ): static {
+        $this->quantityRequested = $quantityRequested;
+
+        return $this;
+    }
+
+    /**
+     * Returns the agreed quantity
+     *
+     * @return null|InvoiceSuiteQuantityDTO
+     */
+    public function getQuantityAgreed(): ?InvoiceSuiteQuantityDTO
+    {
+        return $this->quantityAgreed;
+    }
+
+    /**
+     * Sets the agreed quantity
+     *
+     * @param  null|InvoiceSuiteQuantityDTO $quantityAgreed The agreed quantity
+     * @return static
+     */
+    public function setQuantityAgreed(
+        ?InvoiceSuiteQuantityDTO $quantityAgreed
+    ): static {
+        $this->quantityAgreed = $quantityAgreed;
 
         return $this;
     }

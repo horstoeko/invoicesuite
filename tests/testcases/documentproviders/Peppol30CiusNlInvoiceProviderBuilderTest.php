@@ -9137,6 +9137,12 @@ final class Peppol30CiusNlInvoiceProviderBuilderTest extends TestCase
 
         $this->assertXPathNotExists('/ns:Invoice/cac:InvoiceLine/cbc:InvoicedQuantity');
         $this->assertXPathNotExists('(/ns:Invoice/cac:InvoiceLine/cbc:InvoicedQuantity)[2]');
+
+        static::$document->setDocumentPositionQuantities(1.0, 'C62', 2.0, 'MTR', 3.0, 'KTR', 4.0, 'XPP');
+
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->setDocumentPositionQuantities(1.0, 'C62', 2.0, 'MTR', 3.0, 'KTR', 4.0, 'XPP', 5.0, 'C62', 6.0, 'MTR');
+        });
     }
 
     public function testSetAddDocumentPositionBuyerRequisitionerName(): void

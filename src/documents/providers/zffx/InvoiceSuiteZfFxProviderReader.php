@@ -2830,13 +2830,19 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
                 $newDocumentPositionPackageQuantity,
                 $newDocumentPositionPackageQuantityUnit,
                 $newDocumentPositionPerPackageQuantity,
-                $newDocumentPositionPerPackageQuantityUnit
+                $newDocumentPositionPerPackageQuantityUnit,
+                $newDocumentPositionRequestedQuantity,
+                $newDocumentPositionRequestedQuantityUnit,
+                $newDocumentPositionAgreedQuantity,
+                $newDocumentPositionAgreedQuantityUnit
             );
 
             $newDocumentPositionDTO->setQuantityBilled(new InvoiceSuiteQuantityDTO($newDocumentPositionQuantity, $newDocumentPositionQuantityUnit));
             $newDocumentPositionDTO->setQuantityChargeFree(new InvoiceSuiteQuantityDTO($newDocumentPositionChargeFreeQuantity, $newDocumentPositionChargeFreeQuantityUnit));
             $newDocumentPositionDTO->setQuantityPackage(new InvoiceSuiteQuantityDTO($newDocumentPositionPackageQuantity, $newDocumentPositionPackageQuantityUnit));
             $newDocumentPositionDTO->setQuantityPerPackage(new InvoiceSuiteQuantityDTO($newDocumentPositionPerPackageQuantity, $newDocumentPositionPerPackageQuantityUnit));
+            $newDocumentPositionDTO->setQuantityRequested(new InvoiceSuiteQuantityDTO($newDocumentPositionRequestedQuantity, $newDocumentPositionRequestedQuantityUnit));
+            $newDocumentPositionDTO->setQuantityAgreed(new InvoiceSuiteQuantityDTO($newDocumentPositionAgreedQuantity, $newDocumentPositionAgreedQuantityUnit));
 
             // Position Ship-To
 
@@ -17744,6 +17750,10 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param  null|string $newPackageQuantityUnit        __BT-X-47-0, From EXTENDED__ Package quantity unit
      * @param  null|float  $newPerPackageUnitQuantity     __BT-X-561, From EXTENDED__ Per Package unit quantity
      * @param  null|string $newPerPackageUnitQuantityUnit __BT-X-561-0, From EXTENDED__ Per Package unit quantity unit
+     * @param  null|float  $newRequestedQuantity          Requested quantity
+     * @param  null|string $newRequestedQuantityUnit      Requested quantity unit
+     * @param  null|float  $newAgreedQuantity             Agreed quantity
+     * @param  null|string $newAgreedQuantityUnit         Agreed quantity unit
      * @return static
      *
      * @param-out null|float  $newQuantity
@@ -17754,6 +17764,10 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
      * @param-out null|string $newPackageQuantityUnit
      * @param-out null|float  $newPerPackageUnitQuantity
      * @param-out null|string $newPerPackageUnitQuantityUnit
+     * @param-out null|float  $newRequestedQuantity
+     * @param-out null|string $newRequestedQuantityUnit
+     * @param-out null|float  $newAgreedQuantity
+     * @param-out null|string $newAgreedQuantityUnit
      */
     public function getDocumentPositionQuantities(
         ?float &$newQuantity,
@@ -17764,6 +17778,10 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
         ?string &$newPackageQuantityUnit,
         ?float &$newPerPackageUnitQuantity,
         ?string &$newPerPackageUnitQuantityUnit,
+        ?float &$newRequestedQuantity,
+        ?string &$newRequestedQuantityUnit,
+        ?float &$newAgreedQuantity,
+        ?string &$newAgreedQuantityUnit,
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
@@ -17775,6 +17793,10 @@ class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatR
         $newPackageQuantityUnit = null;
         $newPerPackageUnitQuantity = null;
         $newPerPackageUnitQuantityUnit = null;
+        $newRequestedQuantity = null;
+        $newRequestedQuantityUnit = null;
+        $newAgreedQuantity = null;
+        $newAgreedQuantityUnit = null;
 
         if ($this->supportsNotAtLeastBasicWithTrace(__METHOD__)) {
             return $this;

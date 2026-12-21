@@ -6233,7 +6233,11 @@ class ZugferdDocumentReader extends ZugferdDocument
             $readerPackageQuantity,
             $readerPackageQuantityUnitCode,
             $newPerPackageUnitQuantity,
-            $newPerPackageUnitQuantityUnit
+            $newPerPackageUnitQuantityUnit,
+            $newRequestedQuantity,
+            $newRequestedQuantityUnit,
+            $newAgreedQuantity,
+            $newAgreedQuantityUnit
         );
 
         $billedQuantity = $readerBilledQuantity ?? 0.0;

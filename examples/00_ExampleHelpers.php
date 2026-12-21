@@ -1203,13 +1203,19 @@ function helperOutputDocumentReader(InvoiceSuiteAbstractDocumentFormatReader|Inv
             $positionPackageQuantity,
             $positionPackageQuantityUnit,
             $positionPerPackageUnitQuantity,
-            $positionPerPackageUnitQuantityUnit
+            $positionPerPackageUnitQuantityUnit,
+            $positionRequestedQuantity,
+            $positionRequestedQuantityUnit,
+            $positionAgreedQuantity,
+            $positionAgreedQuantityUnit
         );
 
         echo sprintf("    - Invoiced Quantity ...... %s %s\n", $positionQuantity, $positionQuantityUnit);
         echo sprintf("    - Charge-Free Quantity ... %s %s\n", $positionChargeFreeQuantity, $positionChargeFreeQuantityUnit);
         echo sprintf("    - Package Quantity ....... %s %s\n", $positionPackageQuantity, $positionPackageQuantityUnit);
         echo sprintf("    - Per Package Quantity ... %s %s\n", $positionPerPackageUnitQuantity, $positionPerPackageUnitQuantityUnit);
+        echo sprintf("    - Requested Quantity ..... %s %s\n", $positionRequestedQuantity, $positionRequestedQuantityUnit);
+        echo sprintf("    - Agreed Quantity ........ %s %s\n", $positionAgreedQuantity, $positionAgreedQuantityUnit);
 
         echo "\n";
         echo " - Position Ship-To Party\n";

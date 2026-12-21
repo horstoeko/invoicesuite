@@ -512,6 +512,7 @@ final class FatturaPaProviderBuilderTest extends TestCase
         });
 
         static::$document->setDocumentPositionQuantities(3.0, 'H87', 4.0, 'H87', 5.0, 'H87', 6.0, 'H87');
+
         static::$document->setDocumentPositionBillingPeriod(new DateTimeImmutable('2026-07-01'), new DateTimeImmutable('2026-07-15'), 'Ignored description');
         static::$document->addDocumentPositionBillingPeriod(new DateTimeImmutable('2026-07-02'), new DateTimeImmutable('2026-07-16'), 'Ignored description');
         static::$document->setDocumentPositionTax('S', 'VAT', 44.0, 22.0);
@@ -538,6 +539,10 @@ final class FatturaPaProviderBuilderTest extends TestCase
         $this->assertXPathValue('(/p:FatturaElettronica/FatturaElettronicaBody/DatiBeniServizi/DettaglioLinee/ScontoMaggiorazione/Percentuale)[2]', '2.50');
         $this->assertXPathValue('(/p:FatturaElettronica/FatturaElettronicaBody/DatiBeniServizi/DettaglioLinee/ScontoMaggiorazione/Importo)[2]', '2.50');
         $this->assertXPathValue('/p:FatturaElettronica/FatturaElettronicaBody/DatiBeniServizi/DettaglioLinee/PrezzoTotale', '300.00');
+
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->setDocumentPositionQuantities(3.0, 'H87', 4.0, 'H87', 5.0, 'H87', 6.0, 'H87', 7.0, 'H87', 8.0, 'H87');
+        });
     }
 
     public function testUnsupportedMethodsDoNotChangeDocument(): void

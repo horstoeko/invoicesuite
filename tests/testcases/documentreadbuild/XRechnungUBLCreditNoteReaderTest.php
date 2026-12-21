@@ -3403,7 +3403,11 @@ final class XRechnungUBLCreditNoteReaderTest extends TestCase
             $newPackageQuantity,
             $newPackageQuantityUnit,
             $newPerPackageUnitQuantity,
-            $newPerPackageUnitQuantityUnit
+            $newPerPackageUnitQuantityUnit,
+            $newRequestedQuantity,
+            $newRequestedQuantityUnit,
+            $newAgreedQuantity,
+            $newAgreedQuantityUnit
         );
 
         $this->assertEqualsWithDelta(1.0, $newQuantity, PHP_FLOAT_EPSILON);
@@ -3414,6 +3418,10 @@ final class XRechnungUBLCreditNoteReaderTest extends TestCase
         $this->assertNull($newPackageQuantityUnit);
         $this->assertNull($newPerPackageUnitQuantity);
         $this->assertNull($newPerPackageUnitQuantityUnit);
+        $this->assertNull($newRequestedQuantity);
+        $this->assertNull($newRequestedQuantityUnit);
+        $this->assertNull($newAgreedQuantity);
+        $this->assertNull($newAgreedQuantityUnit);
 
         // Second position
 
@@ -4786,6 +4794,18 @@ final class XRechnungUBLCreditNoteReaderTest extends TestCase
         $this->assertInstanceOf(InvoiceSuiteQuantityDTO::class, $quantityPerPackage);
         $this->assertNull($quantityPerPackage->getQuantity());
         $this->assertNull($quantityPerPackage->getQuantityUnit());
+
+        $quantityRequested = $position->getQuantityRequested();
+
+        $this->assertInstanceOf(InvoiceSuiteQuantityDTO::class, $quantityRequested);
+        $this->assertNull($quantityRequested->getQuantity());
+        $this->assertNull($quantityRequested->getQuantityUnit());
+
+        $quantityAgreed = $position->getQuantityAgreed();
+
+        $this->assertInstanceOf(InvoiceSuiteQuantityDTO::class, $quantityAgreed);
+        $this->assertNull($quantityAgreed->getQuantity());
+        $this->assertNull($quantityAgreed->getQuantityUnit());
 
         $shipToParty = $position->getShipToParty();
 

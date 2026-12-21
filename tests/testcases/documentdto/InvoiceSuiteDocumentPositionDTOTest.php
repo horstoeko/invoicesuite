@@ -51,6 +51,8 @@ final class InvoiceSuiteDocumentPositionDTOTest extends TestCase
         $this->assertNotInstanceOf(InvoiceSuiteQuantityDTO::class, $invoiceSuiteDocumentPositionDTO->getQuantityChargeFree());
         $this->assertNotInstanceOf(InvoiceSuiteQuantityDTO::class, $invoiceSuiteDocumentPositionDTO->getQuantityPackage());
         $this->assertNotInstanceOf(InvoiceSuiteQuantityDTO::class, $invoiceSuiteDocumentPositionDTO->getQuantityPerPackage());
+        $this->assertNull($invoiceSuiteDocumentPositionDTO->getQuantityRequested());
+        $this->assertNull($invoiceSuiteDocumentPositionDTO->getQuantityAgreed());
         $this->assertNotInstanceOf(InvoiceSuitePartyDTO::class, $invoiceSuiteDocumentPositionDTO->getShipToParty());
         $this->assertNotInstanceOf(InvoiceSuitePartyDTO::class, $invoiceSuiteDocumentPositionDTO->getUltimateShipToParty());
         $this->assertSame([], $invoiceSuiteDocumentPositionDTO->getSupplyChainEvents());
@@ -59,6 +61,59 @@ final class InvoiceSuiteDocumentPositionDTOTest extends TestCase
         $this->assertSame([], $invoiceSuiteDocumentPositionDTO->getTaxes());
         $this->assertSame([], $invoiceSuiteDocumentPositionDTO->getAllowanceCharges());
         $this->assertNotInstanceOf(InvoiceSuitesummationLineDTO::class, $invoiceSuiteDocumentPositionDTO->getSummation());
+    }
+
+    public function testConstructorWithPositionalParameters(): void
+    {
+        $quantityPerPackage = new InvoiceSuiteQuantityDTO(2.0, 'C62');
+        $quantityRequested = new InvoiceSuiteQuantityDTO(5.0, 'MTR');
+        $quantityAgreed = new InvoiceSuiteQuantityDTO(4.0, 'MTR');
+        $shipToParty = new InvoiceSuitePartyDTO();
+        $ultimateShipToParty = new InvoiceSuitePartyDTO();
+        $summation = new InvoiceSuitesummationLineDTO();
+
+        $invoiceSuiteDocumentPositionDTO = new InvoiceSuiteDocumentPositionDTO(
+            '1',
+            null,
+            null,
+            null,
+            [],
+            null,
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            null,
+            null,
+            null,
+            null,
+            null,
+            $quantityPerPackage,
+            $quantityRequested,
+            $quantityAgreed,
+            $shipToParty,
+            $ultimateShipToParty,
+            [],
+            [],
+            [],
+            [],
+            [],
+            $summation
+        );
+
+        $this->assertSame($quantityPerPackage, $invoiceSuiteDocumentPositionDTO->getQuantityPerPackage());
+        $this->assertSame($quantityRequested, $invoiceSuiteDocumentPositionDTO->getQuantityRequested());
+        $this->assertSame($quantityAgreed, $invoiceSuiteDocumentPositionDTO->getQuantityAgreed());
+        $this->assertSame($shipToParty, $invoiceSuiteDocumentPositionDTO->getShipToParty());
+        $this->assertSame($ultimateShipToParty, $invoiceSuiteDocumentPositionDTO->getUltimateShipToParty());
+        $this->assertSame($summation, $invoiceSuiteDocumentPositionDTO->getSummation());
     }
 
     public function testLineIdGetterAndSetter(): void
@@ -266,6 +321,32 @@ final class InvoiceSuiteDocumentPositionDTOTest extends TestCase
         $invoiceSuiteDocumentPositionDTO->setQuantityPerPackage($quantityPerPackageValue);
 
         $this->assertSame($quantityPerPackageValue, $invoiceSuiteDocumentPositionDTO->getQuantityPerPackage());
+    }
+
+    public function testQuantityRequestedGetterAndSetter(): void
+    {
+        $invoiceSuiteDocumentPositionDTO = new InvoiceSuiteDocumentPositionDTO();
+        $quantityRequestedValue = new InvoiceSuiteQuantityDTO(3.0, 'C62');
+        $invoiceSuiteDocumentPositionDTO->setQuantityRequested($quantityRequestedValue);
+
+        $this->assertSame($quantityRequestedValue, $invoiceSuiteDocumentPositionDTO->getQuantityRequested());
+
+        $invoiceSuiteDocumentPositionDTO->setQuantityRequested(null);
+
+        $this->assertNull($invoiceSuiteDocumentPositionDTO->getQuantityRequested());
+    }
+
+    public function testQuantityAgreedGetterAndSetter(): void
+    {
+        $invoiceSuiteDocumentPositionDTO = new InvoiceSuiteDocumentPositionDTO();
+        $quantityAgreedValue = new InvoiceSuiteQuantityDTO(2.0, 'C62');
+        $invoiceSuiteDocumentPositionDTO->setQuantityAgreed($quantityAgreedValue);
+
+        $this->assertSame($quantityAgreedValue, $invoiceSuiteDocumentPositionDTO->getQuantityAgreed());
+
+        $invoiceSuiteDocumentPositionDTO->setQuantityAgreed(null);
+
+        $this->assertNull($invoiceSuiteDocumentPositionDTO->getQuantityAgreed());
     }
 
     public function testShipToPartyGetterAndSetter(): void

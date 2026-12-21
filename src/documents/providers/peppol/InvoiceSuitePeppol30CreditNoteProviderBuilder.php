@@ -830,7 +830,11 @@ class InvoiceSuitePeppol30CreditNoteProviderBuilder extends InvoiceSuiteAbstract
                     $item->getQuantityPackage()?->getQuantity(),
                     $item->getQuantityPackage()?->getQuantityUnit(),
                     $item->getQuantityPerPackage()?->getQuantity(),
-                    $item->getQuantityPerPackage()?->getQuantityUnit()
+                    $item->getQuantityPerPackage()?->getQuantityUnit(),
+                    $item->getQuantityRequested()?->getQuantity(),
+                    $item->getQuantityRequested()?->getQuantityUnit(),
+                    $item->getQuantityAgreed()?->getQuantity(),
+                    $item->getQuantityAgreed()?->getQuantityUnit()
                 );
 
                 // Position billing period
@@ -11257,6 +11261,10 @@ class InvoiceSuitePeppol30CreditNoteProviderBuilder extends InvoiceSuiteAbstract
      * @param  null|string $newPackageQuantityUnit        Package quantity unit
      * @param  null|float  $newPerPackageUnitQuantity     Per Package unit quantity
      * @param  null|string $newPerPackageUnitQuantityUnit Per Package unit quantity unit
+     * @param  null|float  $newRequestedQuantity          Requested quantity
+     * @param  null|string $newRequestedQuantityUnit      Requested quantity unit
+     * @param  null|float  $newAgreedQuantity             Agreed quantity
+     * @param  null|string $newAgreedQuantityUnit         Agreed quantity unit
      * @return static
      */
     public function setDocumentPositionQuantities(
@@ -11268,6 +11276,10 @@ class InvoiceSuitePeppol30CreditNoteProviderBuilder extends InvoiceSuiteAbstract
         ?string $newPackageQuantityUnit = null,
         ?float $newPerPackageUnitQuantity = null,
         ?string $newPerPackageUnitQuantityUnit = null,
+        ?float $newRequestedQuantity = null,
+        ?string $newRequestedQuantityUnit = null,
+        ?float $newAgreedQuantity = null,
+        ?string $newAgreedQuantityUnit = null,
     ): static {
         $this->traceMethodEnter(__METHOD__);
 

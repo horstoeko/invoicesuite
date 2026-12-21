@@ -3060,7 +3060,11 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
             $newPackageQuantity,
             $newPackageQuantityUnit,
             $newPerPackageUnitQuantity,
-            $newPerPackageUnitQuantityUnit
+            $newPerPackageUnitQuantityUnit,
+            $newRequestedQuantity,
+            $newRequestedQuantityUnit,
+            $newAgreedQuantity,
+            $newAgreedQuantityUnit
         );
 
         $this->assertNull($newQuantity);
@@ -3071,6 +3075,10 @@ final class ZfFxMinimumDocumentReaderTest extends TestCase
         $this->assertNull($newPackageQuantityUnit);
         $this->assertNull($newPerPackageUnitQuantity);
         $this->assertNull($newPerPackageUnitQuantityUnit);
+        $this->assertNull($newRequestedQuantity);
+        $this->assertNull($newRequestedQuantityUnit);
+        $this->assertNull($newAgreedQuantity);
+        $this->assertNull($newAgreedQuantityUnit);
 
         // Second position
 

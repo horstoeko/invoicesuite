@@ -3338,7 +3338,11 @@ final class ZfFxBasicWlDocumentReaderTest extends TestCase
             $newPackageQuantity,
             $newPackageQuantityUnit,
             $newPerPackageUnitQuantity,
-            $newPerPackageUnitQuantityUnit
+            $newPerPackageUnitQuantityUnit,
+            $newRequestedQuantity,
+            $newRequestedQuantityUnit,
+            $newAgreedQuantity,
+            $newAgreedQuantityUnit
         );
 
         $this->assertNull($newQuantity);
@@ -3349,6 +3353,10 @@ final class ZfFxBasicWlDocumentReaderTest extends TestCase
         $this->assertNull($newPackageQuantityUnit);
         $this->assertNull($newPerPackageUnitQuantity);
         $this->assertNull($newPerPackageUnitQuantityUnit);
+        $this->assertNull($newRequestedQuantity);
+        $this->assertNull($newRequestedQuantityUnit);
+        $this->assertNull($newAgreedQuantity);
+        $this->assertNull($newAgreedQuantityUnit);
 
         // Second position
 

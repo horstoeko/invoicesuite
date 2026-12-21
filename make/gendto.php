@@ -200,7 +200,7 @@ function gendto(array $definitions): void
 
             $parentParameterString = '';
 
-            foreach ($baseDefinition['properties'] as $basePropertyDefinitionName => $basePropertyDefinition) {
+            foreach ($baseDefinition['properties'] ?? [] as $basePropertyDefinitionName => $basePropertyDefinition) {
                 $propertyType = $basePropertyDefinition['type'];
                 $propertyCaption = $basePropertyDefinition['caption'];
                 $propertyIsArray = $basePropertyDefinition['isarray'] ?? false;
@@ -1355,6 +1355,18 @@ $definitions = [
             'quantityPerPackage' => [
                 'type' => 'horstoeko\invoicesuite\documents\dto\InvoiceSuiteQuantityDTO',
                 'caption' => 'The per-package quantity',
+                'isarray' => false,
+                'isobject' => true,
+            ],
+            'quantityRequested' => [
+                'type' => 'horstoeko\invoicesuite\documents\dto\InvoiceSuiteQuantityDTO',
+                'caption' => 'The requested quantity',
+                'isarray' => false,
+                'isobject' => true,
+            ],
+            'quantityAgreed' => [
+                'type' => 'horstoeko\invoicesuite\documents\dto\InvoiceSuiteQuantityDTO',
+                'caption' => 'The agreed quantity',
                 'isarray' => false,
                 'isobject' => true,
             ],
