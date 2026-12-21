@@ -63,6 +63,13 @@ final class InvoiceSuiteMakeProviderCommandTest extends InvoiceSuiteConsoleComma
         $this->assertStringContainsString('@param-out null|bool $newDocumentIsCopy', $outputProviderReaderClassFileContents);
         $this->assertStringContainsString('@param-out null|float $newGrossAmount', $outputProviderReaderClassFileContents);
         $this->assertStringContainsString('class MyTestProviderBuilder extends InvoiceSuiteAbstractDocumentFormatBuilder', $outputProviderBuilderClassFileContents);
+        $this->assertStringContainsString('public function setDocumentBuyerRequisitionerName(', $outputProviderBuilderClassFileContents);
+        $this->assertStringContainsString('public function setDocumentPositionBuyerRequisitionerName(', $outputProviderBuilderClassFileContents);
+        $this->assertStringContainsString('public function getDocumentBuyerRequisitionerName(', $outputProviderReaderClassFileContents);
+        $this->assertStringContainsString('public function getDocumentPositionBuyerRequisitionerName(', $outputProviderReaderClassFileContents);
+        $this->assertStringContainsString('public function addDocumentPositionNetPriceTax(', $outputProviderBuilderClassFileContents);
+        $this->assertStringContainsString('public function firstDocumentPositionNetPriceTax(', $outputProviderReaderClassFileContents);
+        $this->assertStringContainsString('public function nextDocumentPositionNetPriceTax(', $outputProviderReaderClassFileContents);
     }
 
     /**

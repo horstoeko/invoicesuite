@@ -1893,6 +1893,365 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
     }
 
     /**
+     * Get the name of the buyer requisitioner party
+     *
+     * @param  null|string $newName the full formal name under which the party is registered
+     * @return static
+     *
+     * @param-out null|string $newName
+     */
+    public function getDocumentBuyerRequisitionerName(
+        ?string &$newName
+    ): static {
+        $this->getCurrentDocumentFormatProvider()->getReader()->getDocumentBuyerRequisitionerName($newName);
+
+        return $this;
+    }
+
+    /**
+     * Get the description of the buyer requisitioner party
+     *
+     * @param  null|string $newDescription Additional information about the buyer requisitioner party
+     * @return static
+     *
+     * @param-out null|string $newDescription
+     */
+    public function getDocumentBuyerRequisitionerDescription(
+        ?string &$newDescription
+    ): static {
+        $this->getCurrentDocumentFormatProvider()->getReader()->getDocumentBuyerRequisitionerDescription($newDescription);
+
+        return $this;
+    }
+
+    /**
+     * Get the role code of the BuyerRequisitioner trade party.
+     *
+     * @param  null|string $newRoleCode The role code (UNTDID 3035)
+     * @return static
+     *
+     * @param-out null|string $newRoleCode
+     */
+    public function getDocumentBuyerRequisitionerRoleCode(
+        ?string &$newRoleCode
+    ): static {
+        $this->getCurrentDocumentFormatProvider()->getReader()->getDocumentBuyerRequisitionerRoleCode($newRoleCode);
+
+        return $this;
+    }
+
+    /**
+     * Go to the first ID of the buyer requisitioner party
+     *
+     * @return bool
+     */
+    public function firstDocumentBuyerRequisitionerId(): bool
+    {
+        return $this->getCurrentDocumentFormatProvider()->getReader()->firstDocumentBuyerRequisitionerId();
+    }
+
+    /**
+     * Go to the next ID of the buyer requisitioner party
+     *
+     * @return bool
+     */
+    public function nextDocumentBuyerRequisitionerId(): bool
+    {
+        return $this->getCurrentDocumentFormatProvider()->getReader()->nextDocumentBuyerRequisitionerId();
+    }
+
+    /**
+     * Get the ID of the buyer requisitioner party
+     *
+     * @param  null|string $newId An identifier of the party. In many systems, identification is key information.
+     * @return static
+     *
+     * @param-out null|string $newId
+     */
+    public function getDocumentBuyerRequisitionerId(
+        ?string &$newId
+    ): static {
+        $this->getCurrentDocumentFormatProvider()->getReader()->getDocumentBuyerRequisitionerId($newId);
+
+        return $this;
+    }
+
+    /**
+     * Go to the first global ID of the buyer requisitioner party
+     *
+     * @return bool
+     */
+    public function firstDocumentBuyerRequisitionerGlobalId(): bool
+    {
+        return $this->getCurrentDocumentFormatProvider()->getReader()->firstDocumentBuyerRequisitionerGlobalId();
+    }
+
+    /**
+     * Go to the next global ID of the buyer requisitioner party
+     *
+     * @return bool
+     */
+    public function nextDocumentBuyerRequisitionerGlobalId(): bool
+    {
+        return $this->getCurrentDocumentFormatProvider()->getReader()->nextDocumentBuyerRequisitionerGlobalId();
+    }
+
+    /**
+     * Get the Global ID of the buyer requisitioner party
+     *
+     * @param  null|string $newGlobalId     a global identifier of the party
+     * @param  null|string $newGlobalIdType type of the global identifier of the party
+     * @return static
+     *
+     * @param-out null|string $newGlobalId
+     * @param-out null|string $newGlobalIdType
+     */
+    public function getDocumentBuyerRequisitionerGlobalId(
+        ?string &$newGlobalId,
+        ?string &$newGlobalIdType
+    ): static {
+        $this->getCurrentDocumentFormatProvider()->getReader()->getDocumentBuyerRequisitionerGlobalId($newGlobalId, $newGlobalIdType);
+
+        return $this;
+    }
+
+    /**
+     * Go to the first Tax Registration of the buyer requisitioner party
+     *
+     * @return bool
+     */
+    public function firstDocumentBuyerRequisitionerTaxRegistration(): bool
+    {
+        return $this->getCurrentDocumentFormatProvider()->getReader()->firstDocumentBuyerRequisitionerTaxRegistration();
+    }
+
+    /**
+     * Go to the next Tax Registration of the buyer requisitioner party
+     *
+     * @return bool
+     */
+    public function nextDocumentBuyerRequisitionerTaxRegistration(): bool
+    {
+        return $this->getCurrentDocumentFormatProvider()->getReader()->nextDocumentBuyerRequisitionerTaxRegistration();
+    }
+
+    /**
+     * Get the Tax Registration of the buyer requisitioner party
+     *
+     * @param  null|string $newTaxRegistrationType Type of tax identification number of the party (e.g. FC = Tax number or VA = Sales tax identification number).
+     * @param  null|string $newTaxRegistrationId   tax identification number
+     * @return static
+     *
+     * @param-out null|string $newTaxRegistrationType
+     * @param-out null|string $newTaxRegistrationId
+     */
+    public function getDocumentBuyerRequisitionerTaxRegistration(
+        ?string &$newTaxRegistrationType,
+        ?string &$newTaxRegistrationId
+    ): static {
+        $this->getCurrentDocumentFormatProvider()->getReader()->getDocumentBuyerRequisitionerTaxRegistration($newTaxRegistrationType, $newTaxRegistrationId);
+
+        return $this;
+    }
+
+    /**
+     * Go to the first address of the buyer requisitioner party
+     *
+     * @return bool
+     */
+    public function firstDocumentBuyerRequisitionerAddress(): bool
+    {
+        return $this->getCurrentDocumentFormatProvider()->getReader()->firstDocumentBuyerRequisitionerAddress();
+    }
+
+    /**
+     * Go to the next address of the buyer requisitioner party
+     *
+     * @return bool
+     */
+    public function nextDocumentBuyerRequisitionerAddress(): bool
+    {
+        return $this->getCurrentDocumentFormatProvider()->getReader()->nextDocumentBuyerRequisitionerAddress();
+    }
+
+    /**
+     * Get the address of the buyer requisitioner party
+     *
+     * @param  null|string $newAddressLine1 The main line in the address. This is usually the street name and house number or the post office box.
+     * @param  null|string $newAddressLine2 Line 2 of the address. This is an additional address line in an address that can be used to provide additional details in addition to the main line.
+     * @param  null|string $newAddressLine3 Line 3 of the address. This is an additional address line in an address that can be used to provide additional details in addition to the main line.
+     * @param  null|string $newPostcode     zip code of the city or municipality in which the party's address is located
+     * @param  null|string $newCity         name of the city or municipality in which the party's address is located
+     * @param  null|string $newCountryId    country in which the party's address is located
+     * @param  null|string $newSubDivision  region or federal state in which the party's address is located
+     * @return static
+     *
+     * @param-out null|string $newAddressLine1
+     * @param-out null|string $newAddressLine2
+     * @param-out null|string $newAddressLine3
+     * @param-out null|string $newPostcode
+     * @param-out null|string $newCity
+     * @param-out null|string $newCountryId
+     * @param-out null|string $newSubDivision
+     */
+    public function getDocumentBuyerRequisitionerAddress(
+        ?string &$newAddressLine1,
+        ?string &$newAddressLine2,
+        ?string &$newAddressLine3,
+        ?string &$newPostcode,
+        ?string &$newCity,
+        ?string &$newCountryId,
+        ?string &$newSubDivision
+    ): static {
+        $this->getCurrentDocumentFormatProvider()->getReader()->getDocumentBuyerRequisitionerAddress(
+            $newAddressLine1,
+            $newAddressLine2,
+            $newAddressLine3,
+            $newPostcode,
+            $newCity,
+            $newCountryId,
+            $newSubDivision
+        );
+
+        return $this;
+    }
+
+    /**
+     * Go to the first the legal information of the buyer requisitioner party
+     *
+     * @return bool
+     */
+    public function firstDocumentBuyerRequisitionerLegalOrganisation(): bool
+    {
+        return $this->getCurrentDocumentFormatProvider()->getReader()->firstDocumentBuyerRequisitionerLegalOrganisation();
+    }
+
+    /**
+     * Go to the next the legal information of the buyer requisitioner party
+     *
+     * @return bool
+     */
+    public function nextDocumentBuyerRequisitionerLegalOrganisation(): bool
+    {
+        return $this->getCurrentDocumentFormatProvider()->getReader()->nextDocumentBuyerRequisitionerLegalOrganisation();
+    }
+
+    /**
+     * Get the legal information of the buyer requisitioner party
+     *
+     * @param  null|string $newType type of the identification number of the legal registration of the party
+     * @param  null|string $newId   identification number of the legal registration of the party
+     * @param  null|string $newName name by which the party is known, if different from the party's name
+     * @return static
+     *
+     * @param-out null|string $newType
+     * @param-out null|string $newId
+     * @param-out null|string $newName
+     */
+    public function getDocumentBuyerRequisitionerLegalOrganisation(
+        ?string &$newType,
+        ?string &$newId,
+        ?string &$newName
+    ): static {
+        $this->getCurrentDocumentFormatProvider()->getReader()->getDocumentBuyerRequisitionerLegalOrganisation($newType, $newId, $newName);
+
+        return $this;
+    }
+
+    /**
+     * Go to the first contact information of the buyer requisitioner party
+     *
+     * @return bool
+     */
+    public function firstDocumentBuyerRequisitionerContact(): bool
+    {
+        return $this->getCurrentDocumentFormatProvider()->getReader()->firstDocumentBuyerRequisitionerContact();
+    }
+
+    /**
+     * Go to the next contact information of the buyer requisitioner party
+     *
+     * @return bool
+     */
+    public function nextDocumentBuyerRequisitionerContact(): bool
+    {
+        return $this->getCurrentDocumentFormatProvider()->getReader()->nextDocumentBuyerRequisitionerContact();
+    }
+
+    /**
+     * Get the contact information of the buyer requisitioner party
+     *
+     * @param  null|string $newPersonName     name of contact person or department or office for the contact point
+     * @param  null|string $newDepartmentName name of the department for the contact point
+     * @param  null|string $newPhoneNumber    telephone number for the contact point
+     * @param  null|string $newFaxNumber      fax number of the contact point
+     * @param  null|string $newEmailAddress   E-Mail address of the contact point
+     * @return static
+     *
+     * @param-out null|string $newPersonName
+     * @param-out null|string $newDepartmentName
+     * @param-out null|string $newPhoneNumber
+     * @param-out null|string $newFaxNumber
+     * @param-out null|string $newEmailAddress
+     */
+    public function getDocumentBuyerRequisitionerContact(
+        ?string &$newPersonName,
+        ?string &$newDepartmentName,
+        ?string &$newPhoneNumber,
+        ?string &$newFaxNumber,
+        ?string &$newEmailAddress
+    ): static {
+        $this->getCurrentDocumentFormatProvider()->getReader()->getDocumentBuyerRequisitionerContact(
+            $newPersonName,
+            $newDepartmentName,
+            $newPhoneNumber,
+            $newFaxNumber,
+            $newEmailAddress
+        );
+
+        return $this;
+    }
+
+    /**
+     * Go to the first communication information of the buyer requisitioner party
+     *
+     * @return bool
+     */
+    public function firstDocumentBuyerRequisitionerCommunication(): bool
+    {
+        return $this->getCurrentDocumentFormatProvider()->getReader()->firstDocumentBuyerRequisitionerCommunication();
+    }
+
+    /**
+     * Go to the next communication information of the buyer requisitioner party
+     *
+     * @return bool
+     */
+    public function nextDocumentBuyerRequisitionerCommunication(): bool
+    {
+        return $this->getCurrentDocumentFormatProvider()->getReader()->nextDocumentBuyerRequisitionerCommunication();
+    }
+
+    /**
+     * Get communication information of the buyer requisitioner party
+     *
+     * @param  null|string $newType the type for the party's electronic address
+     * @param  null|string $newUri  the party's electronic address
+     * @return static
+     *
+     * @param-out null|string $newType
+     * @param-out null|string $newUri
+     */
+    public function getDocumentBuyerRequisitionerCommunication(
+        ?string &$newType,
+        ?string &$newUri
+    ): static {
+        $this->getCurrentDocumentFormatProvider()->getReader()->getDocumentBuyerRequisitionerCommunication($newType, $newUri);
+
+        return $this;
+    }
+
+    /**
      * Get the name of the seller's tax representative party
      *
      * @param  null|string $newName the full formal name under which the party is registered
@@ -7879,6 +8238,26 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
     }
 
     /**
+     * Go to the first position's net price included tax from latest position
+     *
+     * @return bool
+     */
+    public function firstDocumentPositionNetPriceTax(): bool
+    {
+        return $this->getCurrentDocumentFormatProvider()->getReader()->firstDocumentPositionNetPriceTax();
+    }
+
+    /**
+     * Go to the next position's net price included tax from latest position
+     *
+     * @return bool
+     */
+    public function nextDocumentPositionNetPriceTax(): bool
+    {
+        return $this->getCurrentDocumentFormatProvider()->getReader()->nextDocumentPositionNetPriceTax();
+    }
+
+    /**
      * Get the position's net price included tax from latest position
      *
      * @param  null|string $newTaxCategory         Coded description of the tax category
@@ -7958,6 +8337,365 @@ class InvoiceSuiteDocumentReader extends InvoiceSuiteAbstractDocumentBaseReader
             $newPerPackageUnitQuantity,
             $newPerPackageUnitQuantityUnit
         );
+
+        return $this;
+    }
+
+    /**
+     * Get the name of the position-level buyer requisitioner party
+     *
+     * @param  null|string $newName the full formal name under which the party is registered
+     * @return static
+     *
+     * @param-out null|string $newName
+     */
+    public function getDocumentPositionBuyerRequisitionerName(
+        ?string &$newName
+    ): static {
+        $this->getCurrentDocumentFormatProvider()->getReader()->getDocumentPositionBuyerRequisitionerName($newName);
+
+        return $this;
+    }
+
+    /**
+     * Get the description of the position-level buyer requisitioner party
+     *
+     * @param  null|string $newDescription Additional information about the position-level buyer requisitioner party
+     * @return static
+     *
+     * @param-out null|string $newDescription
+     */
+    public function getDocumentPositionBuyerRequisitionerDescription(
+        ?string &$newDescription
+    ): static {
+        $this->getCurrentDocumentFormatProvider()->getReader()->getDocumentPositionBuyerRequisitionerDescription($newDescription);
+
+        return $this;
+    }
+
+    /**
+     * Get the role code of the PositionBuyerRequisitioner trade party.
+     *
+     * @param  null|string $newRoleCode The role code (UNTDID 3035)
+     * @return static
+     *
+     * @param-out null|string $newRoleCode
+     */
+    public function getDocumentPositionBuyerRequisitionerRoleCode(
+        ?string &$newRoleCode
+    ): static {
+        $this->getCurrentDocumentFormatProvider()->getReader()->getDocumentPositionBuyerRequisitionerRoleCode($newRoleCode);
+
+        return $this;
+    }
+
+    /**
+     * Go to the first ID of the position-level buyer requisitioner party
+     *
+     * @return bool
+     */
+    public function firstDocumentPositionBuyerRequisitionerId(): bool
+    {
+        return $this->getCurrentDocumentFormatProvider()->getReader()->firstDocumentPositionBuyerRequisitionerId();
+    }
+
+    /**
+     * Go to the next ID of the position-level buyer requisitioner party
+     *
+     * @return bool
+     */
+    public function nextDocumentPositionBuyerRequisitionerId(): bool
+    {
+        return $this->getCurrentDocumentFormatProvider()->getReader()->nextDocumentPositionBuyerRequisitionerId();
+    }
+
+    /**
+     * Get the ID of the position-level buyer requisitioner party
+     *
+     * @param  null|string $newId An identifier of the party. In many systems, identification is key information.
+     * @return static
+     *
+     * @param-out null|string $newId
+     */
+    public function getDocumentPositionBuyerRequisitionerId(
+        ?string &$newId
+    ): static {
+        $this->getCurrentDocumentFormatProvider()->getReader()->getDocumentPositionBuyerRequisitionerId($newId);
+
+        return $this;
+    }
+
+    /**
+     * Go to the first global ID of the position-level buyer requisitioner party
+     *
+     * @return bool
+     */
+    public function firstDocumentPositionBuyerRequisitionerGlobalId(): bool
+    {
+        return $this->getCurrentDocumentFormatProvider()->getReader()->firstDocumentPositionBuyerRequisitionerGlobalId();
+    }
+
+    /**
+     * Go to the next global ID of the position-level buyer requisitioner party
+     *
+     * @return bool
+     */
+    public function nextDocumentPositionBuyerRequisitionerGlobalId(): bool
+    {
+        return $this->getCurrentDocumentFormatProvider()->getReader()->nextDocumentPositionBuyerRequisitionerGlobalId();
+    }
+
+    /**
+     * Get the Global ID of the position-level buyer requisitioner party
+     *
+     * @param  null|string $newGlobalId     a global identifier of the party
+     * @param  null|string $newGlobalIdType type of the global identifier of the party
+     * @return static
+     *
+     * @param-out null|string $newGlobalId
+     * @param-out null|string $newGlobalIdType
+     */
+    public function getDocumentPositionBuyerRequisitionerGlobalId(
+        ?string &$newGlobalId,
+        ?string &$newGlobalIdType
+    ): static {
+        $this->getCurrentDocumentFormatProvider()->getReader()->getDocumentPositionBuyerRequisitionerGlobalId($newGlobalId, $newGlobalIdType);
+
+        return $this;
+    }
+
+    /**
+     * Go to the first Tax Registration of the position-level buyer requisitioner party
+     *
+     * @return bool
+     */
+    public function firstDocumentPositionBuyerRequisitionerTaxRegistration(): bool
+    {
+        return $this->getCurrentDocumentFormatProvider()->getReader()->firstDocumentPositionBuyerRequisitionerTaxRegistration();
+    }
+
+    /**
+     * Go to the next Tax Registration of the position-level buyer requisitioner party
+     *
+     * @return bool
+     */
+    public function nextDocumentPositionBuyerRequisitionerTaxRegistration(): bool
+    {
+        return $this->getCurrentDocumentFormatProvider()->getReader()->nextDocumentPositionBuyerRequisitionerTaxRegistration();
+    }
+
+    /**
+     * Get the Tax Registration of the position-level buyer requisitioner party
+     *
+     * @param  null|string $newTaxRegistrationType Type of tax identification number of the party (e.g. FC = Tax number or VA = Sales tax identification number).
+     * @param  null|string $newTaxRegistrationId   tax identification number
+     * @return static
+     *
+     * @param-out null|string $newTaxRegistrationType
+     * @param-out null|string $newTaxRegistrationId
+     */
+    public function getDocumentPositionBuyerRequisitionerTaxRegistration(
+        ?string &$newTaxRegistrationType,
+        ?string &$newTaxRegistrationId
+    ): static {
+        $this->getCurrentDocumentFormatProvider()->getReader()->getDocumentPositionBuyerRequisitionerTaxRegistration($newTaxRegistrationType, $newTaxRegistrationId);
+
+        return $this;
+    }
+
+    /**
+     * Go to the first address of the position-level buyer requisitioner party
+     *
+     * @return bool
+     */
+    public function firstDocumentPositionBuyerRequisitionerAddress(): bool
+    {
+        return $this->getCurrentDocumentFormatProvider()->getReader()->firstDocumentPositionBuyerRequisitionerAddress();
+    }
+
+    /**
+     * Go to the next address of the position-level buyer requisitioner party
+     *
+     * @return bool
+     */
+    public function nextDocumentPositionBuyerRequisitionerAddress(): bool
+    {
+        return $this->getCurrentDocumentFormatProvider()->getReader()->nextDocumentPositionBuyerRequisitionerAddress();
+    }
+
+    /**
+     * Get the address of the position-level buyer requisitioner party
+     *
+     * @param  null|string $newAddressLine1 The main line in the address. This is usually the street name and house number or the post office box.
+     * @param  null|string $newAddressLine2 Line 2 of the address. This is an additional address line in an address that can be used to provide additional details in addition to the main line.
+     * @param  null|string $newAddressLine3 Line 3 of the address. This is an additional address line in an address that can be used to provide additional details in addition to the main line.
+     * @param  null|string $newPostcode     zip code of the city or municipality in which the party's address is located
+     * @param  null|string $newCity         name of the city or municipality in which the party's address is located
+     * @param  null|string $newCountryId    country in which the party's address is located
+     * @param  null|string $newSubDivision  region or federal state in which the party's address is located
+     * @return static
+     *
+     * @param-out null|string $newAddressLine1
+     * @param-out null|string $newAddressLine2
+     * @param-out null|string $newAddressLine3
+     * @param-out null|string $newPostcode
+     * @param-out null|string $newCity
+     * @param-out null|string $newCountryId
+     * @param-out null|string $newSubDivision
+     */
+    public function getDocumentPositionBuyerRequisitionerAddress(
+        ?string &$newAddressLine1,
+        ?string &$newAddressLine2,
+        ?string &$newAddressLine3,
+        ?string &$newPostcode,
+        ?string &$newCity,
+        ?string &$newCountryId,
+        ?string &$newSubDivision
+    ): static {
+        $this->getCurrentDocumentFormatProvider()->getReader()->getDocumentPositionBuyerRequisitionerAddress(
+            $newAddressLine1,
+            $newAddressLine2,
+            $newAddressLine3,
+            $newPostcode,
+            $newCity,
+            $newCountryId,
+            $newSubDivision
+        );
+
+        return $this;
+    }
+
+    /**
+     * Go to the first the legal information of the position-level buyer requisitioner party
+     *
+     * @return bool
+     */
+    public function firstDocumentPositionBuyerRequisitionerLegalOrganisation(): bool
+    {
+        return $this->getCurrentDocumentFormatProvider()->getReader()->firstDocumentPositionBuyerRequisitionerLegalOrganisation();
+    }
+
+    /**
+     * Go to the next the legal information of the position-level buyer requisitioner party
+     *
+     * @return bool
+     */
+    public function nextDocumentPositionBuyerRequisitionerLegalOrganisation(): bool
+    {
+        return $this->getCurrentDocumentFormatProvider()->getReader()->nextDocumentPositionBuyerRequisitionerLegalOrganisation();
+    }
+
+    /**
+     * Get the legal information of the position-level buyer requisitioner party
+     *
+     * @param  null|string $newType type of the identification number of the legal registration of the party
+     * @param  null|string $newId   identification number of the legal registration of the party
+     * @param  null|string $newName name by which the party is known, if different from the party's name
+     * @return static
+     *
+     * @param-out null|string $newType
+     * @param-out null|string $newId
+     * @param-out null|string $newName
+     */
+    public function getDocumentPositionBuyerRequisitionerLegalOrganisation(
+        ?string &$newType,
+        ?string &$newId,
+        ?string &$newName
+    ): static {
+        $this->getCurrentDocumentFormatProvider()->getReader()->getDocumentPositionBuyerRequisitionerLegalOrganisation($newType, $newId, $newName);
+
+        return $this;
+    }
+
+    /**
+     * Go to the first contact information of the position-level buyer requisitioner party
+     *
+     * @return bool
+     */
+    public function firstDocumentPositionBuyerRequisitionerContact(): bool
+    {
+        return $this->getCurrentDocumentFormatProvider()->getReader()->firstDocumentPositionBuyerRequisitionerContact();
+    }
+
+    /**
+     * Go to the next contact information of the position-level buyer requisitioner party
+     *
+     * @return bool
+     */
+    public function nextDocumentPositionBuyerRequisitionerContact(): bool
+    {
+        return $this->getCurrentDocumentFormatProvider()->getReader()->nextDocumentPositionBuyerRequisitionerContact();
+    }
+
+    /**
+     * Get the contact information of the position-level buyer requisitioner party
+     *
+     * @param  null|string $newPersonName     name of contact person or department or office for the contact point
+     * @param  null|string $newDepartmentName name of the department for the contact point
+     * @param  null|string $newPhoneNumber    telephone number for the contact point
+     * @param  null|string $newFaxNumber      fax number of the contact point
+     * @param  null|string $newEmailAddress   E-Mail address of the contact point
+     * @return static
+     *
+     * @param-out null|string $newPersonName
+     * @param-out null|string $newDepartmentName
+     * @param-out null|string $newPhoneNumber
+     * @param-out null|string $newFaxNumber
+     * @param-out null|string $newEmailAddress
+     */
+    public function getDocumentPositionBuyerRequisitionerContact(
+        ?string &$newPersonName,
+        ?string &$newDepartmentName,
+        ?string &$newPhoneNumber,
+        ?string &$newFaxNumber,
+        ?string &$newEmailAddress
+    ): static {
+        $this->getCurrentDocumentFormatProvider()->getReader()->getDocumentPositionBuyerRequisitionerContact(
+            $newPersonName,
+            $newDepartmentName,
+            $newPhoneNumber,
+            $newFaxNumber,
+            $newEmailAddress
+        );
+
+        return $this;
+    }
+
+    /**
+     * Go to the first communication information of the position-level buyer requisitioner party
+     *
+     * @return bool
+     */
+    public function firstDocumentPositionBuyerRequisitionerCommunication(): bool
+    {
+        return $this->getCurrentDocumentFormatProvider()->getReader()->firstDocumentPositionBuyerRequisitionerCommunication();
+    }
+
+    /**
+     * Go to the next communication information of the position-level buyer requisitioner party
+     *
+     * @return bool
+     */
+    public function nextDocumentPositionBuyerRequisitionerCommunication(): bool
+    {
+        return $this->getCurrentDocumentFormatProvider()->getReader()->nextDocumentPositionBuyerRequisitionerCommunication();
+    }
+
+    /**
+     * Get communication information of the position-level buyer requisitioner party
+     *
+     * @param  null|string $newType the type for the party's electronic address
+     * @param  null|string $newUri  the party's electronic address
+     * @return static
+     *
+     * @param-out null|string $newType
+     * @param-out null|string $newUri
+     */
+    public function getDocumentPositionBuyerRequisitionerCommunication(
+        ?string &$newType,
+        ?string &$newUri
+    ): static {
+        $this->getCurrentDocumentFormatProvider()->getReader()->getDocumentPositionBuyerRequisitionerCommunication($newType, $newUri);
 
         return $this;
     }

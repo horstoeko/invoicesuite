@@ -1777,6 +1777,446 @@ class {{BUILDER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatBuilder
     }
 
     /**
+     * Set the name of the buyer requisitioner party
+     *
+     * @param  null|string $newName the full formal name under which the party is registered
+     * @return static
+     */
+    public function setDocumentBuyerRequisitionerName(
+        ?string $newName = null
+    ): static
+    {
+        $this->traceMethodEnter(__METHOD__);
+
+        // TODO: Implement method.
+
+        $this->traceMethodExit(__METHOD__);
+
+        return $this;
+    }
+
+    /**
+     * Add a name of the buyer requisitioner party
+     *
+     * @param  null|string $newName the full formal name under which the party is registered
+     * @return static
+     */
+    public function addDocumentBuyerRequisitionerName(
+        ?string $newName = null
+    ): static
+    {
+        $this->traceMethodEnter(__METHOD__);
+
+        // TODO: Implement method.
+
+        $this->traceMethodExit(__METHOD__);
+
+        return $this;
+    }
+
+    /**
+     * Set a description of the buyer requisitioner party
+     *
+     * @param  null|string $newDescription Additional information about the buyer requisitioner party
+     * @return static
+     */
+    public function setDocumentBuyerRequisitionerDescription(
+        ?string $newDescription = null
+    ): static
+    {
+        $this->traceMethodEnter(__METHOD__);
+
+        // TODO: Implement method.
+
+        $this->traceMethodExit(__METHOD__);
+
+        return $this;
+    }
+
+    /**
+     * Add a description of the buyer requisitioner party
+     *
+     * @param  null|string $newDescription Additional information about the buyer requisitioner party
+     * @return static
+     */
+    public function addDocumentBuyerRequisitionerDescription(
+        ?string $newDescription = null
+    ): static
+    {
+        $this->traceMethodEnter(__METHOD__);
+
+        // TODO: Implement method.
+
+        $this->traceMethodExit(__METHOD__);
+
+        return $this;
+    }
+
+    /**
+     * Set the role code of the BuyerRequisitioner trade party.
+     *
+     * @param  null|string $newRoleCode The role code (UNTDID 3035)
+     * @return static
+     */
+    public function setDocumentBuyerRequisitionerRoleCode(
+        ?string $newRoleCode = null
+    ): static
+    {
+        $this->traceMethodEnter(__METHOD__);
+
+        // TODO: Implement method.
+
+        $this->traceMethodExit(__METHOD__);
+
+        return $this;
+    }
+
+    /**
+     * Add the role code of the BuyerRequisitioner trade party.
+     *
+     * @param  null|string $newRoleCode Party role code (UNTDID 3035)
+     * @return static
+     */
+    public function addDocumentBuyerRequisitionerRoleCode(
+        ?string $newRoleCode = null
+    ): static
+    {
+        $this->traceMethodEnter(__METHOD__);
+
+        // TODO: Implement method.
+
+        $this->traceMethodExit(__METHOD__);
+
+        return $this;
+    }
+
+    /**
+     * Set the ID of the buyer requisitioner party
+     *
+     * @param  null|string $newId An identifier of the party. In many systems, identification is key information.
+     * @return static
+     */
+    public function setDocumentBuyerRequisitionerId(
+        ?string $newId = null
+    ): static
+    {
+        $this->traceMethodEnter(__METHOD__);
+
+        // TODO: Implement method.
+
+        $this->traceMethodExit(__METHOD__);
+
+        return $this;
+    }
+
+    /**
+     * Add an ID to the buyer requisitioner party
+     *
+     * @param  null|string $newId An identifier of the party. In many systems, identification is key information.
+     * @return static
+     */
+    public function addDocumentBuyerRequisitionerId(
+        ?string $newId = null
+    ): static
+    {
+        $this->traceMethodEnter(__METHOD__);
+
+        // TODO: Implement method.
+
+        $this->traceMethodExit(__METHOD__);
+
+        return $this;
+    }
+
+    /**
+     * Set the Global ID of the buyer requisitioner party
+     *
+     * @param  null|string $newGlobalId     a global identifier of the party
+     * @param  null|string $newGlobalIdType type of the global identifier of the party
+     * @return static
+     */
+    public function setDocumentBuyerRequisitionerGlobalId(
+        ?string $newGlobalId = null,
+        ?string $newGlobalIdType = null
+    ): static
+    {
+        $this->traceMethodEnter(__METHOD__);
+
+        // TODO: Implement method.
+
+        $this->traceMethodExit(__METHOD__);
+
+        return $this;
+    }
+
+    /**
+     * Add an ID to the buyer requisitioner party
+     *
+     * @param  null|string $newGlobalId     a global identifier of the party
+     * @param  null|string $newGlobalIdType type of the global identifier of the party
+     * @return static
+     */
+    public function addDocumentBuyerRequisitionerGlobalId(
+        ?string $newGlobalId = null,
+        ?string $newGlobalIdType = null
+    ): static
+    {
+        $this->traceMethodEnter(__METHOD__);
+
+        // TODO: Implement method.
+
+        $this->traceMethodExit(__METHOD__);
+
+        return $this;
+    }
+
+    /**
+     * Set the Tax Registration of the buyer requisitioner party
+     *
+     * @param  null|string $newTaxRegistrationType Type of tax identification number of the party (e.g. FC = Tax number or VA = Sales tax identification number).
+     * @param  null|string $newTaxRegistrationId   tax identification number
+     * @return static
+     */
+    public function setDocumentBuyerRequisitionerTaxRegistration(
+        ?string $newTaxRegistrationType = null,
+        ?string $newTaxRegistrationId = null
+    ): static
+    {
+        $this->traceMethodEnter(__METHOD__);
+
+        // TODO: Implement method.
+
+        $this->traceMethodExit(__METHOD__);
+
+        return $this;
+    }
+
+    /**
+     * Add an Tax Registration to the buyer requisitioner party
+     *
+     * @param  null|string $newTaxRegistrationType Type of tax identification number of the party (e.g. FC = Tax number or VA = Sales tax identification number).
+     * @param  null|string $newTaxRegistrationId   tax identification number
+     * @return static
+     */
+    public function addDocumentBuyerRequisitionerTaxRegistration(
+        ?string $newTaxRegistrationType = null,
+        ?string $newTaxRegistrationId = null
+    ): static
+    {
+        $this->traceMethodEnter(__METHOD__);
+
+        // TODO: Implement method.
+
+        $this->traceMethodExit(__METHOD__);
+
+        return $this;
+    }
+
+    /**
+     * Set the address of the buyer requisitioner party
+     *
+     * @param  null|string $newAddressLine1 The main line in the address. This is usually the street name and house number or the post office box.
+     * @param  null|string $newAddressLine2 Line 2 of the address. This is an additional address line in an address that can be used to provide additional details in addition to the main line.
+     * @param  null|string $newAddressLine3 Line 3 of the address. This is an additional address line in an address that can be used to provide additional details in addition to the main line.
+     * @param  null|string $newPostcode     zip code of the city or municipality in which the party's address is located
+     * @param  null|string $newCity         name of the city or municipality in which the party's address is located
+     * @param  null|string $newCountryId    country in which the party's address is located
+     * @param  null|string $newSubDivision  region or federal state in which the party's address is located
+     * @return static
+     */
+    public function setDocumentBuyerRequisitionerAddress(
+        ?string $newAddressLine1 = null,
+        ?string $newAddressLine2 = null,
+        ?string $newAddressLine3 = null,
+        ?string $newPostcode = null,
+        ?string $newCity = null,
+        ?string $newCountryId = null,
+        ?string $newSubDivision = null
+    ): static
+    {
+        $this->traceMethodEnter(__METHOD__);
+
+        // TODO: Implement method.
+
+        $this->traceMethodExit(__METHOD__);
+
+        return $this;
+    }
+
+    /**
+     * Add an address to the buyer requisitioner party
+     *
+     * @param  null|string $newAddressLine1 The main line in the address. This is usually the street name and house number or the post office box.
+     * @param  null|string $newAddressLine2 Line 2 of the address. This is an additional address line in an address that can be used to provide additional details in addition to the main line.
+     * @param  null|string $newAddressLine3 Line 3 of the address. This is an additional address line in an address that can be used to provide additional details in addition to the main line.
+     * @param  null|string $newPostcode     zip code of the city or municipality in which the party's address is located
+     * @param  null|string $newCity         name of the city or municipality in which the party's address is located
+     * @param  null|string $newCountryId    country in which the party's address is located
+     * @param  null|string $newSubDivision  region or federal state in which the party's address is located
+     * @return static
+     */
+    public function addDocumentBuyerRequisitionerAddress(
+        ?string $newAddressLine1 = null,
+        ?string $newAddressLine2 = null,
+        ?string $newAddressLine3 = null,
+        ?string $newPostcode = null,
+        ?string $newCity = null,
+        ?string $newCountryId = null,
+        ?string $newSubDivision = null
+    ): static
+    {
+        $this->traceMethodEnter(__METHOD__);
+
+        // TODO: Implement method.
+
+        $this->traceMethodExit(__METHOD__);
+
+        return $this;
+    }
+
+    /**
+     * Set the legal information of the buyer requisitioner party
+     *
+     * @param  null|string $newType type of the identification number of the legal registration of the party
+     * @param  null|string $newId   identification number of the legal registration of the party
+     * @param  null|string $newName name by which the party is known, if different from the party's name
+     * @return static
+     */
+    public function setDocumentBuyerRequisitionerLegalOrganisation(
+        ?string $newType = null,
+        ?string $newId = null,
+        ?string $newName = null
+    ): static
+    {
+        $this->traceMethodEnter(__METHOD__);
+
+        // TODO: Implement method.
+
+        $this->traceMethodExit(__METHOD__);
+
+        return $this;
+    }
+
+    /**
+     * Add a legal information of the buyer requisitioner party
+     *
+     * @param  null|string $newType type of the identification number of the legal registration of the party
+     * @param  null|string $newId   identification number of the legal registration of the party
+     * @param  null|string $newName name by which the party is known, if different from the party's name
+     * @return static
+     */
+    public function addDocumentBuyerRequisitionerLegalOrganisation(
+        ?string $newType = null,
+        ?string $newId = null,
+        ?string $newName = null
+    ): static
+    {
+        $this->traceMethodEnter(__METHOD__);
+
+        // TODO: Implement method.
+
+        $this->traceMethodExit(__METHOD__);
+
+        return $this;
+    }
+
+    /**
+     * Set the contact information of the buyer requisitioner party
+     *
+     * @param  null|string $newPersonName
+     * @param  null|string $newDepartmentName
+     * @param  null|string $newPhoneNumber
+     * @param  null|string $newFaxNumber
+     * @param  null|string $newEmailAddress
+     * @return static
+     */
+    public function setDocumentBuyerRequisitionerContact(
+        ?string $newPersonName = null,
+        ?string $newDepartmentName = null,
+        ?string $newPhoneNumber = null,
+        ?string $newFaxNumber = null,
+        ?string $newEmailAddress = null
+    ): static
+    {
+        $this->traceMethodEnter(__METHOD__);
+
+        // TODO: Implement method.
+
+        $this->traceMethodExit(__METHOD__);
+
+        return $this;
+    }
+
+    /**
+     * Add contact information of the buyer requisitioner party
+     *
+     * @param  null|string $newPersonName     name of contact person or department or office for the contact point
+     * @param  null|string $newDepartmentName name of the department for the contact point
+     * @param  null|string $newPhoneNumber    telephone number for the contact point
+     * @param  null|string $newFaxNumber      fax number of the contact point
+     * @param  null|string $newEmailAddress   E-Mail address of the contact point
+     * @return static
+     */
+    public function addDocumentBuyerRequisitionerContact(
+        ?string $newPersonName = null,
+        ?string $newDepartmentName = null,
+        ?string $newPhoneNumber = null,
+        ?string $newFaxNumber = null,
+        ?string $newEmailAddress = null
+    ): static
+    {
+        $this->traceMethodEnter(__METHOD__);
+
+        // TODO: Implement method.
+
+        $this->traceMethodExit(__METHOD__);
+
+        return $this;
+    }
+
+    /**
+     * Set communication information of the buyer requisitioner party
+     *
+     * @param  null|string $newType the type for the party's electronic address
+     * @param  null|string $newUri  the party's electronic address
+     * @return static
+     */
+    public function setDocumentBuyerRequisitionerCommunication(
+        ?string $newType = null,
+        ?string $newUri = null
+    ): static
+    {
+        $this->traceMethodEnter(__METHOD__);
+
+        // TODO: Implement method.
+
+        $this->traceMethodExit(__METHOD__);
+
+        return $this;
+    }
+
+    /**
+     * Add a communication information of the buyer requisitioner party
+     *
+     * @param  null|string $newType the type for the party's electronic address
+     * @param  null|string $newUri  the party's electronic address
+     * @return static
+     */
+    public function addDocumentBuyerRequisitionerCommunication(
+        ?string $newType = null,
+        ?string $newUri = null
+    ): static
+    {
+        $this->traceMethodEnter(__METHOD__);
+
+        // TODO: Implement method.
+
+        $this->traceMethodExit(__METHOD__);
+
+        return $this;
+    }
+
+    /**
      * Set the name of the seller's tax representative party
      *
      * @param  null|string $newName the full formal name under which the party is registered
@@ -8939,6 +9379,35 @@ class {{BUILDER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatBuilder
     }
 
     /**
+     * Add the position's net price included tax
+     *
+     * @param  null|string $newTaxCategory         Coded description of the tax category
+     * @param  null|string $newTaxType             Coded description of the tax type
+     * @param  null|float  $newTaxAmount           Tax total amount
+     * @param  null|float  $newTaxPercent          Tax Rate (Percentage)
+     * @param  null|string $newExemptionReason     Reason for tax exemption (free text)
+     * @param  null|string $newExemptionReasonCode Reason for tax exemption (Code)
+     * @return static
+     */
+    public function addDocumentPositionNetPriceTax(
+        ?string $newTaxCategory = null,
+        ?string $newTaxType = null,
+        ?float $newTaxAmount = null,
+        ?float $newTaxPercent = null,
+        ?string $newExemptionReason = null,
+        ?string $newExemptionReasonCode = null,
+    ): static
+    {
+        $this->traceMethodEnter(__METHOD__);
+
+        // TODO: Implement method.
+
+        $this->traceMethodExit(__METHOD__);
+
+        return $this;
+    }
+
+    /**
      * Set the position's quantities
      *
      * @param  null|float  $newQuantity                   Invoiced quantity
@@ -8960,6 +9429,446 @@ class {{BUILDER_CLASS_NAME}} extends InvoiceSuiteAbstractDocumentFormatBuilder
         ?string $newPackageQuantityUnit = null,
         ?float $newPerPackageUnitQuantity = null,
         ?string $newPerPackageUnitQuantityUnit = null,
+    ): static
+    {
+        $this->traceMethodEnter(__METHOD__);
+
+        // TODO: Implement method.
+
+        $this->traceMethodExit(__METHOD__);
+
+        return $this;
+    }
+
+    /**
+     * Set the name of the position-level buyer requisitioner party
+     *
+     * @param  null|string $newName the full formal name under which the party is registered
+     * @return static
+     */
+    public function setDocumentPositionBuyerRequisitionerName(
+        ?string $newName = null
+    ): static
+    {
+        $this->traceMethodEnter(__METHOD__);
+
+        // TODO: Implement method.
+
+        $this->traceMethodExit(__METHOD__);
+
+        return $this;
+    }
+
+    /**
+     * Add a name of the position-level buyer requisitioner party
+     *
+     * @param  null|string $newName the full formal name under which the party is registered
+     * @return static
+     */
+    public function addDocumentPositionBuyerRequisitionerName(
+        ?string $newName = null
+    ): static
+    {
+        $this->traceMethodEnter(__METHOD__);
+
+        // TODO: Implement method.
+
+        $this->traceMethodExit(__METHOD__);
+
+        return $this;
+    }
+
+    /**
+     * Set a description of the position-level buyer requisitioner party
+     *
+     * @param  null|string $newDescription Additional information about the position-level buyer requisitioner party
+     * @return static
+     */
+    public function setDocumentPositionBuyerRequisitionerDescription(
+        ?string $newDescription = null
+    ): static
+    {
+        $this->traceMethodEnter(__METHOD__);
+
+        // TODO: Implement method.
+
+        $this->traceMethodExit(__METHOD__);
+
+        return $this;
+    }
+
+    /**
+     * Add a description of the position-level buyer requisitioner party
+     *
+     * @param  null|string $newDescription Additional information about the position-level buyer requisitioner party
+     * @return static
+     */
+    public function addDocumentPositionBuyerRequisitionerDescription(
+        ?string $newDescription = null
+    ): static
+    {
+        $this->traceMethodEnter(__METHOD__);
+
+        // TODO: Implement method.
+
+        $this->traceMethodExit(__METHOD__);
+
+        return $this;
+    }
+
+    /**
+     * Set the role code of the PositionBuyerRequisitioner trade party.
+     *
+     * @param  null|string $newRoleCode The role code (UNTDID 3035)
+     * @return static
+     */
+    public function setDocumentPositionBuyerRequisitionerRoleCode(
+        ?string $newRoleCode = null
+    ): static
+    {
+        $this->traceMethodEnter(__METHOD__);
+
+        // TODO: Implement method.
+
+        $this->traceMethodExit(__METHOD__);
+
+        return $this;
+    }
+
+    /**
+     * Add the role code of the PositionBuyerRequisitioner trade party.
+     *
+     * @param  null|string $newRoleCode Party role code (UNTDID 3035)
+     * @return static
+     */
+    public function addDocumentPositionBuyerRequisitionerRoleCode(
+        ?string $newRoleCode = null
+    ): static
+    {
+        $this->traceMethodEnter(__METHOD__);
+
+        // TODO: Implement method.
+
+        $this->traceMethodExit(__METHOD__);
+
+        return $this;
+    }
+
+    /**
+     * Set the ID of the position-level buyer requisitioner party
+     *
+     * @param  null|string $newId An identifier of the party. In many systems, identification is key information.
+     * @return static
+     */
+    public function setDocumentPositionBuyerRequisitionerId(
+        ?string $newId = null
+    ): static
+    {
+        $this->traceMethodEnter(__METHOD__);
+
+        // TODO: Implement method.
+
+        $this->traceMethodExit(__METHOD__);
+
+        return $this;
+    }
+
+    /**
+     * Add an ID to the position-level buyer requisitioner party
+     *
+     * @param  null|string $newId An identifier of the party. In many systems, identification is key information.
+     * @return static
+     */
+    public function addDocumentPositionBuyerRequisitionerId(
+        ?string $newId = null
+    ): static
+    {
+        $this->traceMethodEnter(__METHOD__);
+
+        // TODO: Implement method.
+
+        $this->traceMethodExit(__METHOD__);
+
+        return $this;
+    }
+
+    /**
+     * Set the Global ID of the position-level buyer requisitioner party
+     *
+     * @param  null|string $newGlobalId     a global identifier of the party
+     * @param  null|string $newGlobalIdType type of the global identifier of the party
+     * @return static
+     */
+    public function setDocumentPositionBuyerRequisitionerGlobalId(
+        ?string $newGlobalId = null,
+        ?string $newGlobalIdType = null
+    ): static
+    {
+        $this->traceMethodEnter(__METHOD__);
+
+        // TODO: Implement method.
+
+        $this->traceMethodExit(__METHOD__);
+
+        return $this;
+    }
+
+    /**
+     * Add an ID to the position-level buyer requisitioner party
+     *
+     * @param  null|string $newGlobalId     a global identifier of the party
+     * @param  null|string $newGlobalIdType type of the global identifier of the party
+     * @return static
+     */
+    public function addDocumentPositionBuyerRequisitionerGlobalId(
+        ?string $newGlobalId = null,
+        ?string $newGlobalIdType = null
+    ): static
+    {
+        $this->traceMethodEnter(__METHOD__);
+
+        // TODO: Implement method.
+
+        $this->traceMethodExit(__METHOD__);
+
+        return $this;
+    }
+
+    /**
+     * Set the Tax Registration of the position-level buyer requisitioner party
+     *
+     * @param  null|string $newTaxRegistrationType Type of tax identification number of the party (e.g. FC = Tax number or VA = Sales tax identification number).
+     * @param  null|string $newTaxRegistrationId   tax identification number
+     * @return static
+     */
+    public function setDocumentPositionBuyerRequisitionerTaxRegistration(
+        ?string $newTaxRegistrationType = null,
+        ?string $newTaxRegistrationId = null
+    ): static
+    {
+        $this->traceMethodEnter(__METHOD__);
+
+        // TODO: Implement method.
+
+        $this->traceMethodExit(__METHOD__);
+
+        return $this;
+    }
+
+    /**
+     * Add an Tax Registration to the position-level buyer requisitioner party
+     *
+     * @param  null|string $newTaxRegistrationType Type of tax identification number of the party (e.g. FC = Tax number or VA = Sales tax identification number).
+     * @param  null|string $newTaxRegistrationId   tax identification number
+     * @return static
+     */
+    public function addDocumentPositionBuyerRequisitionerTaxRegistration(
+        ?string $newTaxRegistrationType = null,
+        ?string $newTaxRegistrationId = null
+    ): static
+    {
+        $this->traceMethodEnter(__METHOD__);
+
+        // TODO: Implement method.
+
+        $this->traceMethodExit(__METHOD__);
+
+        return $this;
+    }
+
+    /**
+     * Set the address of the position-level buyer requisitioner party
+     *
+     * @param  null|string $newAddressLine1 The main line in the address. This is usually the street name and house number or the post office box.
+     * @param  null|string $newAddressLine2 Line 2 of the address. This is an additional address line in an address that can be used to provide additional details in addition to the main line.
+     * @param  null|string $newAddressLine3 Line 3 of the address. This is an additional address line in an address that can be used to provide additional details in addition to the main line.
+     * @param  null|string $newPostcode     zip code of the city or municipality in which the party's address is located
+     * @param  null|string $newCity         name of the city or municipality in which the party's address is located
+     * @param  null|string $newCountryId    country in which the party's address is located
+     * @param  null|string $newSubDivision  region or federal state in which the party's address is located
+     * @return static
+     */
+    public function setDocumentPositionBuyerRequisitionerAddress(
+        ?string $newAddressLine1 = null,
+        ?string $newAddressLine2 = null,
+        ?string $newAddressLine3 = null,
+        ?string $newPostcode = null,
+        ?string $newCity = null,
+        ?string $newCountryId = null,
+        ?string $newSubDivision = null
+    ): static
+    {
+        $this->traceMethodEnter(__METHOD__);
+
+        // TODO: Implement method.
+
+        $this->traceMethodExit(__METHOD__);
+
+        return $this;
+    }
+
+    /**
+     * Add an address to the position-level buyer requisitioner party
+     *
+     * @param  null|string $newAddressLine1 The main line in the address. This is usually the street name and house number or the post office box.
+     * @param  null|string $newAddressLine2 Line 2 of the address. This is an additional address line in an address that can be used to provide additional details in addition to the main line.
+     * @param  null|string $newAddressLine3 Line 3 of the address. This is an additional address line in an address that can be used to provide additional details in addition to the main line.
+     * @param  null|string $newPostcode     zip code of the city or municipality in which the party's address is located
+     * @param  null|string $newCity         name of the city or municipality in which the party's address is located
+     * @param  null|string $newCountryId    country in which the party's address is located
+     * @param  null|string $newSubDivision  region or federal state in which the party's address is located
+     * @return static
+     */
+    public function addDocumentPositionBuyerRequisitionerAddress(
+        ?string $newAddressLine1 = null,
+        ?string $newAddressLine2 = null,
+        ?string $newAddressLine3 = null,
+        ?string $newPostcode = null,
+        ?string $newCity = null,
+        ?string $newCountryId = null,
+        ?string $newSubDivision = null
+    ): static
+    {
+        $this->traceMethodEnter(__METHOD__);
+
+        // TODO: Implement method.
+
+        $this->traceMethodExit(__METHOD__);
+
+        return $this;
+    }
+
+    /**
+     * Set the legal information of the position-level buyer requisitioner party
+     *
+     * @param  null|string $newType type of the identification number of the legal registration of the party
+     * @param  null|string $newId   identification number of the legal registration of the party
+     * @param  null|string $newName name by which the party is known, if different from the party's name
+     * @return static
+     */
+    public function setDocumentPositionBuyerRequisitionerLegalOrganisation(
+        ?string $newType = null,
+        ?string $newId = null,
+        ?string $newName = null
+    ): static
+    {
+        $this->traceMethodEnter(__METHOD__);
+
+        // TODO: Implement method.
+
+        $this->traceMethodExit(__METHOD__);
+
+        return $this;
+    }
+
+    /**
+     * Add a legal information of the position-level buyer requisitioner party
+     *
+     * @param  null|string $newType type of the identification number of the legal registration of the party
+     * @param  null|string $newId   identification number of the legal registration of the party
+     * @param  null|string $newName name by which the party is known, if different from the party's name
+     * @return static
+     */
+    public function addDocumentPositionBuyerRequisitionerLegalOrganisation(
+        ?string $newType = null,
+        ?string $newId = null,
+        ?string $newName = null
+    ): static
+    {
+        $this->traceMethodEnter(__METHOD__);
+
+        // TODO: Implement method.
+
+        $this->traceMethodExit(__METHOD__);
+
+        return $this;
+    }
+
+    /**
+     * Set the contact information of the position-level buyer requisitioner party
+     *
+     * @param  null|string $newPersonName
+     * @param  null|string $newDepartmentName
+     * @param  null|string $newPhoneNumber
+     * @param  null|string $newFaxNumber
+     * @param  null|string $newEmailAddress
+     * @return static
+     */
+    public function setDocumentPositionBuyerRequisitionerContact(
+        ?string $newPersonName = null,
+        ?string $newDepartmentName = null,
+        ?string $newPhoneNumber = null,
+        ?string $newFaxNumber = null,
+        ?string $newEmailAddress = null
+    ): static
+    {
+        $this->traceMethodEnter(__METHOD__);
+
+        // TODO: Implement method.
+
+        $this->traceMethodExit(__METHOD__);
+
+        return $this;
+    }
+
+    /**
+     * Add contact information of the position-level buyer requisitioner party
+     *
+     * @param  null|string $newPersonName     name of contact person or department or office for the contact point
+     * @param  null|string $newDepartmentName name of the department for the contact point
+     * @param  null|string $newPhoneNumber    telephone number for the contact point
+     * @param  null|string $newFaxNumber      fax number of the contact point
+     * @param  null|string $newEmailAddress   E-Mail address of the contact point
+     * @return static
+     */
+    public function addDocumentPositionBuyerRequisitionerContact(
+        ?string $newPersonName = null,
+        ?string $newDepartmentName = null,
+        ?string $newPhoneNumber = null,
+        ?string $newFaxNumber = null,
+        ?string $newEmailAddress = null
+    ): static
+    {
+        $this->traceMethodEnter(__METHOD__);
+
+        // TODO: Implement method.
+
+        $this->traceMethodExit(__METHOD__);
+
+        return $this;
+    }
+
+    /**
+     * Set communication information of the position-level buyer requisitioner party
+     *
+     * @param  null|string $newType the type for the party's electronic address
+     * @param  null|string $newUri  the party's electronic address
+     * @return static
+     */
+    public function setDocumentPositionBuyerRequisitionerCommunication(
+        ?string $newType = null,
+        ?string $newUri = null
+    ): static
+    {
+        $this->traceMethodEnter(__METHOD__);
+
+        // TODO: Implement method.
+
+        $this->traceMethodExit(__METHOD__);
+
+        return $this;
+    }
+
+    /**
+     * Add a communication information of the position-level buyer requisitioner party
+     *
+     * @param  null|string $newType the type for the party's electronic address
+     * @param  null|string $newUri  the party's electronic address
+     * @return static
+     */
+    public function addDocumentPositionBuyerRequisitionerCommunication(
+        ?string $newType = null,
+        ?string $newUri = null
     ): static
     {
         $this->traceMethodEnter(__METHOD__);

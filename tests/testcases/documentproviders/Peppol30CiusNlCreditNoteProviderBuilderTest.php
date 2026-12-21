@@ -3128,6 +3128,116 @@ final class Peppol30CiusNlCreditNoteProviderBuilderTest extends TestCase
         $this->assertXPathNotExists('(/ns:CreditNote/cac:AccountingCustomerParty/cac:Party/cbc:EndpointID)[2]');
     }
 
+    public function testSetAddDocumentBuyerRequisitionerName(): void
+    {
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->setDocumentBuyerRequisitionerName('Requisitioner Name');
+        });
+
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->addDocumentBuyerRequisitionerName('Requisitioner Name');
+        });
+    }
+
+    public function testSetAddDocumentBuyerRequisitionerDescription(): void
+    {
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->setDocumentBuyerRequisitionerDescription('Requisitioner Description');
+        });
+
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->addDocumentBuyerRequisitionerDescription('Requisitioner Description');
+        });
+    }
+
+    public function testSetAddDocumentBuyerRequisitionerRoleCode(): void
+    {
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->setDocumentBuyerRequisitionerRoleCode('BY');
+        });
+
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->addDocumentBuyerRequisitionerRoleCode('BY');
+        });
+    }
+
+    public function testSetAddDocumentBuyerRequisitionerId(): void
+    {
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->setDocumentBuyerRequisitionerId('Requisitioner ID');
+        });
+
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->addDocumentBuyerRequisitionerId('Requisitioner ID');
+        });
+    }
+
+    public function testSetAddDocumentBuyerRequisitionerGlobalId(): void
+    {
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->setDocumentBuyerRequisitionerGlobalId('4000001000012', '0160');
+        });
+
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->addDocumentBuyerRequisitionerGlobalId('4000001000012', '0160');
+        });
+    }
+
+    public function testSetAddDocumentBuyerRequisitionerTaxRegistration(): void
+    {
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->setDocumentBuyerRequisitionerTaxRegistration('VA', 'DE123456789');
+        });
+
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->addDocumentBuyerRequisitionerTaxRegistration('VA', 'DE123456789');
+        });
+    }
+
+    public function testSetAddDocumentBuyerRequisitionerAddress(): void
+    {
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->setDocumentBuyerRequisitionerAddress('Address line 1', 'Address line 2', 'Address line 3', '12345', 'City', 'DE', 'Region');
+        });
+
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->addDocumentBuyerRequisitionerAddress('Address line 1', 'Address line 2', 'Address line 3', '12345', 'City', 'DE', 'Region');
+        });
+    }
+
+    public function testSetAddDocumentBuyerRequisitionerLegalOrganisation(): void
+    {
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->setDocumentBuyerRequisitionerLegalOrganisation('0002', '123456789', 'Requisitioner Organisation');
+        });
+
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->addDocumentBuyerRequisitionerLegalOrganisation('0002', '123456789', 'Requisitioner Organisation');
+        });
+    }
+
+    public function testSetAddDocumentBuyerRequisitionerContact(): void
+    {
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->setDocumentBuyerRequisitionerContact('Contact Person', 'Department', '+49123456', '+49123457', 'user@somewhere.all');
+        });
+
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->addDocumentBuyerRequisitionerContact('Contact Person', 'Department', '+49123456', '+49123457', 'user@somewhere.all');
+        });
+    }
+
+    public function testSetAddDocumentBuyerRequisitionerCommunication(): void
+    {
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->setDocumentBuyerRequisitionerCommunication('EM', 'user@somewhere.all');
+        });
+
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->addDocumentBuyerRequisitionerCommunication('EM', 'user@somewhere.all');
+        });
+    }
+
     public function testSetAddDocumentSellerTaxRepresentativeName(): void
     {
         $this->disableRenderXmlContent();
@@ -8930,6 +9040,18 @@ final class Peppol30CiusNlCreditNoteProviderBuilderTest extends TestCase
             static::$document->setDocumentPositionNetPriceTax('S', 'VAT', 1.0, 19.0, 'reason', 'reasoncode');
         });
 
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->addDocumentPositionNetPriceTax('S', 'VAT', 1.0, 19.0, 'reason', 'reasoncode');
+        });
+
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->setDocumentPositionNetPriceTax();
+        });
+
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->addDocumentPositionNetPriceTax();
+        });
+
         static::$document->setDocumentPositionNetPrice(1.0, 2.0, 'C62');
 
         $this->disableRenderXmlContent();
@@ -8945,6 +9067,10 @@ final class Peppol30CiusNlCreditNoteProviderBuilderTest extends TestCase
             static::$document->setDocumentPositionNetPriceTax('S', 'VAT', 1.0, 19.0, 'reason', 'reasoncode');
         });
 
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->addDocumentPositionNetPriceTax('S', 'VAT', 1.0, 19.0, 'reason', 'reasoncode');
+        });
+
         static::$document->setDocumentPositionNetPrice(3.0);
 
         $this->disableRenderXmlContent();
@@ -8958,6 +9084,22 @@ final class Peppol30CiusNlCreditNoteProviderBuilderTest extends TestCase
 
         $this->assertXmlWasNotChanged(static function (): void {
             static::$document->setDocumentPositionNetPriceTax('S', 'VAT', 1.0, 19.0, 'reason', 'reasoncode');
+        });
+
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->addDocumentPositionNetPriceTax('S', 'VAT', 1.0, 19.0, 'reason', 'reasoncode');
+        });
+
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->addDocumentPositionNetPriceTax('E', 'VAT', 0.0, 0.0, 'Tax exempt', 'VATEX-EU-132');
+        });
+
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->setDocumentPositionNetPriceTax();
+        });
+
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->addDocumentPositionNetPriceTax();
         });
 
         static::$document->setDocumentPositionNetPrice();
@@ -9020,6 +9162,116 @@ final class Peppol30CiusNlCreditNoteProviderBuilderTest extends TestCase
 
         $this->assertXPathNotExists('/ns:CreditNote/cac:CreditNoteLine/cbc:CreditedQuantity');
         $this->assertXPathNotExists('(/ns:CreditNote/cac:CreditNoteLine/cbc:CreditedQuantity)[2]');
+    }
+
+    public function testSetAddDocumentPositionBuyerRequisitionerName(): void
+    {
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->setDocumentPositionBuyerRequisitionerName('Requisitioner Name');
+        });
+
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->addDocumentPositionBuyerRequisitionerName('Requisitioner Name');
+        });
+    }
+
+    public function testSetAddDocumentPositionBuyerRequisitionerDescription(): void
+    {
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->setDocumentPositionBuyerRequisitionerDescription('Requisitioner Description');
+        });
+
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->addDocumentPositionBuyerRequisitionerDescription('Requisitioner Description');
+        });
+    }
+
+    public function testSetAddDocumentPositionBuyerRequisitionerRoleCode(): void
+    {
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->setDocumentPositionBuyerRequisitionerRoleCode('BY');
+        });
+
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->addDocumentPositionBuyerRequisitionerRoleCode('BY');
+        });
+    }
+
+    public function testSetAddDocumentPositionBuyerRequisitionerId(): void
+    {
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->setDocumentPositionBuyerRequisitionerId('Requisitioner ID');
+        });
+
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->addDocumentPositionBuyerRequisitionerId('Requisitioner ID');
+        });
+    }
+
+    public function testSetAddDocumentPositionBuyerRequisitionerGlobalId(): void
+    {
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->setDocumentPositionBuyerRequisitionerGlobalId('4000001000012', '0160');
+        });
+
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->addDocumentPositionBuyerRequisitionerGlobalId('4000001000012', '0160');
+        });
+    }
+
+    public function testSetAddDocumentPositionBuyerRequisitionerTaxRegistration(): void
+    {
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->setDocumentPositionBuyerRequisitionerTaxRegistration('VA', 'DE123456789');
+        });
+
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->addDocumentPositionBuyerRequisitionerTaxRegistration('VA', 'DE123456789');
+        });
+    }
+
+    public function testSetAddDocumentPositionBuyerRequisitionerAddress(): void
+    {
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->setDocumentPositionBuyerRequisitionerAddress('Address line 1', 'Address line 2', 'Address line 3', '12345', 'City', 'DE', 'Region');
+        });
+
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->addDocumentPositionBuyerRequisitionerAddress('Address line 1', 'Address line 2', 'Address line 3', '12345', 'City', 'DE', 'Region');
+        });
+    }
+
+    public function testSetAddDocumentPositionBuyerRequisitionerLegalOrganisation(): void
+    {
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->setDocumentPositionBuyerRequisitionerLegalOrganisation('0002', '123456789', 'Requisitioner Organisation');
+        });
+
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->addDocumentPositionBuyerRequisitionerLegalOrganisation('0002', '123456789', 'Requisitioner Organisation');
+        });
+    }
+
+    public function testSetAddDocumentPositionBuyerRequisitionerContact(): void
+    {
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->setDocumentPositionBuyerRequisitionerContact('Contact Person', 'Department', '+49123456', '+49123457', 'user@somewhere.all');
+        });
+
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->addDocumentPositionBuyerRequisitionerContact('Contact Person', 'Department', '+49123456', '+49123457', 'user@somewhere.all');
+        });
+    }
+
+    public function testSetAddDocumentPositionBuyerRequisitionerCommunication(): void
+    {
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->setDocumentPositionBuyerRequisitionerCommunication('EM', 'user@somewhere.all');
+        });
+
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->addDocumentPositionBuyerRequisitionerCommunication('EM', 'user@somewhere.all');
+        });
     }
 
     public function testSetAddDocumentPositionShipToName(): void

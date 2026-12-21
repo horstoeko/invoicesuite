@@ -3385,6 +3385,116 @@ final class ZfFxExtendedProviderBuilderTest extends TestCase
         $this->assertXPathNotExists('(/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:ApplicableHeaderTradeAgreement/ram:BuyerTradeParty/ram:URIUniversalCommunication/ram:URIID)[2]');
     }
 
+    public function testSetAddDocumentBuyerRequisitionerName(): void
+    {
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->setDocumentBuyerRequisitionerName('Requisitioner Name');
+        });
+
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->addDocumentBuyerRequisitionerName('Requisitioner Name');
+        });
+    }
+
+    public function testSetAddDocumentBuyerRequisitionerDescription(): void
+    {
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->setDocumentBuyerRequisitionerDescription('Requisitioner Description');
+        });
+
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->addDocumentBuyerRequisitionerDescription('Requisitioner Description');
+        });
+    }
+
+    public function testSetAddDocumentBuyerRequisitionerRoleCode(): void
+    {
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->setDocumentBuyerRequisitionerRoleCode('BY');
+        });
+
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->addDocumentBuyerRequisitionerRoleCode('BY');
+        });
+    }
+
+    public function testSetAddDocumentBuyerRequisitionerId(): void
+    {
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->setDocumentBuyerRequisitionerId('Requisitioner ID');
+        });
+
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->addDocumentBuyerRequisitionerId('Requisitioner ID');
+        });
+    }
+
+    public function testSetAddDocumentBuyerRequisitionerGlobalId(): void
+    {
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->setDocumentBuyerRequisitionerGlobalId('4000001000012', '0160');
+        });
+
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->addDocumentBuyerRequisitionerGlobalId('4000001000012', '0160');
+        });
+    }
+
+    public function testSetAddDocumentBuyerRequisitionerTaxRegistration(): void
+    {
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->setDocumentBuyerRequisitionerTaxRegistration('VA', 'DE123456789');
+        });
+
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->addDocumentBuyerRequisitionerTaxRegistration('VA', 'DE123456789');
+        });
+    }
+
+    public function testSetAddDocumentBuyerRequisitionerAddress(): void
+    {
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->setDocumentBuyerRequisitionerAddress('Address line 1', 'Address line 2', 'Address line 3', '12345', 'City', 'DE', 'Region');
+        });
+
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->addDocumentBuyerRequisitionerAddress('Address line 1', 'Address line 2', 'Address line 3', '12345', 'City', 'DE', 'Region');
+        });
+    }
+
+    public function testSetAddDocumentBuyerRequisitionerLegalOrganisation(): void
+    {
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->setDocumentBuyerRequisitionerLegalOrganisation('0002', '123456789', 'Requisitioner Organisation');
+        });
+
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->addDocumentBuyerRequisitionerLegalOrganisation('0002', '123456789', 'Requisitioner Organisation');
+        });
+    }
+
+    public function testSetAddDocumentBuyerRequisitionerContact(): void
+    {
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->setDocumentBuyerRequisitionerContact('Contact Person', 'Department', '+49123456', '+49123457', 'user@somewhere.all');
+        });
+
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->addDocumentBuyerRequisitionerContact('Contact Person', 'Department', '+49123456', '+49123457', 'user@somewhere.all');
+        });
+    }
+
+    public function testSetAddDocumentBuyerRequisitionerCommunication(): void
+    {
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->setDocumentBuyerRequisitionerCommunication('EM', 'user@somewhere.all');
+        });
+
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->addDocumentBuyerRequisitionerCommunication('EM', 'user@somewhere.all');
+        });
+    }
+
     public function testSetAddDocumentSellerTaxRepresentativeName(): void
     {
         $this->disableRenderXmlContent();
@@ -20129,6 +20239,10 @@ final class ZfFxExtendedProviderBuilderTest extends TestCase
         static::$document->setDocumentPositionNetPrice();
         static::$document->setDocumentPositionNetPriceTax('S', 'VAT', 1.0, 19.0, 'reason', 'reasoncode');
 
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->addDocumentPositionNetPriceTax('S', 'VAT', 1.0, 19.0, 'reason', 'reasoncode');
+        });
+
         $this->disableRenderXmlContent();
 
         $this->assertXPathNotExists('/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:IncludedSupplyChainTradeLineItem/ram:SpecifiedLineTradeAgreement/ram:NetPriceProductTradePrice/ram:ChargeAmount');
@@ -20191,6 +20305,7 @@ final class ZfFxExtendedProviderBuilderTest extends TestCase
         $this->assertXPathValue('/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:IncludedSupplyChainTradeLineItem/ram:SpecifiedLineTradeAgreement/ram:NetPriceProductTradePrice/ram:IncludedTradeTax/ram:CategoryCode', 'S');
         $this->assertXPathValue('/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:IncludedSupplyChainTradeLineItem/ram:SpecifiedLineTradeAgreement/ram:NetPriceProductTradePrice/ram:IncludedTradeTax/ram:ExemptionReasonCode', 'reasoncode');
         $this->assertXPathValue('/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:IncludedSupplyChainTradeLineItem/ram:SpecifiedLineTradeAgreement/ram:NetPriceProductTradePrice/ram:IncludedTradeTax/ram:RateApplicablePercent', '19.00');
+        $this->assertXPathNotExists('(/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:IncludedSupplyChainTradeLineItem/ram:SpecifiedLineTradeAgreement/ram:NetPriceProductTradePrice/ram:IncludedTradeTax)[2]');
 
         static::$document->setDocumentPositionNetPrice(4.0);
 
@@ -20204,6 +20319,56 @@ final class ZfFxExtendedProviderBuilderTest extends TestCase
         $this->assertXPathNotExists('/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:IncludedSupplyChainTradeLineItem/ram:SpecifiedLineTradeAgreement/ram:NetPriceProductTradePrice/ram:IncludedTradeTax/ram:CategoryCode');
         $this->assertXPathNotExists('/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:IncludedSupplyChainTradeLineItem/ram:SpecifiedLineTradeAgreement/ram:NetPriceProductTradePrice/ram:IncludedTradeTax/ram:ExemptionReasonCode');
         $this->assertXPathNotExists('/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:IncludedSupplyChainTradeLineItem/ram:SpecifiedLineTradeAgreement/ram:NetPriceProductTradePrice/ram:IncludedTradeTax/ram:RateApplicablePercent');
+
+        static::$document->addDocumentPositionNetPriceTax('S', 'VAT', 0.19, 19.0);
+
+        $this->disableRenderXmlContent();
+
+        $this->assertXPathValue('/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:IncludedSupplyChainTradeLineItem/ram:SpecifiedLineTradeAgreement/ram:NetPriceProductTradePrice/ram:IncludedTradeTax/ram:CalculatedAmount', '0.19');
+        $this->assertXPathValue('/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:IncludedSupplyChainTradeLineItem/ram:SpecifiedLineTradeAgreement/ram:NetPriceProductTradePrice/ram:IncludedTradeTax/ram:TypeCode', 'VAT');
+        $this->assertXPathValue('/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:IncludedSupplyChainTradeLineItem/ram:SpecifiedLineTradeAgreement/ram:NetPriceProductTradePrice/ram:IncludedTradeTax/ram:CategoryCode', 'S');
+        $this->assertXPathValue('/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:IncludedSupplyChainTradeLineItem/ram:SpecifiedLineTradeAgreement/ram:NetPriceProductTradePrice/ram:IncludedTradeTax/ram:RateApplicablePercent', '19.00');
+        $this->assertXPathNotExists('/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:IncludedSupplyChainTradeLineItem/ram:SpecifiedLineTradeAgreement/ram:NetPriceProductTradePrice/ram:IncludedTradeTax/ram:ExemptionReason');
+        $this->assertXPathNotExists('/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:IncludedSupplyChainTradeLineItem/ram:SpecifiedLineTradeAgreement/ram:NetPriceProductTradePrice/ram:IncludedTradeTax/ram:ExemptionReasonCode');
+        $this->assertXPathNotExists('(/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:IncludedSupplyChainTradeLineItem/ram:SpecifiedLineTradeAgreement/ram:NetPriceProductTradePrice/ram:IncludedTradeTax)[2]');
+
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->addDocumentPositionNetPriceTax();
+        });
+
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->addDocumentPositionNetPriceTax('S', 'VAT', null, 19.0);
+        });
+
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->addDocumentPositionNetPriceTax('S', 'VAT', 0.19, null);
+        });
+
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->addDocumentPositionNetPriceTax(null, 'VAT', 0.19, 19.0);
+        });
+
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->addDocumentPositionNetPriceTax('S', null, 0.19, 19.0);
+        });
+
+        static::$document->addDocumentPositionNetPriceTax('E', 'VAT', 0.0, 0.0, 'Tax exempt', 'VATEX-EU-132');
+
+        $this->disableRenderXmlContent();
+
+        $this->assertXPathValue('/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:IncludedSupplyChainTradeLineItem/ram:SpecifiedLineTradeAgreement/ram:NetPriceProductTradePrice/ram:IncludedTradeTax/ram:CalculatedAmount', '0.00');
+        $this->assertXPathValue('/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:IncludedSupplyChainTradeLineItem/ram:SpecifiedLineTradeAgreement/ram:NetPriceProductTradePrice/ram:IncludedTradeTax/ram:TypeCode', 'VAT');
+        $this->assertXPathValue('/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:IncludedSupplyChainTradeLineItem/ram:SpecifiedLineTradeAgreement/ram:NetPriceProductTradePrice/ram:IncludedTradeTax/ram:ExemptionReason', 'Tax exempt');
+        $this->assertXPathValue('/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:IncludedSupplyChainTradeLineItem/ram:SpecifiedLineTradeAgreement/ram:NetPriceProductTradePrice/ram:IncludedTradeTax/ram:CategoryCode', 'E');
+        $this->assertXPathValue('/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:IncludedSupplyChainTradeLineItem/ram:SpecifiedLineTradeAgreement/ram:NetPriceProductTradePrice/ram:IncludedTradeTax/ram:ExemptionReasonCode', 'VATEX-EU-132');
+        $this->assertXPathValue('/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:IncludedSupplyChainTradeLineItem/ram:SpecifiedLineTradeAgreement/ram:NetPriceProductTradePrice/ram:IncludedTradeTax/ram:RateApplicablePercent', '0.00');
+        $this->assertXPathNotExists('(/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:IncludedSupplyChainTradeLineItem/ram:SpecifiedLineTradeAgreement/ram:NetPriceProductTradePrice/ram:IncludedTradeTax)[2]');
+
+        static::$document->setDocumentPositionNetPriceTax();
+
+        $this->disableRenderXmlContent();
+
+        $this->assertXPathNotExists('/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:IncludedSupplyChainTradeLineItem/ram:SpecifiedLineTradeAgreement/ram:NetPriceProductTradePrice/ram:IncludedTradeTax');
     }
 
     public function testSetDocumentPositionQuantities(): void
@@ -20313,6 +20478,116 @@ final class ZfFxExtendedProviderBuilderTest extends TestCase
         $this->assertXPathNotExists('/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:IncludedSupplyChainTradeLineItem/ram:SpecifiedLineTradeDelivery/ram:ChargeFreeQuantity');
         $this->assertXPathNotExists('/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:IncludedSupplyChainTradeLineItem/ram:SpecifiedLineTradeDelivery/ram:PackageQuantity');
         $this->assertXPathNotExists('/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:IncludedSupplyChainTradeLineItem/ram:SpecifiedLineTradeDelivery/ram:PerPackageUnitQuantity');
+    }
+
+    public function testSetAddDocumentPositionBuyerRequisitionerName(): void
+    {
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->setDocumentPositionBuyerRequisitionerName('Requisitioner Name');
+        });
+
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->addDocumentPositionBuyerRequisitionerName('Requisitioner Name');
+        });
+    }
+
+    public function testSetAddDocumentPositionBuyerRequisitionerDescription(): void
+    {
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->setDocumentPositionBuyerRequisitionerDescription('Requisitioner Description');
+        });
+
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->addDocumentPositionBuyerRequisitionerDescription('Requisitioner Description');
+        });
+    }
+
+    public function testSetAddDocumentPositionBuyerRequisitionerRoleCode(): void
+    {
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->setDocumentPositionBuyerRequisitionerRoleCode('BY');
+        });
+
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->addDocumentPositionBuyerRequisitionerRoleCode('BY');
+        });
+    }
+
+    public function testSetAddDocumentPositionBuyerRequisitionerId(): void
+    {
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->setDocumentPositionBuyerRequisitionerId('Requisitioner ID');
+        });
+
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->addDocumentPositionBuyerRequisitionerId('Requisitioner ID');
+        });
+    }
+
+    public function testSetAddDocumentPositionBuyerRequisitionerGlobalId(): void
+    {
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->setDocumentPositionBuyerRequisitionerGlobalId('4000001000012', '0160');
+        });
+
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->addDocumentPositionBuyerRequisitionerGlobalId('4000001000012', '0160');
+        });
+    }
+
+    public function testSetAddDocumentPositionBuyerRequisitionerTaxRegistration(): void
+    {
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->setDocumentPositionBuyerRequisitionerTaxRegistration('VA', 'DE123456789');
+        });
+
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->addDocumentPositionBuyerRequisitionerTaxRegistration('VA', 'DE123456789');
+        });
+    }
+
+    public function testSetAddDocumentPositionBuyerRequisitionerAddress(): void
+    {
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->setDocumentPositionBuyerRequisitionerAddress('Address line 1', 'Address line 2', 'Address line 3', '12345', 'City', 'DE', 'Region');
+        });
+
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->addDocumentPositionBuyerRequisitionerAddress('Address line 1', 'Address line 2', 'Address line 3', '12345', 'City', 'DE', 'Region');
+        });
+    }
+
+    public function testSetAddDocumentPositionBuyerRequisitionerLegalOrganisation(): void
+    {
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->setDocumentPositionBuyerRequisitionerLegalOrganisation('0002', '123456789', 'Requisitioner Organisation');
+        });
+
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->addDocumentPositionBuyerRequisitionerLegalOrganisation('0002', '123456789', 'Requisitioner Organisation');
+        });
+    }
+
+    public function testSetAddDocumentPositionBuyerRequisitionerContact(): void
+    {
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->setDocumentPositionBuyerRequisitionerContact('Contact Person', 'Department', '+49123456', '+49123457', 'user@somewhere.all');
+        });
+
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->addDocumentPositionBuyerRequisitionerContact('Contact Person', 'Department', '+49123456', '+49123457', 'user@somewhere.all');
+        });
+    }
+
+    public function testSetAddDocumentPositionBuyerRequisitionerCommunication(): void
+    {
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->setDocumentPositionBuyerRequisitionerCommunication('EM', 'user@somewhere.all');
+        });
+
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->addDocumentPositionBuyerRequisitionerCommunication('EM', 'user@somewhere.all');
+        });
     }
 
     public function testSetAddDocumentPositionShipToName(): void

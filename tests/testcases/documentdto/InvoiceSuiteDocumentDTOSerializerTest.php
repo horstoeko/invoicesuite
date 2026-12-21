@@ -589,7 +589,7 @@ final class InvoiceSuiteDocumentDTOSerializerTest extends TestCase
         $quantity = new InvoiceSuiteQuantityDTO(2.0, 'C62');
         $price = new InvoiceSuitePriceDTO(50.0, $quantity);
         $grossPrice = new InvoiceSuitePriceGrossDTO(55.0, $quantity, [$allowanceCharge]);
-        $netPrice = new InvoiceSuitePriceNetDTO(50.0, $quantity, [$tax]);
+        $netPrice = new InvoiceSuitePriceNetDTO(50.0, $quantity, [$tax, new InvoiceSuiteTaxDTO('E', 'VAT', null, 0.0, 0.0, 'Tax exempt', 'VATEX-EU-132')]);
         $measure = new InvoiceSuiteMeasureDTO(2.5, 'KGM');
         $characteristic = new InvoiceSuiteProductCharacteristicDTO('Weight', '2.5', 'MASS', $measure);
         $classification = new InvoiceSuiteProductClassificationDTO('24102004', 'Storage rack', 'TST', '1.0');

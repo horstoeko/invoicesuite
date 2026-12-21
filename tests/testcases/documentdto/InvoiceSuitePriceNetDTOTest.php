@@ -20,10 +20,22 @@ final class InvoiceSuitePriceNetDTOTest extends TestCase
     public function testTaxesGetterAndSetter(): void
     {
         $invoiceSuitePriceNetDTO = new InvoiceSuitePriceNetDTO();
-        $taxesValue = [];
+        $taxesValue = [new InvoiceSuiteTaxDTO('S', 'VAT', null, 0.19, 19.0), new InvoiceSuiteTaxDTO('E', 'VAT', null, 0.0, 0.0, 'Tax exempt', 'VATEX-EU-132')];
         $invoiceSuitePriceNetDTO->setTaxes($taxesValue);
 
         $this->assertSame($taxesValue, $invoiceSuitePriceNetDTO->getTaxes());
+
+        $this->assertCount(2, $invoiceSuitePriceNetDTO->getTaxes());
+
+        $invoiceSuitePriceNetDTO->firstTax(function (InvoiceSuiteTaxDTO $tax): void {
+            $this->assertSame('S', $tax->getCategory());
+            $this->assertEqualsWithDelta(19.0, $tax->getPercent(), PHP_FLOAT_EPSILON);
+        });
+
+        $invoiceSuitePriceNetDTO->nextTax(function (InvoiceSuiteTaxDTO $tax): void {
+            $this->assertSame('E', $tax->getCategory());
+            $this->assertEqualsWithDelta(0.0, $tax->getPercent(), PHP_FLOAT_EPSILON);
+        });
     }
 
     public function testCollectionTaxIteratorsWithCallbacks(): void

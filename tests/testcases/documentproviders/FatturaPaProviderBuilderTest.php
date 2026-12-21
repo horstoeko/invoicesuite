@@ -495,6 +495,22 @@ final class FatturaPaProviderBuilderTest extends TestCase
         static::$document->setDocumentPositionProductDetails('PRODUCT-1', 'Product name', 'Ignored description', 'Ignored seller ID', 'Ignored buyer ID', 'Ignored global ID', 'Ignored global type', 'INTERNAL');
         static::$document->setDocumentPositionNetPrice(200.0, 2.0, 'H87');
         static::$document->setDocumentPositionNetPriceTax('S', 'VAT', 44.0, 22.0);
+
+        $this->assertXPathValue('/p:FatturaElettronica/FatturaElettronicaBody/DatiBeniServizi/DettaglioLinee/AliquotaIVA', '22.00');
+        $this->assertXPathNotExists('/p:FatturaElettronica/FatturaElettronicaBody/DatiBeniServizi/DettaglioLinee/Natura');
+        $this->assertXPathNotExists('(/p:FatturaElettronica/FatturaElettronicaBody/DatiBeniServizi/DettaglioLinee/AliquotaIVA)[2]');
+
+        static::$document->addDocumentPositionNetPriceTax('E', 'VAT', 0.0, 0.0, null, 'N4');
+
+        $this->assertXPathValue('/p:FatturaElettronica/FatturaElettronicaBody/DatiBeniServizi/DettaglioLinee/AliquotaIVA', '0.00');
+        $this->assertXPathValue('/p:FatturaElettronica/FatturaElettronicaBody/DatiBeniServizi/DettaglioLinee/Natura', 'N4');
+        $this->assertXPathNotExists('(/p:FatturaElettronica/FatturaElettronicaBody/DatiBeniServizi/DettaglioLinee/AliquotaIVA)[2]');
+        $this->assertXPathNotExists('(/p:FatturaElettronica/FatturaElettronicaBody/DatiBeniServizi/DettaglioLinee/Natura)[2]');
+
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->addDocumentPositionNetPriceTax();
+        });
+
         static::$document->setDocumentPositionQuantities(3.0, 'H87', 4.0, 'H87', 5.0, 'H87', 6.0, 'H87');
         static::$document->setDocumentPositionBillingPeriod(new DateTimeImmutable('2026-07-01'), new DateTimeImmutable('2026-07-15'), 'Ignored description');
         static::$document->addDocumentPositionBillingPeriod(new DateTimeImmutable('2026-07-02'), new DateTimeImmutable('2026-07-16'), 'Ignored description');
@@ -704,6 +720,86 @@ final class FatturaPaProviderBuilderTest extends TestCase
 
         $this->assertXmlWasNotChanged(static function (): void {
             static::$document->addDocumentBuyerContact('Test value', 'Test value', 'Test value', 'Test value', 'Test value');
+        });
+
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->setDocumentBuyerRequisitionerName('Requisitioner Name');
+        });
+
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->addDocumentBuyerRequisitionerName('Requisitioner Name');
+        });
+
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->setDocumentBuyerRequisitionerDescription('Requisitioner Description');
+        });
+
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->addDocumentBuyerRequisitionerDescription('Requisitioner Description');
+        });
+
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->setDocumentBuyerRequisitionerRoleCode('BY');
+        });
+
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->addDocumentBuyerRequisitionerRoleCode('BY');
+        });
+
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->setDocumentBuyerRequisitionerId('Requisitioner ID');
+        });
+
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->addDocumentBuyerRequisitionerId('Requisitioner ID');
+        });
+
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->setDocumentBuyerRequisitionerGlobalId('4000001000012', '0160');
+        });
+
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->addDocumentBuyerRequisitionerGlobalId('4000001000012', '0160');
+        });
+
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->setDocumentBuyerRequisitionerTaxRegistration('VA', 'DE123456789');
+        });
+
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->addDocumentBuyerRequisitionerTaxRegistration('VA', 'DE123456789');
+        });
+
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->setDocumentBuyerRequisitionerAddress('Address line 1', 'Address line 2', 'Address line 3', '12345', 'City', 'DE', 'Region');
+        });
+
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->addDocumentBuyerRequisitionerAddress('Address line 1', 'Address line 2', 'Address line 3', '12345', 'City', 'DE', 'Region');
+        });
+
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->setDocumentBuyerRequisitionerLegalOrganisation('0002', '123456789', 'Requisitioner Organisation');
+        });
+
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->addDocumentBuyerRequisitionerLegalOrganisation('0002', '123456789', 'Requisitioner Organisation');
+        });
+
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->setDocumentBuyerRequisitionerContact('Contact Person', 'Department', '+49123456', '+49123457', 'user@somewhere.all');
+        });
+
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->addDocumentBuyerRequisitionerContact('Contact Person', 'Department', '+49123456', '+49123457', 'user@somewhere.all');
+        });
+
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->setDocumentBuyerRequisitionerCommunication('EM', 'user@somewhere.all');
+        });
+
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->addDocumentBuyerRequisitionerCommunication('EM', 'user@somewhere.all');
         });
 
         $this->assertXmlWasNotChanged(static function (): void {
@@ -1792,6 +1888,86 @@ final class FatturaPaProviderBuilderTest extends TestCase
 
         $this->assertXmlWasNotChanged(static function (): void {
             static::$document->addDocumentPositionGrossPriceAllowanceCharge(1.0, true, 1.0, 1.0, 'Test value', 'Test value');
+        });
+
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->setDocumentPositionBuyerRequisitionerName('Requisitioner Name');
+        });
+
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->addDocumentPositionBuyerRequisitionerName('Requisitioner Name');
+        });
+
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->setDocumentPositionBuyerRequisitionerDescription('Requisitioner Description');
+        });
+
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->addDocumentPositionBuyerRequisitionerDescription('Requisitioner Description');
+        });
+
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->setDocumentPositionBuyerRequisitionerRoleCode('BY');
+        });
+
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->addDocumentPositionBuyerRequisitionerRoleCode('BY');
+        });
+
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->setDocumentPositionBuyerRequisitionerId('Requisitioner ID');
+        });
+
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->addDocumentPositionBuyerRequisitionerId('Requisitioner ID');
+        });
+
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->setDocumentPositionBuyerRequisitionerGlobalId('4000001000012', '0160');
+        });
+
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->addDocumentPositionBuyerRequisitionerGlobalId('4000001000012', '0160');
+        });
+
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->setDocumentPositionBuyerRequisitionerTaxRegistration('VA', 'DE123456789');
+        });
+
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->addDocumentPositionBuyerRequisitionerTaxRegistration('VA', 'DE123456789');
+        });
+
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->setDocumentPositionBuyerRequisitionerAddress('Address line 1', 'Address line 2', 'Address line 3', '12345', 'City', 'DE', 'Region');
+        });
+
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->addDocumentPositionBuyerRequisitionerAddress('Address line 1', 'Address line 2', 'Address line 3', '12345', 'City', 'DE', 'Region');
+        });
+
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->setDocumentPositionBuyerRequisitionerLegalOrganisation('0002', '123456789', 'Requisitioner Organisation');
+        });
+
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->addDocumentPositionBuyerRequisitionerLegalOrganisation('0002', '123456789', 'Requisitioner Organisation');
+        });
+
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->setDocumentPositionBuyerRequisitionerContact('Contact Person', 'Department', '+49123456', '+49123457', 'user@somewhere.all');
+        });
+
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->addDocumentPositionBuyerRequisitionerContact('Contact Person', 'Department', '+49123456', '+49123457', 'user@somewhere.all');
+        });
+
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->setDocumentPositionBuyerRequisitionerCommunication('EM', 'user@somewhere.all');
+        });
+
+        $this->assertXmlWasNotChanged(static function (): void {
+            static::$document->addDocumentPositionBuyerRequisitionerCommunication('EM', 'user@somewhere.all');
         });
 
         $this->assertXmlWasNotChanged(static function (): void {

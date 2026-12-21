@@ -58,6 +58,13 @@ trait HandlesReaderPointers
         InvoiceSuitePointerUtils::resetSingle('documentbuyerlegalorganisation');
         InvoiceSuitePointerUtils::resetSingle('documentbuyercontact');
         InvoiceSuitePointerUtils::resetSingle('documentbuyerecommunication');
+        InvoiceSuitePointerUtils::resetSingle('documentbuyerrequisitionerid');
+        InvoiceSuitePointerUtils::resetSingle('documentbuyerrequisitionerglobalid');
+        InvoiceSuitePointerUtils::resetSingle('documentbuyerrequisitionertaxregistration');
+        InvoiceSuitePointerUtils::resetSingle('documentbuyerrequisitioneraddress');
+        InvoiceSuitePointerUtils::resetSingle('documentbuyerrequisitionerlegalorganisation');
+        InvoiceSuitePointerUtils::resetSingle('documentbuyerrequisitionercontact');
+        InvoiceSuitePointerUtils::resetSingle('documentbuyerrequisitionerecommunication');
         InvoiceSuitePointerUtils::resetSingle('documentsellertaxrepresentativeid');
         InvoiceSuitePointerUtils::resetSingle('documentsellertaxrepresentativeglobalid');
         InvoiceSuitePointerUtils::resetSingle('documentsellertaxrepresentativetaxregistration');
@@ -181,6 +188,14 @@ trait HandlesReaderPointers
         InvoiceSuitePointerUtils::resetSingle('documentpositioninvoicereference');
         InvoiceSuitePointerUtils::resetSingle('documentpositionadditionalobjectreference');
         InvoiceSuitePointerUtils::resetSingle('documentpositiongrosspriceallowancecharge');
+        InvoiceSuitePointerUtils::resetSingle('documentpositionnetpricetax');
+        InvoiceSuitePointerUtils::resetSingle('documentpositionbuyerrequisitionerid');
+        InvoiceSuitePointerUtils::resetSingle('documentpositionbuyerrequisitionerglobalid');
+        InvoiceSuitePointerUtils::resetSingle('documentpositionbuyerrequisitionertaxregistration');
+        InvoiceSuitePointerUtils::resetSingle('documentpositionbuyerrequisitioneraddress');
+        InvoiceSuitePointerUtils::resetSingle('documentpositionbuyerrequisitionerlegalorganisation');
+        InvoiceSuitePointerUtils::resetSingle('documentpositionbuyerrequisitionercontact');
+        InvoiceSuitePointerUtils::resetSingle('documentpositionbuyerrequisitionerecommunication');
         InvoiceSuitePointerUtils::resetSingle('documentpositionshiptoid');
         InvoiceSuitePointerUtils::resetSingle('documentpositionshiptoglobalid');
         InvoiceSuitePointerUtils::resetSingle('documentpositionshiptotaxregistration');

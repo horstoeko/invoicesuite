@@ -1164,6 +1164,269 @@ abstract class InvoiceSuiteAbstractDocumentBaseReader
     ): static;
 
     /**
+     * Get the name of the buyer requisitioner party
+     *
+     * @param  null|string $newName the full formal name under which the party is registered
+     * @return static
+     *
+     * @param-out null|string $newName
+     */
+    abstract public function getDocumentBuyerRequisitionerName(
+        ?string &$newName
+    ): static;
+
+    /**
+     * Get the description of the buyer requisitioner party
+     *
+     * @param  null|string $newDescription Additional information about the buyer requisitioner party
+     * @return static
+     *
+     * @param-out null|string $newDescription
+     */
+    abstract public function getDocumentBuyerRequisitionerDescription(
+        ?string &$newDescription
+    ): static;
+
+    /**
+     * Get the role code of the BuyerRequisitioner trade party.
+     *
+     * @param  null|string $newRoleCode The role code (UNTDID 3035)
+     * @return static
+     *
+     * @param-out null|string $newRoleCode
+     */
+    abstract public function getDocumentBuyerRequisitionerRoleCode(
+        ?string &$newRoleCode
+    ): static;
+
+    /**
+     * Go to the first ID of the buyer requisitioner party
+     *
+     * @return bool
+     */
+    abstract public function firstDocumentBuyerRequisitionerId(): bool;
+
+    /**
+     * Go to the next ID of the buyer requisitioner party
+     *
+     * @return bool
+     */
+    abstract public function nextDocumentBuyerRequisitionerId(): bool;
+
+    /**
+     * Get the ID of the buyer requisitioner party
+     *
+     * @param  null|string $newId An identifier of the party. In many systems, identification is key information.
+     * @return static
+     *
+     * @param-out null|string $newId
+     */
+    abstract public function getDocumentBuyerRequisitionerId(
+        ?string &$newId
+    ): static;
+
+    /**
+     * Go to the first global ID of the buyer requisitioner party
+     *
+     * @return bool
+     */
+    abstract public function firstDocumentBuyerRequisitionerGlobalId(): bool;
+
+    /**
+     * Go to the next global ID of the buyer requisitioner party
+     *
+     * @return bool
+     */
+    abstract public function nextDocumentBuyerRequisitionerGlobalId(): bool;
+
+    /**
+     * Get the Global ID of the buyer requisitioner party
+     *
+     * @param  null|string $newGlobalId     a global identifier of the party
+     * @param  null|string $newGlobalIdType type of the global identifier of the party
+     * @return static
+     *
+     * @param-out null|string $newGlobalId
+     * @param-out null|string $newGlobalIdType
+     */
+    abstract public function getDocumentBuyerRequisitionerGlobalId(
+        ?string &$newGlobalId,
+        ?string &$newGlobalIdType
+    ): static;
+
+    /**
+     * Go to the first Tax Registration of the buyer requisitioner party
+     *
+     * @return bool
+     */
+    abstract public function firstDocumentBuyerRequisitionerTaxRegistration(): bool;
+
+    /**
+     * Go to the next Tax Registration of the buyer requisitioner party
+     *
+     * @return bool
+     */
+    abstract public function nextDocumentBuyerRequisitionerTaxRegistration(): bool;
+
+    /**
+     * Get the Tax Registration of the buyer requisitioner party
+     *
+     * @param  null|string $newTaxRegistrationType Type of tax identification number of the party (e.g. FC = Tax number or VA = Sales tax identification number).
+     * @param  null|string $newTaxRegistrationId   tax identification number
+     * @return static
+     *
+     * @param-out null|string $newTaxRegistrationType
+     * @param-out null|string $newTaxRegistrationId
+     */
+    abstract public function getDocumentBuyerRequisitionerTaxRegistration(
+        ?string &$newTaxRegistrationType,
+        ?string &$newTaxRegistrationId
+    ): static;
+
+    /**
+     * Go to the first address of the buyer requisitioner party
+     *
+     * @return bool
+     */
+    abstract public function firstDocumentBuyerRequisitionerAddress(): bool;
+
+    /**
+     * Go to the next address of the buyer requisitioner party
+     *
+     * @return bool
+     */
+    abstract public function nextDocumentBuyerRequisitionerAddress(): bool;
+
+    /**
+     * Get the address of the buyer requisitioner party
+     *
+     * @param  null|string $newAddressLine1 The main line in the address. This is usually the street name and house number or the post office box.
+     * @param  null|string $newAddressLine2 Line 2 of the address. This is an additional address line in an address that can be used to provide additional details in addition to the main line.
+     * @param  null|string $newAddressLine3 Line 3 of the address. This is an additional address line in an address that can be used to provide additional details in addition to the main line.
+     * @param  null|string $newPostcode     zip code of the city or municipality in which the party's address is located
+     * @param  null|string $newCity         name of the city or municipality in which the party's address is located
+     * @param  null|string $newCountryId    country in which the party's address is located
+     * @param  null|string $newSubDivision  region or federal state in which the party's address is located
+     * @return static
+     *
+     * @param-out null|string $newAddressLine1
+     * @param-out null|string $newAddressLine2
+     * @param-out null|string $newAddressLine3
+     * @param-out null|string $newPostcode
+     * @param-out null|string $newCity
+     * @param-out null|string $newCountryId
+     * @param-out null|string $newSubDivision
+     */
+    abstract public function getDocumentBuyerRequisitionerAddress(
+        ?string &$newAddressLine1,
+        ?string &$newAddressLine2,
+        ?string &$newAddressLine3,
+        ?string &$newPostcode,
+        ?string &$newCity,
+        ?string &$newCountryId,
+        ?string &$newSubDivision
+    ): static;
+
+    /**
+     * Go to the first the legal information of the buyer requisitioner party
+     *
+     * @return bool
+     */
+    abstract public function firstDocumentBuyerRequisitionerLegalOrganisation(): bool;
+
+    /**
+     * Go to the next the legal information of the buyer requisitioner party
+     *
+     * @return bool
+     */
+    abstract public function nextDocumentBuyerRequisitionerLegalOrganisation(): bool;
+
+    /**
+     * Get the legal information of the buyer requisitioner party
+     *
+     * @param  null|string $newType type of the identification number of the legal registration of the party
+     * @param  null|string $newId   identification number of the legal registration of the party
+     * @param  null|string $newName name by which the party is known, if different from the party's name
+     * @return static
+     *
+     * @param-out null|string $newType
+     * @param-out null|string $newId
+     * @param-out null|string $newName
+     */
+    abstract public function getDocumentBuyerRequisitionerLegalOrganisation(
+        ?string &$newType,
+        ?string &$newId,
+        ?string &$newName
+    ): static;
+
+    /**
+     * Go to the first contact information of the buyer requisitioner party
+     *
+     * @return bool
+     */
+    abstract public function firstDocumentBuyerRequisitionerContact(): bool;
+
+    /**
+     * Go to the next contact information of the buyer requisitioner party
+     *
+     * @return bool
+     */
+    abstract public function nextDocumentBuyerRequisitionerContact(): bool;
+
+    /**
+     * Get the contact information of the buyer requisitioner party
+     *
+     * @param  null|string $newPersonName     name of contact person or department or office for the contact point
+     * @param  null|string $newDepartmentName name of the department for the contact point
+     * @param  null|string $newPhoneNumber    telephone number for the contact point
+     * @param  null|string $newFaxNumber      fax number of the contact point
+     * @param  null|string $newEmailAddress   E-Mail address of the contact point
+     * @return static
+     *
+     * @param-out null|string $newPersonName
+     * @param-out null|string $newDepartmentName
+     * @param-out null|string $newPhoneNumber
+     * @param-out null|string $newFaxNumber
+     * @param-out null|string $newEmailAddress
+     */
+    abstract public function getDocumentBuyerRequisitionerContact(
+        ?string &$newPersonName,
+        ?string &$newDepartmentName,
+        ?string &$newPhoneNumber,
+        ?string &$newFaxNumber,
+        ?string &$newEmailAddress
+    ): static;
+
+    /**
+     * Go to the first communication information of the buyer requisitioner party
+     *
+     * @return bool
+     */
+    abstract public function firstDocumentBuyerRequisitionerCommunication(): bool;
+
+    /**
+     * Go to the next communication information of the buyer requisitioner party
+     *
+     * @return bool
+     */
+    abstract public function nextDocumentBuyerRequisitionerCommunication(): bool;
+
+    /**
+     * Get communication information of the buyer requisitioner party
+     *
+     * @param  null|string $newType the type for the party's electronic address
+     * @param  null|string $newUri  the party's electronic address
+     * @return static
+     *
+     * @param-out null|string $newType
+     * @param-out null|string $newUri
+     */
+    abstract public function getDocumentBuyerRequisitionerCommunication(
+        ?string &$newType,
+        ?string &$newUri
+    ): static;
+
+    /**
      * Get the name of the seller's tax representative party
      *
      * @param  null|string $newName the full formal name under which the party is registered
@@ -5509,6 +5772,20 @@ abstract class InvoiceSuiteAbstractDocumentBaseReader
     ): static;
 
     /**
+     * Go to the first position's net price included tax from latest position
+     *
+     * @return bool
+     */
+    abstract public function firstDocumentPositionNetPriceTax(): bool;
+
+    /**
+     * Go to the next position's net price included tax from latest position
+     *
+     * @return bool
+     */
+    abstract public function nextDocumentPositionNetPriceTax(): bool;
+
+    /**
      * Get the position's net price included tax from latest position
      *
      * @param  null|string $newTaxCategory         Coded description of the tax category
@@ -5566,6 +5843,269 @@ abstract class InvoiceSuiteAbstractDocumentBaseReader
         ?string &$newPackageQuantityUnit,
         ?float &$newPerPackageUnitQuantity,
         ?string &$newPerPackageUnitQuantityUnit,
+    ): static;
+
+    /**
+     * Get the name of the position-level buyer requisitioner party
+     *
+     * @param  null|string $newName the full formal name under which the party is registered
+     * @return static
+     *
+     * @param-out null|string $newName
+     */
+    abstract public function getDocumentPositionBuyerRequisitionerName(
+        ?string &$newName
+    ): static;
+
+    /**
+     * Get the description of the position-level buyer requisitioner party
+     *
+     * @param  null|string $newDescription Additional information about the position-level buyer requisitioner party
+     * @return static
+     *
+     * @param-out null|string $newDescription
+     */
+    abstract public function getDocumentPositionBuyerRequisitionerDescription(
+        ?string &$newDescription
+    ): static;
+
+    /**
+     * Get the role code of the PositionBuyerRequisitioner trade party.
+     *
+     * @param  null|string $newRoleCode The role code (UNTDID 3035)
+     * @return static
+     *
+     * @param-out null|string $newRoleCode
+     */
+    abstract public function getDocumentPositionBuyerRequisitionerRoleCode(
+        ?string &$newRoleCode
+    ): static;
+
+    /**
+     * Go to the first ID of the position-level buyer requisitioner party
+     *
+     * @return bool
+     */
+    abstract public function firstDocumentPositionBuyerRequisitionerId(): bool;
+
+    /**
+     * Go to the next ID of the position-level buyer requisitioner party
+     *
+     * @return bool
+     */
+    abstract public function nextDocumentPositionBuyerRequisitionerId(): bool;
+
+    /**
+     * Get the ID of the position-level buyer requisitioner party
+     *
+     * @param  null|string $newId An identifier of the party. In many systems, identification is key information.
+     * @return static
+     *
+     * @param-out null|string $newId
+     */
+    abstract public function getDocumentPositionBuyerRequisitionerId(
+        ?string &$newId
+    ): static;
+
+    /**
+     * Go to the first global ID of the position-level buyer requisitioner party
+     *
+     * @return bool
+     */
+    abstract public function firstDocumentPositionBuyerRequisitionerGlobalId(): bool;
+
+    /**
+     * Go to the next global ID of the position-level buyer requisitioner party
+     *
+     * @return bool
+     */
+    abstract public function nextDocumentPositionBuyerRequisitionerGlobalId(): bool;
+
+    /**
+     * Get the Global ID of the position-level buyer requisitioner party
+     *
+     * @param  null|string $newGlobalId     a global identifier of the party
+     * @param  null|string $newGlobalIdType type of the global identifier of the party
+     * @return static
+     *
+     * @param-out null|string $newGlobalId
+     * @param-out null|string $newGlobalIdType
+     */
+    abstract public function getDocumentPositionBuyerRequisitionerGlobalId(
+        ?string &$newGlobalId,
+        ?string &$newGlobalIdType
+    ): static;
+
+    /**
+     * Go to the first Tax Registration of the position-level buyer requisitioner party
+     *
+     * @return bool
+     */
+    abstract public function firstDocumentPositionBuyerRequisitionerTaxRegistration(): bool;
+
+    /**
+     * Go to the next Tax Registration of the position-level buyer requisitioner party
+     *
+     * @return bool
+     */
+    abstract public function nextDocumentPositionBuyerRequisitionerTaxRegistration(): bool;
+
+    /**
+     * Get the Tax Registration of the position-level buyer requisitioner party
+     *
+     * @param  null|string $newTaxRegistrationType Type of tax identification number of the party (e.g. FC = Tax number or VA = Sales tax identification number).
+     * @param  null|string $newTaxRegistrationId   tax identification number
+     * @return static
+     *
+     * @param-out null|string $newTaxRegistrationType
+     * @param-out null|string $newTaxRegistrationId
+     */
+    abstract public function getDocumentPositionBuyerRequisitionerTaxRegistration(
+        ?string &$newTaxRegistrationType,
+        ?string &$newTaxRegistrationId
+    ): static;
+
+    /**
+     * Go to the first address of the position-level buyer requisitioner party
+     *
+     * @return bool
+     */
+    abstract public function firstDocumentPositionBuyerRequisitionerAddress(): bool;
+
+    /**
+     * Go to the next address of the position-level buyer requisitioner party
+     *
+     * @return bool
+     */
+    abstract public function nextDocumentPositionBuyerRequisitionerAddress(): bool;
+
+    /**
+     * Get the address of the position-level buyer requisitioner party
+     *
+     * @param  null|string $newAddressLine1 The main line in the address. This is usually the street name and house number or the post office box.
+     * @param  null|string $newAddressLine2 Line 2 of the address. This is an additional address line in an address that can be used to provide additional details in addition to the main line.
+     * @param  null|string $newAddressLine3 Line 3 of the address. This is an additional address line in an address that can be used to provide additional details in addition to the main line.
+     * @param  null|string $newPostcode     zip code of the city or municipality in which the party's address is located
+     * @param  null|string $newCity         name of the city or municipality in which the party's address is located
+     * @param  null|string $newCountryId    country in which the party's address is located
+     * @param  null|string $newSubDivision  region or federal state in which the party's address is located
+     * @return static
+     *
+     * @param-out null|string $newAddressLine1
+     * @param-out null|string $newAddressLine2
+     * @param-out null|string $newAddressLine3
+     * @param-out null|string $newPostcode
+     * @param-out null|string $newCity
+     * @param-out null|string $newCountryId
+     * @param-out null|string $newSubDivision
+     */
+    abstract public function getDocumentPositionBuyerRequisitionerAddress(
+        ?string &$newAddressLine1,
+        ?string &$newAddressLine2,
+        ?string &$newAddressLine3,
+        ?string &$newPostcode,
+        ?string &$newCity,
+        ?string &$newCountryId,
+        ?string &$newSubDivision
+    ): static;
+
+    /**
+     * Go to the first the legal information of the position-level buyer requisitioner party
+     *
+     * @return bool
+     */
+    abstract public function firstDocumentPositionBuyerRequisitionerLegalOrganisation(): bool;
+
+    /**
+     * Go to the next the legal information of the position-level buyer requisitioner party
+     *
+     * @return bool
+     */
+    abstract public function nextDocumentPositionBuyerRequisitionerLegalOrganisation(): bool;
+
+    /**
+     * Get the legal information of the position-level buyer requisitioner party
+     *
+     * @param  null|string $newType type of the identification number of the legal registration of the party
+     * @param  null|string $newId   identification number of the legal registration of the party
+     * @param  null|string $newName name by which the party is known, if different from the party's name
+     * @return static
+     *
+     * @param-out null|string $newType
+     * @param-out null|string $newId
+     * @param-out null|string $newName
+     */
+    abstract public function getDocumentPositionBuyerRequisitionerLegalOrganisation(
+        ?string &$newType,
+        ?string &$newId,
+        ?string &$newName
+    ): static;
+
+    /**
+     * Go to the first contact information of the position-level buyer requisitioner party
+     *
+     * @return bool
+     */
+    abstract public function firstDocumentPositionBuyerRequisitionerContact(): bool;
+
+    /**
+     * Go to the next contact information of the position-level buyer requisitioner party
+     *
+     * @return bool
+     */
+    abstract public function nextDocumentPositionBuyerRequisitionerContact(): bool;
+
+    /**
+     * Get the contact information of the position-level buyer requisitioner party
+     *
+     * @param  null|string $newPersonName     name of contact person or department or office for the contact point
+     * @param  null|string $newDepartmentName name of the department for the contact point
+     * @param  null|string $newPhoneNumber    telephone number for the contact point
+     * @param  null|string $newFaxNumber      fax number of the contact point
+     * @param  null|string $newEmailAddress   E-Mail address of the contact point
+     * @return static
+     *
+     * @param-out null|string $newPersonName
+     * @param-out null|string $newDepartmentName
+     * @param-out null|string $newPhoneNumber
+     * @param-out null|string $newFaxNumber
+     * @param-out null|string $newEmailAddress
+     */
+    abstract public function getDocumentPositionBuyerRequisitionerContact(
+        ?string &$newPersonName,
+        ?string &$newDepartmentName,
+        ?string &$newPhoneNumber,
+        ?string &$newFaxNumber,
+        ?string &$newEmailAddress
+    ): static;
+
+    /**
+     * Go to the first communication information of the position-level buyer requisitioner party
+     *
+     * @return bool
+     */
+    abstract public function firstDocumentPositionBuyerRequisitionerCommunication(): bool;
+
+    /**
+     * Go to the next communication information of the position-level buyer requisitioner party
+     *
+     * @return bool
+     */
+    abstract public function nextDocumentPositionBuyerRequisitionerCommunication(): bool;
+
+    /**
+     * Get communication information of the position-level buyer requisitioner party
+     *
+     * @param  null|string $newType the type for the party's electronic address
+     * @param  null|string $newUri  the party's electronic address
+     * @return static
+     *
+     * @param-out null|string $newType
+     * @param-out null|string $newUri
+     */
+    abstract public function getDocumentPositionBuyerRequisitionerCommunication(
+        ?string &$newType,
+        ?string &$newUri
     ): static;
 
     /**

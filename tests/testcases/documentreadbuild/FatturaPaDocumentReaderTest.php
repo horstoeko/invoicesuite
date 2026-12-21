@@ -508,6 +508,7 @@ final class FatturaPaDocumentReaderTest extends TestCase
         $this->assertEqualsWithDelta(1.0, $newNetPriceBasisQuantity, PHP_FLOAT_EPSILON);
         $this->assertSame('H87', $newNetPriceBasisQuantityUnit);
 
+        $this->assertTrue(static::$document->firstDocumentPositionNetPriceTax());
         static::$document->getDocumentPositionNetPriceTax($newTaxCategory, $newTaxType, $newTaxAmount, $newTaxPercent, $newExemptionReason, $newExemptionReasonCode);
 
         $this->assertSame('VAT', $newTaxCategory);
@@ -516,6 +517,8 @@ final class FatturaPaDocumentReaderTest extends TestCase
         $this->assertEqualsWithDelta(22.0, $newTaxPercent, PHP_FLOAT_EPSILON);
         $this->assertNull($newExemptionReason);
         $this->assertNull($newExemptionReasonCode);
+
+        $this->assertFalse(static::$document->nextDocumentPositionNetPriceTax());
 
         static::$document->getDocumentPositionQuantities($newQuantity, $newQuantityUnit, $newChargeFreeQuantity, $newChargeFreeQuantityUnit, $newPackageQuantity, $newPackageQuantityUnit, $newPerPackageUnitQuantity, $newPerPackageUnitQuantityUnit);
 
@@ -613,6 +616,7 @@ final class FatturaPaDocumentReaderTest extends TestCase
         $this->assertEqualsWithDelta(1.0, $newNetPriceBasisQuantity, PHP_FLOAT_EPSILON);
         $this->assertSame('H87', $newNetPriceBasisQuantityUnit);
 
+        $this->assertTrue(static::$document->firstDocumentPositionNetPriceTax());
         static::$document->getDocumentPositionNetPriceTax($newTaxCategory, $newTaxType, $newTaxAmount, $newTaxPercent, $newExemptionReason, $newExemptionReasonCode);
 
         $this->assertSame('VAT', $newTaxCategory);
@@ -621,6 +625,8 @@ final class FatturaPaDocumentReaderTest extends TestCase
         $this->assertEqualsWithDelta(22.0, $newTaxPercent, PHP_FLOAT_EPSILON);
         $this->assertNull($newExemptionReason);
         $this->assertNull($newExemptionReasonCode);
+
+        $this->assertFalse(static::$document->nextDocumentPositionNetPriceTax());
 
         static::$document->getDocumentPositionQuantities($newQuantity, $newQuantityUnit, $newChargeFreeQuantity, $newChargeFreeQuantityUnit, $newPackageQuantity, $newPackageQuantityUnit, $newPerPackageUnitQuantity, $newPerPackageUnitQuantityUnit);
 
@@ -1619,6 +1625,20 @@ final class FatturaPaDocumentReaderTest extends TestCase
         $this->assertFalse(static::$document->nextDocumentBuyerLegalOrganisation());
         $this->assertFalse(static::$document->firstDocumentBuyerContact());
         $this->assertFalse(static::$document->nextDocumentBuyerContact());
+        $this->assertFalse(static::$document->firstDocumentBuyerRequisitionerId());
+        $this->assertFalse(static::$document->nextDocumentBuyerRequisitionerId());
+        $this->assertFalse(static::$document->firstDocumentBuyerRequisitionerGlobalId());
+        $this->assertFalse(static::$document->nextDocumentBuyerRequisitionerGlobalId());
+        $this->assertFalse(static::$document->firstDocumentBuyerRequisitionerTaxRegistration());
+        $this->assertFalse(static::$document->nextDocumentBuyerRequisitionerTaxRegistration());
+        $this->assertFalse(static::$document->firstDocumentBuyerRequisitionerAddress());
+        $this->assertFalse(static::$document->nextDocumentBuyerRequisitionerAddress());
+        $this->assertFalse(static::$document->firstDocumentBuyerRequisitionerLegalOrganisation());
+        $this->assertFalse(static::$document->nextDocumentBuyerRequisitionerLegalOrganisation());
+        $this->assertFalse(static::$document->firstDocumentBuyerRequisitionerContact());
+        $this->assertFalse(static::$document->nextDocumentBuyerRequisitionerContact());
+        $this->assertFalse(static::$document->firstDocumentBuyerRequisitionerCommunication());
+        $this->assertFalse(static::$document->nextDocumentBuyerRequisitionerCommunication());
         $this->assertFalse(static::$document->firstDocumentSellerTaxRepresentativeId());
         $this->assertFalse(static::$document->nextDocumentSellerTaxRepresentativeId());
         $this->assertFalse(static::$document->firstDocumentSellerTaxRepresentativeGlobalId());
@@ -1826,6 +1846,20 @@ final class FatturaPaDocumentReaderTest extends TestCase
         $this->assertFalse(static::$document->firstDcumentPositionGrossPrice());
         $this->assertFalse(static::$document->firstDocumentPositionGrossPriceAllowanceCharge());
         $this->assertFalse(static::$document->nextDocumentPositionGrossPriceAllowanceCharge());
+        $this->assertFalse(static::$document->firstDocumentPositionBuyerRequisitionerId());
+        $this->assertFalse(static::$document->nextDocumentPositionBuyerRequisitionerId());
+        $this->assertFalse(static::$document->firstDocumentPositionBuyerRequisitionerGlobalId());
+        $this->assertFalse(static::$document->nextDocumentPositionBuyerRequisitionerGlobalId());
+        $this->assertFalse(static::$document->firstDocumentPositionBuyerRequisitionerTaxRegistration());
+        $this->assertFalse(static::$document->nextDocumentPositionBuyerRequisitionerTaxRegistration());
+        $this->assertFalse(static::$document->firstDocumentPositionBuyerRequisitionerAddress());
+        $this->assertFalse(static::$document->nextDocumentPositionBuyerRequisitionerAddress());
+        $this->assertFalse(static::$document->firstDocumentPositionBuyerRequisitionerLegalOrganisation());
+        $this->assertFalse(static::$document->nextDocumentPositionBuyerRequisitionerLegalOrganisation());
+        $this->assertFalse(static::$document->firstDocumentPositionBuyerRequisitionerContact());
+        $this->assertFalse(static::$document->nextDocumentPositionBuyerRequisitionerContact());
+        $this->assertFalse(static::$document->firstDocumentPositionBuyerRequisitionerCommunication());
+        $this->assertFalse(static::$document->nextDocumentPositionBuyerRequisitionerCommunication());
         $this->assertFalse(static::$document->firstDocumentPositionShipToId());
         $this->assertFalse(static::$document->nextDocumentPositionShipToId());
         $this->assertFalse(static::$document->firstDocumentPositionShipToGlobalId());
@@ -2127,6 +2161,116 @@ final class FatturaPaDocumentReaderTest extends TestCase
         $this->assertNull($documentBuyerContactPhoneNumber);
         $this->assertNull($documentBuyerContactFaxNumber);
         $this->assertNull($documentBuyerContactEmailAddress);
+
+        $this->assertSame(
+            static::$document,
+            static::$document->getDocumentBuyerRequisitionerName(
+                $documentBuyerRequisitionerName
+            )
+        );
+        $this->assertNull($documentBuyerRequisitionerName);
+
+        $this->assertSame(
+            static::$document,
+            static::$document->getDocumentBuyerRequisitionerDescription(
+                $documentBuyerRequisitionerDescription
+            )
+        );
+        $this->assertNull($documentBuyerRequisitionerDescription);
+
+        $this->assertSame(
+            static::$document,
+            static::$document->getDocumentBuyerRequisitionerRoleCode(
+                $documentBuyerRequisitionerRoleCode
+            )
+        );
+        $this->assertNull($documentBuyerRequisitionerRoleCode);
+
+        $this->assertSame(
+            static::$document,
+            static::$document->getDocumentBuyerRequisitionerId(
+                $documentBuyerRequisitionerId
+            )
+        );
+        $this->assertNull($documentBuyerRequisitionerId);
+
+        $this->assertSame(
+            static::$document,
+            static::$document->getDocumentBuyerRequisitionerGlobalId(
+                $documentBuyerRequisitionerGlobalIdGlobalId,
+                $documentBuyerRequisitionerGlobalIdGlobalIdType
+            )
+        );
+        $this->assertNull($documentBuyerRequisitionerGlobalIdGlobalId);
+        $this->assertNull($documentBuyerRequisitionerGlobalIdGlobalIdType);
+
+        $this->assertSame(
+            static::$document,
+            static::$document->getDocumentBuyerRequisitionerTaxRegistration(
+                $documentBuyerRequisitionerTaxRegistrationTaxRegistrationType,
+                $documentBuyerRequisitionerTaxRegistrationTaxRegistrationId
+            )
+        );
+        $this->assertNull($documentBuyerRequisitionerTaxRegistrationTaxRegistrationType);
+        $this->assertNull($documentBuyerRequisitionerTaxRegistrationTaxRegistrationId);
+
+        $this->assertSame(
+            static::$document,
+            static::$document->getDocumentBuyerRequisitionerAddress(
+                $documentBuyerRequisitionerAddressAddressLine1,
+                $documentBuyerRequisitionerAddressAddressLine2,
+                $documentBuyerRequisitionerAddressAddressLine3,
+                $documentBuyerRequisitionerAddressPostcode,
+                $documentBuyerRequisitionerAddressCity,
+                $documentBuyerRequisitionerAddressCountryId,
+                $documentBuyerRequisitionerAddressSubDivision
+            )
+        );
+        $this->assertNull($documentBuyerRequisitionerAddressAddressLine1);
+        $this->assertNull($documentBuyerRequisitionerAddressAddressLine2);
+        $this->assertNull($documentBuyerRequisitionerAddressAddressLine3);
+        $this->assertNull($documentBuyerRequisitionerAddressPostcode);
+        $this->assertNull($documentBuyerRequisitionerAddressCity);
+        $this->assertNull($documentBuyerRequisitionerAddressCountryId);
+        $this->assertNull($documentBuyerRequisitionerAddressSubDivision);
+
+        $this->assertSame(
+            static::$document,
+            static::$document->getDocumentBuyerRequisitionerLegalOrganisation(
+                $documentBuyerRequisitionerLegalOrganisationType,
+                $documentBuyerRequisitionerLegalOrganisationId,
+                $documentBuyerRequisitionerLegalOrganisationName
+            )
+        );
+        $this->assertNull($documentBuyerRequisitionerLegalOrganisationType);
+        $this->assertNull($documentBuyerRequisitionerLegalOrganisationId);
+        $this->assertNull($documentBuyerRequisitionerLegalOrganisationName);
+
+        $this->assertSame(
+            static::$document,
+            static::$document->getDocumentBuyerRequisitionerContact(
+                $documentBuyerRequisitionerContactPersonName,
+                $documentBuyerRequisitionerContactDepartmentName,
+                $documentBuyerRequisitionerContactPhoneNumber,
+                $documentBuyerRequisitionerContactFaxNumber,
+                $documentBuyerRequisitionerContactEmailAddress
+            )
+        );
+        $this->assertNull($documentBuyerRequisitionerContactPersonName);
+        $this->assertNull($documentBuyerRequisitionerContactDepartmentName);
+        $this->assertNull($documentBuyerRequisitionerContactPhoneNumber);
+        $this->assertNull($documentBuyerRequisitionerContactFaxNumber);
+        $this->assertNull($documentBuyerRequisitionerContactEmailAddress);
+
+        $this->assertSame(
+            static::$document,
+            static::$document->getDocumentBuyerRequisitionerCommunication(
+                $documentBuyerRequisitionerCommunicationType,
+                $documentBuyerRequisitionerCommunicationUri
+            )
+        );
+        $this->assertNull($documentBuyerRequisitionerCommunicationType);
+        $this->assertNull($documentBuyerRequisitionerCommunicationUri);
 
         $this->assertSame(
             static::$document,
@@ -3657,6 +3801,116 @@ final class FatturaPaDocumentReaderTest extends TestCase
         $this->assertNull($documentPositionGrossPriceAllowanceChargeGrossPriceAllowanceChargeBasisAmount);
         $this->assertNull($documentPositionGrossPriceAllowanceChargeGrossPriceAllowanceChargeReason);
         $this->assertNull($documentPositionGrossPriceAllowanceChargeGrossPriceAllowanceChargeReasonCode);
+
+        $this->assertSame(
+            static::$document,
+            static::$document->getDocumentPositionBuyerRequisitionerName(
+                $documentPositionBuyerRequisitionerName
+            )
+        );
+        $this->assertNull($documentPositionBuyerRequisitionerName);
+
+        $this->assertSame(
+            static::$document,
+            static::$document->getDocumentPositionBuyerRequisitionerDescription(
+                $documentPositionBuyerRequisitionerDescription
+            )
+        );
+        $this->assertNull($documentPositionBuyerRequisitionerDescription);
+
+        $this->assertSame(
+            static::$document,
+            static::$document->getDocumentPositionBuyerRequisitionerRoleCode(
+                $documentPositionBuyerRequisitionerRoleCode
+            )
+        );
+        $this->assertNull($documentPositionBuyerRequisitionerRoleCode);
+
+        $this->assertSame(
+            static::$document,
+            static::$document->getDocumentPositionBuyerRequisitionerId(
+                $documentPositionBuyerRequisitionerId
+            )
+        );
+        $this->assertNull($documentPositionBuyerRequisitionerId);
+
+        $this->assertSame(
+            static::$document,
+            static::$document->getDocumentPositionBuyerRequisitionerGlobalId(
+                $documentPositionBuyerRequisitionerGlobalIdGlobalId,
+                $documentPositionBuyerRequisitionerGlobalIdGlobalIdType
+            )
+        );
+        $this->assertNull($documentPositionBuyerRequisitionerGlobalIdGlobalId);
+        $this->assertNull($documentPositionBuyerRequisitionerGlobalIdGlobalIdType);
+
+        $this->assertSame(
+            static::$document,
+            static::$document->getDocumentPositionBuyerRequisitionerTaxRegistration(
+                $documentPositionBuyerRequisitionerTaxRegistrationTaxRegistrationType,
+                $documentPositionBuyerRequisitionerTaxRegistrationTaxRegistrationId
+            )
+        );
+        $this->assertNull($documentPositionBuyerRequisitionerTaxRegistrationTaxRegistrationType);
+        $this->assertNull($documentPositionBuyerRequisitionerTaxRegistrationTaxRegistrationId);
+
+        $this->assertSame(
+            static::$document,
+            static::$document->getDocumentPositionBuyerRequisitionerAddress(
+                $documentPositionBuyerRequisitionerAddressAddressLine1,
+                $documentPositionBuyerRequisitionerAddressAddressLine2,
+                $documentPositionBuyerRequisitionerAddressAddressLine3,
+                $documentPositionBuyerRequisitionerAddressPostcode,
+                $documentPositionBuyerRequisitionerAddressCity,
+                $documentPositionBuyerRequisitionerAddressCountryId,
+                $documentPositionBuyerRequisitionerAddressSubDivision
+            )
+        );
+        $this->assertNull($documentPositionBuyerRequisitionerAddressAddressLine1);
+        $this->assertNull($documentPositionBuyerRequisitionerAddressAddressLine2);
+        $this->assertNull($documentPositionBuyerRequisitionerAddressAddressLine3);
+        $this->assertNull($documentPositionBuyerRequisitionerAddressPostcode);
+        $this->assertNull($documentPositionBuyerRequisitionerAddressCity);
+        $this->assertNull($documentPositionBuyerRequisitionerAddressCountryId);
+        $this->assertNull($documentPositionBuyerRequisitionerAddressSubDivision);
+
+        $this->assertSame(
+            static::$document,
+            static::$document->getDocumentPositionBuyerRequisitionerLegalOrganisation(
+                $documentPositionBuyerRequisitionerLegalOrganisationType,
+                $documentPositionBuyerRequisitionerLegalOrganisationId,
+                $documentPositionBuyerRequisitionerLegalOrganisationName
+            )
+        );
+        $this->assertNull($documentPositionBuyerRequisitionerLegalOrganisationType);
+        $this->assertNull($documentPositionBuyerRequisitionerLegalOrganisationId);
+        $this->assertNull($documentPositionBuyerRequisitionerLegalOrganisationName);
+
+        $this->assertSame(
+            static::$document,
+            static::$document->getDocumentPositionBuyerRequisitionerContact(
+                $documentPositionBuyerRequisitionerContactPersonName,
+                $documentPositionBuyerRequisitionerContactDepartmentName,
+                $documentPositionBuyerRequisitionerContactPhoneNumber,
+                $documentPositionBuyerRequisitionerContactFaxNumber,
+                $documentPositionBuyerRequisitionerContactEmailAddress
+            )
+        );
+        $this->assertNull($documentPositionBuyerRequisitionerContactPersonName);
+        $this->assertNull($documentPositionBuyerRequisitionerContactDepartmentName);
+        $this->assertNull($documentPositionBuyerRequisitionerContactPhoneNumber);
+        $this->assertNull($documentPositionBuyerRequisitionerContactFaxNumber);
+        $this->assertNull($documentPositionBuyerRequisitionerContactEmailAddress);
+
+        $this->assertSame(
+            static::$document,
+            static::$document->getDocumentPositionBuyerRequisitionerCommunication(
+                $documentPositionBuyerRequisitionerCommunicationType,
+                $documentPositionBuyerRequisitionerCommunicationUri
+            )
+        );
+        $this->assertNull($documentPositionBuyerRequisitionerCommunicationType);
+        $this->assertNull($documentPositionBuyerRequisitionerCommunicationUri);
 
         $this->assertSame(
             static::$document,

@@ -188,6 +188,12 @@
         <ram:NetPriceProductTradePrice>
           <ram:ChargeAmount>1.00</ram:ChargeAmount>
           <ram:BasisQuantity unitCode="C62">2.00</ram:BasisQuantity>
+          <ram:IncludedTradeTax>
+            <ram:CalculatedAmount>0.19</ram:CalculatedAmount>
+            <ram:TypeCode>VAT</ram:TypeCode>
+            <ram:CategoryCode>S</ram:CategoryCode>
+            <ram:RateApplicablePercent>19.00</ram:RateApplicablePercent>
+          </ram:IncludedTradeTax>
         </ram:NetPriceProductTradePrice>
         <ram:UltimateCustomerOrderReferencedDocument>
           <ram:IssuerAssignedID>UCOR-1</ram:IssuerAssignedID>
