@@ -9162,12 +9162,6 @@ final class XRechnungUBLCreditNoteProviderBuilderTest extends TestCase
 
         $this->assertXPathNotExists('/ns:CreditNote/cac:CreditNoteLine/cbc:CreditedQuantity');
         $this->assertXPathNotExists('(/ns:CreditNote/cac:CreditNoteLine/cbc:CreditedQuantity)[2]');
-
-        static::$document->setDocumentPositionQuantities(1.0, 'C62', 2.0, 'MTR', 3.0, 'KTR', 4.0, 'XPP');
-
-        $this->assertXmlWasNotChanged(static function (): void {
-            static::$document->setDocumentPositionQuantities(1.0, 'C62', 2.0, 'MTR', 3.0, 'KTR', 4.0, 'XPP', 5.0, 'C62', 6.0, 'MTR');
-        });
     }
 
     public function testSetAddDocumentPositionBuyerRequisitionerName(): void

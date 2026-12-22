@@ -644,6 +644,129 @@ class InvoiceSuitePeppol30InvoiceProviderReader extends InvoiceSuiteAbstractDocu
             );
         }
 
+        // Document-Level Buyer Requisitioner Party
+
+        $newDocumentDTO->setBuyerRequisitionerParty(new InvoiceSuitePartyDTO());
+
+        $this->getDocumentBuyerRequisitionerName($newDocumentBuyerRequisitionerName);
+        $newDocumentDTO->getBuyerRequisitionerParty()->addName($newDocumentBuyerRequisitionerName);
+
+        $this->getDocumentBuyerRequisitionerDescription($newDocumentBuyerRequisitionerDescription);
+        $newDocumentDTO->getBuyerRequisitionerParty()->addDescription($newDocumentBuyerRequisitionerDescription);
+
+        $this->getDocumentBuyerRequisitionerRoleCode($newDocumentBuyerRequisitionerRoleCode);
+        $newDocumentDTO->getBuyerRequisitionerParty()->addRoleCode($newDocumentBuyerRequisitionerRoleCode);
+
+        while ($this->nextDocumentBuyerRequisitionerId()) {
+            $this->getDocumentBuyerRequisitionerId(
+                $newDocumentBuyerRequisitionerId
+            );
+
+            $newDocumentDTO->getBuyerRequisitionerParty()->addId(
+                new InvoiceSuiteIdDTO(
+                    $newDocumentBuyerRequisitionerId
+                )
+            );
+        }
+
+        while ($this->nextDocumentBuyerRequisitionerGlobalId()) {
+            $this->getDocumentBuyerRequisitionerGlobalId(
+                $newDocumentBuyerRequisitionerGlobalId,
+                $newDocumentBuyerRequisitionerGlobalIdType
+            );
+
+            $newDocumentDTO->getBuyerRequisitionerParty()->addGlobalId(
+                new InvoiceSuiteIdDTO(
+                    $newDocumentBuyerRequisitionerGlobalId,
+                    $newDocumentBuyerRequisitionerGlobalIdType
+                )
+            );
+        }
+
+        while ($this->nextDocumentBuyerRequisitionerTaxRegistration()) {
+            $this->getDocumentBuyerRequisitionerTaxRegistration(
+                $newDocumentBuyerRequisitionerTaxRegistationType,
+                $newDocumentBuyerRequisitionerTaxRegistationId
+            );
+
+            $newDocumentDTO->getBuyerRequisitionerParty()->addTaxRegistration(
+                new InvoiceSuiteIdDTO(
+                    $newDocumentBuyerRequisitionerTaxRegistationId,
+                    $newDocumentBuyerRequisitionerTaxRegistationType
+                )
+            );
+        }
+
+        while ($this->nextDocumentBuyerRequisitionerAddress()) {
+            $this->getDocumentBuyerRequisitionerAddress(
+                $documentBuyerRequisitionerAddressLine1,
+                $documentBuyerRequisitionerAddressLine2,
+                $documentBuyerRequisitionerAddressLine3,
+                $documentBuyerRequisitionerAddressPostCode,
+                $documentBuyerRequisitionerAddressCity,
+                $documentBuyerRequisitionerAddressCountry,
+                $documentBuyerRequisitionerAddressSubDivision
+            );
+
+            $newDocumentDTO->getBuyerRequisitionerParty()->addAddress(new InvoiceSuiteAddressDTO(
+                $documentBuyerRequisitionerAddressLine1,
+                $documentBuyerRequisitionerAddressLine2,
+                $documentBuyerRequisitionerAddressLine3,
+                $documentBuyerRequisitionerAddressPostCode,
+                $documentBuyerRequisitionerAddressCity,
+                $documentBuyerRequisitionerAddressCountry,
+                $documentBuyerRequisitionerAddressSubDivision
+            ));
+        }
+
+        while ($this->nextDocumentBuyerRequisitionerLegalOrganisation()) {
+            $this->getDocumentBuyerRequisitionerLegalOrganisation(
+                $newDocumentBuyerRequisitionerLegalOrganisationType,
+                $newDocumentBuyerRequisitionerLegalOrganisationId,
+                $newDocumentBuyerRequisitionerLegalOrganisationName
+            );
+
+            $newDocumentDTO->getBuyerRequisitionerParty()->addLegalOrganisation(new InvoiceSuiteOrganisationDTO(
+                $newDocumentBuyerRequisitionerLegalOrganisationId,
+                $newDocumentBuyerRequisitionerLegalOrganisationType,
+                $newDocumentBuyerRequisitionerLegalOrganisationName
+            ));
+        }
+
+        while ($this->nextDocumentBuyerRequisitionerContact()) {
+            $this->getDocumentBuyerRequisitionerContact(
+                $newDocumentBuyerRequisitionerContactPersonName,
+                $newDocumentBuyerRequisitionerContactDepartmentName,
+                $newDocumentBuyerRequisitionerContactPhoneNumber,
+                $newDocumentBuyerRequisitionerContactFaxNumber,
+                $newDocumentBuyerRequisitionerContactEmailAddress
+            );
+
+            $newDocumentDTO->getBuyerRequisitionerParty()->addContact(
+                new InvoiceSuiteContactDTO(
+                    $newDocumentBuyerRequisitionerContactPersonName,
+                    $newDocumentBuyerRequisitionerContactDepartmentName,
+                    $newDocumentBuyerRequisitionerContactPhoneNumber,
+                    $newDocumentBuyerRequisitionerContactFaxNumber,
+                    $newDocumentBuyerRequisitionerContactEmailAddress
+                )
+            );
+        }
+
+        while ($this->nextDocumentBuyerRequisitionerCommunication()) {
+            $this->getDocumentBuyerRequisitionerCommunication(
+                $newDocumentBuyerRequisitionerCommunicationType,
+                $newDocumentBuyerRequisitionerCommunicationUri
+            );
+
+            $newDocumentDTO->getBuyerRequisitionerParty()->addCommunication(
+                new InvoiceSuiteCommunicationDTO(
+                    $newDocumentBuyerRequisitionerCommunicationUri,
+                    $newDocumentBuyerRequisitionerCommunicationType
+                )
+            );
+        }
+
         // Document-Level Seller's tax representative party
 
         $newDocumentDTO->setSellerTaxRepresentativeParty(new InvoiceSuitePartyDTO());
@@ -2843,6 +2966,130 @@ class InvoiceSuitePeppol30InvoiceProviderReader extends InvoiceSuiteAbstractDocu
             $newDocumentPositionDTO->setQuantityPerPackage(new InvoiceSuiteQuantityDTO($newDocumentPositionPerPackageQuantity, $newDocumentPositionPerPackageQuantityUnit));
             $newDocumentPositionDTO->setQuantityRequested(new InvoiceSuiteQuantityDTO($newDocumentPositionRequestedQuantity, $newDocumentPositionRequestedQuantityUnit));
             $newDocumentPositionDTO->setQuantityAgreed(new InvoiceSuiteQuantityDTO($newDocumentPositionAgreedQuantity, $newDocumentPositionAgreedQuantityUnit));
+
+            // Position Buyer Requisitioner
+
+            $newDocumentPositionDTO->setBuyerRequisitionerParty(new InvoiceSuitePartyDTO());
+
+            $this->getDocumentPositionBuyerRequisitionerName($newDocumentPositionBuyerRequisitionerName);
+
+            $newDocumentPositionDTO->getBuyerRequisitionerParty()->addName($newDocumentPositionBuyerRequisitionerName);
+
+            $this->getDocumentPositionBuyerRequisitionerDescription($newDocumentPositionBuyerRequisitionerDescription);
+            $newDocumentPositionDTO->getBuyerRequisitionerParty()->addDescription($newDocumentPositionBuyerRequisitionerDescription);
+
+            $this->getDocumentPositionBuyerRequisitionerRoleCode($newDocumentPositionBuyerRequisitionerRoleCode);
+            $newDocumentPositionDTO->getBuyerRequisitionerParty()->addRoleCode($newDocumentPositionBuyerRequisitionerRoleCode);
+
+            while ($this->nextDocumentPositionBuyerRequisitionerId()) {
+                $this->getDocumentPositionBuyerRequisitionerId(
+                    $newDocumentPositionBuyerRequisitionerId
+                );
+
+                $newDocumentPositionDTO->getBuyerRequisitionerParty()->addId(
+                    new InvoiceSuiteIdDTO(
+                        $newDocumentPositionBuyerRequisitionerId
+                    )
+                );
+            }
+
+            while ($this->nextDocumentPositionBuyerRequisitionerGlobalId()) {
+                $this->getDocumentPositionBuyerRequisitionerGlobalId(
+                    $newDocumentPositionBuyerRequisitionerGlobalId,
+                    $newDocumentPositionBuyerRequisitionerGlobalIdType
+                );
+
+                $newDocumentPositionDTO->getBuyerRequisitionerParty()->addGlobalId(
+                    new InvoiceSuiteIdDTO(
+                        $newDocumentPositionBuyerRequisitionerGlobalId,
+                        $newDocumentPositionBuyerRequisitionerGlobalIdType
+                    )
+                );
+            }
+
+            while ($this->nextDocumentPositionBuyerRequisitionerTaxRegistration()) {
+                $this->getDocumentPositionBuyerRequisitionerTaxRegistration(
+                    $newDocumentPositionBuyerRequisitionerTaxRegistationType,
+                    $newDocumentPositionBuyerRequisitionerTaxRegistationId
+                );
+
+                $newDocumentPositionDTO->getBuyerRequisitionerParty()->addTaxRegistration(
+                    new InvoiceSuiteIdDTO(
+                        $newDocumentPositionBuyerRequisitionerTaxRegistationId,
+                        $newDocumentPositionBuyerRequisitionerTaxRegistationType
+                    )
+                );
+            }
+
+            while ($this->nextDocumentPositionBuyerRequisitionerAddress()) {
+                $this->getDocumentPositionBuyerRequisitionerAddress(
+                    $documentPositionBuyerRequisitionerAddressLine1,
+                    $documentPositionBuyerRequisitionerAddressLine2,
+                    $documentPositionBuyerRequisitionerAddressLine3,
+                    $documentPositionBuyerRequisitionerAddressPostCode,
+                    $documentPositionBuyerRequisitionerAddressCity,
+                    $documentPositionBuyerRequisitionerAddressCountry,
+                    $documentPositionBuyerRequisitionerAddressSubDivision
+                );
+
+                $newDocumentPositionDTO->getBuyerRequisitionerParty()->addAddress(new InvoiceSuiteAddressDTO(
+                    $documentPositionBuyerRequisitionerAddressLine1,
+                    $documentPositionBuyerRequisitionerAddressLine2,
+                    $documentPositionBuyerRequisitionerAddressLine3,
+                    $documentPositionBuyerRequisitionerAddressPostCode,
+                    $documentPositionBuyerRequisitionerAddressCity,
+                    $documentPositionBuyerRequisitionerAddressCountry,
+                    $documentPositionBuyerRequisitionerAddressSubDivision
+                ));
+            }
+
+            while ($this->nextDocumentPositionBuyerRequisitionerLegalOrganisation()) {
+                $this->getDocumentPositionBuyerRequisitionerLegalOrganisation(
+                    $newDocumentPositionBuyerRequisitionerLegalOrganisationType,
+                    $newDocumentPositionBuyerRequisitionerLegalOrganisationId,
+                    $newDocumentPositionBuyerRequisitionerLegalOrganisationName
+                );
+
+                $newDocumentPositionDTO->getBuyerRequisitionerParty()->addLegalOrganisation(new InvoiceSuiteOrganisationDTO(
+                    $newDocumentPositionBuyerRequisitionerLegalOrganisationId,
+                    $newDocumentPositionBuyerRequisitionerLegalOrganisationType,
+                    $newDocumentPositionBuyerRequisitionerLegalOrganisationName
+                ));
+            }
+
+            while ($this->nextDocumentPositionBuyerRequisitionerContact()) {
+                $this->getDocumentPositionBuyerRequisitionerContact(
+                    $newDocumentPositionBuyerRequisitionerContactPersonName,
+                    $newDocumentPositionBuyerRequisitionerContactDepartmentName,
+                    $newDocumentPositionBuyerRequisitionerContactPhoneNumber,
+                    $newDocumentPositionBuyerRequisitionerContactFaxNumber,
+                    $newDocumentPositionBuyerRequisitionerContactEmailAddress
+                );
+
+                $newDocumentPositionDTO->getBuyerRequisitionerParty()->addContact(
+                    new InvoiceSuiteContactDTO(
+                        $newDocumentPositionBuyerRequisitionerContactPersonName,
+                        $newDocumentPositionBuyerRequisitionerContactDepartmentName,
+                        $newDocumentPositionBuyerRequisitionerContactPhoneNumber,
+                        $newDocumentPositionBuyerRequisitionerContactFaxNumber,
+                        $newDocumentPositionBuyerRequisitionerContactEmailAddress
+                    )
+                );
+            }
+
+            while ($this->nextDocumentPositionBuyerRequisitionerCommunication()) {
+                $this->getDocumentPositionBuyerRequisitionerCommunication(
+                    $newDocumentPositionBuyerRequisitionerCommunicationType,
+                    $newDocumentPositionBuyerRequisitionerCommunicationUri
+                );
+
+                $newDocumentPositionDTO->getBuyerRequisitionerParty()->addCommunication(
+                    new InvoiceSuiteCommunicationDTO(
+                        $newDocumentPositionBuyerRequisitionerCommunicationUri,
+                        $newDocumentPositionBuyerRequisitionerCommunicationType
+                    )
+                );
+            }
 
             // Position Ship-To
 

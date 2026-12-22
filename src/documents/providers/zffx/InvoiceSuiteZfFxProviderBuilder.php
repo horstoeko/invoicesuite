@@ -443,6 +443,62 @@ class InvoiceSuiteZfFxProviderBuilder extends InvoiceSuiteAbstractDocumentFormat
                 )
             );
 
+        // Document-Level Buyer Requisitioner Party
+
+        $newDocumentDTO
+            ->getBuyerRequisitionerParty()
+            ?->firstName(
+                fn (string $item): static => $this->setDocumentBuyerRequisitionerName($item)
+            )
+            ?->firstDescription(
+                fn (string $item): static => $this->setDocumentBuyerRequisitionerDescription($item)
+            )
+            ?->firstRoleCode(
+                fn (string $item): static => $this->setDocumentBuyerRequisitionerRoleCode($item)
+            )
+            ?->firstId(
+                fn (InvoiceSuiteIdDTO $item): static => $this->setDocumentBuyerRequisitionerId($item->getId())
+            )
+            ?->forEachGlobalId(
+                fn (InvoiceSuiteIdDTO $item): static => $this->addDocumentBuyerRequisitionerGlobalId($item->getId(), $item->getIdType())
+            )
+            ?->firstTaxRegistration(
+                fn (InvoiceSuiteIdDTO $item): static => $this->setDocumentBuyerRequisitionerTaxRegistration($item->getIdType(), $item->getId())
+            )
+            ?->firstAddress(
+                fn (InvoiceSuiteAddressDTO $item): static => $this->setDocumentBuyerRequisitionerAddress(
+                    $item->getAddressLine1(),
+                    $item->getAddressLine2(),
+                    $item->getAddressLine3(),
+                    $item->getPostcode(),
+                    $item->getCity(),
+                    $item->getCountry(),
+                    $item->getSubDivision()
+                )
+            )
+            ?->firstLegalOrganisation(
+                fn (InvoiceSuiteOrganisationDTO $item): static => $this->setDocumentBuyerRequisitionerLegalOrganisation(
+                    $item->getIdType(),
+                    $item->getId(),
+                    $item->getName()
+                )
+            )
+            ?->forEachContact(
+                fn (InvoiceSuiteContactDTO $item): static => $this->addDocumentBuyerRequisitionerContact(
+                    $item->getPersonName(),
+                    $item->getDepartmentName(),
+                    $item->getPhoneNumber(),
+                    $item->getFaxNumber(),
+                    $item->getEmailAddress()
+                )
+            )
+            ?->firstCommunication(
+                fn (InvoiceSuiteCommunicationDTO $item): static => $this->setDocumentBuyerRequisitionerCommunication(
+                    $item->getIdType(),
+                    $item->getId()
+                )
+            );
+
         // Document-Level Seller's tax representative party
 
         $newDocumentDTO
@@ -1515,6 +1571,61 @@ class InvoiceSuiteZfFxProviderBuilder extends InvoiceSuiteAbstractDocumentFormat
                     $item->getQuantityAgreed()?->getQuantity(),
                     $item->getQuantityAgreed()?->getQuantityUnit()
                 );
+
+                // Position Buyer Requisitioner
+
+                $item->getBuyerRequisitionerParty()
+                    ?->firstName(
+                        fn (string $item): static => $this->setDocumentPositionBuyerRequisitionerName($item)
+                    )
+                    ?->firstDescription(
+                        fn (string $item): static => $this->setDocumentPositionBuyerRequisitionerDescription($item)
+                    )
+                    ?->firstRoleCode(
+                        fn (string $item): static => $this->setDocumentPositionBuyerRequisitionerRoleCode($item)
+                    )
+                    ?->firstId(
+                        fn (InvoiceSuiteIdDTO $item): static => $this->setDocumentPositionBuyerRequisitionerId($item->getId())
+                    )
+                    ?->forEachGlobalId(
+                        fn (InvoiceSuiteIdDTO $item): static => $this->addDocumentPositionBuyerRequisitionerGlobalId($item->getId(), $item->getIdType())
+                    )
+                    ?->firstTaxRegistration(
+                        fn (InvoiceSuiteIdDTO $item): static => $this->setDocumentPositionBuyerRequisitionerTaxRegistration($item->getIdType(), $item->getId())
+                    )
+                    ?->firstAddress(
+                        fn (InvoiceSuiteAddressDTO $item): static => $this->setDocumentPositionBuyerRequisitionerAddress(
+                            $item->getAddressLine1(),
+                            $item->getAddressLine2(),
+                            $item->getAddressLine3(),
+                            $item->getPostcode(),
+                            $item->getCity(),
+                            $item->getCountry(),
+                            $item->getSubDivision()
+                        )
+                    )
+                    ?->firstLegalOrganisation(
+                        fn (InvoiceSuiteOrganisationDTO $item): static => $this->setDocumentPositionBuyerRequisitionerLegalOrganisation(
+                            $item->getIdType(),
+                            $item->getId(),
+                            $item->getName()
+                        )
+                    )
+                    ?->forEachContact(
+                        fn (InvoiceSuiteContactDTO $item): static => $this->addDocumentPositionBuyerRequisitionerContact(
+                            $item->getPersonName(),
+                            $item->getDepartmentName(),
+                            $item->getPhoneNumber(),
+                            $item->getFaxNumber(),
+                            $item->getEmailAddress()
+                        )
+                    )
+                    ?->firstCommunication(
+                        fn (InvoiceSuiteCommunicationDTO $item): static => $this->setDocumentPositionBuyerRequisitionerCommunication(
+                            $item->getIdType(),
+                            $item->getId()
+                        )
+                    );
 
                 // Position Ship-To
 
