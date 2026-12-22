@@ -93,7 +93,11 @@
             <file>../tests/testcases/documentproviders/XRechnungCIIInvoiceProviderBuilderTest.php</file>
             <file>../tests/testcases/documentproviders/XRechnungCIIInvoiceProviderReaderTest.php</file>
             <file>../tests/testcases/documentproviders/Peppol30InvoiceProviderTest.php</file>
+            <file>../tests/testcases/documentproviders/Peppol30InvoiceProviderBuilderTest.php</file>
+            <file>../tests/testcases/documentproviders/Peppol30InvoiceProviderReaderTest.php</file>
             <file>../tests/testcases/documentproviders/Peppol30CreditNoteProviderTest.php</file>
+            <file>../tests/testcases/documentproviders/Peppol30CreditNoteProviderBuilderTest.php</file>
+            <file>../tests/testcases/documentproviders/Peppol30CreditNoteProviderReaderTest.php</file>
             <file>../tests/testcases/documentproviders/Peppol30SelfBillingInvoiceProviderTest.php</file>
             <file>../tests/testcases/documentproviders/Peppol30SelfBillingCreditNoteProviderTest.php</file>
             <file>../tests/testcases/documentproviders/PintEuInvoiceProviderTest.php</file>
@@ -132,6 +136,8 @@
             <file>../tests/testcases/documentreadbuild/ZfFxBasicWlDocumentBuilderTest.php</file>
             <file>../tests/testcases/documentreadbuild/ZfFxMinimumDocumentBuilderTest.php</file>
             <file>../tests/testcases/documentreadbuild/XRechnungCIIInvoiceBuilderTest.php</file>
+            <file>../tests/testcases/documentreadbuild/Peppol30InvoiceBuilderTest.php</file>
+            <file>../tests/testcases/documentreadbuild/Peppol30CreditNoteBuilderTest.php</file>
             <file>../tests/testcases/documentreadbuild/XRechnungUBLInvoiceBuilderTest.php</file>
             <file>../tests/testcases/documentreadbuild/XRechnungUBLCreditNoteBuilderTest.php</file>
             <file>../tests/testcases/documentreadbuild/Peppol30CiusNlInvoiceBuilderTest.php</file>
@@ -146,6 +152,8 @@
             <file>../tests/testcases/documentreadbuild/ZfFxBasicWlDocumentReaderTest.php</file>
             <file>../tests/testcases/documentreadbuild/ZfFxMinimumDocumentReaderTest.php</file>
             <file>../tests/testcases/documentreadbuild/XRechnungCIIInvoiceReaderTest.php</file>
+            <file>../tests/testcases/documentreadbuild/Peppol30InvoiceReaderTest.php</file>
+            <file>../tests/testcases/documentreadbuild/Peppol30CreditNoteReaderTest.php</file>
             <file>../tests/testcases/documentreadbuild/XRechnungUBLInvoiceReaderTest.php</file>
             <file>../tests/testcases/documentreadbuild/XRechnungUBLCreditNoteReaderTest.php</file>
             <file>../tests/testcases/documentreadbuild/Peppol30CiusNlInvoiceReaderTest.php</file>
