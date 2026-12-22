@@ -1,3 +1,15 @@
+## v0.2.0
+
+``Previous version v0.1.8``
+
+| Type | Hash    | Date    | Author  | Subject  | Issue(s)
+| :--- | :------ | :------ | :------ | :------- | :-----------: 
+| :bug:  | [d6b4752d](https://github.com/horstoeko/invoicesuite/commit/d6b4752d) | 2026-12-22 04:56:03 CET | HorstOeko | [FIX] Ensure deterministic net price tax retrieval in the legacy reader | 
+| :new:  | [4e1c2676](https://github.com/horstoeko/invoicesuite/commit/4e1c2676) | 2026-12-21 17:24:05 CET | HorstOeko | [ENH] Extend and harmonize document position quantity handling | 
+| :new:  | [1a146076](https://github.com/horstoeko/invoicesuite/commit/1a146076) | 2026-12-21 14:58:53 CET | HorstOeko | [ENH] Extend and harmonize document builder and reader APIs | 
+
+:exclamation: _There are 2 internal commit(s)_
+
 ## v0.1.8
 
 ``Previous version v0.1.7``
