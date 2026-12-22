@@ -80,6 +80,15 @@ final class InvoiceSuiteDocumentHeaderDTOTest extends TestCase
         $this->assertSame([], $invoiceSuiteDocumentHeaderDTO->getSummations());
         $this->assertSame([], $invoiceSuiteDocumentHeaderDTO->getSpecifiedAdvancePayments());
         $this->assertSame([], $invoiceSuiteDocumentHeaderDTO->getPositions());
+        $this->assertNull($invoiceSuiteDocumentHeaderDTO->getBuyerRequisitionerParty());
+    }
+
+    public function testConstructorWithBuyerRequisitionerParty(): void
+    {
+        $buyerRequisitionerParty = new InvoiceSuitePartyDTO();
+        $invoiceSuiteDocumentHeaderDTO = new InvoiceSuiteDocumentHeaderDTO(buyerRequisitionerParty: $buyerRequisitionerParty);
+
+        $this->assertSame($buyerRequisitionerParty, $invoiceSuiteDocumentHeaderDTO->getBuyerRequisitionerParty());
     }
 
     public function testNumberGetterAndSetter(): void
@@ -323,6 +332,19 @@ final class InvoiceSuiteDocumentHeaderDTOTest extends TestCase
         $invoiceSuiteDocumentHeaderDTO->setBuyerParty($buyerPartyValue);
 
         $this->assertSame($buyerPartyValue, $invoiceSuiteDocumentHeaderDTO->getBuyerParty());
+    }
+
+    public function testBuyerRequisitionerPartyGetterAndSetter(): void
+    {
+        $invoiceSuiteDocumentHeaderDTO = new InvoiceSuiteDocumentHeaderDTO();
+        $buyerRequisitionerPartyValue = new InvoiceSuitePartyDTO();
+        $invoiceSuiteDocumentHeaderDTO->setBuyerRequisitionerParty($buyerRequisitionerPartyValue);
+
+        $this->assertSame($buyerRequisitionerPartyValue, $invoiceSuiteDocumentHeaderDTO->getBuyerRequisitionerParty());
+
+        $invoiceSuiteDocumentHeaderDTO->setBuyerRequisitionerParty(null);
+
+        $this->assertNull($invoiceSuiteDocumentHeaderDTO->getBuyerRequisitionerParty());
     }
 
     public function testSellerTaxRepresentativePartyGetterAndSetter(): void

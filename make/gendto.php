@@ -1425,6 +1425,12 @@ $definitions = [
                 'isarray' => false,
                 'isobject' => true,
             ],
+            'buyerRequisitionerParty' => [
+                'type' => 'horstoeko\invoicesuite\documents\dto\InvoiceSuitePartyDTO',
+                'caption' => 'The Buyer Requisitioner Party',
+                'isarray' => false,
+                'isobject' => true,
+            ],
         ],
     ],
     [
@@ -1799,6 +1805,12 @@ $definitions = [
                 'isarray' => true,
                 'isobject' => true,
                 'autoplural' => true,
+            ],
+            'buyerRequisitionerParty' => [
+                'type' => 'horstoeko\invoicesuite\documents\dto\InvoiceSuitePartyDTO',
+                'caption' => 'The Buyer Requisitioner Party',
+                'isarray' => false,
+                'isobject' => true,
             ],
         ],
     ],

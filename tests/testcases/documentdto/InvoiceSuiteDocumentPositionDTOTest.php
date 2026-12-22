@@ -61,6 +61,7 @@ final class InvoiceSuiteDocumentPositionDTOTest extends TestCase
         $this->assertSame([], $invoiceSuiteDocumentPositionDTO->getTaxes());
         $this->assertSame([], $invoiceSuiteDocumentPositionDTO->getAllowanceCharges());
         $this->assertNotInstanceOf(InvoiceSuitesummationLineDTO::class, $invoiceSuiteDocumentPositionDTO->getSummation());
+        $this->assertNull($invoiceSuiteDocumentPositionDTO->getBuyerRequisitionerParty());
     }
 
     public function testConstructorWithPositionalParameters(): void
@@ -114,6 +115,15 @@ final class InvoiceSuiteDocumentPositionDTOTest extends TestCase
         $this->assertSame($shipToParty, $invoiceSuiteDocumentPositionDTO->getShipToParty());
         $this->assertSame($ultimateShipToParty, $invoiceSuiteDocumentPositionDTO->getUltimateShipToParty());
         $this->assertSame($summation, $invoiceSuiteDocumentPositionDTO->getSummation());
+        $this->assertNull($invoiceSuiteDocumentPositionDTO->getBuyerRequisitionerParty());
+    }
+
+    public function testConstructorWithBuyerRequisitionerParty(): void
+    {
+        $buyerRequisitionerParty = new InvoiceSuitePartyDTO();
+        $invoiceSuiteDocumentPositionDTO = new InvoiceSuiteDocumentPositionDTO(buyerRequisitionerParty: $buyerRequisitionerParty);
+
+        $this->assertSame($buyerRequisitionerParty, $invoiceSuiteDocumentPositionDTO->getBuyerRequisitionerParty());
     }
 
     public function testLineIdGetterAndSetter(): void
@@ -347,6 +357,19 @@ final class InvoiceSuiteDocumentPositionDTOTest extends TestCase
         $invoiceSuiteDocumentPositionDTO->setQuantityAgreed(null);
 
         $this->assertNull($invoiceSuiteDocumentPositionDTO->getQuantityAgreed());
+    }
+
+    public function testBuyerRequisitionerPartyGetterAndSetter(): void
+    {
+        $invoiceSuiteDocumentPositionDTO = new InvoiceSuiteDocumentPositionDTO();
+        $buyerRequisitionerPartyValue = new InvoiceSuitePartyDTO();
+        $invoiceSuiteDocumentPositionDTO->setBuyerRequisitionerParty($buyerRequisitionerPartyValue);
+
+        $this->assertSame($buyerRequisitionerPartyValue, $invoiceSuiteDocumentPositionDTO->getBuyerRequisitionerParty());
+
+        $invoiceSuiteDocumentPositionDTO->setBuyerRequisitionerParty(null);
+
+        $this->assertNull($invoiceSuiteDocumentPositionDTO->getBuyerRequisitionerParty());
     }
 
     public function testShipToPartyGetterAndSetter(): void

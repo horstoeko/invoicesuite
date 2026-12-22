@@ -358,6 +358,16 @@ class InvoiceSuiteDocumentPositionDTO implements JsonSerializable
     protected ?InvoiceSuitesummationLineDTO $summation = null;
 
     /**
+     * The Buyer Requisitioner Party
+     *
+     * @var null|InvoiceSuitePartyDTO
+     */
+    #[JMS\Accessor(getter: 'getBuyerRequisitionerParty', setter: 'setBuyerRequisitionerParty')]
+    #[JMS\SerializedName('buyerRequisitionerParty')]
+    #[JMS\Type('horstoeko\invoicesuite\documents\dto\InvoiceSuitePartyDTO')]
+    protected ?InvoiceSuitePartyDTO $buyerRequisitionerParty = null;
+
+    /**
      * Constructor
      *
      * @param null|string                                    $lineId                          The identification of the position
@@ -393,6 +403,7 @@ class InvoiceSuiteDocumentPositionDTO implements JsonSerializable
      * @param array<InvoiceSuiteTaxDTO>                      $taxes                           The VAT breakdown
      * @param array<InvoiceSuiteAllowanceChargeDTO>          $allowanceCharges                The allowances/charges
      * @param null|InvoiceSuitesummationLineDTO              $summation                       The summation
+     * @param null|InvoiceSuitePartyDTO                      $buyerRequisitionerParty         The Buyer Requisitioner Party
      */
     public function __construct(
         ?string $lineId = null,
@@ -427,7 +438,8 @@ class InvoiceSuiteDocumentPositionDTO implements JsonSerializable
         array $postingReferences = [],
         array $taxes = [],
         array $allowanceCharges = [],
-        ?InvoiceSuitesummationLineDTO $summation = null
+        ?InvoiceSuitesummationLineDTO $summation = null,
+        ?InvoiceSuitePartyDTO $buyerRequisitionerParty = null
     ) {
         $this->setLineId($lineId);
         $this->setParentLineId($parentLineId);
@@ -462,6 +474,7 @@ class InvoiceSuiteDocumentPositionDTO implements JsonSerializable
         $this->setTaxes($taxes);
         $this->setAllowanceCharges($allowanceCharges);
         $this->setSummation($summation);
+        $this->setBuyerRequisitionerParty($buyerRequisitionerParty);
     }
 
     /**
@@ -5206,6 +5219,30 @@ class InvoiceSuiteDocumentPositionDTO implements JsonSerializable
         ?InvoiceSuitesummationLineDTO $summation
     ): static {
         $this->summation = $summation;
+
+        return $this;
+    }
+
+    /**
+     * Returns the Buyer Requisitioner Party
+     *
+     * @return null|InvoiceSuitePartyDTO
+     */
+    public function getBuyerRequisitionerParty(): ?InvoiceSuitePartyDTO
+    {
+        return $this->buyerRequisitionerParty;
+    }
+
+    /**
+     * Sets the Buyer Requisitioner Party
+     *
+     * @param  null|InvoiceSuitePartyDTO $buyerRequisitionerParty The Buyer Requisitioner Party
+     * @return static
+     */
+    public function setBuyerRequisitionerParty(
+        ?InvoiceSuitePartyDTO $buyerRequisitionerParty
+    ): static {
+        $this->buyerRequisitionerParty = $buyerRequisitionerParty;
 
         return $this;
     }

@@ -444,6 +444,14 @@ final class InvoiceSuiteDocumentDTOSerializerTest extends TestCase
         $this->assertSame($json, $this->documentSerializer->serialize($restoredDocument));
     }
 
+    public function testDeserializeDocumentWithoutBuyerRequisitionerParty(): void
+    {
+        $document = $this->documentSerializer->deserialize('{"number":"INV-2026-001","positions":[{"lineId":"1"}]}');
+
+        $this->assertNull($document->getBuyerRequisitionerParty());
+        $this->assertNull($document->getPositions()[0]->getBuyerRequisitionerParty());
+    }
+
     /**
      * Compare JMS output with the DTO's expected JSON values.
      *
@@ -653,7 +661,8 @@ final class InvoiceSuiteDocumentDTOSerializerTest extends TestCase
             postingReferences: [new InvoiceSuiteIdDTO('LINE-POSTING', '91')],
             taxes: [$tax],
             allowanceCharges: [$allowanceCharge],
-            summation: $summationLine
+            summation: $summationLine,
+            buyerRequisitionerParty: (clone $party)->addName('Position buyer requisitioner')
         );
         $document = new InvoiceSuiteDocumentHeaderDTO(
             number: 'INV-2026-001',
@@ -706,7 +715,8 @@ final class InvoiceSuiteDocumentDTOSerializerTest extends TestCase
             allowanceCharges: [$allowanceCharge],
             serviceCharges: [$serviceCharge],
             summations: [$summation],
-            specifiedAdvancePayments: [$advancePayment]
+            specifiedAdvancePayments: [$advancePayment],
+            buyerRequisitionerParty: (clone $party)->addName('Buyer requisitioner')
         );
 
         return [
