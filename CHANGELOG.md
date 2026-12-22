@@ -1,3 +1,14 @@
+## v0.2.1
+
+``Previous version v0.2.0``
+
+| Type | Hash    | Date    | Author  | Subject  | Issue(s)
+| :--- | :------ | :------ | :------ | :------- | :-----------: 
+| :bug:  | [af2a73e1](https://github.com/horstoeko/invoicesuite/commit/af2a73e1) | 2026-12-22 08:09:11 CET | HorstOeko | [FIX] Improved "RequisitionerParty", Fixed Tests | 
+| :bug:  | [c30e2cd9](https://github.com/horstoeko/invoicesuite/commit/c30e2cd9) | 2026-12-22 06:47:59 CET | HorstOeko | [FIX] Fixed DTOs for "RequisitionerParty" | 
+
+:exclamation: _There is one internal commit_
+
 ## v0.2.0
 
 ``Previous version v0.1.8``
