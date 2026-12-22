@@ -6180,21 +6180,30 @@ class ZugferdDocumentReader extends ZugferdDocument
         ?string &$exemptionReason,
         ?string &$exemptionReasonCode
     ): static {
-        $this->documentReader->getDocumentPositionNetPriceTax(
-            $readerCategoryCode,
-            $readerTypeCode,
-            $readerCalculatedAmount,
-            $readerRateApplicablePercent,
-            $readerExemptionReason,
-            $readerExemptionReasonCode
-        );
+        $categoryCode = '';
+        $typeCode = '';
+        $calculatedAmount = 0.0;
+        $rateApplicablePercent = 0.0;
+        $exemptionReason = '';
+        $exemptionReasonCode = '';
 
-        $categoryCode = $readerCategoryCode ?? '';
-        $typeCode = $readerTypeCode ?? '';
-        $calculatedAmount = $readerCalculatedAmount ?? 0.0;
-        $rateApplicablePercent = $readerRateApplicablePercent ?? 0.0;
-        $exemptionReason = $readerExemptionReason ?? '';
-        $exemptionReasonCode = $readerExemptionReasonCode ?? '';
+        if ($this->documentReader->firstDocumentPositionNetPriceTax()) {
+            $this->documentReader->getDocumentPositionNetPriceTax(
+                $readerCategoryCode,
+                $readerTypeCode,
+                $readerCalculatedAmount,
+                $readerRateApplicablePercent,
+                $readerExemptionReason,
+                $readerExemptionReasonCode
+            );
+
+            $categoryCode = $readerCategoryCode ?? '';
+            $typeCode = $readerTypeCode ?? '';
+            $calculatedAmount = $readerCalculatedAmount ?? 0.0;
+            $rateApplicablePercent = $readerRateApplicablePercent ?? 0.0;
+            $exemptionReason = $readerExemptionReason ?? '';
+            $exemptionReasonCode = $readerExemptionReasonCode ?? '';
+        }
 
         return $this;
     }
@@ -6232,12 +6241,12 @@ class ZugferdDocumentReader extends ZugferdDocument
             $readerChargeFreeQuantityUnitCpde,
             $readerPackageQuantity,
             $readerPackageQuantityUnitCode,
-            $newPerPackageUnitQuantity,
-            $newPerPackageUnitQuantityUnit,
-            $newRequestedQuantity,
-            $newRequestedQuantityUnit,
-            $newAgreedQuantity,
-            $newAgreedQuantityUnit
+            $readerPerPackageUnitQuantity,
+            $readerPerPackageUnitQuantityUnit,
+            $readerRequestedQuantity,
+            $readerRequestedQuantityUnit,
+            $readerAgreedQuantity,
+            $readerAgreedQuantityUnit
         );
 
         $billedQuantity = $readerBilledQuantity ?? 0.0;
