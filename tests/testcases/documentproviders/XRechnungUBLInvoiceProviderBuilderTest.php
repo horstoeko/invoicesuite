@@ -437,18 +437,22 @@ final class XRechnungUBLInvoiceProviderBuilderTest extends TestCase
         $this->disableRenderXmlContent();
 
         $this->assertXPathNotExists('/ns:Invoice/cac:OrderReference/cbc:SalesOrderID');
+        $this->assertXPathNotExists('/ns:Invoice/cac:OrderReference');
 
         static::$document->setDocumentSellerOrderReference('', (new DateTime())->createFromFormat('d.m.Y', '01.01.1970'));
 
         $this->disableRenderXmlContent();
 
         $this->assertXPathNotExists('/ns:Invoice/cac:OrderReference/cbc:SalesOrderID');
+        $this->assertXPathNotExists('/ns:Invoice/cac:OrderReference');
 
         static::$document->setDocumentSellerOrderReference('SO-1', (new DateTime())->createFromFormat('d.m.Y', '01.01.1970'));
 
         $this->disableRenderXmlContent();
 
         $this->assertXPathValue('/ns:Invoice/cac:OrderReference/cbc:SalesOrderID', 'SO-1');
+        $this->assertXPathValue('/ns:Invoice/cac:OrderReference/cbc:ID', 'NA');
+        $this->assertXPathNotExists('(/ns:Invoice/cac:OrderReference/cbc:ID)[2]');
         $this->assertXPathNotExists('(/ns:Invoice/cac:OrderReference/cbc:SalesOrderID)[2]');
 
         static::$document->setDocumentSellerOrderReference('', (new DateTime())->createFromFormat('d.m.Y', '01.01.1970'));
@@ -456,12 +460,14 @@ final class XRechnungUBLInvoiceProviderBuilderTest extends TestCase
         $this->disableRenderXmlContent();
 
         $this->assertXPathNotExists('/ns:Invoice/cac:OrderReference/cbc:SalesOrderID');
+        $this->assertXPathNotExists('/ns:Invoice/cac:OrderReference');
 
         static::$document->addDocumentSellerOrderReference('', (new DateTime())->createFromFormat('d.m.Y', '01.01.1970'));
 
         $this->disableRenderXmlContent();
 
         $this->assertXPathNotExists('/ns:Invoice/cac:OrderReference/cbc:SalesOrderID');
+        $this->assertXPathNotExists('/ns:Invoice/cac:OrderReference');
         $this->assertXPathNotExists('(/ns:Invoice/cac:OrderReference/cbc:SalesOrderID)[2]');
 
         static::$document->addDocumentSellerOrderReference('SO-2');
@@ -469,6 +475,8 @@ final class XRechnungUBLInvoiceProviderBuilderTest extends TestCase
         $this->disableRenderXmlContent();
 
         $this->assertXPathValue('/ns:Invoice/cac:OrderReference/cbc:SalesOrderID', 'SO-2');
+        $this->assertXPathValue('/ns:Invoice/cac:OrderReference/cbc:ID', 'NA');
+        $this->assertXPathNotExists('(/ns:Invoice/cac:OrderReference/cbc:ID)[2]');
         $this->assertXPathNotExists('(/ns:Invoice/cac:OrderReference/cbc:SalesOrderID)[2]');
 
         static::$document->addDocumentSellerOrderReference('SO-2', (new DateTime())->createFromFormat('d.m.Y', '02.01.1970'));
@@ -476,6 +484,8 @@ final class XRechnungUBLInvoiceProviderBuilderTest extends TestCase
         $this->disableRenderXmlContent();
 
         $this->assertXPathValue('/ns:Invoice/cac:OrderReference/cbc:SalesOrderID', 'SO-2');
+        $this->assertXPathValue('/ns:Invoice/cac:OrderReference/cbc:ID', 'NA');
+        $this->assertXPathNotExists('(/ns:Invoice/cac:OrderReference/cbc:ID)[2]');
         $this->assertXPathNotExists('(/ns:Invoice/cac:OrderReference/cbc:SalesOrderID)[2]');
 
         static::$document->setDocumentSellerOrderReference('SO-3', (new DateTime())->createFromFormat('d.m.Y', '03.01.1970'));
@@ -483,6 +493,8 @@ final class XRechnungUBLInvoiceProviderBuilderTest extends TestCase
         $this->disableRenderXmlContent();
 
         $this->assertXPathValue('/ns:Invoice/cac:OrderReference/cbc:SalesOrderID', 'SO-3');
+        $this->assertXPathValue('/ns:Invoice/cac:OrderReference/cbc:ID', 'NA');
+        $this->assertXPathNotExists('(/ns:Invoice/cac:OrderReference/cbc:ID)[2]');
         $this->assertXPathNotExists('(/ns:Invoice/cac:OrderReference/cbc:SalesOrderID)[2]');
 
         static::$document->setDocumentSellerOrderReference('', (new DateTime())->createFromFormat('d.m.Y', '01.01.1970'));
@@ -490,6 +502,7 @@ final class XRechnungUBLInvoiceProviderBuilderTest extends TestCase
         $this->disableRenderXmlContent();
 
         $this->assertXPathNotExists('/ns:Invoice/cac:OrderReference/cbc:SalesOrderID');
+        $this->assertXPathNotExists('/ns:Invoice/cac:OrderReference');
     }
 
     public function testSetAddDocumentBuyerOrderReference(): void
@@ -497,6 +510,7 @@ final class XRechnungUBLInvoiceProviderBuilderTest extends TestCase
         $this->disableRenderXmlContent();
 
         $this->assertXPathNotExists('/ns:Invoice/cac:OrderReference/cbc:ID');
+        $this->assertXPathNotExists('/ns:Invoice/cac:OrderReference');
         $this->assertXPathNotExists('/ns:Invoice/cac:OrderReference/cbc:IssueDate');
 
         static::$document->setDocumentBuyerOrderReference('', (new DateTime())->createFromFormat('d.m.Y', '01.01.1970'));
@@ -504,6 +518,7 @@ final class XRechnungUBLInvoiceProviderBuilderTest extends TestCase
         $this->disableRenderXmlContent();
 
         $this->assertXPathNotExists('/ns:Invoice/cac:OrderReference/cbc:ID');
+        $this->assertXPathNotExists('/ns:Invoice/cac:OrderReference');
         $this->assertXPathNotExists('/ns:Invoice/cac:OrderReference/cbc:IssueDate');
 
         static::$document->setDocumentBuyerOrderReference('BO-1', (new DateTime())->createFromFormat('d.m.Y', '01.01.1970'));
@@ -520,6 +535,7 @@ final class XRechnungUBLInvoiceProviderBuilderTest extends TestCase
         $this->disableRenderXmlContent();
 
         $this->assertXPathNotExists('/ns:Invoice/cac:OrderReference/cbc:ID');
+        $this->assertXPathNotExists('/ns:Invoice/cac:OrderReference');
         $this->assertXPathNotExists('/ns:Invoice/cac:OrderReference/cbc:IssueDate');
         $this->assertXPathNotExists('(/ns:Invoice/cac:OrderReference/cbc:ID)[2]');
         $this->assertXPathNotExists('(/ns:Invoice/cac:OrderReference/cbc:IssueDate)[2]');
@@ -529,6 +545,7 @@ final class XRechnungUBLInvoiceProviderBuilderTest extends TestCase
         $this->disableRenderXmlContent();
 
         $this->assertXPathNotExists('/ns:Invoice/cac:OrderReference/cbc:ID');
+        $this->assertXPathNotExists('/ns:Invoice/cac:OrderReference');
         $this->assertXPathNotExists('/ns:Invoice/cac:OrderReference/cbc:IssueDate');
         $this->assertXPathNotExists('(/ns:Invoice/cac:OrderReference/cbc:ID)[2]');
         $this->assertXPathNotExists('(/ns:Invoice/cac:OrderReference/cbc:IssueDate)[2]');
@@ -551,14 +568,40 @@ final class XRechnungUBLInvoiceProviderBuilderTest extends TestCase
         $this->assertXPathNotExists('(/ns:Invoice/cac:OrderReference/cbc:ID)[2]');
         $this->assertXPathNotExists('(/ns:Invoice/cac:OrderReference/cbc:IssueDate)[2]');
 
+        static::$document->setDocumentSellerOrderReference('SO-4');
+        static::$document->addDocumentBuyerOrderReference();
+
+        $this->disableRenderXmlContent();
+
+        $this->assertXPathValue('/ns:Invoice/cac:OrderReference/cbc:ID', 'BO-2');
+        $this->assertXPathValue('/ns:Invoice/cac:OrderReference/cbc:SalesOrderID', 'SO-4');
+
+        static::$document->setDocumentBuyerOrderReference();
+
+        $this->disableRenderXmlContent();
+
+        $this->assertXPathValue('/ns:Invoice/cac:OrderReference/cbc:ID', 'NA');
+        $this->assertXPathValue('/ns:Invoice/cac:OrderReference/cbc:SalesOrderID', 'SO-4');
+        $this->assertXPathNotExists('/ns:Invoice/cac:OrderReference/cbc:IssueDate');
+        $this->assertXPathNotExists('(/ns:Invoice/cac:OrderReference/cbc:ID)[2]');
+
         static::$document->setDocumentBuyerOrderReference('BO-3', (new DateTime())->createFromFormat('d.m.Y', '03.01.1970'));
 
         $this->disableRenderXmlContent();
 
         $this->assertXPathValue('/ns:Invoice/cac:OrderReference/cbc:ID', 'BO-3');
+        $this->assertXPathValue('/ns:Invoice/cac:OrderReference/cbc:SalesOrderID', 'SO-4');
         $this->assertXPathNotExists('/ns:Invoice/cac:OrderReference/cbc:IssueDate');
         $this->assertXPathNotExists('(/ns:Invoice/cac:OrderReference/cbc:ID)[2]');
         $this->assertXPathNotExists('(/ns:Invoice/cac:OrderReference/cbc:IssueDate)[2]');
+
+        static::$document->setDocumentSellerOrderReference();
+
+        $this->disableRenderXmlContent();
+
+        $this->assertXPathValue('/ns:Invoice/cac:OrderReference/cbc:ID', 'BO-3');
+        $this->assertXPathNotExists('/ns:Invoice/cac:OrderReference/cbc:SalesOrderID');
+        $this->assertXPathNotExists('/ns:Invoice/cac:OrderReference/cbc:IssueDate');
     }
 
     public function testSetAddDocumentQuotationReference(): void
@@ -6924,11 +6967,13 @@ final class XRechnungUBLInvoiceProviderBuilderTest extends TestCase
         $this->assertXPathNotExists("/ns:Invoice/cac:AccountingSupplierParty/cac:Party/cac:PartyIdentification/cbc:ID[@schemeID='SEPA']");
         $this->assertXPathNotExists("(/ns:Invoice/cac:AccountingSupplierParty/cac:Party/cac:PartyIdentification/cbc:ID[@schemeID='SEPA'])[2]");
 
+        static::$document->addDocumentSellerGlobalId('crefref1', 'sepa');
         static::$document->setDocumentPaymentCreditorReferenceID('crefref1');
 
         $this->disableRenderXmlContent();
 
         $this->assertXPathValue("/ns:Invoice/cac:AccountingSupplierParty/cac:Party/cac:PartyIdentification/cbc:ID[@schemeID='SEPA']", 'crefref1');
+        $this->assertXPathNotExists("/ns:Invoice/cac:AccountingSupplierParty/cac:Party/cac:PartyIdentification/cbc:ID[@schemeID='sepa']");
         $this->assertXPathNotExists("(/ns:Invoice/cac:AccountingSupplierParty/cac:Party/cac:PartyIdentification/cbc:ID[@schemeID='SEPA'])[2]");
 
         static::$document->addDocumentPaymentCreditorReferenceID('');

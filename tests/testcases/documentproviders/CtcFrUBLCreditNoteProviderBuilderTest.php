@@ -116,6 +116,22 @@ final class CtcFrUBLCreditNoteProviderBuilderTest extends TestCase
         // BT-2 is a different element carrying a different date: the cbc:IssueDate sitting on
         // the document root, not the one inside cac:OrderReference
         $this->assertXPathValue('/ns:CreditNote/cbc:IssueDate', '2026-01-15');
+
+        static::$document->setDocumentSellerOrderReference('SO-1');
+
+        $this->disableRenderXmlContent();
+
+        $this->assertXPathValue('/ns:CreditNote/cac:OrderReference/cbc:ID', 'BO-1');
+        $this->assertXPathValue('/ns:CreditNote/cac:OrderReference/cbc:IssueDate', '2026-01-05');
+        $this->assertXPathValue('/ns:CreditNote/cac:OrderReference/cbc:SalesOrderID', 'SO-1');
+
+        static::$document->setDocumentSellerOrderReference();
+
+        $this->disableRenderXmlContent();
+
+        $this->assertXPathValue('/ns:CreditNote/cac:OrderReference/cbc:ID', 'BO-1');
+        $this->assertXPathValue('/ns:CreditNote/cac:OrderReference/cbc:IssueDate', '2026-01-05');
+        $this->assertXPathNotExists('/ns:CreditNote/cac:OrderReference/cbc:SalesOrderID');
     }
 
     public function testDocumentBuyerOrderReferenceIssueDateRoundTrip(): void

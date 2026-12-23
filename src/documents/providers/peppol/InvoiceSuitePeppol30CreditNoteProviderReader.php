@@ -14732,7 +14732,7 @@ class InvoiceSuitePeppol30CreditNoteProviderReader extends InvoiceSuiteAbstractD
                     InvoiceSuiteArrayUtils::ensure(
                         $this->getUblRootObject()->getAccountingSupplierParty()?->getParty()?->getPartyIdentification() ?? []
                     ),
-                    static fn (PartyIdentificationType $partyIdentification): bool => ($partyIdentification->getID()?->getSchemeID() ?? '') !== ''
+                    static fn (PartyIdentificationType $partyIdentification): bool => ($partyIdentification->getID()?->getSchemeID() ?? '') !== '' && !InvoiceSuiteStringUtils::equalsNoCase($partyIdentification->getID()->getSchemeID(), 'SEPA')
                 )
             );
     }

@@ -14749,7 +14749,7 @@ class InvoiceSuitePeppol30InvoiceProviderReader extends InvoiceSuiteAbstractDocu
                     InvoiceSuiteArrayUtils::ensure(
                         $this->getUblRootObject()->getAccountingSupplierParty()?->getParty()?->getPartyIdentification() ?? []
                     ),
-                    static fn (PartyIdentificationType $partyIdentification): bool => ($partyIdentification->getID()?->getSchemeID() ?? '') !== ''
+                    static fn (PartyIdentificationType $partyIdentification): bool => ($partyIdentification->getID()?->getSchemeID() ?? '') !== '' && !InvoiceSuiteStringUtils::equalsNoCase($partyIdentification->getID()->getSchemeID(), 'SEPA')
                 )
             );
     }

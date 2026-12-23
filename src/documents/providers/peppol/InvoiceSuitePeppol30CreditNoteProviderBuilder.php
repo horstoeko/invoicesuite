@@ -1412,18 +1412,38 @@ class InvoiceSuitePeppol30CreditNoteProviderBuilder extends InvoiceSuiteAbstract
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $this
-            ->getUblRootObject()
-            ->getOrderReference()
-            ?->unsetSalesOrderID();
+        $orderReference = $this->getUblRootObject()->getOrderReference();
 
         if (InvoiceSuiteStringUtils::stringIsNullOrEmpty($newReferenceNumber)) {
+            if (
+                !InvoiceSuiteStringUtils::stringIsNullOrEmpty($orderReference?->getSalesOrderID()?->getValue())
+                && InvoiceSuiteStringUtils::equals($orderReference?->getID()?->getValue() ?? '', 'NA')
+                && InvoiceSuiteDateTimeUtils::dateTimeIsNullOrEmpty($orderReference?->getIssueDate())
+            ) {
+                $orderReference?->unsetID();
+            }
+
+            $orderReference?->unsetSalesOrderID();
+
+            if (InvoiceSuiteStringUtils::stringIsNullOrEmpty($orderReference?->getID()?->getValue())) {
+                $this->getUblRootObject()->unsetOrderReference();
+            }
+
             return $this->traceMethodEarlyExit(__METHOD__, 'stringIsNullOrEmpty', 'InvoiceSuiteStringUtils::stringIsNullOrEmpty($newReferenceNumber)');
+        }
+
+        if (InvoiceSuiteStringUtils::stringIsNullOrEmpty($orderReference?->getID()?->getValue())) {
+            $this
+                ->getUblRootObject()
+                ->getOrderReferenceWithCreate()
+                ->getIDWithCreate()
+                ->setValue('NA');
         }
 
         $this
             ->getUblRootObject()
             ->getOrderReferenceWithCreate()
+            ->unsetSalesOrderID()
             ->getSalesOrderIDWithCreate()
             ->setValue($newReferenceNumber);
 
@@ -1474,13 +1494,16 @@ class InvoiceSuitePeppol30CreditNoteProviderBuilder extends InvoiceSuiteAbstract
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $this
-            ->getUblRootObject()
-            ->getOrderReference()
-            ?->unsetID()
-            ?->unsetIssueDate();
+        $orderReference = $this->getUblRootObject()->getOrderReference();
+        $orderReference?->unsetID()->unsetIssueDate();
 
         if (InvoiceSuiteStringUtils::stringIsNullOrEmpty($newReferenceNumber)) {
+            if (InvoiceSuiteStringUtils::stringIsNullOrEmpty($orderReference?->getSalesOrderID()?->getValue())) {
+                $this->getUblRootObject()->unsetOrderReference();
+            } else {
+                $this->getUblRootObject()->getOrderReferenceWithCreate()->getIDWithCreate()->setValue('NA');
+            }
+
             return $this->traceMethodEarlyExit(__METHOD__, 'stringIsNullOrEmpty', 'InvoiceSuiteStringUtils::stringIsNullOrEmpty($newReferenceNumber)');
         }
 
@@ -9376,7 +9399,7 @@ class InvoiceSuitePeppol30CreditNoteProviderBuilder extends InvoiceSuiteAbstract
 
         $ids = InvoiceSuiteArrayUtils::filter(
             $ids,
-            static fn (PartyIdentification $partyIdentification): bool => !$partyIdentification->hasObjectFlag('creditorreference')
+            static fn (PartyIdentification $partyIdentification): bool => !InvoiceSuiteStringUtils::equalsNoCase($partyIdentification->getID()?->getSchemeID() ?? '', 'SEPA')
         );
 
         $this
@@ -9394,7 +9417,6 @@ class InvoiceSuitePeppol30CreditNoteProviderBuilder extends InvoiceSuiteAbstract
             ->getAccountingSupplierPartyWithCreate()
             ->getPartyWithCreate()
             ->addToPartyIdentificationWithCreate()
-            ->addToObjectFlags('creditorreference')
             ->getIDWithCreate()
             ->setValue($newId)
             ->setSchemeID('SEPA');

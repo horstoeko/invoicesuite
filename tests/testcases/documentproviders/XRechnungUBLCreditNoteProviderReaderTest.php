@@ -476,7 +476,7 @@ final class XRechnungUBLCreditNoteProviderReaderTest extends TestCase
         $this->assertSame('22222', $newGlobalId);
         $this->assertSame('0088', $newGlobalIdType);
 
-        $this->assertTrue(static::$document->nextDocumentSellerGlobalId());
+        $this->assertFalse(static::$document->nextDocumentSellerGlobalId());
 
         // Tax Registration
 
@@ -4202,7 +4202,7 @@ final class XRechnungUBLCreditNoteProviderReaderTest extends TestCase
         $this->assertSame('0815-4712', $id->getId());
         $this->assertNull($id->getIdType());
 
-        $this->assertCount(3, $sellerParty->getGlobalIds());
+        $this->assertCount(2, $sellerParty->getGlobalIds());
 
         $globalId = $sellerParty->getGlobalIds()[0];
 
@@ -4215,12 +4215,6 @@ final class XRechnungUBLCreditNoteProviderReaderTest extends TestCase
         $this->assertInstanceOf(InvoiceSuiteIdDTO::class, $globalId);
         $this->assertSame('22222', $globalId->getId());
         $this->assertSame('0088', $globalId->getIdType());
-
-        $globalId = $sellerParty->getGlobalIds()[2];
-
-        $this->assertInstanceOf(InvoiceSuiteIdDTO::class, $globalId);
-        $this->assertSame('CREDREF-1', $globalId->getId());
-        $this->assertSame('SEPA', $globalId->getIdType());
 
         $this->assertCount(2, $sellerParty->getTaxRegistrations());
 
