@@ -17198,8 +17198,11 @@ class InvoiceSuiteZfFxProviderBuilder extends InvoiceSuiteAbstractDocumentFormat
             return $this;
         }
 
-        if (InvoiceSuiteStringUtils::stringIsNullOrEmpty($newReferenceLineNumber)) {
-            return $this->traceMethodEarlyExit(__METHOD__, 'stringIsNullOrEmpty', 'InvoiceSuiteStringUtils::stringIsNullOrEmpty($newReferenceLineNumber)');
+        if (
+            InvoiceSuiteStringUtils::allIsNullOrEmpty([$newReferenceNumber, $newReferenceLineNumber])
+            && InvoiceSuiteDateTimeUtils::dateTimeIsNullOrEmpty($newReferenceDate)
+        ) {
+            return $this->traceMethodEarlyExit(__METHOD__, 'allIsNullOrEmpty', 'InvoiceSuiteStringUtils::allIsNullOrEmpty([$newReferenceNumber, $newReferenceLineNumber]) && InvoiceSuiteDateTimeUtils::dateTimeIsNullOrEmpty($newReferenceDate)');
         }
 
         $sellerOrderReference = $this
@@ -17209,7 +17212,11 @@ class InvoiceSuiteZfFxProviderBuilder extends InvoiceSuiteAbstractDocumentFormat
             ->getSpecifiedLineTradeAgreementWithCreate()
             ->getSellerOrderReferencedDocumentWithCreate();
 
-        $sellerOrderReference->getLineIDWithCreate()->setValue($newReferenceLineNumber);
+        if (!InvoiceSuiteStringUtils::stringIsNullOrEmpty($newReferenceLineNumber)) {
+            $sellerOrderReference
+                ->getLineIDWithCreate()
+                ->setValue($newReferenceLineNumber);
+        }
 
         if (!InvoiceSuiteStringUtils::stringIsNullOrEmpty($newReferenceNumber)) {
             $sellerOrderReference
@@ -17249,8 +17256,11 @@ class InvoiceSuiteZfFxProviderBuilder extends InvoiceSuiteAbstractDocumentFormat
             return $this;
         }
 
-        if (InvoiceSuiteStringUtils::stringIsNullOrEmpty($newReferenceLineNumber)) {
-            return $this->traceMethodEarlyExit(__METHOD__, 'stringIsNullOrEmpty', 'InvoiceSuiteStringUtils::stringIsNullOrEmpty($newReferenceLineNumber)');
+        if (
+            InvoiceSuiteStringUtils::allIsNullOrEmpty([$newReferenceNumber, $newReferenceLineNumber])
+            && InvoiceSuiteDateTimeUtils::dateTimeIsNullOrEmpty($newReferenceDate)
+        ) {
+            return $this->traceMethodEarlyExit(__METHOD__, 'allIsNullOrEmpty', 'InvoiceSuiteStringUtils::allIsNullOrEmpty([$newReferenceNumber, $newReferenceLineNumber]) && InvoiceSuiteDateTimeUtils::dateTimeIsNullOrEmpty($newReferenceDate)');
         }
 
         $this->setDocumentPositionSellerOrderReference(
@@ -17290,8 +17300,15 @@ class InvoiceSuiteZfFxProviderBuilder extends InvoiceSuiteAbstractDocumentFormat
             return $this;
         }
 
-        if (InvoiceSuiteStringUtils::stringIsNullOrEmpty($newReferenceLineNumber)) {
+        if ($this->supportsNotAtLeastExtended() && InvoiceSuiteStringUtils::stringIsNullOrEmpty($newReferenceLineNumber)) {
             return $this->traceMethodEarlyExit(__METHOD__, 'stringIsNullOrEmpty', 'InvoiceSuiteStringUtils::stringIsNullOrEmpty($newReferenceLineNumber)');
+        }
+
+        if (
+            InvoiceSuiteStringUtils::allIsNullOrEmpty([$newReferenceNumber, $newReferenceLineNumber])
+            && InvoiceSuiteDateTimeUtils::dateTimeIsNullOrEmpty($newReferenceDate)
+        ) {
+            return $this->traceMethodEarlyExit(__METHOD__, 'allIsNullOrEmpty', 'InvoiceSuiteStringUtils::allIsNullOrEmpty([$newReferenceNumber, $newReferenceLineNumber]) && InvoiceSuiteDateTimeUtils::dateTimeIsNullOrEmpty($newReferenceDate)');
         }
 
         $buyerOrderReference = $this
@@ -17301,7 +17318,11 @@ class InvoiceSuiteZfFxProviderBuilder extends InvoiceSuiteAbstractDocumentFormat
             ->getSpecifiedLineTradeAgreementWithCreate()
             ->getBuyerOrderReferencedDocumentWithCreate();
 
-        $buyerOrderReference->getLineIDWithCreate()->setValue($newReferenceLineNumber);
+        if (!InvoiceSuiteStringUtils::stringIsNullOrEmpty($newReferenceLineNumber)) {
+            $buyerOrderReference
+                ->getLineIDWithCreate()
+                ->setValue($newReferenceLineNumber);
+        }
 
         if ($this->supportsAtLeastExtended() && !InvoiceSuiteStringUtils::stringIsNullOrEmpty($newReferenceNumber)) {
             $buyerOrderReference
@@ -17337,8 +17358,15 @@ class InvoiceSuiteZfFxProviderBuilder extends InvoiceSuiteAbstractDocumentFormat
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        if (InvoiceSuiteStringUtils::stringIsNullOrEmpty($newReferenceLineNumber)) {
+        if ($this->supportsNotAtLeastExtended() && InvoiceSuiteStringUtils::stringIsNullOrEmpty($newReferenceLineNumber)) {
             return $this->traceMethodEarlyExit(__METHOD__, 'stringIsNullOrEmpty', 'InvoiceSuiteStringUtils::stringIsNullOrEmpty($newReferenceLineNumber)');
+        }
+
+        if (
+            InvoiceSuiteStringUtils::allIsNullOrEmpty([$newReferenceNumber, $newReferenceLineNumber])
+            && InvoiceSuiteDateTimeUtils::dateTimeIsNullOrEmpty($newReferenceDate)
+        ) {
+            return $this->traceMethodEarlyExit(__METHOD__, 'allIsNullOrEmpty', 'InvoiceSuiteStringUtils::allIsNullOrEmpty([$newReferenceNumber, $newReferenceLineNumber]) && InvoiceSuiteDateTimeUtils::dateTimeIsNullOrEmpty($newReferenceDate)');
         }
 
         $this->setDocumentPositionBuyerOrderReference(
@@ -17378,8 +17406,11 @@ class InvoiceSuiteZfFxProviderBuilder extends InvoiceSuiteAbstractDocumentFormat
             return $this;
         }
 
-        if (InvoiceSuiteStringUtils::stringIsNullOrEmpty($newReferenceLineNumber)) {
-            return $this->traceMethodEarlyExit(__METHOD__, 'stringIsNullOrEmpty', 'InvoiceSuiteStringUtils::stringIsNullOrEmpty($newReferenceLineNumber)');
+        if (
+            InvoiceSuiteStringUtils::allIsNullOrEmpty([$newReferenceNumber, $newReferenceLineNumber])
+            && InvoiceSuiteDateTimeUtils::dateTimeIsNullOrEmpty($newReferenceDate)
+        ) {
+            return $this->traceMethodEarlyExit(__METHOD__, 'allIsNullOrEmpty', 'InvoiceSuiteStringUtils::allIsNullOrEmpty([$newReferenceNumber, $newReferenceLineNumber]) && InvoiceSuiteDateTimeUtils::dateTimeIsNullOrEmpty($newReferenceDate)');
         }
 
         $quotationOrderReference = $this
@@ -17389,7 +17420,11 @@ class InvoiceSuiteZfFxProviderBuilder extends InvoiceSuiteAbstractDocumentFormat
             ->getSpecifiedLineTradeAgreementWithCreate()
             ->getQuotationReferencedDocumentWithCreate();
 
-        $quotationOrderReference->getLineIDWithCreate()->setValue($newReferenceLineNumber);
+        if (!InvoiceSuiteStringUtils::stringIsNullOrEmpty($newReferenceLineNumber)) {
+            $quotationOrderReference
+                ->getLineIDWithCreate()
+                ->setValue($newReferenceLineNumber);
+        }
 
         if (!InvoiceSuiteStringUtils::stringIsNullOrEmpty($newReferenceNumber)) {
             $quotationOrderReference
@@ -17429,8 +17464,11 @@ class InvoiceSuiteZfFxProviderBuilder extends InvoiceSuiteAbstractDocumentFormat
             return $this;
         }
 
-        if (InvoiceSuiteStringUtils::stringIsNullOrEmpty($newReferenceLineNumber)) {
-            return $this->traceMethodEarlyExit(__METHOD__, 'stringIsNullOrEmpty', 'InvoiceSuiteStringUtils::stringIsNullOrEmpty($newReferenceLineNumber)');
+        if (
+            InvoiceSuiteStringUtils::allIsNullOrEmpty([$newReferenceNumber, $newReferenceLineNumber])
+            && InvoiceSuiteDateTimeUtils::dateTimeIsNullOrEmpty($newReferenceDate)
+        ) {
+            return $this->traceMethodEarlyExit(__METHOD__, 'allIsNullOrEmpty', 'InvoiceSuiteStringUtils::allIsNullOrEmpty([$newReferenceNumber, $newReferenceLineNumber]) && InvoiceSuiteDateTimeUtils::dateTimeIsNullOrEmpty($newReferenceDate)');
         }
 
         $this->setDocumentPositionQuotationReference(
@@ -17470,8 +17508,11 @@ class InvoiceSuiteZfFxProviderBuilder extends InvoiceSuiteAbstractDocumentFormat
             return $this;
         }
 
-        if (InvoiceSuiteStringUtils::stringIsNullOrEmpty($newReferenceLineNumber)) {
-            return $this->traceMethodEarlyExit(__METHOD__, 'stringIsNullOrEmpty', 'InvoiceSuiteStringUtils::stringIsNullOrEmpty($newReferenceLineNumber)');
+        if (
+            InvoiceSuiteStringUtils::allIsNullOrEmpty([$newReferenceNumber, $newReferenceLineNumber])
+            && InvoiceSuiteDateTimeUtils::dateTimeIsNullOrEmpty($newReferenceDate)
+        ) {
+            return $this->traceMethodEarlyExit(__METHOD__, 'allIsNullOrEmpty', 'InvoiceSuiteStringUtils::allIsNullOrEmpty([$newReferenceNumber, $newReferenceLineNumber]) && InvoiceSuiteDateTimeUtils::dateTimeIsNullOrEmpty($newReferenceDate)');
         }
 
         $contractOrderReference = $this
@@ -17481,7 +17522,11 @@ class InvoiceSuiteZfFxProviderBuilder extends InvoiceSuiteAbstractDocumentFormat
             ->getSpecifiedLineTradeAgreementWithCreate()
             ->getContractReferencedDocumentWithCreate();
 
-        $contractOrderReference->getLineIDWithCreate()->setValue($newReferenceLineNumber);
+        if (!InvoiceSuiteStringUtils::stringIsNullOrEmpty($newReferenceLineNumber)) {
+            $contractOrderReference
+                ->getLineIDWithCreate()
+                ->setValue($newReferenceLineNumber);
+        }
 
         if (!InvoiceSuiteStringUtils::stringIsNullOrEmpty($newReferenceNumber)) {
             $contractOrderReference
@@ -17521,8 +17566,11 @@ class InvoiceSuiteZfFxProviderBuilder extends InvoiceSuiteAbstractDocumentFormat
             return $this;
         }
 
-        if (InvoiceSuiteStringUtils::stringIsNullOrEmpty($newReferenceLineNumber)) {
-            return $this->traceMethodEarlyExit(__METHOD__, 'stringIsNullOrEmpty', 'InvoiceSuiteStringUtils::stringIsNullOrEmpty($newReferenceLineNumber)');
+        if (
+            InvoiceSuiteStringUtils::allIsNullOrEmpty([$newReferenceNumber, $newReferenceLineNumber])
+            && InvoiceSuiteDateTimeUtils::dateTimeIsNullOrEmpty($newReferenceDate)
+        ) {
+            return $this->traceMethodEarlyExit(__METHOD__, 'allIsNullOrEmpty', 'InvoiceSuiteStringUtils::allIsNullOrEmpty([$newReferenceNumber, $newReferenceLineNumber]) && InvoiceSuiteDateTimeUtils::dateTimeIsNullOrEmpty($newReferenceDate)');
         }
 
         $this->setDocumentPositionContractReference(
@@ -17570,8 +17618,8 @@ class InvoiceSuiteZfFxProviderBuilder extends InvoiceSuiteAbstractDocumentFormat
             return $this;
         }
 
-        if (InvoiceSuiteStringUtils::oneIsNullOrEmpty([$newReferenceNumber, $newReferenceLineNumber, $newTypeCode])) {
-            return $this->traceMethodEarlyExit(__METHOD__, 'oneIsNullOrEmpty', 'InvoiceSuiteStringUtils::oneIsNullOrEmpty([$newReferenceNumber, $newReferenceLineNumber, $newTypeCode])');
+        if (InvoiceSuiteStringUtils::oneIsNullOrEmpty([$newReferenceNumber, $newTypeCode])) {
+            return $this->traceMethodEarlyExit(__METHOD__, 'oneIsNullOrEmpty', 'InvoiceSuiteStringUtils::oneIsNullOrEmpty([$newReferenceNumber, $newTypeCode])');
         }
 
         $this->addDocumentPositionAdditionalReference(
@@ -17616,8 +17664,8 @@ class InvoiceSuiteZfFxProviderBuilder extends InvoiceSuiteAbstractDocumentFormat
             return $this;
         }
 
-        if (InvoiceSuiteStringUtils::oneIsNullOrEmpty([$newReferenceNumber, $newReferenceLineNumber, $newTypeCode])) {
-            return $this->traceMethodEarlyExit(__METHOD__, 'oneIsNullOrEmpty', 'InvoiceSuiteStringUtils::oneIsNullOrEmpty([$newReferenceNumber, $newReferenceLineNumber, $newTypeCode])');
+        if (InvoiceSuiteStringUtils::oneIsNullOrEmpty([$newReferenceNumber, $newTypeCode])) {
+            return $this->traceMethodEarlyExit(__METHOD__, 'oneIsNullOrEmpty', 'InvoiceSuiteStringUtils::oneIsNullOrEmpty([$newReferenceNumber, $newTypeCode])');
         }
 
         $additionalReference = $this
@@ -17631,9 +17679,11 @@ class InvoiceSuiteZfFxProviderBuilder extends InvoiceSuiteAbstractDocumentFormat
             ->getIssuerAssignedIDWithCreate()
             ->setValue($newReferenceNumber);
 
-        $additionalReference
-            ->getLineIDWithCreate()
-            ->setValue($newReferenceLineNumber);
+        if (!InvoiceSuiteStringUtils::stringIsNullOrEmpty($newReferenceLineNumber)) {
+            $additionalReference
+                ->getLineIDWithCreate()
+                ->setValue($newReferenceLineNumber);
+        }
 
         $additionalReference
             ->getTypeCodeWithCreate()
@@ -17706,8 +17756,11 @@ class InvoiceSuiteZfFxProviderBuilder extends InvoiceSuiteAbstractDocumentFormat
             return $this;
         }
 
-        if (InvoiceSuiteStringUtils::stringIsNullOrEmpty($newReferenceLineNumber)) {
-            return $this->traceMethodEarlyExit(__METHOD__, 'stringIsNullOrEmpty', 'InvoiceSuiteStringUtils::stringIsNullOrEmpty($newReferenceLineNumber)');
+        if (
+            InvoiceSuiteStringUtils::allIsNullOrEmpty([$newReferenceNumber, $newReferenceLineNumber])
+            && InvoiceSuiteDateTimeUtils::dateTimeIsNullOrEmpty($newReferenceDate)
+        ) {
+            return $this->traceMethodEarlyExit(__METHOD__, 'allIsNullOrEmpty', 'InvoiceSuiteStringUtils::allIsNullOrEmpty([$newReferenceNumber, $newReferenceLineNumber]) && InvoiceSuiteDateTimeUtils::dateTimeIsNullOrEmpty($newReferenceDate)');
         }
 
         $this->addDocumentPositionUltimateCustomerOrderReference(
@@ -17740,8 +17793,11 @@ class InvoiceSuiteZfFxProviderBuilder extends InvoiceSuiteAbstractDocumentFormat
             return $this;
         }
 
-        if (InvoiceSuiteStringUtils::stringIsNullOrEmpty($newReferenceLineNumber)) {
-            return $this->traceMethodEarlyExit(__METHOD__, 'stringIsNullOrEmpty', 'InvoiceSuiteStringUtils::stringIsNullOrEmpty($newReferenceLineNumber)');
+        if (
+            InvoiceSuiteStringUtils::allIsNullOrEmpty([$newReferenceNumber, $newReferenceLineNumber])
+            && InvoiceSuiteDateTimeUtils::dateTimeIsNullOrEmpty($newReferenceDate)
+        ) {
+            return $this->traceMethodEarlyExit(__METHOD__, 'allIsNullOrEmpty', 'InvoiceSuiteStringUtils::allIsNullOrEmpty([$newReferenceNumber, $newReferenceLineNumber]) && InvoiceSuiteDateTimeUtils::dateTimeIsNullOrEmpty($newReferenceDate)');
         }
 
         $ultimateCustomerOrderReference = $this
@@ -17751,7 +17807,11 @@ class InvoiceSuiteZfFxProviderBuilder extends InvoiceSuiteAbstractDocumentFormat
             ->getSpecifiedLineTradeAgreementWithCreate()
             ->addToUltimateCustomerOrderReferencedDocumentWithCreate();
 
-        $ultimateCustomerOrderReference->getLineIDWithCreate()->setValue($newReferenceLineNumber);
+        if (!InvoiceSuiteStringUtils::stringIsNullOrEmpty($newReferenceLineNumber)) {
+            $ultimateCustomerOrderReference
+                ->getLineIDWithCreate()
+                ->setValue($newReferenceLineNumber);
+        }
 
         if (!InvoiceSuiteStringUtils::stringIsNullOrEmpty($newReferenceNumber)) {
             $ultimateCustomerOrderReference
@@ -17798,8 +17858,11 @@ class InvoiceSuiteZfFxProviderBuilder extends InvoiceSuiteAbstractDocumentFormat
             return $this;
         }
 
-        if (InvoiceSuiteStringUtils::stringIsNullOrEmpty($newReferenceLineNumber)) {
-            return $this->traceMethodEarlyExit(__METHOD__, 'stringIsNullOrEmpty', 'InvoiceSuiteStringUtils::stringIsNullOrEmpty($newReferenceLineNumber)');
+        if (
+            InvoiceSuiteStringUtils::allIsNullOrEmpty([$newReferenceNumber, $newReferenceLineNumber])
+            && InvoiceSuiteDateTimeUtils::dateTimeIsNullOrEmpty($newReferenceDate)
+        ) {
+            return $this->traceMethodEarlyExit(__METHOD__, 'allIsNullOrEmpty', 'InvoiceSuiteStringUtils::allIsNullOrEmpty([$newReferenceNumber, $newReferenceLineNumber]) && InvoiceSuiteDateTimeUtils::dateTimeIsNullOrEmpty($newReferenceDate)');
         }
 
         $despatchAdviceReference = $this
@@ -17809,7 +17872,11 @@ class InvoiceSuiteZfFxProviderBuilder extends InvoiceSuiteAbstractDocumentFormat
             ->getSpecifiedLineTradeDeliveryWithCreate()
             ->getDespatchAdviceReferencedDocumentWithCreate();
 
-        $despatchAdviceReference->getLineIDWithCreate()->setValue($newReferenceLineNumber);
+        if (!InvoiceSuiteStringUtils::stringIsNullOrEmpty($newReferenceLineNumber)) {
+            $despatchAdviceReference
+                ->getLineIDWithCreate()
+                ->setValue($newReferenceLineNumber);
+        }
 
         if (!InvoiceSuiteStringUtils::stringIsNullOrEmpty($newReferenceNumber)) {
             $despatchAdviceReference
@@ -17849,8 +17916,11 @@ class InvoiceSuiteZfFxProviderBuilder extends InvoiceSuiteAbstractDocumentFormat
             return $this;
         }
 
-        if (InvoiceSuiteStringUtils::stringIsNullOrEmpty($newReferenceLineNumber)) {
-            return $this->traceMethodEarlyExit(__METHOD__, 'stringIsNullOrEmpty', 'InvoiceSuiteStringUtils::stringIsNullOrEmpty($newReferenceLineNumber)');
+        if (
+            InvoiceSuiteStringUtils::allIsNullOrEmpty([$newReferenceNumber, $newReferenceLineNumber])
+            && InvoiceSuiteDateTimeUtils::dateTimeIsNullOrEmpty($newReferenceDate)
+        ) {
+            return $this->traceMethodEarlyExit(__METHOD__, 'allIsNullOrEmpty', 'InvoiceSuiteStringUtils::allIsNullOrEmpty([$newReferenceNumber, $newReferenceLineNumber]) && InvoiceSuiteDateTimeUtils::dateTimeIsNullOrEmpty($newReferenceDate)');
         }
 
         $this->setDocumentPositionDespatchAdviceReference(
@@ -17890,8 +17960,11 @@ class InvoiceSuiteZfFxProviderBuilder extends InvoiceSuiteAbstractDocumentFormat
             return $this;
         }
 
-        if (InvoiceSuiteStringUtils::stringIsNullOrEmpty($newReferenceLineNumber)) {
-            return $this->traceMethodEarlyExit(__METHOD__, 'stringIsNullOrEmpty', 'InvoiceSuiteStringUtils::stringIsNullOrEmpty($newReferenceLineNumber)');
+        if (
+            InvoiceSuiteStringUtils::allIsNullOrEmpty([$newReferenceNumber, $newReferenceLineNumber])
+            && InvoiceSuiteDateTimeUtils::dateTimeIsNullOrEmpty($newReferenceDate)
+        ) {
+            return $this->traceMethodEarlyExit(__METHOD__, 'allIsNullOrEmpty', 'InvoiceSuiteStringUtils::allIsNullOrEmpty([$newReferenceNumber, $newReferenceLineNumber]) && InvoiceSuiteDateTimeUtils::dateTimeIsNullOrEmpty($newReferenceDate)');
         }
 
         $receivingAdviceReference = $this
@@ -17901,7 +17974,11 @@ class InvoiceSuiteZfFxProviderBuilder extends InvoiceSuiteAbstractDocumentFormat
             ->getSpecifiedLineTradeDeliveryWithCreate()
             ->getReceivingAdviceReferencedDocumentWithCreate();
 
-        $receivingAdviceReference->getLineIDWithCreate()->setValue($newReferenceLineNumber);
+        if (!InvoiceSuiteStringUtils::stringIsNullOrEmpty($newReferenceLineNumber)) {
+            $receivingAdviceReference
+                ->getLineIDWithCreate()
+                ->setValue($newReferenceLineNumber);
+        }
 
         if (!InvoiceSuiteStringUtils::stringIsNullOrEmpty($newReferenceNumber)) {
             $receivingAdviceReference
@@ -17941,8 +18018,11 @@ class InvoiceSuiteZfFxProviderBuilder extends InvoiceSuiteAbstractDocumentFormat
             return $this;
         }
 
-        if (InvoiceSuiteStringUtils::stringIsNullOrEmpty($newReferenceLineNumber)) {
-            return $this->traceMethodEarlyExit(__METHOD__, 'stringIsNullOrEmpty', 'InvoiceSuiteStringUtils::stringIsNullOrEmpty($newReferenceLineNumber)');
+        if (
+            InvoiceSuiteStringUtils::allIsNullOrEmpty([$newReferenceNumber, $newReferenceLineNumber])
+            && InvoiceSuiteDateTimeUtils::dateTimeIsNullOrEmpty($newReferenceDate)
+        ) {
+            return $this->traceMethodEarlyExit(__METHOD__, 'allIsNullOrEmpty', 'InvoiceSuiteStringUtils::allIsNullOrEmpty([$newReferenceNumber, $newReferenceLineNumber]) && InvoiceSuiteDateTimeUtils::dateTimeIsNullOrEmpty($newReferenceDate)');
         }
 
         $this->setDocumentPositionReceivingAdviceReference(
@@ -17982,8 +18062,11 @@ class InvoiceSuiteZfFxProviderBuilder extends InvoiceSuiteAbstractDocumentFormat
             return $this;
         }
 
-        if (InvoiceSuiteStringUtils::stringIsNullOrEmpty($newReferenceLineNumber)) {
-            return $this->traceMethodEarlyExit(__METHOD__, 'stringIsNullOrEmpty', 'InvoiceSuiteStringUtils::stringIsNullOrEmpty($newReferenceLineNumber)');
+        if (
+            InvoiceSuiteStringUtils::allIsNullOrEmpty([$newReferenceNumber, $newReferenceLineNumber])
+            && InvoiceSuiteDateTimeUtils::dateTimeIsNullOrEmpty($newReferenceDate)
+        ) {
+            return $this->traceMethodEarlyExit(__METHOD__, 'allIsNullOrEmpty', 'InvoiceSuiteStringUtils::allIsNullOrEmpty([$newReferenceNumber, $newReferenceLineNumber]) && InvoiceSuiteDateTimeUtils::dateTimeIsNullOrEmpty($newReferenceDate)');
         }
 
         $deliveryNoteReference = $this
@@ -17993,7 +18076,11 @@ class InvoiceSuiteZfFxProviderBuilder extends InvoiceSuiteAbstractDocumentFormat
             ->getSpecifiedLineTradeDeliveryWithCreate()
             ->getDeliveryNoteReferencedDocumentWithCreate();
 
-        $deliveryNoteReference->getLineIDWithCreate()->setValue($newReferenceLineNumber);
+        if (!InvoiceSuiteStringUtils::stringIsNullOrEmpty($newReferenceLineNumber)) {
+            $deliveryNoteReference
+                ->getLineIDWithCreate()
+                ->setValue($newReferenceLineNumber);
+        }
 
         if (!InvoiceSuiteStringUtils::stringIsNullOrEmpty($newReferenceNumber)) {
             $deliveryNoteReference
@@ -18033,8 +18120,11 @@ class InvoiceSuiteZfFxProviderBuilder extends InvoiceSuiteAbstractDocumentFormat
             return $this;
         }
 
-        if (InvoiceSuiteStringUtils::stringIsNullOrEmpty($newReferenceLineNumber)) {
-            return $this->traceMethodEarlyExit(__METHOD__, 'stringIsNullOrEmpty', 'InvoiceSuiteStringUtils::stringIsNullOrEmpty($newReferenceLineNumber)');
+        if (
+            InvoiceSuiteStringUtils::allIsNullOrEmpty([$newReferenceNumber, $newReferenceLineNumber])
+            && InvoiceSuiteDateTimeUtils::dateTimeIsNullOrEmpty($newReferenceDate)
+        ) {
+            return $this->traceMethodEarlyExit(__METHOD__, 'allIsNullOrEmpty', 'InvoiceSuiteStringUtils::allIsNullOrEmpty([$newReferenceNumber, $newReferenceLineNumber]) && InvoiceSuiteDateTimeUtils::dateTimeIsNullOrEmpty($newReferenceDate)');
         }
 
         $this->setDocumentPositionDeliveryNoteReference(
@@ -18076,8 +18166,11 @@ class InvoiceSuiteZfFxProviderBuilder extends InvoiceSuiteAbstractDocumentFormat
             return $this;
         }
 
-        if (InvoiceSuiteStringUtils::stringIsNullOrEmpty($newReferenceLineNumber)) {
-            return $this->traceMethodEarlyExit(__METHOD__, 'stringIsNullOrEmpty', 'InvoiceSuiteStringUtils::stringIsNullOrEmpty($newReferenceLineNumber)');
+        if (
+            InvoiceSuiteStringUtils::allIsNullOrEmpty([$newReferenceNumber, $newReferenceLineNumber, $newTypeCode])
+            && InvoiceSuiteDateTimeUtils::dateTimeIsNullOrEmpty($newReferenceDate)
+        ) {
+            return $this->traceMethodEarlyExit(__METHOD__, 'allIsNullOrEmpty', 'InvoiceSuiteStringUtils::allIsNullOrEmpty([$newReferenceNumber, $newReferenceLineNumber, $newTypeCode]) && InvoiceSuiteDateTimeUtils::dateTimeIsNullOrEmpty($newReferenceDate)');
         }
 
         $invoiceReference = $this
@@ -18087,7 +18180,11 @@ class InvoiceSuiteZfFxProviderBuilder extends InvoiceSuiteAbstractDocumentFormat
             ->getSpecifiedLineTradeSettlementWithCreate()
             ->getInvoiceReferencedDocumentWithCreate();
 
-        $invoiceReference->getLineIDWithCreate()->setValue($newReferenceLineNumber);
+        if (!InvoiceSuiteStringUtils::stringIsNullOrEmpty($newReferenceLineNumber)) {
+            $invoiceReference
+                ->getLineIDWithCreate()
+                ->setValue($newReferenceLineNumber);
+        }
 
         if (!InvoiceSuiteStringUtils::stringIsNullOrEmpty($newReferenceNumber)) {
             $invoiceReference
@@ -18135,8 +18232,11 @@ class InvoiceSuiteZfFxProviderBuilder extends InvoiceSuiteAbstractDocumentFormat
             return $this;
         }
 
-        if (InvoiceSuiteStringUtils::stringIsNullOrEmpty($newReferenceLineNumber)) {
-            return $this->traceMethodEarlyExit(__METHOD__, 'stringIsNullOrEmpty', 'InvoiceSuiteStringUtils::stringIsNullOrEmpty($newReferenceLineNumber)');
+        if (
+            InvoiceSuiteStringUtils::allIsNullOrEmpty([$newReferenceNumber, $newReferenceLineNumber, $newTypeCode])
+            && InvoiceSuiteDateTimeUtils::dateTimeIsNullOrEmpty($newReferenceDate)
+        ) {
+            return $this->traceMethodEarlyExit(__METHOD__, 'allIsNullOrEmpty', 'InvoiceSuiteStringUtils::allIsNullOrEmpty([$newReferenceNumber, $newReferenceLineNumber, $newTypeCode]) && InvoiceSuiteDateTimeUtils::dateTimeIsNullOrEmpty($newReferenceDate)');
         }
 
         $this->setDocumentPositionInvoiceReference(
