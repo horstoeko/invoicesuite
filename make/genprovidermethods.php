@@ -1342,7 +1342,8 @@ PHP;
     {
         $testFile = self::DTO_TESTS . $class . 'Test.php';
         $code = $changes[$testFile]['code'] ?? $this->read($testFile);
-        $method = $this->classNode($code)->getMethod('testConstructorAndDefaults');
+        $node = $this->classNode($code);
+        $method = $node->getMethod('testConstructorAndDefaults');
 
         if (!$method || !$method->stmts) {
             throw new RuntimeException('Missing DTO default test: ' . $testFile);
@@ -1354,11 +1355,26 @@ PHP;
         }
         $variable = '$' . $assignments[0]->var->name;
         $assertions = [];
+        $methods = [];
+
         foreach ($properties as $property) {
             $assertions[] = '$this->' . ($property['definition']['isarray'] ? 'assertSame([], ' : 'assertNull(') . $variable . '->' . $property['getter'] . '());';
+            $testSuffix = substr($property['getter'], strlen('get'));
+            $constructorTestName = 'testConstructorWith' . $testSuffix;
+            $accessorTestName = 'test' . $testSuffix . 'GetterAndSetter';
+
+            if ($node->getMethod($constructorTestName) || $node->getMethod($accessorTestName)) {
+                throw new RuntimeException('DTO test method already exists for ' . $property['actual']);
+            }
+
+            $value = '$' . $property['actual'] . 'Value';
+            $methods[] = '    public function ' . $constructorTestName . "(): void\n    {\n        " . $value . ' = ' . $property['sample'] . ";\n        " . $variable . ' = new ' . $class . '(' . $property['actual'] . ': ' . $value . ");\n\n        " . '$this->assertSame(' . $value . ', ' . $variable . '->' . $property['getter'] . "());\n    }";
+            $methods[] = '    public function ' . $accessorTestName . "(): void\n    {\n        " . $variable . ' = new ' . $class . "();\n        " . $value . ' = ' . $property['sample'] . ";\n        " . $variable . '->' . $property['setter'] . '(' . $value . ");\n\n        " . '$this->assertSame(' . $value . ', ' . $variable . '->' . $property['getter'] . "());\n    }";
         }
+
+        $code = substr_replace($code, "\n\n" . implode("\n\n", $methods) . "\n", end($node->stmts)->getEndFilePos() + 1, 0);
         $code = substr_replace($code, "\n        " . implode("\n        ", $assertions), end($method->stmts)->getEndFilePos() + 1, 0);
-        $this->addChange($changes, $testFile, $code, implode("\n", $assertions));
+        $this->addChange($changes, $testFile, $code, ($changes[$testFile]['methods'] ?? '') . "\n" . implode("\n", $assertions) . "\n\n" . implode("\n\n", $methods));
 
         $testFile = self::DTO_TESTS . 'InvoiceSuiteDocumentDTOSerializerTest.php';
         $code = $changes[$testFile]['code'] ?? $this->read($testFile);
@@ -1377,10 +1393,8 @@ PHP;
         $new = $assignments[0]->expr;
         // Insert named constructor arguments after existing arguments without modifying their order.
         $arguments = [];
-        $assertions = [];
         foreach ($properties as $property) {
             $arguments[] = $property['actual'] . ': ' . $property['sample'];
-            $assertions[] = '$this->' . ($property['definition']['isobject'] ? 'assertEquals' : 'assertSame') . '(' . $property['sample'] . ', $dto->' . $property['getter'] . '());';
         }
         $end = $new->getEndFilePos();
 
@@ -1399,25 +1413,8 @@ PHP;
             }
             $fixtureEdit = [$last, $separator . implode($separator, $arguments)];
         }
-        $serializeCalls = array_values(array_filter($serialize->stmts, static fn (Node $stmt): bool => $stmt instanceof Expression && $stmt->expr instanceof MethodCall && $stmt->expr->var instanceof Variable && 'this' === $stmt->expr->var->name && $stmt->expr->name instanceof Identifier && 'assertSerializeDto' === $stmt->expr->name->toString()));
-
-        if (1 !== count($serializeCalls)) {
-            throw new RuntimeException('Cannot identify the serializer assertion for ' . $class);
-        }
-
-        $fixtureBinding = '$dto = $this->dtoFixtures[' . $class . '::class];';
-        $typedFixture = '/** @var ' . $class . ' $dto */' . "\n        " . $fixtureBinding;
-        $serializeCode = str_replace("\r\n", "\n", substr($code, $serialize->getStartFilePos(), $serialize->getEndFilePos() - $serialize->getStartFilePos() + 1));
-        $assertEdit = [
-            $serializeCalls[0]->getStartFilePos(),
-            (str_contains($serializeCode, $typedFixture) ? '' : $typedFixture . "\n\n        ") . implode("\n        ", $assertions) . "\n\n        ",
-        ];
-        $edits = [$fixtureEdit, $assertEdit];
-        usort($edits, static fn (array $a, array $b): int => $b[0] <=> $a[0]);
-        foreach ($edits as [$offset, $text]) {
-            $code = substr_replace($code, $text, $offset, 0);
-        }
-        $this->addChange($changes, $testFile, $code, ($changes[$testFile]['methods'] ?? '') . "\n" . implode("\n", $arguments) . "\n" . $assertEdit[1]);
+        $code = substr_replace($code, $fixtureEdit[1], $fixtureEdit[0], 0);
+        $this->addChange($changes, $testFile, $code, ($changes[$testFile]['methods'] ?? '') . "\n" . implode("\n", $arguments));
     }
 
     private function addNewDtoTests(array &$changes, string $class, array $fields, string $qualifiedClass): void
