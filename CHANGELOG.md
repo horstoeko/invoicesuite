@@ -1,3 +1,15 @@
+## v0.2.2
+
+``Previous version v0.2.1``
+
+| Type | Hash    | Date    | Author  | Subject  | Issue(s)
+| :--- | :------ | :------ | :------ | :------- | :-----------: 
+| :bug:  | [319e8f20](https://github.com/horstoeko/invoicesuite/commit/319e8f20) | 2026-12-23 12:36:05 CET | HorstOeko | [FIX] Correct UBL order reference and SEPA creditor reference handling | 
+| :bug:  | [230a918a](https://github.com/horstoeko/invoicesuite/commit/230a918a) | 2026-12-23 09:43:02 CET | HorstOeko | [FIX] Handle optional line IDs in CII position document references | 
+| :new_moon:  | [f904818f](https://github.com/horstoeko/invoicesuite/commit/f904818f) | 2026-12-22 11:01:06 CET | HorstOeko | [TST] Add comprehensive Peppol BIS Billing 3.0 reader and builder tests | 
+
+:exclamation: _There are 4 internal commit(s)_
+
 ## v0.2.1
 
 ``Previous version v0.2.0``
