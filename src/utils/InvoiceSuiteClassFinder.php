@@ -279,7 +279,7 @@ class InvoiceSuiteClassFinder
         $cacheDirectory = dirname($cacheFilename);
 
         if (!InvoiceSuitePathUtils::isDirectory($cacheDirectory)) {
-            @InvoiceSuitePathUtils::createDirectory(directory: $cacheDirectory, recursive: true);
+            @InvoiceSuitePathUtils::createDirectory(directory: $cacheDirectory, permissions: 0700, recursive: true);
         }
 
         self::withCacheLock($cacheDirectory, LOCK_EX, static function () use ($cacheFilename, $classes): void {

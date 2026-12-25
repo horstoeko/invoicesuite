@@ -133,14 +133,14 @@ class InvoiceSuiteDocuflairDocumentValidator extends InvoiceSuiteAbstractDocumen
 
             curl_setopt($httpConnection, CURLOPT_RETURNTRANSFER, true);
             curl_setopt($httpConnection, CURLOPT_HEADER, false);
-            curl_setopt($httpConnection, CURLOPT_FOLLOWLOCATION, true);
+            curl_setopt($httpConnection, CURLOPT_FOLLOWLOCATION, false);
             curl_setopt($httpConnection, CURLOPT_ENCODING, '');
             curl_setopt($httpConnection, CURLOPT_AUTOREFERER, true);
             curl_setopt($httpConnection, CURLOPT_CONNECTTIMEOUT, 10);
             curl_setopt($httpConnection, CURLOPT_TIMEOUT, 120);
-            curl_setopt($httpConnection, CURLOPT_PROTOCOLS, CURLPROTO_HTTP | CURLPROTO_HTTPS);
-            curl_setopt($httpConnection, CURLOPT_SSL_VERIFYHOST, 0);
-            curl_setopt($httpConnection, CURLOPT_SSL_VERIFYPEER, false);
+            curl_setopt($httpConnection, CURLOPT_PROTOCOLS, CURLPROTO_HTTPS);
+            curl_setopt($httpConnection, CURLOPT_SSL_VERIFYHOST, 2);
+            curl_setopt($httpConnection, CURLOPT_SSL_VERIFYPEER, true);
 
             $response = curl_exec($httpConnection);
 
@@ -153,7 +153,7 @@ class InvoiceSuiteDocuflairDocumentValidator extends InvoiceSuiteAbstractDocumen
 
             $responseStatusCode = curl_getinfo($httpConnection, CURLINFO_HTTP_CODE);
 
-            if (($responseStatusCode < 200) || ($responseStatusCode >= 400)) {
+            if (($responseStatusCode < 200) || ($responseStatusCode >= 300)) {
                 $this->addInternalErrorMessageToMessageBag('Failed to connect to the host');
                 $this->addInternalErrorMessageToMessageBag(curl_error($httpConnection));
 
@@ -184,7 +184,7 @@ class InvoiceSuiteDocuflairDocumentValidator extends InvoiceSuiteAbstractDocumen
 
             curl_setopt($httpConnection, CURLOPT_RETURNTRANSFER, true);
             curl_setopt($httpConnection, CURLOPT_HEADER, false);
-            curl_setopt($httpConnection, CURLOPT_FOLLOWLOCATION, true);
+            curl_setopt($httpConnection, CURLOPT_FOLLOWLOCATION, false);
             curl_setopt($httpConnection, CURLOPT_ENCODING, '');
             curl_setopt($httpConnection, CURLOPT_AUTOREFERER, true);
             curl_setopt($httpConnection, CURLOPT_CONNECTTIMEOUT, 10);
@@ -192,9 +192,9 @@ class InvoiceSuiteDocuflairDocumentValidator extends InvoiceSuiteAbstractDocumen
             curl_setopt($httpConnection, CURLOPT_POST, true);
             curl_setopt($httpConnection, CURLOPT_POSTFIELDS, ['file' => $body]);
             curl_setopt($httpConnection, CURLOPT_HTTPHEADER, ['Content-Type: multipart/form-data', 'X-Api-Key: ' . $this->apiKey]);
-            curl_setopt($httpConnection, CURLOPT_PROTOCOLS, CURLPROTO_HTTP | CURLPROTO_HTTPS);
-            curl_setopt($httpConnection, CURLOPT_SSL_VERIFYHOST, 0);
-            curl_setopt($httpConnection, CURLOPT_SSL_VERIFYPEER, false);
+            curl_setopt($httpConnection, CURLOPT_PROTOCOLS, CURLPROTO_HTTPS);
+            curl_setopt($httpConnection, CURLOPT_SSL_VERIFYHOST, 2);
+            curl_setopt($httpConnection, CURLOPT_SSL_VERIFYPEER, true);
 
             $response = curl_exec($httpConnection);
 
@@ -211,6 +211,10 @@ class InvoiceSuiteDocuflairDocumentValidator extends InvoiceSuiteAbstractDocumen
                 return;
             }
 
+            if ($this->handleUnknownHttpError($responseStatusCode)) {
+                return;
+            }
+
             $this->handleHttpSuccess($response);
         } catch (Throwable $throwable) {
             $this->addInternalErrorMessageToMessageBag($throwable->getMessage());
@@ -218,7 +222,7 @@ class InvoiceSuiteDocuflairDocumentValidator extends InvoiceSuiteAbstractDocumen
     }
 
     /**
-     * Check must handle general HTTP error (400, 401, 413, 419). Returns true if a HTTP error was handled
+     * Check must handle general HTTP error (400, 401, 413, 429). Returns true if a HTTP error was handled
      *
      * @param  int    $responseStatusCode
      * @param  string $response
@@ -262,6 +266,27 @@ class InvoiceSuiteDocuflairDocumentValidator extends InvoiceSuiteAbstractDocumen
                 $resposeJson['detail'] ?? 'unknown',
             ),
             newMessageAdditionalData: $resposeJson
+        );
+
+        return true;
+    }
+
+    /**
+     * Handle unknown HTTP error (not 200)
+     *
+     * @param  int  $responseStatusCode
+     * @return bool
+     *
+     * @throws InvoiceSuiteInvalidArgumentException
+     */
+    private function handleUnknownHttpError(int $responseStatusCode): bool
+    {
+        if (200 === $responseStatusCode) {
+            return false;
+        }
+
+        $this->addInternalErrorMessageToMessageBag(
+            InvoiceSuiteStringUtils::sprintf('Unexpected HTTP status code: %s', $responseStatusCode)
         );
 
         return true;

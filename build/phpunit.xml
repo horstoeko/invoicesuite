@@ -188,6 +188,8 @@
             <file>../tests/testcases/validators/InvoiceSuiteAbstractDocumentValidatorTest.php</file>
             <file>../tests/testcases/validators/InvoiceSuiteXsdDocumentValidatorTest.php</file>
             <file>../tests/testcases/validators/InvoiceSuiteCompositeDocumentValidatorTest.php</file>
+            <file>../tests/testcases/validators/InvoiceSuiteKositDocumentValidatorTest.php</file>
+            <file>../tests/testcases/validators/InvoiceSuiteDocuflairDocumentValidatorTest.php</file>
         </testsuite>
         <testsuite name="compat">
             <!-- Document General -->
@@ -213,6 +215,8 @@
             <file>../tests/testcases/compat/zugferd/ZugferdDocumentPdfMergerTest.php</file>
             <!-- Document PDF/A Converter -->
             <file>../tests/testcases/compat/zugferd/ZugferdPdfAConverterTest.php</file>
+            <!-- Document Validators -->
+            <file>../tests/testcases/compat/zugferd/ZugferdKositValidatorTest.php</file>
         </testsuite>
         <testsuite name="console">
             <file>../tests/testcases/console/InvoiceSuiteDetectCommandTest.php</file>

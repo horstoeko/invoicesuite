@@ -14,6 +14,7 @@ namespace horstoeko\invoicesuite\validators;
 use DOMDocument;
 use DOMElement;
 use horstoeko\invoicesuite\exceptions\InvoiceSuiteInvalidArgumentException;
+use horstoeko\invoicesuite\utils\InvoiceSuiteArrayUtils;
 use horstoeko\invoicesuite\utils\InvoiceSuiteContentType;
 use horstoeko\invoicesuite\utils\InvoiceSuiteContentTypeResolver;
 use horstoeko\invoicesuite\utils\InvoiceSuiteFileUtils;
@@ -408,7 +409,7 @@ class InvoiceSuiteKositDocumentValidator extends InvoiceSuiteAbstractDocumentVal
         $baseDirectory = InvoiceSuitePathUtils::combinePathWithPath($this->baseDirectory, InvoiceSuiteStringUtils::sprintf('kositvalidator-%s', $baseDirectorySuffix));
 
         if (!InvoiceSuitePathUtils::isDirectory($baseDirectory)) {
-            @InvoiceSuitePathUtils::createDirectory($baseDirectory);
+            @InvoiceSuitePathUtils::createDirectory($baseDirectory, 0700);
         }
 
         return $baseDirectory;
@@ -583,7 +584,7 @@ class InvoiceSuiteKositDocumentValidator extends InvoiceSuiteAbstractDocumentVal
 
             curl_setopt($httpConnection, CURLOPT_RETURNTRANSFER, true);
             curl_setopt($httpConnection, CURLOPT_HEADER, true);
-            curl_setopt($httpConnection, CURLOPT_FOLLOWLOCATION, true);
+            curl_setopt($httpConnection, CURLOPT_FOLLOWLOCATION, false);
             curl_setopt($httpConnection, CURLOPT_ENCODING, '');
             curl_setopt($httpConnection, CURLOPT_AUTOREFERER, true);
             curl_setopt($httpConnection, CURLOPT_CONNECTTIMEOUT, 10);
@@ -601,7 +602,7 @@ class InvoiceSuiteKositDocumentValidator extends InvoiceSuiteAbstractDocumentVal
 
             $responseStatusCode = curl_getinfo($httpConnection, CURLINFO_HTTP_CODE);
 
-            if (($responseStatusCode < 200) || ($responseStatusCode >= 400)) {
+            if (($responseStatusCode < 200) || ($responseStatusCode >= 300)) {
                 $this->addInternalErrorMessageToMessageBag('Failed to connect to the host where the Validator is running in daemon mode');
                 $this->addInternalErrorMessageToMessageBag(curl_error($httpConnection));
 
@@ -797,7 +798,7 @@ class InvoiceSuiteKositDocumentValidator extends InvoiceSuiteAbstractDocumentVal
             $this->resolveFileToValidateFilename(),
         ];
 
-        if (!$this->runValidationApplication($applicationOptions, $this->resolveBaseDirectory())) {
+        if (!$this->runValidationApplication($applicationOptions, $this->resolveBaseDirectory()) && !$this->hasInternalErrorMessagesInMessageBag()) {
             $this->parseValidatorXmlReportByFile();
         }
     }
@@ -819,8 +820,8 @@ class InvoiceSuiteKositDocumentValidator extends InvoiceSuiteAbstractDocumentVal
             $httpConnection = curl_init($this->getRemoteModeUrl());
 
             curl_setopt($httpConnection, CURLOPT_RETURNTRANSFER, true);
-            curl_setopt($httpConnection, CURLOPT_HEADER, true);
-            curl_setopt($httpConnection, CURLOPT_FOLLOWLOCATION, true);
+            curl_setopt($httpConnection, CURLOPT_HEADER, false);
+            curl_setopt($httpConnection, CURLOPT_FOLLOWLOCATION, false);
             curl_setopt($httpConnection, CURLOPT_ENCODING, '');
             curl_setopt($httpConnection, CURLOPT_AUTOREFERER, true);
             curl_setopt($httpConnection, CURLOPT_CONNECTTIMEOUT, 10);
@@ -841,14 +842,74 @@ class InvoiceSuiteKositDocumentValidator extends InvoiceSuiteAbstractDocumentVal
 
             $responseStatusCode = curl_getinfo($httpConnection, CURLINFO_HTTP_CODE);
 
-            if (($responseStatusCode < 200) || ($responseStatusCode >= 400)) {
-                if (preg_match('/<\?xml.*?\?>.*<\/.+>/s', $response, $matches)) {
-                    $this->parseValidatorXmlReportByContent($matches[0]);
-                }
+            if ($this->handleHttpError($responseStatusCode, $response)) {
+                return;
             }
+
+            if ($this->handleUnknownHttpError($responseStatusCode)) {
+                return;
+            }
+
+            $this->handleHttpSuccess($response);
         } catch (Throwable $throwable) {
             $this->addInternalErrorMessageToMessageBag($throwable->getMessage());
         }
+    }
+
+    /**
+     * Handle a document rejected by the remote validator (406)
+     *
+     * @param  int    $responseStatusCode
+     * @param  string $response
+     * @return bool
+     *
+     * @throws InvoiceSuiteInvalidArgumentException
+     */
+    private function handleHttpError(int $responseStatusCode, string $response): bool
+    {
+        if (!InvoiceSuiteArrayUtils::arrayContains([406], $responseStatusCode)) {
+            return false;
+        }
+
+        $this->parseValidatorXmlReportByContent($response);
+
+        if (!$this->hasErrorMessagesInMessageBag()) {
+            $this->addErrorMessageToMessageBag('The document was rejected by the validator');
+        }
+
+        return true;
+    }
+
+    /**
+     * Handle unknown HTTP error (not 200)
+     *
+     * @param  int  $responseStatusCode
+     * @return bool
+     *
+     * @throws InvoiceSuiteInvalidArgumentException
+     */
+    private function handleUnknownHttpError(int $responseStatusCode): bool
+    {
+        if (200 === $responseStatusCode) {
+            return false;
+        }
+
+        $this->addInternalErrorMessageToMessageBag(
+            InvoiceSuiteStringUtils::sprintf('Unexpected HTTP status code: %s', $responseStatusCode)
+        );
+
+        return true;
+    }
+
+    /**
+     * Check must handle general success response (200).
+     *
+     * @param  string $response
+     * @return void
+     */
+    private function handleHttpSuccess(string $response): void
+    {
+        // Nothing here
     }
 
     /**
@@ -924,6 +985,8 @@ class InvoiceSuiteKositDocumentValidator extends InvoiceSuiteAbstractDocumentVal
         DOMDocument $domDocument
     ): void {
         $domXPath = InvoiceSuiteXmlUtils::createDomXPath($domDocument);
+        $domXPath->registerNamespace('rep', 'http://www.xoev.de/de/validator/varl/1');
+        $domXPath->registerNamespace('s', 'http://www.xoev.de/de/validator/framework/1/scenarios');
 
         $messageTypeMaps = [
             InvoiceSuiteMessageSeverity::ERROR->value => 'error',
@@ -939,10 +1002,10 @@ class InvoiceSuiteKositDocumentValidator extends InvoiceSuiteAbstractDocumentVal
         ];
 
         foreach ($resultAreas as $resultArea) {
-            $queryResult = $domXPath->query(InvoiceSuiteStringUtils::sprintf("//rep:report/rep:scenarioMatched/rep:validationStepResult[@id='%s']/s:resource/s:name", $resultArea));
+            $queryResult = $domXPath->query(InvoiceSuiteStringUtils::sprintf("//rep:report/rep:scenarioMatched/rep:validationStepResult[@id='%s']/s:resource/s:name", $resultArea), registerNodeNS: false);
             $resourceName = InvoiceSuiteStringUtils::asNullWhenEmpty($queryResult->item(0)?->nodeValue);
             foreach ($messageTypeMaps as $messageType => $reportMessageType) {
-                $queryResult = $domXPath->query(InvoiceSuiteStringUtils::sprintf("//rep:report/rep:scenarioMatched/rep:validationStepResult[@id='%s']/rep:message[@level='%s']", $resultArea, $reportMessageType));
+                $queryResult = $domXPath->query(InvoiceSuiteStringUtils::sprintf("//rep:report/rep:scenarioMatched/rep:validationStepResult[@id='%s']/rep:message[@level='%s']", $resultArea, $reportMessageType), registerNodeNS: false);
                 foreach ($queryResult as $reportMessage) {
                     /** @var DOMElement $reportMessage */
                     $messageCode = $reportMessage->getAttribute('code');
@@ -1035,16 +1098,14 @@ class InvoiceSuiteKositDocumentValidator extends InvoiceSuiteAbstractDocumentVal
             }
 
             if (!$process->isSuccessful()) {
-                if (-1 === $process->getExitCode()) {
+                if (InvoiceSuiteArrayUtils::arrayContains([-1, 255], $process->getExitCode())) {
                     $this->addInternalErrorMessageToMessageBag('Parsing error. The commandline arguments specified are incorrect');
-                }
-
-                if (-2 === $process->getExitCode()) {
+                } elseif (InvoiceSuiteArrayUtils::arrayContains([-2, 254], $process->getExitCode())) {
                     $this->addInternalErrorMessageToMessageBag('Configuration error. There is an error loading the configuration and/or validation targets');
-                }
-
-                if ($process->getExitCode() > 0) {
-                    $this->addErrorMessageToMessageBag('Validation error. One ore more files were rejected');
+                } elseif (1 === $process->getExitCode()) {
+                    $this->addErrorMessageToMessageBag('Validation error. One or more files were rejected');
+                } else {
+                    $this->addInternalErrorMessageToMessageBag(InvoiceSuiteStringUtils::sprintf('Validation process failed (exit code: %s)', $process->getExitCode()));
                 }
 
                 return false;

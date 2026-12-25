@@ -442,7 +442,7 @@ class ZugferdKositValidator
      */
     public function getProcessErrors(): array
     {
-        return $this->convertMessageBagMessagesToSimpleArray($this->kositValidator->getErrorMessagesInMessageBag());
+        return $this->convertMessageBagMessagesToSimpleArray($this->kositValidator->getInternalErrorMessagesInMessageBag());
     }
 
     /**
@@ -454,7 +454,7 @@ class ZugferdKositValidator
      */
     public function hasNoProcessErrors(): bool
     {
-        return !$this->kositValidator->hasErrorMessagesInMessageBag();
+        return !$this->kositValidator->hasInternalErrorMessagesInMessageBag();
     }
 
     /**
@@ -466,7 +466,7 @@ class ZugferdKositValidator
      */
     public function hasProcessErrors(): bool
     {
-        return $this->kositValidator->hasErrorMessagesInMessageBag();
+        return $this->kositValidator->hasInternalErrorMessagesInMessageBag();
     }
 
     /**
