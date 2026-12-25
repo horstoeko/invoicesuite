@@ -236,7 +236,7 @@ final class InvoiceSuiteDetectCommandTest extends InvoiceSuiteConsoleCommandTest
     {
         $cacheDirectory = InvoiceSuitePathUtils::combinePathWithFile(sys_get_temp_dir(), 'invoicesuite-test-cache-' . uniqid());
 
-        mkdir($cacheDirectory, 0777, true);
+        mkdir($cacheDirectory, 0700, true);
 
         $commandTester = $this->createCommandTester('invoicesuite:detect');
 

@@ -40,7 +40,7 @@ class InvoiceSuitePathUtils extends PathUtils
      */
     public static function createDirectory(
         string $directory,
-        int $permissions = 0777,
+        int $permissions = 0700,
         bool $recursive = false
     ): bool {
         return mkdir($directory, $permissions, $recursive);

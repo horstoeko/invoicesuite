@@ -409,7 +409,7 @@ class InvoiceSuiteKositDocumentValidator extends InvoiceSuiteAbstractDocumentVal
         $baseDirectory = InvoiceSuitePathUtils::combinePathWithPath($this->baseDirectory, InvoiceSuiteStringUtils::sprintf('kositvalidator-%s', $baseDirectorySuffix));
 
         if (!InvoiceSuitePathUtils::isDirectory($baseDirectory)) {
-            @InvoiceSuitePathUtils::createDirectory($baseDirectory, 0700);
+            @InvoiceSuitePathUtils::createDirectory($baseDirectory);
         }
 
         return $baseDirectory;

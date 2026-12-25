@@ -720,7 +720,7 @@ abstract class InvoiceSuiteAbstractCommand extends Command
             throw new RuntimeException('The directory name must not be empty.');
         }
 
-        if (!InvoiceSuitePathUtils::isDirectory($directory) && !InvoiceSuitePathUtils::createDirectory($directory, 0777, true) && !InvoiceSuitePathUtils::isDirectory($directory)) {
+        if (!InvoiceSuitePathUtils::isDirectory($directory) && !InvoiceSuitePathUtils::createDirectory(directory: $directory, recursive: true) && !InvoiceSuitePathUtils::isDirectory($directory)) {
             throw new RuntimeException(InvoiceSuiteStringUtils::sprintf('Unable to create directory "%s".', $directory));
         }
 

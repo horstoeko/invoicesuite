@@ -1566,7 +1566,7 @@ final class UtilsTest extends TestCase
             $this->assertTrue(InvoiceSuitePathUtils::createDirectory($temporaryDirectory));
             $this->assertTrue(InvoiceSuitePathUtils::isDirectory($temporaryDirectory));
 
-            $this->assertTrue(InvoiceSuitePathUtils::createDirectory($nestedDirectory, 0770, true));
+            $this->assertTrue(InvoiceSuitePathUtils::createDirectory(directory: $nestedDirectory, recursive: true));
             $this->assertDirectoryExists($nestedDirectory);
             $this->assertSame(['.', '..', 'parent'], InvoiceSuitePathUtils::scanDirectory($temporaryDirectory));
             $this->assertSame(['parent', '..', '.'], InvoiceSuitePathUtils::scanDirectory($temporaryDirectory, SCANDIR_SORT_DESCENDING));
