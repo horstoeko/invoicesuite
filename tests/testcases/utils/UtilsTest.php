@@ -1373,17 +1373,17 @@ final class UtilsTest extends TestCase
             InvoiceSuiteSettings::setSerializerCacheDirectory('');
             InvoiceSuiteSettings::setVisualizerCacheDirectory('');
 
-            $this->assertSame(InvoiceSuitePathUtils::combineAllPaths(sys_get_temp_dir(), 'invoicesuite', 'cache', 'classfinder'), InvoiceSuitePaths::resolveClassFinderCacheDirectory());
-            $this->assertSame(InvoiceSuitePathUtils::combineAllPaths(sys_get_temp_dir(), 'invoicesuite', 'cache', 'jms'), InvoiceSuitePaths::resolveSerializerCacheDirectory());
+            $this->assertSame(InvoiceSuitePathUtils::combineAllPaths(InvoiceSuitePathUtils::getPrivateTempDirectory(), 'cache', 'classfinder'), InvoiceSuitePaths::resolveClassFinderCacheDirectory());
+            $this->assertSame(InvoiceSuitePathUtils::combineAllPaths(InvoiceSuitePathUtils::getPrivateTempDirectory(), 'cache', 'jms'), InvoiceSuitePaths::resolveSerializerCacheDirectory());
 
             $this->assertSame('', InvoiceSuiteSettings::getVisualizerCacheDirectory());
             $this->assertFalse(InvoiceSuiteSettings::hasVisualizerCacheDirectory());
-            $this->assertSame(InvoiceSuitePathUtils::combineAllPaths(sys_get_temp_dir(), 'invoicesuite', 'cache', 'visualizer'), InvoiceSuitePaths::resolveVisualizerCacheDirectory());
+            $this->assertSame(InvoiceSuitePathUtils::combineAllPaths(InvoiceSuitePathUtils::getPrivateTempDirectory(), 'cache', 'visualizer'), InvoiceSuitePaths::resolveVisualizerCacheDirectory());
 
             InvoiceSuiteSettings::setSerializerCacheDirectory('custom-serializer-cache');
 
             $this->assertSame('custom-serializer-cache', InvoiceSuitePaths::resolveSerializerCacheDirectory());
-            $this->assertSame(InvoiceSuitePathUtils::combineAllPaths(sys_get_temp_dir(), 'invoicesuite', 'cache', 'classfinder'), InvoiceSuitePaths::resolveClassFinderCacheDirectory());
+            $this->assertSame(InvoiceSuitePathUtils::combineAllPaths(InvoiceSuitePathUtils::getPrivateTempDirectory(), 'cache', 'classfinder'), InvoiceSuitePaths::resolveClassFinderCacheDirectory());
 
             InvoiceSuiteSettings::setCacheRootDirectory('custom-cache-root');
 
@@ -1558,6 +1558,18 @@ final class UtilsTest extends TestCase
         $nestedDirectory = InvoiceSuitePathUtils::combineAllPaths($temporaryDirectory, 'parent', 'child');
 
         $this->assertSame(sys_get_temp_dir(), InvoiceSuitePathUtils::getTempDirectory());
+
+        $privateDirectory = InvoiceSuitePathUtils::getPrivateTempDirectory();
+
+        $this->assertDirectoryExists($privateDirectory);
+        $this->assertTrue(InvoiceSuitePathUtils::isWritableDirectory($privateDirectory));
+        $this->assertFalse(is_link($privateDirectory));
+        $this->assertSame($privateDirectory, InvoiceSuitePathUtils::getPrivateTempDirectory());
+
+        if ('Windows' !== PHP_OS_FAMILY) {
+            $this->assertSame(0700, fileperms($privateDirectory) & 0777);
+        }
+
         $this->assertTrue(InvoiceSuitePathUtils::isDirectory(InvoiceSuitePathUtils::getTempDirectory()));
         $this->assertFalse(InvoiceSuitePathUtils::isDirectory(__FILE__));
         $this->assertFalse(InvoiceSuitePathUtils::isDirectory($temporaryDirectory));
@@ -1572,6 +1584,28 @@ final class UtilsTest extends TestCase
             $this->assertSame(['parent', '..', '.'], InvoiceSuitePathUtils::scanDirectory($temporaryDirectory, SCANDIR_SORT_DESCENDING));
             $this->assertTrue(InvoiceSuitePathUtils::removeDirectory($nestedDirectory));
             $this->assertDirectoryDoesNotExist($nestedDirectory);
+
+            $process = new Process([PHP_BINARY, '-d', 'sys_temp_dir=' . $temporaryDirectory, '-r', 'require $argv[1]; echo \horstoeko\invoicesuite\utils\InvoiceSuitePathUtils::getPrivateTempDirectory();', __DIR__ . '/../../../vendor/autoload.php']);
+            $process->mustRun();
+
+            $privateDirectory = $process->getOutput();
+
+            $this->assertSame(realpath($temporaryDirectory), dirname($privateDirectory));
+            $this->assertDirectoryExists($privateDirectory);
+
+            $this->assertTrue(InvoiceSuitePathUtils::removeDirectory($privateDirectory));
+            file_put_contents($privateDirectory, 'Existing file');
+
+            $process->mustRun();
+
+            $this->assertNotSame($privateDirectory, $process->getOutput());
+            $this->assertSame(realpath($temporaryDirectory), dirname($process->getOutput()));
+            $this->assertDirectoryExists($process->getOutput());
+            $this->assertSame('Existing file', file_get_contents($privateDirectory));
+
+            if ('Windows' !== PHP_OS_FAMILY) {
+                $this->assertSame(0700, fileperms($process->getOutput()) & 0777);
+            }
         } finally {
             if (InvoiceSuitePathUtils::isDirectory($temporaryDirectory)) {
                 InvoiceSuitePathUtils::recursiveRemoveDirectory($temporaryDirectory);

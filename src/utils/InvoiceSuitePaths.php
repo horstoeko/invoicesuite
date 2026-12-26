@@ -208,7 +208,7 @@ final class InvoiceSuitePaths
     {
         return self::hasCacheRootDirectory()
             ? self::getCacheRootDirectory()
-            : InvoiceSuitePathUtils::combineAllPaths(InvoiceSuitePathUtils::getTempDirectory(), 'invoicesuite', 'cache');
+            : InvoiceSuitePathUtils::combineAllPaths(InvoiceSuitePathUtils::getPrivateTempDirectory(), 'cache'); // @phpstan-ignore missingType.checkedException
     }
 
     /**

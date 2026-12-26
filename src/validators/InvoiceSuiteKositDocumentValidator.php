@@ -23,6 +23,7 @@ use horstoeko\invoicesuite\utils\InvoiceSuitePathUtils;
 use horstoeko\invoicesuite\utils\InvoiceSuiteStringUtils;
 use horstoeko\invoicesuite\utils\InvoiceSuiteXmlUtils;
 use horstoeko\invoicesuite\validators\abstracts\InvoiceSuiteAbstractDocumentValidator;
+use RuntimeException;
 use Symfony\Component\Process\ExecutableFinder;
 use Symfony\Component\Process\Process;
 use Throwable;
@@ -389,10 +390,12 @@ class InvoiceSuiteKositDocumentValidator extends InvoiceSuiteAbstractDocumentVal
      * Some initialization after constructing an instance
      *
      * @return static
+     *
+     * @throws RuntimeException
      */
     protected function intializeAfterConstruct(): static
     {
-        $this->baseDirectory = InvoiceSuitePathUtils::getTempDirectory();
+        $this->baseDirectory = InvoiceSuitePathUtils::getPrivateTempDirectory();
 
         return parent::intializeAfterConstruct();
     }
