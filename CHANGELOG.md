@@ -1,3 +1,14 @@
+## v0.2.3
+
+``Previous version v0.2.2``
+
+| Type | Hash    | Date    | Author  | Subject  | Issue(s)
+| :--- | :------ | :------ | :------ | :------- | :-----------: 
+| :bug:  | [934f04bd](https://github.com/horstoeko/invoicesuite/commit/934f04bd) | 2026-12-25 18:48:43 CET | HorstOeko | [FIX] Use private directory permissions by default | 
+| :bug:  | [d354d16a](https://github.com/horstoeko/invoicesuite/commit/d354d16a) | 2026-12-25 17:08:19 CET | HorstOeko | [FIX] Harden document validators and improve error handling | 
+
+:exclamation: _There is one internal commit_
+
 ## v0.2.2
 
 ``Previous version v0.2.1``
