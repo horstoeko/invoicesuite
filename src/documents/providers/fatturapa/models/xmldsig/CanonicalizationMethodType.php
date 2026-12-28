@@ -2,6 +2,13 @@
 
 declare(strict_types=1);
 
+/**
+ * This file is a part of horstoeko/invoicesuite.
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
 namespace horstoeko\invoicesuite\documents\providers\fatturapa\models\xmldsig;
 
 use horstoeko\invoicesuite\concerns\HandlesConditionalFluentCalls;
@@ -9,7 +16,12 @@ use horstoeko\invoicesuite\concerns\HandlesObjectFlags;
 use JMS\Serializer\Annotation as JMS;
 
 /**
- * @translation-german-untranslated
+ * XML digital signature canonicalization method type.
+ *
+ * @category InvoiceSuite
+ * @author   horstoeko <horstoeko@erling.com.de>
+ * @license  https://opensource.org/licenses/MIT MIT
+ * @see      https://github.com/horstoeko/invoicesuite
  */
 class CanonicalizationMethodType
 {
@@ -17,8 +29,6 @@ class CanonicalizationMethodType
     use HandlesObjectFlags;
 
     /**
-     * @translation-german-untranslated
-     *
      * @var null|string
      */
     #[JMS\Accessor(getter: 'getAlgorithm', setter: 'setAlgorithm')]
@@ -30,8 +40,6 @@ class CanonicalizationMethodType
     private ?string $algorithm = null;
 
     /**
-     * @translation-german-untranslated
-     *
      * @return null|string
      */
     public function getAlgorithm(): ?string
@@ -40,8 +48,6 @@ class CanonicalizationMethodType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  string $algorithm
      * @return static
      */
@@ -54,8 +60,6 @@ class CanonicalizationMethodType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function unsetAlgorithm(): static

@@ -2,6 +2,13 @@
 
 declare(strict_types=1);
 
+/**
+ * This file is a part of horstoeko/invoicesuite.
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
 namespace horstoeko\invoicesuite\documents\providers\fatturapa\models\xmldsig;
 
 use horstoeko\invoicesuite\concerns\HandlesConditionalFluentCalls;
@@ -10,7 +17,12 @@ use horstoeko\invoicesuite\utils\InvoiceSuiteArrayUtils;
 use JMS\Serializer\Annotation as JMS;
 
 /**
- * @translation-german-untranslated
+ * XML digital signature signed info type.
+ *
+ * @category InvoiceSuite
+ * @author   horstoeko <horstoeko@erling.com.de>
+ * @license  https://opensource.org/licenses/MIT MIT
+ * @see      https://github.com/horstoeko/invoicesuite
  */
 class SignedInfoType
 {
@@ -18,8 +30,6 @@ class SignedInfoType
     use HandlesObjectFlags;
 
     /**
-     * @translation-german-untranslated
-     *
      * @var null|CanonicalizationMethodType
      */
     #[JMS\Accessor(getter: 'getCanonicalizationMethod', setter: 'setCanonicalizationMethod')]
@@ -31,8 +41,6 @@ class SignedInfoType
     private ?CanonicalizationMethodType $canonicalizationMethod = null;
 
     /**
-     * @translation-german-untranslated
-     *
      * @var null|SignatureMethodType
      */
     #[JMS\Accessor(getter: 'getSignatureMethod', setter: 'setSignatureMethod')]
@@ -44,8 +52,6 @@ class SignedInfoType
     private ?SignatureMethodType $signatureMethod = null;
 
     /**
-     * @translation-german-untranslated
-     *
      * @var null|array<ReferenceType>
      */
     #[JMS\Accessor(getter: 'getReference', setter: 'setReference')]
@@ -58,8 +64,6 @@ class SignedInfoType
     private ?array $reference = null;
 
     /**
-     * @translation-german-untranslated
-     *
      * @var null|string
      */
     #[JMS\Accessor(getter: 'getId', setter: 'setId')]
@@ -71,8 +75,6 @@ class SignedInfoType
     private ?string $id = null;
 
     /**
-     * @translation-german-untranslated
-     *
      * @return null|CanonicalizationMethodType
      */
     public function getCanonicalizationMethod(): ?CanonicalizationMethodType
@@ -81,8 +83,6 @@ class SignedInfoType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return CanonicalizationMethodType
      */
     public function getCanonicalizationMethodWithCreate(): CanonicalizationMethodType
@@ -93,8 +93,6 @@ class SignedInfoType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  CanonicalizationMethodType $canonicalizationMethod
      * @return static
      */
@@ -107,8 +105,6 @@ class SignedInfoType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function unsetCanonicalizationMethod(): static
@@ -119,8 +115,6 @@ class SignedInfoType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return null|SignatureMethodType
      */
     public function getSignatureMethod(): ?SignatureMethodType
@@ -129,8 +123,6 @@ class SignedInfoType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return SignatureMethodType
      */
     public function getSignatureMethodWithCreate(): SignatureMethodType
@@ -141,8 +133,6 @@ class SignedInfoType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  SignatureMethodType $signatureMethod
      * @return static
      */
@@ -155,8 +145,6 @@ class SignedInfoType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function unsetSignatureMethod(): static
@@ -167,8 +155,6 @@ class SignedInfoType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return null|array<ReferenceType>
      */
     public function getReference(): ?array
@@ -177,8 +163,6 @@ class SignedInfoType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  array<ReferenceType> $reference
      * @return static
      */
@@ -191,8 +175,6 @@ class SignedInfoType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function unsetReference(): static
@@ -203,8 +185,6 @@ class SignedInfoType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function clearReference(): static
@@ -215,8 +195,6 @@ class SignedInfoType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  ReferenceType $reference
      * @return static
      */
@@ -229,8 +207,6 @@ class SignedInfoType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return ReferenceType
      */
     public function addToReferenceWithCreate(): ReferenceType
@@ -241,8 +217,6 @@ class SignedInfoType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  ReferenceType $reference
      * @return static
      */
@@ -259,8 +233,6 @@ class SignedInfoType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return ReferenceType
      */
     public function addOnceToReferenceWithCreate(): ReferenceType
@@ -305,8 +277,6 @@ class SignedInfoType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return null|string
      */
     public function getId(): ?string
@@ -315,8 +285,6 @@ class SignedInfoType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  string $id
      * @return static
      */
@@ -329,8 +297,6 @@ class SignedInfoType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function unsetId(): static

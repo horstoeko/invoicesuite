@@ -2,6 +2,13 @@
 
 declare(strict_types=1);
 
+/**
+ * This file is a part of horstoeko/invoicesuite.
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
 namespace horstoeko\invoicesuite\documents\providers\fatturapa\models\xmldsig;
 
 use horstoeko\invoicesuite\concerns\HandlesConditionalFluentCalls;
@@ -9,7 +16,12 @@ use horstoeko\invoicesuite\concerns\HandlesObjectFlags;
 use JMS\Serializer\Annotation as JMS;
 
 /**
- * @translation-german-untranslated
+ * XML digital signature reference type.
+ *
+ * @category InvoiceSuite
+ * @author   horstoeko <horstoeko@erling.com.de>
+ * @license  https://opensource.org/licenses/MIT MIT
+ * @see      https://github.com/horstoeko/invoicesuite
  */
 class ReferenceType
 {
@@ -17,8 +29,6 @@ class ReferenceType
     use HandlesObjectFlags;
 
     /**
-     * @translation-german-untranslated
-     *
      * @var null|TransformsType
      */
     #[JMS\Accessor(getter: 'getTransforms', setter: 'setTransforms')]
@@ -30,8 +40,6 @@ class ReferenceType
     private ?TransformsType $transforms = null;
 
     /**
-     * @translation-german-untranslated
-     *
      * @var null|DigestMethodType
      */
     #[JMS\Accessor(getter: 'getDigestMethod', setter: 'setDigestMethod')]
@@ -43,8 +51,6 @@ class ReferenceType
     private ?DigestMethodType $digestMethod = null;
 
     /**
-     * @translation-german-untranslated
-     *
      * @var null|string
      */
     #[JMS\Accessor(getter: 'getDigestValue', setter: 'setDigestValue')]
@@ -56,8 +62,6 @@ class ReferenceType
     private ?string $digestValue = null;
 
     /**
-     * @translation-german-untranslated
-     *
      * @var null|string
      */
     #[JMS\Accessor(getter: 'getId', setter: 'setId')]
@@ -69,8 +73,6 @@ class ReferenceType
     private ?string $id = null;
 
     /**
-     * @translation-german-untranslated
-     *
      * @var null|string
      */
     #[JMS\Accessor(getter: 'getURI', setter: 'setURI')]
@@ -82,8 +84,6 @@ class ReferenceType
     private ?string $uRI = null;
 
     /**
-     * @translation-german-untranslated
-     *
      * @var null|string
      */
     #[JMS\Accessor(getter: 'getType', setter: 'setType')]
@@ -95,8 +95,6 @@ class ReferenceType
     private ?string $type = null;
 
     /**
-     * @translation-german-untranslated
-     *
      * @return null|TransformsType
      */
     public function getTransforms(): ?TransformsType
@@ -105,8 +103,6 @@ class ReferenceType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return TransformsType
      */
     public function getTransformsWithCreate(): TransformsType
@@ -117,8 +113,6 @@ class ReferenceType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  TransformsType $transforms
      * @return static
      */
@@ -131,8 +125,6 @@ class ReferenceType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function unsetTransforms(): static
@@ -143,8 +135,6 @@ class ReferenceType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return null|DigestMethodType
      */
     public function getDigestMethod(): ?DigestMethodType
@@ -153,8 +143,6 @@ class ReferenceType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return DigestMethodType
      */
     public function getDigestMethodWithCreate(): DigestMethodType
@@ -165,8 +153,6 @@ class ReferenceType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  DigestMethodType $digestMethod
      * @return static
      */
@@ -179,8 +165,6 @@ class ReferenceType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function unsetDigestMethod(): static
@@ -191,8 +175,6 @@ class ReferenceType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return null|string
      */
     public function getDigestValue(): ?string
@@ -201,8 +183,6 @@ class ReferenceType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  string $digestValue
      * @return static
      */
@@ -215,8 +195,6 @@ class ReferenceType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function unsetDigestValue(): static
@@ -227,8 +205,6 @@ class ReferenceType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return null|string
      */
     public function getId(): ?string
@@ -237,8 +213,6 @@ class ReferenceType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  string $id
      * @return static
      */
@@ -251,8 +225,6 @@ class ReferenceType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function unsetId(): static
@@ -263,8 +235,6 @@ class ReferenceType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return null|string
      */
     public function getURI(): ?string
@@ -273,8 +243,6 @@ class ReferenceType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  string $uRI
      * @return static
      */
@@ -287,8 +255,6 @@ class ReferenceType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function unsetURI(): static
@@ -299,8 +265,6 @@ class ReferenceType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return null|string
      */
     public function getType(): ?string
@@ -309,8 +273,6 @@ class ReferenceType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  string $type
      * @return static
      */
@@ -323,8 +285,6 @@ class ReferenceType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function unsetType(): static

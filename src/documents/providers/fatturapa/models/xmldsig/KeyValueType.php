@@ -2,6 +2,13 @@
 
 declare(strict_types=1);
 
+/**
+ * This file is a part of horstoeko/invoicesuite.
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
 namespace horstoeko\invoicesuite\documents\providers\fatturapa\models\xmldsig;
 
 use horstoeko\invoicesuite\concerns\HandlesConditionalFluentCalls;
@@ -9,7 +16,12 @@ use horstoeko\invoicesuite\concerns\HandlesObjectFlags;
 use JMS\Serializer\Annotation as JMS;
 
 /**
- * @translation-german-untranslated
+ * XML digital signature key value type.
+ *
+ * @category InvoiceSuite
+ * @author   horstoeko <horstoeko@erling.com.de>
+ * @license  https://opensource.org/licenses/MIT MIT
+ * @see      https://github.com/horstoeko/invoicesuite
  */
 class KeyValueType
 {
@@ -17,8 +29,6 @@ class KeyValueType
     use HandlesObjectFlags;
 
     /**
-     * @translation-german-untranslated
-     *
      * @var null|DSAKeyValueType
      */
     #[JMS\Accessor(getter: 'getDSAKeyValue', setter: 'setDSAKeyValue')]
@@ -30,8 +40,6 @@ class KeyValueType
     private ?DSAKeyValueType $dSAKeyValue = null;
 
     /**
-     * @translation-german-untranslated
-     *
      * @var null|RSAKeyValueType
      */
     #[JMS\Accessor(getter: 'getRSAKeyValue', setter: 'setRSAKeyValue')]
@@ -43,8 +51,6 @@ class KeyValueType
     private ?RSAKeyValueType $rSAKeyValue = null;
 
     /**
-     * @translation-german-untranslated
-     *
      * @return null|DSAKeyValueType
      */
     public function getDSAKeyValue(): ?DSAKeyValueType
@@ -53,8 +59,6 @@ class KeyValueType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return DSAKeyValueType
      */
     public function getDSAKeyValueWithCreate(): DSAKeyValueType
@@ -65,8 +69,6 @@ class KeyValueType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  DSAKeyValueType $dSAKeyValue
      * @return static
      */
@@ -79,8 +81,6 @@ class KeyValueType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function unsetDSAKeyValue(): static
@@ -91,8 +91,6 @@ class KeyValueType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return null|RSAKeyValueType
      */
     public function getRSAKeyValue(): ?RSAKeyValueType
@@ -101,8 +99,6 @@ class KeyValueType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return RSAKeyValueType
      */
     public function getRSAKeyValueWithCreate(): RSAKeyValueType
@@ -113,8 +109,6 @@ class KeyValueType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  RSAKeyValueType $rSAKeyValue
      * @return static
      */
@@ -127,8 +121,6 @@ class KeyValueType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function unsetRSAKeyValue(): static

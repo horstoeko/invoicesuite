@@ -2,6 +2,13 @@
 
 declare(strict_types=1);
 
+/**
+ * This file is a part of horstoeko/invoicesuite.
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
 namespace horstoeko\invoicesuite\documents\providers\fatturapa\models\xmldsig;
 
 use horstoeko\invoicesuite\concerns\HandlesConditionalFluentCalls;
@@ -9,7 +16,12 @@ use horstoeko\invoicesuite\concerns\HandlesObjectFlags;
 use JMS\Serializer\Annotation as JMS;
 
 /**
- * @translation-german-untranslated
+ * XML digital signature retrieval method type.
+ *
+ * @category InvoiceSuite
+ * @author   horstoeko <horstoeko@erling.com.de>
+ * @license  https://opensource.org/licenses/MIT MIT
+ * @see      https://github.com/horstoeko/invoicesuite
  */
 class RetrievalMethodType
 {
@@ -17,8 +29,6 @@ class RetrievalMethodType
     use HandlesObjectFlags;
 
     /**
-     * @translation-german-untranslated
-     *
      * @var null|TransformsType
      */
     #[JMS\Accessor(getter: 'getTransforms', setter: 'setTransforms')]
@@ -30,8 +40,6 @@ class RetrievalMethodType
     private ?TransformsType $transforms = null;
 
     /**
-     * @translation-german-untranslated
-     *
      * @var null|string
      */
     #[JMS\Accessor(getter: 'getURI', setter: 'setURI')]
@@ -43,8 +51,6 @@ class RetrievalMethodType
     private ?string $uRI = null;
 
     /**
-     * @translation-german-untranslated
-     *
      * @var null|string
      */
     #[JMS\Accessor(getter: 'getType', setter: 'setType')]
@@ -56,8 +62,6 @@ class RetrievalMethodType
     private ?string $type = null;
 
     /**
-     * @translation-german-untranslated
-     *
      * @return null|TransformsType
      */
     public function getTransforms(): ?TransformsType
@@ -66,8 +70,6 @@ class RetrievalMethodType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return TransformsType
      */
     public function getTransformsWithCreate(): TransformsType
@@ -78,8 +80,6 @@ class RetrievalMethodType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  TransformsType $transforms
      * @return static
      */
@@ -92,8 +92,6 @@ class RetrievalMethodType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function unsetTransforms(): static
@@ -104,8 +102,6 @@ class RetrievalMethodType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return null|string
      */
     public function getURI(): ?string
@@ -114,8 +110,6 @@ class RetrievalMethodType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  string $uRI
      * @return static
      */
@@ -128,8 +122,6 @@ class RetrievalMethodType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function unsetURI(): static
@@ -140,8 +132,6 @@ class RetrievalMethodType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return null|string
      */
     public function getType(): ?string
@@ -150,8 +140,6 @@ class RetrievalMethodType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  string $type
      * @return static
      */
@@ -164,8 +152,6 @@ class RetrievalMethodType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function unsetType(): static

@@ -21,6 +21,14 @@ use JMS\Serializer\Handler\SubscribingHandlerInterface;
 use JMS\Serializer\XmlSerializationVisitor;
 use TypeError;
 
+/**
+ * Serializer handler for ZUGFeRD and Factur-X documents.
+ *
+ * @category InvoiceSuite
+ * @author   horstoeko <horstoeko@erling.com.de>
+ * @license  https://opensource.org/licenses/MIT MIT
+ * @see      https://github.com/horstoeko/invoicesuite
+ */
 class InvoiceSuiteZfFxSerializerHandler implements SubscribingHandlerInterface
 {
     /**

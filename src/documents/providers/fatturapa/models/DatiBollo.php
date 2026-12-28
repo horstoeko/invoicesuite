@@ -2,6 +2,13 @@
 
 declare(strict_types=1);
 
+/**
+ * This file is a part of horstoeko/invoicesuite.
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
 namespace horstoeko\invoicesuite\documents\providers\fatturapa\models;
 
 use horstoeko\invoicesuite\concerns\HandlesConditionalFluentCalls;
@@ -9,14 +16,19 @@ use horstoeko\invoicesuite\concerns\HandlesObjectFlags;
 use horstoeko\invoicesuite\documents\providers\fatturapa\models\Enum\BolloVirtuale;
 use JMS\Serializer\Annotation as JMS;
 
+/**
+ * Stamp duty data for FatturaPA.
+ *
+ * @category InvoiceSuite
+ * @author   horstoeko <horstoeko@erling.com.de>
+ * @license  https://opensource.org/licenses/MIT MIT
+ * @see      https://github.com/horstoeko/invoicesuite
+ */
 final class DatiBollo
 {
     use HandlesConditionalFluentCalls;
     use HandlesObjectFlags;
 
-    /**
-     * @translation-german-untranslated
-     */
     #[JMS\Accessor(getter: 'getBolloVirtuale', setter: 'setBolloVirtuale')]
     #[JMS\Expose]
     #[JMS\Groups(['fatturapa'])]
@@ -37,8 +49,6 @@ final class DatiBollo
     private ?float $importoBollo = null;
 
     /**
-     * @translation-german-untranslated
-     *
      * @return null|BolloVirtuale
      */
     public function getBolloVirtuale(): ?BolloVirtuale
@@ -47,8 +57,6 @@ final class DatiBollo
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  null|BolloVirtuale $bolloVirtuale
      * @return static
      */
@@ -61,8 +69,6 @@ final class DatiBollo
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function unsetBolloVirtuale(): static

@@ -13,4 +13,12 @@ namespace horstoeko\invoicesuite\documents\providers\peppolciusnl;
 
 use horstoeko\invoicesuite\documents\providers\peppol\InvoiceSuitePeppol30InvoiceSerializerHandler;
 
+/**
+ * Serializer handler for SI-UBL (NLCIUS) invoices.
+ *
+ * @category InvoiceSuite
+ * @author   horstoeko <horstoeko@erling.com.de>
+ * @license  https://opensource.org/licenses/MIT MIT
+ * @see      https://github.com/horstoeko/invoicesuite
+ */
 class InvoiceSuitePeppol30CiusNlInvoiceSerializerHandler extends InvoiceSuitePeppol30InvoiceSerializerHandler {}

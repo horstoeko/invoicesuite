@@ -2,6 +2,13 @@
 
 declare(strict_types=1);
 
+/**
+ * This file is a part of horstoeko/invoicesuite.
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
 namespace horstoeko\invoicesuite\documents\providers\fatturapa\models\xmldsig;
 
 use horstoeko\invoicesuite\concerns\HandlesConditionalFluentCalls;
@@ -9,7 +16,12 @@ use horstoeko\invoicesuite\concerns\HandlesObjectFlags;
 use JMS\Serializer\Annotation as JMS;
 
 /**
- * @translation-german-untranslated
+ * XML digital signature PGP data type.
+ *
+ * @category InvoiceSuite
+ * @author   horstoeko <horstoeko@erling.com.de>
+ * @license  https://opensource.org/licenses/MIT MIT
+ * @see      https://github.com/horstoeko/invoicesuite
  */
 class PGPDataType
 {
@@ -17,8 +29,6 @@ class PGPDataType
     use HandlesObjectFlags;
 
     /**
-     * @translation-german-untranslated
-     *
      * @var null|string
      */
     #[JMS\Accessor(getter: 'getPGPKeyID', setter: 'setPGPKeyID')]
@@ -30,8 +40,6 @@ class PGPDataType
     private ?string $pGPKeyID = null;
 
     /**
-     * @translation-german-untranslated
-     *
      * @var null|string
      */
     #[JMS\Accessor(getter: 'getPGPKeyPacket', setter: 'setPGPKeyPacket')]
@@ -43,8 +51,6 @@ class PGPDataType
     private ?string $pGPKeyPacket = null;
 
     /**
-     * @translation-german-untranslated
-     *
      * @return null|string
      */
     public function getPGPKeyID(): ?string
@@ -53,8 +59,6 @@ class PGPDataType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  string $pGPKeyID
      * @return static
      */
@@ -67,8 +71,6 @@ class PGPDataType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function unsetPGPKeyID(): static
@@ -79,8 +81,6 @@ class PGPDataType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return null|string
      */
     public function getPGPKeyPacket(): ?string
@@ -89,8 +89,6 @@ class PGPDataType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  string $pGPKeyPacket
      * @return static
      */
@@ -103,8 +101,6 @@ class PGPDataType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function unsetPGPKeyPacket(): static

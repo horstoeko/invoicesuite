@@ -13,4 +13,12 @@ namespace horstoeko\invoicesuite\documents\providers\peppolciusat;
 
 use horstoeko\invoicesuite\documents\providers\peppol\InvoiceSuitePeppol30InvoiceProviderBuilder;
 
+/**
+ * Builder for CIUS-AT-GOV UBL invoices.
+ *
+ * @category InvoiceSuite
+ * @author   horstoeko <horstoeko@erling.com.de>
+ * @license  https://opensource.org/licenses/MIT MIT
+ * @see      https://github.com/horstoeko/invoicesuite
+ */
 class InvoiceSuitePeppol30CiusAtInvoiceProviderBuilder extends InvoiceSuitePeppol30InvoiceProviderBuilder {}

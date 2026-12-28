@@ -13,4 +13,12 @@ namespace horstoeko\invoicesuite\documents\providers\xr;
 
 use horstoeko\invoicesuite\documents\providers\zffx\InvoiceSuiteZfFxProviderReader;
 
+/**
+ * Reader for XRechnung CII invoices.
+ *
+ * @category InvoiceSuite
+ * @author   horstoeko <horstoeko@erling.com.de>
+ * @license  https://opensource.org/licenses/MIT MIT
+ * @see      https://github.com/horstoeko/invoicesuite
+ */
 class InvoiceSuiteXRechnungCIIInvoiceProviderReader extends InvoiceSuiteZfFxProviderReader {}

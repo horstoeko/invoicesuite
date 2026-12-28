@@ -13,4 +13,12 @@ namespace horstoeko\invoicesuite\documents\providers\ctcfr;
 
 use horstoeko\invoicesuite\documents\providers\peppol\InvoiceSuitePeppol30InvoiceProviderReader;
 
+/**
+ * Reader for CTC-FR UBL invoices.
+ *
+ * @category InvoiceSuite
+ * @author   horstoeko <horstoeko@erling.com.de>
+ * @license  https://opensource.org/licenses/MIT MIT
+ * @see      https://github.com/horstoeko/invoicesuite
+ */
 class InvoiceSuiteCtcFrUBLInvoiceProviderReader extends InvoiceSuitePeppol30InvoiceProviderReader {}

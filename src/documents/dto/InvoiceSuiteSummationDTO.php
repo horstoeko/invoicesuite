@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /**
  * This file is a part of horstoeko/invoicesuite.
  *
@@ -7,15 +9,13 @@
  * file that was distributed with this source code.
  */
 
-declare(strict_types=1);
-
 namespace horstoeko\invoicesuite\documents\dto;
 
 use JMS\Serializer\Annotation as JMS;
 use JsonSerializable;
 
 /**
- * Class representing a DTO for ...
+ * DTO for document-level monetary totals.
  *
  * @category InvoiceSuite
  * @author   horstoeko <horstoeko@erling.com.de>

@@ -2,6 +2,13 @@
 
 declare(strict_types=1);
 
+/**
+ * This file is a part of horstoeko/invoicesuite.
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
 namespace horstoeko\invoicesuite\documents\providers\fatturapa\models;
 
 use horstoeko\invoicesuite\concerns\HandlesConditionalFluentCalls;
@@ -9,6 +16,14 @@ use horstoeko\invoicesuite\concerns\HandlesObjectFlags;
 use horstoeko\invoicesuite\utils\InvoiceSuiteStringUtils;
 use JMS\Serializer\Annotation as JMS;
 
+/**
+ * Supplier details for FatturaPA.
+ *
+ * @category InvoiceSuite
+ * @author   horstoeko <horstoeko@erling.com.de>
+ * @license  https://opensource.org/licenses/MIT MIT
+ * @see      https://github.com/horstoeko/invoicesuite
+ */
 final class CedentePrestatore
 {
     use HandlesConditionalFluentCalls;
@@ -36,9 +51,6 @@ final class CedentePrestatore
     #[JMS\XmlElement(cdata: false)]
     private ?Indirizzo $sede = null;
 
-    /**
-     * @translation-german-untranslated
-     */
     #[JMS\Accessor(getter: 'getStabileOrganizzazione', setter: 'setStabileOrganizzazione')]
     #[JMS\Expose]
     #[JMS\Groups(['fatturapa'])]
@@ -47,9 +59,6 @@ final class CedentePrestatore
     #[JMS\XmlElement(cdata: false)]
     private ?Indirizzo $stabileOrganizzazione = null;
 
-    /**
-     * @translation-german-untranslated
-     */
     #[JMS\Accessor(getter: 'getIscrizioneREA', setter: 'setIscrizioneREA')]
     #[JMS\Expose]
     #[JMS\Groups(['fatturapa'])]
@@ -177,8 +186,6 @@ final class CedentePrestatore
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return null|Indirizzo
      */
     public function getStabileOrganizzazione(): ?Indirizzo
@@ -187,8 +194,6 @@ final class CedentePrestatore
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return Indirizzo
      */
     public function getStabileOrganizzazioneWithCreate(): Indirizzo
@@ -199,8 +204,6 @@ final class CedentePrestatore
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  null|Indirizzo $stabileOrganizzazione
      * @return static
      */
@@ -213,8 +216,6 @@ final class CedentePrestatore
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function unsetStabileOrganizzazione(): static
@@ -225,8 +226,6 @@ final class CedentePrestatore
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return null|IscrizioneREA
      */
     public function getIscrizioneREA(): ?IscrizioneREA
@@ -235,8 +234,6 @@ final class CedentePrestatore
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return IscrizioneREA
      */
     public function getIscrizioneREAWithCreate(): IscrizioneREA
@@ -247,8 +244,6 @@ final class CedentePrestatore
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  null|IscrizioneREA $iscrizioneREA
      * @return static
      */
@@ -261,8 +256,6 @@ final class CedentePrestatore
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function unsetIscrizioneREA(): static

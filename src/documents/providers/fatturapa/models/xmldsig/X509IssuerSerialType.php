@@ -2,6 +2,13 @@
 
 declare(strict_types=1);
 
+/**
+ * This file is a part of horstoeko/invoicesuite.
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
 namespace horstoeko\invoicesuite\documents\providers\fatturapa\models\xmldsig;
 
 use horstoeko\invoicesuite\concerns\HandlesConditionalFluentCalls;
@@ -9,7 +16,12 @@ use horstoeko\invoicesuite\concerns\HandlesObjectFlags;
 use JMS\Serializer\Annotation as JMS;
 
 /**
- * @translation-german-untranslated
+ * XML digital signature X.509 issuer serial type.
+ *
+ * @category InvoiceSuite
+ * @author   horstoeko <horstoeko@erling.com.de>
+ * @license  https://opensource.org/licenses/MIT MIT
+ * @see      https://github.com/horstoeko/invoicesuite
  */
 class X509IssuerSerialType
 {
@@ -17,8 +29,6 @@ class X509IssuerSerialType
     use HandlesObjectFlags;
 
     /**
-     * @translation-german-untranslated
-     *
      * @var null|string
      */
     #[JMS\Accessor(getter: 'getX509IssuerName', setter: 'setX509IssuerName')]
@@ -30,8 +40,6 @@ class X509IssuerSerialType
     private ?string $x509IssuerName = null;
 
     /**
-     * @translation-german-untranslated
-     *
      * @var null|int
      */
     #[JMS\Accessor(getter: 'getX509SerialNumber', setter: 'setX509SerialNumber')]
@@ -43,8 +51,6 @@ class X509IssuerSerialType
     private ?int $x509SerialNumber = null;
 
     /**
-     * @translation-german-untranslated
-     *
      * @return null|string
      */
     public function getX509IssuerName(): ?string
@@ -53,8 +59,6 @@ class X509IssuerSerialType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  string $x509IssuerName
      * @return static
      */
@@ -67,8 +71,6 @@ class X509IssuerSerialType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function unsetX509IssuerName(): static
@@ -79,8 +81,6 @@ class X509IssuerSerialType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return null|int
      */
     public function getX509SerialNumber(): ?int
@@ -89,8 +89,6 @@ class X509IssuerSerialType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  int    $x509SerialNumber
      * @return static
      */
@@ -103,8 +101,6 @@ class X509IssuerSerialType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function unsetX509SerialNumber(): static

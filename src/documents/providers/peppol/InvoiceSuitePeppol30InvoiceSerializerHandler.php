@@ -23,6 +23,14 @@ use JMS\Serializer\JsonSerializationVisitor;
 use JMS\Serializer\XmlSerializationVisitor;
 use TypeError;
 
+/**
+ * Serializer handler for Peppol BIS Billing 3.0 invoices.
+ *
+ * @category InvoiceSuite
+ * @author   horstoeko <horstoeko@erling.com.de>
+ * @license  https://opensource.org/licenses/MIT MIT
+ * @see      https://github.com/horstoeko/invoicesuite
+ */
 class InvoiceSuitePeppol30InvoiceSerializerHandler extends InvoiceSuiteDateTimeSerializerHandler
 {
     /**

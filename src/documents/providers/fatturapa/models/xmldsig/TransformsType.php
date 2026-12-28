@@ -2,6 +2,13 @@
 
 declare(strict_types=1);
 
+/**
+ * This file is a part of horstoeko/invoicesuite.
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
 namespace horstoeko\invoicesuite\documents\providers\fatturapa\models\xmldsig;
 
 use horstoeko\invoicesuite\concerns\HandlesConditionalFluentCalls;
@@ -10,7 +17,12 @@ use horstoeko\invoicesuite\utils\InvoiceSuiteArrayUtils;
 use JMS\Serializer\Annotation as JMS;
 
 /**
- * @translation-german-untranslated
+ * XML digital signature transforms type.
+ *
+ * @category InvoiceSuite
+ * @author   horstoeko <horstoeko@erling.com.de>
+ * @license  https://opensource.org/licenses/MIT MIT
+ * @see      https://github.com/horstoeko/invoicesuite
  */
 class TransformsType
 {
@@ -18,8 +30,6 @@ class TransformsType
     use HandlesObjectFlags;
 
     /**
-     * @translation-german-untranslated
-     *
      * @var null|array<TransformType>
      */
     #[JMS\Accessor(getter: 'getTransform', setter: 'setTransform')]
@@ -32,8 +42,6 @@ class TransformsType
     private ?array $transform = null;
 
     /**
-     * @translation-german-untranslated
-     *
      * @return null|array<TransformType>
      */
     public function getTransform(): ?array
@@ -42,8 +50,6 @@ class TransformsType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  array<TransformType> $transform
      * @return static
      */
@@ -56,8 +62,6 @@ class TransformsType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function unsetTransform(): static
@@ -68,8 +72,6 @@ class TransformsType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function clearTransform(): static
@@ -80,8 +82,6 @@ class TransformsType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  TransformType $transform
      * @return static
      */
@@ -94,8 +94,6 @@ class TransformsType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return TransformType
      */
     public function addToTransformWithCreate(): TransformType
@@ -106,8 +104,6 @@ class TransformsType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  TransformType $transform
      * @return static
      */
@@ -124,8 +120,6 @@ class TransformsType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return TransformType
      */
     public function addOnceToTransformWithCreate(): TransformType

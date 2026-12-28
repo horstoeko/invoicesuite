@@ -2,6 +2,13 @@
 
 declare(strict_types=1);
 
+/**
+ * This file is a part of horstoeko/invoicesuite.
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
 namespace horstoeko\invoicesuite\documents\providers\fatturapa\models;
 
 use horstoeko\invoicesuite\concerns\HandlesConditionalFluentCalls;
@@ -10,14 +17,19 @@ use horstoeko\invoicesuite\documents\providers\fatturapa\models\Enum\FormatoTras
 use horstoeko\invoicesuite\utils\InvoiceSuiteStringUtils;
 use JMS\Serializer\Annotation as JMS;
 
+/**
+ * Invoice transmission data for FatturaPA.
+ *
+ * @category InvoiceSuite
+ * @author   horstoeko <horstoeko@erling.com.de>
+ * @license  https://opensource.org/licenses/MIT MIT
+ * @see      https://github.com/horstoeko/invoicesuite
+ */
 final class DatiTrasmissione
 {
     use HandlesConditionalFluentCalls;
     use HandlesObjectFlags;
 
-    /**
-     * @translation-german-untranslated
-     */
     #[JMS\Accessor(getter: 'getIdTrasmittente', setter: 'setIdTrasmittente')]
     #[JMS\Expose]
     #[JMS\Groups(['fatturapa'])]
@@ -82,8 +94,6 @@ final class DatiTrasmissione
     private ?string $pECDestinatario = null;
 
     /**
-     * @translation-german-untranslated
-     *
      * @return null|IdFiscale
      */
     public function getIdTrasmittente(): ?IdFiscale
@@ -92,8 +102,6 @@ final class DatiTrasmissione
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return IdFiscale
      */
     public function getIdTrasmittenteWithCreate(): IdFiscale
@@ -104,8 +112,6 @@ final class DatiTrasmissione
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  null|IdFiscale $idTrasmittente
      * @return static
      */
@@ -118,8 +124,6 @@ final class DatiTrasmissione
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function unsetIdTrasmittente(): static

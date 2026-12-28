@@ -2,6 +2,13 @@
 
 declare(strict_types=1);
 
+/**
+ * This file is a part of horstoeko/invoicesuite.
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
 namespace horstoeko\invoicesuite\documents\providers\fatturapa\models;
 
 use horstoeko\invoicesuite\concerns\HandlesConditionalFluentCalls;
@@ -9,14 +16,19 @@ use horstoeko\invoicesuite\concerns\HandlesObjectFlags;
 use horstoeko\invoicesuite\utils\InvoiceSuiteStringUtils;
 use JMS\Serializer\Annotation as JMS;
 
+/**
+ * Customer tax representative details for FatturaPA.
+ *
+ * @category InvoiceSuite
+ * @author   horstoeko <horstoeko@erling.com.de>
+ * @license  https://opensource.org/licenses/MIT MIT
+ * @see      https://github.com/horstoeko/invoicesuite
+ */
 final class RappresentanteFiscaleCessionario
 {
     use HandlesConditionalFluentCalls;
     use HandlesObjectFlags;
 
-    /**
-     * @translation-german-untranslated
-     */
     #[JMS\Accessor(getter: 'getIdFiscaleIVA', setter: 'setIdFiscaleIVA')]
     #[JMS\Expose]
     #[JMS\Groups(['fatturapa'])]
@@ -59,8 +71,6 @@ final class RappresentanteFiscaleCessionario
     private ?string $cognome = null;
 
     /**
-     * @translation-german-untranslated
-     *
      * @return null|IdFiscale
      */
     public function getIdFiscaleIVA(): ?IdFiscale
@@ -69,8 +79,6 @@ final class RappresentanteFiscaleCessionario
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return IdFiscale
      */
     public function getIdFiscaleIVAWithCreate(): IdFiscale
@@ -81,8 +89,6 @@ final class RappresentanteFiscaleCessionario
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  null|IdFiscale $idFiscaleIVA
      * @return static
      */
@@ -95,8 +101,6 @@ final class RappresentanteFiscaleCessionario
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function unsetIdFiscaleIVA(): static

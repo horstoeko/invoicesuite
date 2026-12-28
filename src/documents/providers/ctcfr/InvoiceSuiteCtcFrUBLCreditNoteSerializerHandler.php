@@ -13,4 +13,12 @@ namespace horstoeko\invoicesuite\documents\providers\ctcfr;
 
 use horstoeko\invoicesuite\documents\providers\peppol\InvoiceSuitePeppol30CreditNoteSerializerHandler;
 
+/**
+ * Serializer handler for CTC-FR UBL credit notes.
+ *
+ * @category InvoiceSuite
+ * @author   horstoeko <horstoeko@erling.com.de>
+ * @license  https://opensource.org/licenses/MIT MIT
+ * @see      https://github.com/horstoeko/invoicesuite
+ */
 class InvoiceSuiteCtcFrUBLCreditNoteSerializerHandler extends InvoiceSuitePeppol30CreditNoteSerializerHandler {}

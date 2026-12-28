@@ -2,6 +2,13 @@
 
 declare(strict_types=1);
 
+/**
+ * This file is a part of horstoeko/invoicesuite.
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
 namespace horstoeko\invoicesuite\documents\providers\fatturapa\models\xmldsig;
 
 use horstoeko\invoicesuite\concerns\HandlesConditionalFluentCalls;
@@ -10,7 +17,12 @@ use horstoeko\invoicesuite\utils\InvoiceSuiteArrayUtils;
 use JMS\Serializer\Annotation as JMS;
 
 /**
- * @translation-german-untranslated
+ * XML digital signature manifest type.
+ *
+ * @category InvoiceSuite
+ * @author   horstoeko <horstoeko@erling.com.de>
+ * @license  https://opensource.org/licenses/MIT MIT
+ * @see      https://github.com/horstoeko/invoicesuite
  */
 class ManifestType
 {
@@ -18,8 +30,6 @@ class ManifestType
     use HandlesObjectFlags;
 
     /**
-     * @translation-german-untranslated
-     *
      * @var null|array<ReferenceType>
      */
     #[JMS\Accessor(getter: 'getReference', setter: 'setReference')]
@@ -32,8 +42,6 @@ class ManifestType
     private ?array $reference = null;
 
     /**
-     * @translation-german-untranslated
-     *
      * @var null|string
      */
     #[JMS\Accessor(getter: 'getId', setter: 'setId')]
@@ -45,8 +53,6 @@ class ManifestType
     private ?string $id = null;
 
     /**
-     * @translation-german-untranslated
-     *
      * @return null|array<ReferenceType>
      */
     public function getReference(): ?array
@@ -55,8 +61,6 @@ class ManifestType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  array<ReferenceType> $reference
      * @return static
      */
@@ -69,8 +73,6 @@ class ManifestType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function unsetReference(): static
@@ -81,8 +83,6 @@ class ManifestType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function clearReference(): static
@@ -93,8 +93,6 @@ class ManifestType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  ReferenceType $reference
      * @return static
      */
@@ -107,8 +105,6 @@ class ManifestType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return ReferenceType
      */
     public function addToReferenceWithCreate(): ReferenceType
@@ -119,8 +115,6 @@ class ManifestType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  ReferenceType $reference
      * @return static
      */
@@ -137,8 +131,6 @@ class ManifestType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return ReferenceType
      */
     public function addOnceToReferenceWithCreate(): ReferenceType
@@ -183,8 +175,6 @@ class ManifestType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return null|string
      */
     public function getId(): ?string
@@ -193,8 +183,6 @@ class ManifestType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  string $id
      * @return static
      */
@@ -207,8 +195,6 @@ class ManifestType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function unsetId(): static

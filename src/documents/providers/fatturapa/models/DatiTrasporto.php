@@ -2,6 +2,13 @@
 
 declare(strict_types=1);
 
+/**
+ * This file is a part of horstoeko/invoicesuite.
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
 namespace horstoeko\invoicesuite\documents\providers\fatturapa\models;
 
 use DateTimeInterface;
@@ -10,6 +17,14 @@ use horstoeko\invoicesuite\concerns\HandlesObjectFlags;
 use horstoeko\invoicesuite\utils\InvoiceSuiteStringUtils;
 use JMS\Serializer\Annotation as JMS;
 
+/**
+ * Transport data for FatturaPA.
+ *
+ * @category InvoiceSuite
+ * @author   horstoeko <horstoeko@erling.com.de>
+ * @license  https://opensource.org/licenses/MIT MIT
+ * @see      https://github.com/horstoeko/invoicesuite
+ */
 final class DatiTrasporto
 {
     use HandlesConditionalFluentCalls;
@@ -26,9 +41,6 @@ final class DatiTrasporto
     #[JMS\XmlElement(cdata: false)]
     private ?DatiAnagraficiVettore $datiAnagraficiVettore = null;
 
-    /**
-     * @translation-german-untranslated
-     */
     #[JMS\Accessor(getter: 'getMezzoTrasporto', setter: 'setMezzoTrasporto')]
     #[JMS\Expose]
     #[JMS\Groups(['fatturapa'])]
@@ -70,9 +82,6 @@ final class DatiTrasporto
     #[JMS\XmlElement(cdata: false)]
     private ?string $descrizione = null;
 
-    /**
-     * @translation-german-untranslated
-     */
     #[JMS\Accessor(getter: 'getUnitaMisuraPeso', setter: 'setUnitaMisuraPeso')]
     #[JMS\Expose]
     #[JMS\Groups(['fatturapa'])]
@@ -81,9 +90,6 @@ final class DatiTrasporto
     #[JMS\XmlElement(cdata: false)]
     private ?string $unitaMisuraPeso = null;
 
-    /**
-     * @translation-german-untranslated
-     */
     #[JMS\Accessor(getter: 'getPesoLordo', setter: 'setPesoLordo')]
     #[JMS\Expose]
     #[JMS\Groups(['fatturapa'])]
@@ -92,9 +98,6 @@ final class DatiTrasporto
     #[JMS\XmlElement(cdata: false)]
     private ?float $pesoLordo = null;
 
-    /**
-     * @translation-german-untranslated
-     */
     #[JMS\Accessor(getter: 'getPesoNetto', setter: 'setPesoNetto')]
     #[JMS\Expose]
     #[JMS\Groups(['fatturapa'])]
@@ -125,9 +128,6 @@ final class DatiTrasporto
     #[JMS\XmlElement(cdata: false)]
     private ?DateTimeInterface $dataInizioTrasporto = null;
 
-    /**
-     * @translation-german-untranslated
-     */
     #[JMS\Accessor(getter: 'getTipoResa', setter: 'setTipoResa')]
     #[JMS\Expose]
     #[JMS\Groups(['fatturapa'])]
@@ -207,8 +207,6 @@ final class DatiTrasporto
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return null|string
      */
     public function getMezzoTrasporto(): ?string
@@ -217,8 +215,6 @@ final class DatiTrasporto
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  null|string $mezzoTrasporto
      * @return static
      */
@@ -231,8 +227,6 @@ final class DatiTrasporto
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function unsetMezzoTrasporto(): static
@@ -351,8 +345,6 @@ final class DatiTrasporto
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return null|string
      */
     public function getUnitaMisuraPeso(): ?string
@@ -361,8 +353,6 @@ final class DatiTrasporto
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  null|string $unitaMisuraPeso
      * @return static
      */
@@ -375,8 +365,6 @@ final class DatiTrasporto
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function unsetUnitaMisuraPeso(): static
@@ -387,8 +375,6 @@ final class DatiTrasporto
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return null|float
      */
     public function getPesoLordo(): ?float
@@ -397,8 +383,6 @@ final class DatiTrasporto
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  null|float $pesoLordo
      * @return static
      */
@@ -411,8 +395,6 @@ final class DatiTrasporto
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function unsetPesoLordo(): static
@@ -423,8 +405,6 @@ final class DatiTrasporto
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return null|float
      */
     public function getPesoNetto(): ?float
@@ -433,8 +413,6 @@ final class DatiTrasporto
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  null|float $pesoNetto
      * @return static
      */
@@ -447,8 +425,6 @@ final class DatiTrasporto
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function unsetPesoNetto(): static
@@ -531,8 +507,6 @@ final class DatiTrasporto
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return null|string
      */
     public function getTipoResa(): ?string
@@ -541,8 +515,6 @@ final class DatiTrasporto
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  null|string $tipoResa
      * @return static
      */
@@ -555,8 +527,6 @@ final class DatiTrasporto
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function unsetTipoResa(): static

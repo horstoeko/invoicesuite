@@ -2,6 +2,13 @@
 
 declare(strict_types=1);
 
+/**
+ * This file is a part of horstoeko/invoicesuite.
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
 namespace horstoeko\invoicesuite\documents\providers\fatturapa\models;
 
 use DateTimeInterface;
@@ -13,14 +20,19 @@ use horstoeko\invoicesuite\utils\InvoiceSuiteArrayUtils;
 use horstoeko\invoicesuite\utils\InvoiceSuiteStringUtils;
 use JMS\Serializer\Annotation as JMS;
 
+/**
+ * General document information for FatturaPA.
+ *
+ * @category InvoiceSuite
+ * @author   horstoeko <horstoeko@erling.com.de>
+ * @license  https://opensource.org/licenses/MIT MIT
+ * @see      https://github.com/horstoeko/invoicesuite
+ */
 final class DatiGeneraliDocumento
 {
     use HandlesConditionalFluentCalls;
     use HandlesObjectFlags;
 
-    /**
-     * @translation-german-untranslated
-     */
     #[JMS\Accessor(getter: 'getTipoDocumento', setter: 'setTipoDocumento')]
     #[JMS\Expose]
     #[JMS\Groups(['fatturapa'])]
@@ -29,9 +41,6 @@ final class DatiGeneraliDocumento
     #[JMS\XmlElement(cdata: false)]
     private ?TipoDocumento $tipoDocumento = null;
 
-    /**
-     * @translation-german-untranslated
-     */
     #[JMS\Accessor(getter: 'getDivisa', setter: 'setDivisa')]
     #[JMS\Expose]
     #[JMS\Groups(['fatturapa'])]
@@ -102,8 +111,6 @@ final class DatiGeneraliDocumento
     private ?array $datiCassaPrevidenziale = null;
 
     /**
-     * @translation-german-untranslated
-     *
      * @var null|array<ScontoMaggiorazione>
      */
     #[JMS\Accessor(getter: 'getScontoMaggiorazione', setter: 'setScontoMaggiorazione')]
@@ -126,9 +133,6 @@ final class DatiGeneraliDocumento
     #[JMS\XmlElement(cdata: false)]
     private ?float $importoTotaleDocumento = null;
 
-    /**
-     * @translation-german-untranslated
-     */
     #[JMS\Accessor(getter: 'getArrotondamento', setter: 'setArrotondamento')]
     #[JMS\Expose]
     #[JMS\Groups(['fatturapa'])]
@@ -151,9 +155,6 @@ final class DatiGeneraliDocumento
     #[JMS\XmlList(entry: 'Causale', inline: true)]
     private ?array $causale = null;
 
-    /**
-     * @translation-german-untranslated
-     */
     #[JMS\Accessor(getter: 'getArt73', setter: 'setArt73')]
     #[JMS\Expose]
     #[JMS\Groups(['fatturapa'])]
@@ -163,8 +164,6 @@ final class DatiGeneraliDocumento
     private ?Art73 $art73 = null;
 
     /**
-     * @translation-german-untranslated
-     *
      * @return null|TipoDocumento
      */
     public function getTipoDocumento(): ?TipoDocumento
@@ -173,8 +172,6 @@ final class DatiGeneraliDocumento
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  null|TipoDocumento $tipoDocumento
      * @return static
      */
@@ -187,8 +184,6 @@ final class DatiGeneraliDocumento
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function unsetTipoDocumento(): static
@@ -199,8 +194,6 @@ final class DatiGeneraliDocumento
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return null|string
      */
     public function getDivisa(): ?string
@@ -209,8 +202,6 @@ final class DatiGeneraliDocumento
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  null|string $divisa
      * @return static
      */
@@ -223,8 +214,6 @@ final class DatiGeneraliDocumento
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function unsetDivisa(): static
@@ -639,8 +628,6 @@ final class DatiGeneraliDocumento
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return null|array<ScontoMaggiorazione>
      */
     public function getScontoMaggiorazione(): ?array
@@ -649,8 +636,6 @@ final class DatiGeneraliDocumento
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  null|array<ScontoMaggiorazione> $scontoMaggiorazione
      * @return static
      */
@@ -663,8 +648,6 @@ final class DatiGeneraliDocumento
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function unsetScontoMaggiorazione(): static
@@ -675,8 +658,6 @@ final class DatiGeneraliDocumento
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function clearScontoMaggiorazione(): static
@@ -687,8 +668,6 @@ final class DatiGeneraliDocumento
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  ScontoMaggiorazione $scontoMaggiorazione
      * @return static
      */
@@ -705,8 +684,6 @@ final class DatiGeneraliDocumento
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return ScontoMaggiorazione
      */
     public function addToScontoMaggiorazioneWithCreate(): ScontoMaggiorazione
@@ -717,8 +694,6 @@ final class DatiGeneraliDocumento
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  ScontoMaggiorazione $scontoMaggiorazione
      * @return static
      */
@@ -735,8 +710,6 @@ final class DatiGeneraliDocumento
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return ScontoMaggiorazione
      */
     public function addOnceToScontoMaggiorazioneWithCreate(): ScontoMaggiorazione
@@ -817,8 +790,6 @@ final class DatiGeneraliDocumento
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return null|float
      */
     public function getArrotondamento(): ?float
@@ -827,8 +798,6 @@ final class DatiGeneraliDocumento
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  null|float $arrotondamento
      * @return static
      */
@@ -841,8 +810,6 @@ final class DatiGeneraliDocumento
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function unsetArrotondamento(): static
@@ -965,8 +932,6 @@ final class DatiGeneraliDocumento
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return null|Art73
      */
     public function getArt73(): ?Art73
@@ -975,8 +940,6 @@ final class DatiGeneraliDocumento
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  null|Art73 $art73
      * @return static
      */
@@ -989,8 +952,6 @@ final class DatiGeneraliDocumento
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function unsetArt73(): static

@@ -21,6 +21,14 @@ use horstoeko\invoicesuite\utils\InvoiceSuiteStringUtils;
 use horstoeko\invoicesuite\utils\InvoiceSuiteXmlUtils;
 use z4kn4fein\SemVer\Version;
 
+/**
+ * Document format provider for the ZUGFeRD and Factur-X EN 16931 (COMFORT) profile.
+ *
+ * @category InvoiceSuite
+ * @author   horstoeko <horstoeko@erling.com.de>
+ * @license  https://opensource.org/licenses/MIT MIT
+ * @see      https://github.com/horstoeko/invoicesuite
+ */
 class InvoiceSuiteZfFxComfortProvider extends InvoiceSuiteAbstractDocumentFormatProvider
 {
     /**

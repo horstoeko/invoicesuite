@@ -13,4 +13,12 @@ namespace horstoeko\invoicesuite\documents\providers\pinteu;
 
 use horstoeko\invoicesuite\documents\providers\peppol\InvoiceSuitePeppol30CreditNoteProviderReader;
 
+/**
+ * Reader for Peppol PINT-EU Billing credit notes.
+ *
+ * @category InvoiceSuite
+ * @author   horstoeko <horstoeko@erling.com.de>
+ * @license  https://opensource.org/licenses/MIT MIT
+ * @see      https://github.com/horstoeko/invoicesuite
+ */
 class InvoiceSuitePintEuCreditNoteProviderReader extends InvoiceSuitePeppol30CreditNoteProviderReader {}

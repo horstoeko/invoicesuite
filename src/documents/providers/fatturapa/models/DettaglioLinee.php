@@ -2,6 +2,13 @@
 
 declare(strict_types=1);
 
+/**
+ * This file is a part of horstoeko/invoicesuite.
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
 namespace horstoeko\invoicesuite\documents\providers\fatturapa\models;
 
 use DateTimeInterface;
@@ -14,6 +21,14 @@ use horstoeko\invoicesuite\utils\InvoiceSuiteArrayUtils;
 use horstoeko\invoicesuite\utils\InvoiceSuiteStringUtils;
 use JMS\Serializer\Annotation as JMS;
 
+/**
+ * Invoice line details for FatturaPA.
+ *
+ * @category InvoiceSuite
+ * @author   horstoeko <horstoeko@erling.com.de>
+ * @license  https://opensource.org/licenses/MIT MIT
+ * @see      https://github.com/horstoeko/invoicesuite
+ */
 final class DettaglioLinee
 {
     use HandlesConditionalFluentCalls;
@@ -30,9 +45,6 @@ final class DettaglioLinee
     #[JMS\XmlElement(cdata: false)]
     private ?int $numeroLinea = null;
 
-    /**
-     * @translation-german-untranslated
-     */
     #[JMS\Accessor(getter: 'getTipoCessionePrestazione', setter: 'setTipoCessionePrestazione')]
     #[JMS\Expose]
     #[JMS\Groups(['fatturapa'])]
@@ -66,9 +78,6 @@ final class DettaglioLinee
     #[JMS\XmlElement(cdata: false)]
     private ?string $descrizione = null;
 
-    /**
-     * @translation-german-untranslated
-     */
     #[JMS\Accessor(getter: 'getQuantita', setter: 'setQuantita')]
     #[JMS\Expose]
     #[JMS\Groups(['fatturapa'])]
@@ -77,9 +86,6 @@ final class DettaglioLinee
     #[JMS\XmlElement(cdata: false)]
     private ?float $quantita = null;
 
-    /**
-     * @translation-german-untranslated
-     */
     #[JMS\Accessor(getter: 'getUnitaMisura', setter: 'setUnitaMisura')]
     #[JMS\Expose]
     #[JMS\Groups(['fatturapa'])]
@@ -110,9 +116,6 @@ final class DettaglioLinee
     #[JMS\XmlElement(cdata: false)]
     private ?DateTimeInterface $dataFinePeriodo = null;
 
-    /**
-     * @translation-german-untranslated
-     */
     #[JMS\Accessor(getter: 'getPrezzoUnitario', setter: 'setPrezzoUnitario')]
     #[JMS\Expose]
     #[JMS\Groups(['fatturapa'])]
@@ -122,8 +125,6 @@ final class DettaglioLinee
     private ?float $prezzoUnitario = null;
 
     /**
-     * @translation-german-untranslated
-     *
      * @var null|array<ScontoMaggiorazione>
      */
     #[JMS\Accessor(getter: 'getScontoMaggiorazione', setter: 'setScontoMaggiorazione')]
@@ -157,9 +158,6 @@ final class DettaglioLinee
     #[JMS\XmlElement(cdata: false)]
     private ?float $aliquotaIVA = null;
 
-    /**
-     * @translation-german-untranslated
-     */
     #[JMS\Accessor(getter: 'getRitenuta', setter: 'setRitenuta')]
     #[JMS\Expose]
     #[JMS\Groups(['fatturapa'])]
@@ -168,9 +166,6 @@ final class DettaglioLinee
     #[JMS\XmlElement(cdata: false)]
     private ?Ritenuta $ritenuta = null;
 
-    /**
-     * @translation-german-untranslated
-     */
     #[JMS\Accessor(getter: 'getNatura', setter: 'setNatura')]
     #[JMS\Expose]
     #[JMS\Groups(['fatturapa'])]
@@ -241,8 +236,6 @@ final class DettaglioLinee
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return null|TipoCessionePrestazione
      */
     public function getTipoCessionePrestazione(): ?TipoCessionePrestazione
@@ -251,8 +244,6 @@ final class DettaglioLinee
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  null|TipoCessionePrestazione $tipoCessionePrestazione
      * @return static
      */
@@ -265,8 +256,6 @@ final class DettaglioLinee
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function unsetTipoCessionePrestazione(): static
@@ -455,8 +444,6 @@ final class DettaglioLinee
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return null|float
      */
     public function getQuantita(): ?float
@@ -465,8 +452,6 @@ final class DettaglioLinee
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  null|float $quantita
      * @return static
      */
@@ -479,8 +464,6 @@ final class DettaglioLinee
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function unsetQuantita(): static
@@ -491,8 +474,6 @@ final class DettaglioLinee
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return null|string
      */
     public function getUnitaMisura(): ?string
@@ -501,8 +482,6 @@ final class DettaglioLinee
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  null|string $unitaMisura
      * @return static
      */
@@ -515,8 +494,6 @@ final class DettaglioLinee
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function unsetUnitaMisura(): static
@@ -599,8 +576,6 @@ final class DettaglioLinee
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return null|float
      */
     public function getPrezzoUnitario(): ?float
@@ -609,8 +584,6 @@ final class DettaglioLinee
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  null|float $prezzoUnitario
      * @return static
      */
@@ -623,8 +596,6 @@ final class DettaglioLinee
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function unsetPrezzoUnitario(): static
@@ -635,8 +606,6 @@ final class DettaglioLinee
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return null|array<ScontoMaggiorazione>
      */
     public function getScontoMaggiorazione(): ?array
@@ -645,8 +614,6 @@ final class DettaglioLinee
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  null|array<ScontoMaggiorazione> $scontoMaggiorazione
      * @return static
      */
@@ -659,8 +626,6 @@ final class DettaglioLinee
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function unsetScontoMaggiorazione(): static
@@ -671,8 +636,6 @@ final class DettaglioLinee
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function clearScontoMaggiorazione(): static
@@ -683,8 +646,6 @@ final class DettaglioLinee
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  ScontoMaggiorazione $scontoMaggiorazione
      * @return static
      */
@@ -701,8 +662,6 @@ final class DettaglioLinee
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return ScontoMaggiorazione
      */
     public function addToScontoMaggiorazioneWithCreate(): ScontoMaggiorazione
@@ -713,8 +672,6 @@ final class DettaglioLinee
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  ScontoMaggiorazione $scontoMaggiorazione
      * @return static
      */
@@ -731,8 +688,6 @@ final class DettaglioLinee
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return ScontoMaggiorazione
      */
     public function addOnceToScontoMaggiorazioneWithCreate(): ScontoMaggiorazione
@@ -849,8 +804,6 @@ final class DettaglioLinee
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return null|Ritenuta
      */
     public function getRitenuta(): ?Ritenuta
@@ -859,8 +812,6 @@ final class DettaglioLinee
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  null|Ritenuta $ritenuta
      * @return static
      */
@@ -873,8 +824,6 @@ final class DettaglioLinee
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function unsetRitenuta(): static
@@ -885,8 +834,6 @@ final class DettaglioLinee
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return null|Natura
      */
     public function getNatura(): ?Natura
@@ -895,8 +842,6 @@ final class DettaglioLinee
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  null|Natura $natura
      * @return static
      */
@@ -909,8 +854,6 @@ final class DettaglioLinee
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function unsetNatura(): static

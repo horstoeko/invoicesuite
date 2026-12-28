@@ -2,6 +2,13 @@
 
 declare(strict_types=1);
 
+/**
+ * This file is a part of horstoeko/invoicesuite.
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
 namespace horstoeko\invoicesuite\documents\providers\fatturapa\models\xmldsig;
 
 use horstoeko\invoicesuite\concerns\HandlesConditionalFluentCalls;
@@ -9,7 +16,12 @@ use horstoeko\invoicesuite\concerns\HandlesObjectFlags;
 use JMS\Serializer\Annotation as JMS;
 
 /**
- * @translation-german-untranslated
+ * XML digital signature object type.
+ *
+ * @category InvoiceSuite
+ * @author   horstoeko <horstoeko@erling.com.de>
+ * @license  https://opensource.org/licenses/MIT MIT
+ * @see      https://github.com/horstoeko/invoicesuite
  */
 class ObjectType
 {
@@ -17,8 +29,6 @@ class ObjectType
     use HandlesObjectFlags;
 
     /**
-     * @translation-german-untranslated
-     *
      * @var null|string
      */
     #[JMS\Accessor(getter: 'getId', setter: 'setId')]
@@ -30,8 +40,6 @@ class ObjectType
     private ?string $id = null;
 
     /**
-     * @translation-german-untranslated
-     *
      * @var null|string
      */
     #[JMS\Accessor(getter: 'getMimeType', setter: 'setMimeType')]
@@ -43,8 +51,6 @@ class ObjectType
     private ?string $mimeType = null;
 
     /**
-     * @translation-german-untranslated
-     *
      * @var null|string
      */
     #[JMS\Accessor(getter: 'getEncoding', setter: 'setEncoding')]
@@ -56,8 +62,6 @@ class ObjectType
     private ?string $encoding = null;
 
     /**
-     * @translation-german-untranslated
-     *
      * @return null|string
      */
     public function getId(): ?string
@@ -66,8 +70,6 @@ class ObjectType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  string $id
      * @return static
      */
@@ -80,8 +82,6 @@ class ObjectType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function unsetId(): static
@@ -92,8 +92,6 @@ class ObjectType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return null|string
      */
     public function getMimeType(): ?string
@@ -102,8 +100,6 @@ class ObjectType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  string $mimeType
      * @return static
      */
@@ -116,8 +112,6 @@ class ObjectType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function unsetMimeType(): static
@@ -128,8 +122,6 @@ class ObjectType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return null|string
      */
     public function getEncoding(): ?string
@@ -138,8 +130,6 @@ class ObjectType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  string $encoding
      * @return static
      */
@@ -152,8 +142,6 @@ class ObjectType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function unsetEncoding(): static

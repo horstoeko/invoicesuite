@@ -2,6 +2,13 @@
 
 declare(strict_types=1);
 
+/**
+ * This file is a part of horstoeko/invoicesuite.
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
 namespace horstoeko\invoicesuite\documents\providers\fatturapa\models;
 
 use horstoeko\invoicesuite\concerns\HandlesConditionalFluentCalls;
@@ -11,14 +18,19 @@ use horstoeko\invoicesuite\documents\providers\fatturapa\models\Enum\StatoLiquid
 use horstoeko\invoicesuite\utils\InvoiceSuiteStringUtils;
 use JMS\Serializer\Annotation as JMS;
 
+/**
+ * Economic and Administrative Register (REA) registration data for FatturaPA.
+ *
+ * @category InvoiceSuite
+ * @author   horstoeko <horstoeko@erling.com.de>
+ * @license  https://opensource.org/licenses/MIT MIT
+ * @see      https://github.com/horstoeko/invoicesuite
+ */
 final class IscrizioneREA
 {
     use HandlesConditionalFluentCalls;
     use HandlesObjectFlags;
 
-    /**
-     * @translation-german-untranslated
-     */
     #[JMS\Accessor(getter: 'getUfficio', setter: 'setUfficio')]
     #[JMS\Expose]
     #[JMS\Groups(['fatturapa'])]
@@ -38,9 +50,6 @@ final class IscrizioneREA
     #[JMS\XmlElement(cdata: false)]
     private ?string $numeroREA = null;
 
-    /**
-     * @translation-german-untranslated
-     */
     #[JMS\Accessor(getter: 'getCapitaleSociale', setter: 'setCapitaleSociale')]
     #[JMS\Expose]
     #[JMS\Groups(['fatturapa'])]
@@ -49,9 +58,6 @@ final class IscrizioneREA
     #[JMS\XmlElement(cdata: false)]
     private ?float $capitaleSociale = null;
 
-    /**
-     * @translation-german-untranslated
-     */
     #[JMS\Accessor(getter: 'getSocioUnico', setter: 'setSocioUnico')]
     #[JMS\Expose]
     #[JMS\Groups(['fatturapa'])]
@@ -60,9 +66,6 @@ final class IscrizioneREA
     #[JMS\XmlElement(cdata: false)]
     private ?SocioUnico $socioUnico = null;
 
-    /**
-     * @translation-german-untranslated
-     */
     #[JMS\Accessor(getter: 'getStatoLiquidazione', setter: 'setStatoLiquidazione')]
     #[JMS\Expose]
     #[JMS\Groups(['fatturapa'])]
@@ -72,8 +75,6 @@ final class IscrizioneREA
     private ?StatoLiquidazione $statoLiquidazione = null;
 
     /**
-     * @translation-german-untranslated
-     *
      * @return null|string
      */
     public function getUfficio(): ?string
@@ -82,8 +83,6 @@ final class IscrizioneREA
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  null|string $ufficio
      * @return static
      */
@@ -96,8 +95,6 @@ final class IscrizioneREA
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function unsetUfficio(): static
@@ -144,8 +141,6 @@ final class IscrizioneREA
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return null|float
      */
     public function getCapitaleSociale(): ?float
@@ -154,8 +149,6 @@ final class IscrizioneREA
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  null|float $capitaleSociale
      * @return static
      */
@@ -168,8 +161,6 @@ final class IscrizioneREA
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function unsetCapitaleSociale(): static
@@ -180,8 +171,6 @@ final class IscrizioneREA
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return null|SocioUnico
      */
     public function getSocioUnico(): ?SocioUnico
@@ -190,8 +179,6 @@ final class IscrizioneREA
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  null|SocioUnico $socioUnico
      * @return static
      */
@@ -204,8 +191,6 @@ final class IscrizioneREA
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function unsetSocioUnico(): static
@@ -216,8 +201,6 @@ final class IscrizioneREA
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return null|StatoLiquidazione
      */
     public function getStatoLiquidazione(): ?StatoLiquidazione
@@ -226,8 +209,6 @@ final class IscrizioneREA
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  null|StatoLiquidazione $statoLiquidazione
      * @return static
      */
@@ -240,8 +221,6 @@ final class IscrizioneREA
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function unsetStatoLiquidazione(): static

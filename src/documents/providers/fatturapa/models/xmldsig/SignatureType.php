@@ -2,6 +2,13 @@
 
 declare(strict_types=1);
 
+/**
+ * This file is a part of horstoeko/invoicesuite.
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
 namespace horstoeko\invoicesuite\documents\providers\fatturapa\models\xmldsig;
 
 use horstoeko\invoicesuite\concerns\HandlesConditionalFluentCalls;
@@ -10,7 +17,12 @@ use horstoeko\invoicesuite\utils\InvoiceSuiteArrayUtils;
 use JMS\Serializer\Annotation as JMS;
 
 /**
- * @translation-german-untranslated
+ * XML digital signature signature type.
+ *
+ * @category InvoiceSuite
+ * @author   horstoeko <horstoeko@erling.com.de>
+ * @license  https://opensource.org/licenses/MIT MIT
+ * @see      https://github.com/horstoeko/invoicesuite
  */
 class SignatureType
 {
@@ -18,8 +30,6 @@ class SignatureType
     use HandlesObjectFlags;
 
     /**
-     * @translation-german-untranslated
-     *
      * @var null|SignedInfoType
      */
     #[JMS\Accessor(getter: 'getSignedInfo', setter: 'setSignedInfo')]
@@ -31,8 +41,6 @@ class SignatureType
     private ?SignedInfoType $signedInfo = null;
 
     /**
-     * @translation-german-untranslated
-     *
      * @var null|SignatureValueType
      */
     #[JMS\Accessor(getter: 'getSignatureValue', setter: 'setSignatureValue')]
@@ -44,8 +52,6 @@ class SignatureType
     private ?SignatureValueType $signatureValue = null;
 
     /**
-     * @translation-german-untranslated
-     *
      * @var null|KeyInfoType
      */
     #[JMS\Accessor(getter: 'getKeyInfo', setter: 'setKeyInfo')]
@@ -57,8 +63,6 @@ class SignatureType
     private ?KeyInfoType $keyInfo = null;
 
     /**
-     * @translation-german-untranslated
-     *
      * @var null|array<ObjectType>
      */
     #[JMS\Accessor(getter: 'getObject', setter: 'setObject')]
@@ -71,8 +75,6 @@ class SignatureType
     private ?array $object = null;
 
     /**
-     * @translation-german-untranslated
-     *
      * @var null|string
      */
     #[JMS\Accessor(getter: 'getId', setter: 'setId')]
@@ -84,8 +86,6 @@ class SignatureType
     private ?string $id = null;
 
     /**
-     * @translation-german-untranslated
-     *
      * @return null|SignedInfoType
      */
     public function getSignedInfo(): ?SignedInfoType
@@ -94,8 +94,6 @@ class SignatureType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return SignedInfoType
      */
     public function getSignedInfoWithCreate(): SignedInfoType
@@ -106,8 +104,6 @@ class SignatureType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  SignedInfoType $signedInfo
      * @return static
      */
@@ -120,8 +116,6 @@ class SignatureType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function unsetSignedInfo(): static
@@ -132,8 +126,6 @@ class SignatureType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return null|SignatureValueType
      */
     public function getSignatureValue(): ?SignatureValueType
@@ -142,8 +134,6 @@ class SignatureType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return SignatureValueType
      */
     public function getSignatureValueWithCreate(): SignatureValueType
@@ -154,8 +144,6 @@ class SignatureType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  SignatureValueType $signatureValue
      * @return static
      */
@@ -168,8 +156,6 @@ class SignatureType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function unsetSignatureValue(): static
@@ -180,8 +166,6 @@ class SignatureType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return null|KeyInfoType
      */
     public function getKeyInfo(): ?KeyInfoType
@@ -190,8 +174,6 @@ class SignatureType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return KeyInfoType
      */
     public function getKeyInfoWithCreate(): KeyInfoType
@@ -202,8 +184,6 @@ class SignatureType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  KeyInfoType $keyInfo
      * @return static
      */
@@ -216,8 +196,6 @@ class SignatureType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function unsetKeyInfo(): static
@@ -228,8 +206,6 @@ class SignatureType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return null|array<ObjectType>
      */
     public function getObject(): ?array
@@ -238,8 +214,6 @@ class SignatureType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  array<ObjectType> $object
      * @return static
      */
@@ -252,8 +226,6 @@ class SignatureType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function unsetObject(): static
@@ -264,8 +236,6 @@ class SignatureType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function clearObject(): static
@@ -276,8 +246,6 @@ class SignatureType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  ObjectType $object
      * @return static
      */
@@ -290,8 +258,6 @@ class SignatureType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return ObjectType
      */
     public function addToObjectWithCreate(): ObjectType
@@ -302,8 +268,6 @@ class SignatureType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  ObjectType $object
      * @return static
      */
@@ -320,8 +284,6 @@ class SignatureType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return ObjectType
      */
     public function addOnceToObjectWithCreate(): ObjectType
@@ -366,8 +328,6 @@ class SignatureType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return null|string
      */
     public function getId(): ?string
@@ -376,8 +336,6 @@ class SignatureType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  string $id
      * @return static
      */
@@ -390,8 +348,6 @@ class SignatureType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function unsetId(): static

@@ -15,6 +15,14 @@ use horstoeko\invoicesuite\documents\providers\peppol\InvoiceSuitePeppol30Invoic
 use horstoeko\invoicesuite\utils\InvoiceSuiteStringUtils;
 use horstoeko\invoicesuite\utils\InvoiceSuiteXmlUtils;
 
+/**
+ * Document format provider for SI-UBL (NLCIUS) invoices.
+ *
+ * @category InvoiceSuite
+ * @author   horstoeko <horstoeko@erling.com.de>
+ * @license  https://opensource.org/licenses/MIT MIT
+ * @see      https://github.com/horstoeko/invoicesuite
+ */
 class InvoiceSuitePeppol30CiusNlInvoiceProvider extends InvoiceSuitePeppol30InvoiceProvider
 {
     /**

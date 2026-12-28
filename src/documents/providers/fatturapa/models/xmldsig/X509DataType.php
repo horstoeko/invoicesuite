@@ -2,6 +2,13 @@
 
 declare(strict_types=1);
 
+/**
+ * This file is a part of horstoeko/invoicesuite.
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
 namespace horstoeko\invoicesuite\documents\providers\fatturapa\models\xmldsig;
 
 use horstoeko\invoicesuite\concerns\HandlesConditionalFluentCalls;
@@ -9,7 +16,12 @@ use horstoeko\invoicesuite\concerns\HandlesObjectFlags;
 use JMS\Serializer\Annotation as JMS;
 
 /**
- * @translation-german-untranslated
+ * XML digital signature X.509 data type.
+ *
+ * @category InvoiceSuite
+ * @author   horstoeko <horstoeko@erling.com.de>
+ * @license  https://opensource.org/licenses/MIT MIT
+ * @see      https://github.com/horstoeko/invoicesuite
  */
 class X509DataType
 {
@@ -17,8 +29,6 @@ class X509DataType
     use HandlesObjectFlags;
 
     /**
-     * @translation-german-untranslated
-     *
      * @var null|X509IssuerSerialType
      */
     #[JMS\Accessor(getter: 'getX509IssuerSerial', setter: 'setX509IssuerSerial')]
@@ -30,8 +40,6 @@ class X509DataType
     private ?X509IssuerSerialType $x509IssuerSerial = null;
 
     /**
-     * @translation-german-untranslated
-     *
      * @var null|string
      */
     #[JMS\Accessor(getter: 'getX509SKI', setter: 'setX509SKI')]
@@ -43,8 +51,6 @@ class X509DataType
     private ?string $x509SKI = null;
 
     /**
-     * @translation-german-untranslated
-     *
      * @var null|string
      */
     #[JMS\Accessor(getter: 'getX509SubjectName', setter: 'setX509SubjectName')]
@@ -56,8 +62,6 @@ class X509DataType
     private ?string $x509SubjectName = null;
 
     /**
-     * @translation-german-untranslated
-     *
      * @var null|string
      */
     #[JMS\Accessor(getter: 'getX509Certificate', setter: 'setX509Certificate')]
@@ -69,8 +73,6 @@ class X509DataType
     private ?string $x509Certificate = null;
 
     /**
-     * @translation-german-untranslated
-     *
      * @var null|string
      */
     #[JMS\Accessor(getter: 'getX509CRL', setter: 'setX509CRL')]
@@ -82,8 +84,6 @@ class X509DataType
     private ?string $x509CRL = null;
 
     /**
-     * @translation-german-untranslated
-     *
      * @return null|X509IssuerSerialType
      */
     public function getX509IssuerSerial(): ?X509IssuerSerialType
@@ -92,8 +92,6 @@ class X509DataType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return X509IssuerSerialType
      */
     public function getX509IssuerSerialWithCreate(): X509IssuerSerialType
@@ -104,8 +102,6 @@ class X509DataType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  X509IssuerSerialType $x509IssuerSerial
      * @return static
      */
@@ -118,8 +114,6 @@ class X509DataType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function unsetX509IssuerSerial(): static
@@ -130,8 +124,6 @@ class X509DataType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return null|string
      */
     public function getX509SKI(): ?string
@@ -140,8 +132,6 @@ class X509DataType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  string $x509SKI
      * @return static
      */
@@ -154,8 +144,6 @@ class X509DataType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function unsetX509SKI(): static
@@ -166,8 +154,6 @@ class X509DataType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return null|string
      */
     public function getX509SubjectName(): ?string
@@ -176,8 +162,6 @@ class X509DataType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  string $x509SubjectName
      * @return static
      */
@@ -190,8 +174,6 @@ class X509DataType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function unsetX509SubjectName(): static
@@ -202,8 +184,6 @@ class X509DataType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return null|string
      */
     public function getX509Certificate(): ?string
@@ -212,8 +192,6 @@ class X509DataType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  string $x509Certificate
      * @return static
      */
@@ -226,8 +204,6 @@ class X509DataType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function unsetX509Certificate(): static
@@ -238,8 +214,6 @@ class X509DataType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return null|string
      */
     public function getX509CRL(): ?string
@@ -248,8 +222,6 @@ class X509DataType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  string $x509CRL
      * @return static
      */
@@ -262,8 +234,6 @@ class X509DataType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function unsetX509CRL(): static

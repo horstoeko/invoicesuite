@@ -2,6 +2,13 @@
 
 declare(strict_types=1);
 
+/**
+ * This file is a part of horstoeko/invoicesuite.
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
 namespace horstoeko\invoicesuite\documents\providers\fatturapa\models;
 
 use horstoeko\invoicesuite\concerns\HandlesConditionalFluentCalls;
@@ -9,6 +16,14 @@ use horstoeko\invoicesuite\concerns\HandlesObjectFlags;
 use horstoeko\invoicesuite\utils\InvoiceSuiteArrayUtils;
 use JMS\Serializer\Annotation as JMS;
 
+/**
+ * General invoice data for FatturaPA.
+ *
+ * @category InvoiceSuite
+ * @author   horstoeko <horstoeko@erling.com.de>
+ * @license  https://opensource.org/licenses/MIT MIT
+ * @see      https://github.com/horstoeko/invoicesuite
+ */
 final class DatiGenerali
 {
     use HandlesConditionalFluentCalls;
@@ -134,9 +149,6 @@ final class DatiGenerali
     #[JMS\XmlElement(cdata: false)]
     private ?DatiTrasporto $datiTrasporto = null;
 
-    /**
-     * @translation-german-untranslated
-     */
     #[JMS\Accessor(getter: 'getFatturaPrincipale', setter: 'setFatturaPrincipale')]
     #[JMS\Expose]
     #[JMS\Groups(['fatturapa'])]
@@ -1236,8 +1248,6 @@ final class DatiGenerali
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return null|FatturaPrincipale
      */
     public function getFatturaPrincipale(): ?FatturaPrincipale
@@ -1246,8 +1256,6 @@ final class DatiGenerali
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return FatturaPrincipale
      */
     public function getFatturaPrincipaleWithCreate(): FatturaPrincipale
@@ -1258,8 +1266,6 @@ final class DatiGenerali
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  null|FatturaPrincipale $fatturaPrincipale
      * @return static
      */
@@ -1272,8 +1278,6 @@ final class DatiGenerali
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function unsetFatturaPrincipale(): static

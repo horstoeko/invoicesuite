@@ -2,6 +2,13 @@
 
 declare(strict_types=1);
 
+/**
+ * This file is a part of horstoeko/invoicesuite.
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
 namespace horstoeko\invoicesuite\documents\providers\fatturapa\models;
 
 use horstoeko\invoicesuite\concerns\HandlesConditionalFluentCalls;
@@ -9,14 +16,19 @@ use horstoeko\invoicesuite\concerns\HandlesObjectFlags;
 use horstoeko\invoicesuite\utils\InvoiceSuiteStringUtils;
 use JMS\Serializer\Annotation as JMS;
 
+/**
+ * Tax representative identification data for FatturaPA.
+ *
+ * @category InvoiceSuite
+ * @author   horstoeko <horstoeko@erling.com.de>
+ * @license  https://opensource.org/licenses/MIT MIT
+ * @see      https://github.com/horstoeko/invoicesuite
+ */
 final class DatiAnagraficiRappresentante
 {
     use HandlesConditionalFluentCalls;
     use HandlesObjectFlags;
 
-    /**
-     * @translation-german-untranslated
-     */
     #[JMS\Accessor(getter: 'getIdFiscaleIVA', setter: 'setIdFiscaleIVA')]
     #[JMS\Expose]
     #[JMS\Groups(['fatturapa'])]
@@ -36,9 +48,6 @@ final class DatiAnagraficiRappresentante
     #[JMS\XmlElement(cdata: false)]
     private ?string $codiceFiscale = null;
 
-    /**
-     * @translation-german-untranslated
-     */
     #[JMS\Accessor(getter: 'getAnagrafica', setter: 'setAnagrafica')]
     #[JMS\Expose]
     #[JMS\Groups(['fatturapa'])]
@@ -48,8 +57,6 @@ final class DatiAnagraficiRappresentante
     private ?Anagrafica $anagrafica = null;
 
     /**
-     * @translation-german-untranslated
-     *
      * @return null|IdFiscale
      */
     public function getIdFiscaleIVA(): ?IdFiscale
@@ -58,8 +65,6 @@ final class DatiAnagraficiRappresentante
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return IdFiscale
      */
     public function getIdFiscaleIVAWithCreate(): IdFiscale
@@ -70,8 +75,6 @@ final class DatiAnagraficiRappresentante
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  null|IdFiscale $idFiscaleIVA
      * @return static
      */
@@ -84,8 +87,6 @@ final class DatiAnagraficiRappresentante
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function unsetIdFiscaleIVA(): static
@@ -132,8 +133,6 @@ final class DatiAnagraficiRappresentante
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return null|Anagrafica
      */
     public function getAnagrafica(): ?Anagrafica
@@ -142,8 +141,6 @@ final class DatiAnagraficiRappresentante
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return Anagrafica
      */
     public function getAnagraficaWithCreate(): Anagrafica
@@ -154,8 +151,6 @@ final class DatiAnagraficiRappresentante
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  null|Anagrafica $anagrafica
      * @return static
      */
@@ -168,8 +163,6 @@ final class DatiAnagraficiRappresentante
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function unsetAnagrafica(): static

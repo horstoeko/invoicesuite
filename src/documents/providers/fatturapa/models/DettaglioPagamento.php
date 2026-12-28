@@ -2,6 +2,13 @@
 
 declare(strict_types=1);
 
+/**
+ * This file is a part of horstoeko/invoicesuite.
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
 namespace horstoeko\invoicesuite\documents\providers\fatturapa\models;
 
 use DateTimeInterface;
@@ -11,6 +18,14 @@ use horstoeko\invoicesuite\documents\providers\fatturapa\models\Enum\ModalitaPag
 use horstoeko\invoicesuite\utils\InvoiceSuiteStringUtils;
 use JMS\Serializer\Annotation as JMS;
 
+/**
+ * Payment details for FatturaPA.
+ *
+ * @category InvoiceSuite
+ * @author   horstoeko <horstoeko@erling.com.de>
+ * @license  https://opensource.org/licenses/MIT MIT
+ * @see      https://github.com/horstoeko/invoicesuite
+ */
 final class DettaglioPagamento
 {
     use HandlesConditionalFluentCalls;
@@ -82,9 +97,6 @@ final class DettaglioPagamento
     #[JMS\XmlElement(cdata: false)]
     private ?float $importoPagamento = null;
 
-    /**
-     * @translation-german-untranslated
-     */
     #[JMS\Accessor(getter: 'getCodUfficioPostale', setter: 'setCodUfficioPostale')]
     #[JMS\Expose]
     #[JMS\Groups(['fatturapa'])]
@@ -115,9 +127,6 @@ final class DettaglioPagamento
     #[JMS\XmlElement(cdata: false)]
     private ?string $nomeQuietanzante = null;
 
-    /**
-     * @translation-german-untranslated
-     */
     #[JMS\Accessor(getter: 'getCFQuietanzante', setter: 'setCFQuietanzante')]
     #[JMS\Expose]
     #[JMS\Groups(['fatturapa'])]
@@ -126,9 +135,6 @@ final class DettaglioPagamento
     #[JMS\XmlElement(cdata: false)]
     private ?string $cFQuietanzante = null;
 
-    /**
-     * @translation-german-untranslated
-     */
     #[JMS\Accessor(getter: 'getTitoloQuietanzante', setter: 'setTitoloQuietanzante')]
     #[JMS\Expose]
     #[JMS\Groups(['fatturapa'])]
@@ -137,9 +143,6 @@ final class DettaglioPagamento
     #[JMS\XmlElement(cdata: false)]
     private ?string $titoloQuietanzante = null;
 
-    /**
-     * @translation-german-untranslated
-     */
     #[JMS\Accessor(getter: 'getIstitutoFinanziario', setter: 'setIstitutoFinanziario')]
     #[JMS\Expose]
     #[JMS\Groups(['fatturapa'])]
@@ -148,9 +151,6 @@ final class DettaglioPagamento
     #[JMS\XmlElement(cdata: false)]
     private ?string $istitutoFinanziario = null;
 
-    /**
-     * @translation-german-untranslated
-     */
     #[JMS\Accessor(getter: 'getIBAN', setter: 'setIBAN')]
     #[JMS\Expose]
     #[JMS\Groups(['fatturapa'])]
@@ -159,9 +159,6 @@ final class DettaglioPagamento
     #[JMS\XmlElement(cdata: false)]
     private ?string $iBAN = null;
 
-    /**
-     * @translation-german-untranslated
-     */
     #[JMS\Accessor(getter: 'getABI', setter: 'setABI')]
     #[JMS\Expose]
     #[JMS\Groups(['fatturapa'])]
@@ -170,9 +167,6 @@ final class DettaglioPagamento
     #[JMS\XmlElement(cdata: false)]
     private ?string $aBI = null;
 
-    /**
-     * @translation-german-untranslated
-     */
     #[JMS\Accessor(getter: 'getCAB', setter: 'setCAB')]
     #[JMS\Expose]
     #[JMS\Groups(['fatturapa'])]
@@ -181,9 +175,6 @@ final class DettaglioPagamento
     #[JMS\XmlElement(cdata: false)]
     private ?string $cAB = null;
 
-    /**
-     * @translation-german-untranslated
-     */
     #[JMS\Accessor(getter: 'getBIC', setter: 'setBIC')]
     #[JMS\Expose]
     #[JMS\Groups(['fatturapa'])]
@@ -214,9 +205,6 @@ final class DettaglioPagamento
     #[JMS\XmlElement(cdata: false)]
     private ?DateTimeInterface $dataLimitePagamentoAnticipato = null;
 
-    /**
-     * @translation-german-untranslated
-     */
     #[JMS\Accessor(getter: 'getPenalitaPagamentiRitardati', setter: 'setPenalitaPagamentiRitardati')]
     #[JMS\Expose]
     #[JMS\Groups(['fatturapa'])]
@@ -464,8 +452,6 @@ final class DettaglioPagamento
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return null|string
      */
     public function getCodUfficioPostale(): ?string
@@ -474,8 +460,6 @@ final class DettaglioPagamento
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  null|string $codUfficioPostale
      * @return static
      */
@@ -488,8 +472,6 @@ final class DettaglioPagamento
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function unsetCodUfficioPostale(): static
@@ -572,8 +554,6 @@ final class DettaglioPagamento
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return null|string
      */
     public function getCFQuietanzante(): ?string
@@ -582,8 +562,6 @@ final class DettaglioPagamento
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  null|string $cFQuietanzante
      * @return static
      */
@@ -596,8 +574,6 @@ final class DettaglioPagamento
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function unsetCFQuietanzante(): static
@@ -608,8 +584,6 @@ final class DettaglioPagamento
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return null|string
      */
     public function getTitoloQuietanzante(): ?string
@@ -618,8 +592,6 @@ final class DettaglioPagamento
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  null|string $titoloQuietanzante
      * @return static
      */
@@ -632,8 +604,6 @@ final class DettaglioPagamento
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function unsetTitoloQuietanzante(): static
@@ -644,8 +614,6 @@ final class DettaglioPagamento
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return null|string
      */
     public function getIstitutoFinanziario(): ?string
@@ -654,8 +622,6 @@ final class DettaglioPagamento
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  null|string $istitutoFinanziario
      * @return static
      */
@@ -668,8 +634,6 @@ final class DettaglioPagamento
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function unsetIstitutoFinanziario(): static
@@ -680,8 +644,6 @@ final class DettaglioPagamento
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return null|string
      */
     public function getIBAN(): ?string
@@ -690,8 +652,6 @@ final class DettaglioPagamento
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  null|string $iBAN
      * @return static
      */
@@ -704,8 +664,6 @@ final class DettaglioPagamento
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function unsetIBAN(): static
@@ -716,8 +674,6 @@ final class DettaglioPagamento
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return null|string
      */
     public function getABI(): ?string
@@ -726,8 +682,6 @@ final class DettaglioPagamento
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  null|string $aBI
      * @return static
      */
@@ -740,8 +694,6 @@ final class DettaglioPagamento
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function unsetABI(): static
@@ -752,8 +704,6 @@ final class DettaglioPagamento
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return null|string
      */
     public function getCAB(): ?string
@@ -762,8 +712,6 @@ final class DettaglioPagamento
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  null|string $cAB
      * @return static
      */
@@ -776,8 +724,6 @@ final class DettaglioPagamento
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function unsetCAB(): static
@@ -788,8 +734,6 @@ final class DettaglioPagamento
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return null|string
      */
     public function getBIC(): ?string
@@ -798,8 +742,6 @@ final class DettaglioPagamento
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  null|string $bIC
      * @return static
      */
@@ -812,8 +754,6 @@ final class DettaglioPagamento
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function unsetBIC(): static
@@ -896,8 +836,6 @@ final class DettaglioPagamento
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return null|float
      */
     public function getPenalitaPagamentiRitardati(): ?float
@@ -906,8 +844,6 @@ final class DettaglioPagamento
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  null|float $penalitaPagamentiRitardati
      * @return static
      */
@@ -920,8 +856,6 @@ final class DettaglioPagamento
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function unsetPenalitaPagamentiRitardati(): static

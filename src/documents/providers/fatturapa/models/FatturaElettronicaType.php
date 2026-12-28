@@ -2,6 +2,13 @@
 
 declare(strict_types=1);
 
+/**
+ * This file is a part of horstoeko/invoicesuite.
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
 namespace horstoeko\invoicesuite\documents\providers\fatturapa\models;
 
 use horstoeko\invoicesuite\concerns\HandlesConditionalFluentCalls;
@@ -12,6 +19,14 @@ use horstoeko\invoicesuite\utils\InvoiceSuiteArrayUtils;
 use horstoeko\invoicesuite\utils\InvoiceSuiteStringUtils;
 use JMS\Serializer\Annotation as JMS;
 
+/**
+ * Electronic invoice document type for FatturaPA.
+ *
+ * @category InvoiceSuite
+ * @author   horstoeko <horstoeko@erling.com.de>
+ * @license  https://opensource.org/licenses/MIT MIT
+ * @see      https://github.com/horstoeko/invoicesuite
+ */
 #[JMS\XmlNamespace(uri: 'http://ivaservizi.agenziaentrate.gov.it/docs/xsd/fatture/v1.2', prefix: 'p')]
 #[JMS\XmlNamespace(uri: 'http://www.w3.org/2000/09/xmldsig#', prefix: 'ds')]
 #[JMS\XmlNamespace(uri: 'http://www.w3.org/2001/XMLSchema-instance', prefix: 'xsi')]
@@ -20,9 +35,6 @@ class FatturaElettronicaType
     use HandlesConditionalFluentCalls;
     use HandlesObjectFlags;
 
-    /**
-     * @translation-german-untranslated
-     */
     #[JMS\Accessor(getter: 'getSchemaLocation', setter: 'setSchemaLocation')]
     #[JMS\Expose]
     #[JMS\Groups(['fatturapa'])]
@@ -56,9 +68,6 @@ class FatturaElettronicaType
     #[JMS\XmlList(entry: 'FatturaElettronicaBody', inline: true)]
     private ?array $fatturaElettronicaBody = null;
 
-    /**
-     * @translation-german-untranslated
-     */
     #[JMS\Accessor(getter: 'getSignature', setter: 'setSignature')]
     #[JMS\Expose]
     #[JMS\Groups(['fatturapa'])]
@@ -67,9 +76,6 @@ class FatturaElettronicaType
     #[JMS\XmlElement(cdata: false, namespace: 'http://www.w3.org/2000/09/xmldsig#')]
     private ?Signature $signature = null;
 
-    /**
-     * @translation-german-untranslated
-     */
     #[JMS\Accessor(getter: 'getVersione', setter: 'setVersione')]
     #[JMS\Expose]
     #[JMS\Groups(['fatturapa'])]
@@ -78,9 +84,6 @@ class FatturaElettronicaType
     #[JMS\XmlAttribute]
     private ?FormatoTrasmissione $versione = null;
 
-    /**
-     * @translation-german-untranslated
-     */
     #[JMS\Accessor(getter: 'getSistemaEmittente', setter: 'setSistemaEmittente')]
     #[JMS\Expose]
     #[JMS\Groups(['fatturapa'])]
@@ -353,8 +356,6 @@ class FatturaElettronicaType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return null|Signature
      */
     public function getSignature(): ?Signature
@@ -363,8 +364,6 @@ class FatturaElettronicaType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return Signature
      */
     public function getSignatureWithCreate(): Signature
@@ -375,8 +374,6 @@ class FatturaElettronicaType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  null|Signature $signature
      * @return static
      */
@@ -389,8 +386,6 @@ class FatturaElettronicaType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function unsetSignature(): static
@@ -401,8 +396,6 @@ class FatturaElettronicaType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return null|FormatoTrasmissione
      */
     public function getVersione(): ?FormatoTrasmissione
@@ -411,8 +404,6 @@ class FatturaElettronicaType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  null|FormatoTrasmissione $versione
      * @return static
      */
@@ -425,8 +416,6 @@ class FatturaElettronicaType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function unsetVersione(): static
@@ -437,8 +426,6 @@ class FatturaElettronicaType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return null|string
      */
     public function getSistemaEmittente(): ?string
@@ -447,8 +434,6 @@ class FatturaElettronicaType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  null|string $sistemaEmittente
      * @return static
      */
@@ -461,8 +446,6 @@ class FatturaElettronicaType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function unsetSistemaEmittente(): static

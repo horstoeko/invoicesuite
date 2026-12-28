@@ -2,6 +2,13 @@
 
 declare(strict_types=1);
 
+/**
+ * This file is a part of horstoeko/invoicesuite.
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
 namespace horstoeko\invoicesuite\documents\providers\fatturapa\models;
 
 use horstoeko\invoicesuite\concerns\HandlesConditionalFluentCalls;
@@ -9,14 +16,19 @@ use horstoeko\invoicesuite\concerns\HandlesObjectFlags;
 use horstoeko\invoicesuite\documents\providers\fatturapa\models\Enum\TipoScontoMaggiorazione;
 use JMS\Serializer\Annotation as JMS;
 
+/**
+ * Discount or surcharge for FatturaPA.
+ *
+ * @category InvoiceSuite
+ * @author   horstoeko <horstoeko@erling.com.de>
+ * @license  https://opensource.org/licenses/MIT MIT
+ * @see      https://github.com/horstoeko/invoicesuite
+ */
 final class ScontoMaggiorazione
 {
     use HandlesConditionalFluentCalls;
     use HandlesObjectFlags;
 
-    /**
-     * @translation-german-untranslated
-     */
     #[JMS\Accessor(getter: 'getTipo', setter: 'setTipo')]
     #[JMS\Expose]
     #[JMS\Groups(['fatturapa'])]
@@ -25,9 +37,6 @@ final class ScontoMaggiorazione
     #[JMS\XmlElement(cdata: false)]
     private ?TipoScontoMaggiorazione $tipo = null;
 
-    /**
-     * @translation-german-untranslated
-     */
     #[JMS\Accessor(getter: 'getPercentuale', setter: 'setPercentuale')]
     #[JMS\Expose]
     #[JMS\Groups(['fatturapa'])]
@@ -48,8 +57,6 @@ final class ScontoMaggiorazione
     private ?float $importo = null;
 
     /**
-     * @translation-german-untranslated
-     *
      * @return null|TipoScontoMaggiorazione
      */
     public function getTipo(): ?TipoScontoMaggiorazione
@@ -58,8 +65,6 @@ final class ScontoMaggiorazione
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  null|TipoScontoMaggiorazione $tipo
      * @return static
      */
@@ -72,8 +77,6 @@ final class ScontoMaggiorazione
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function unsetTipo(): static
@@ -84,8 +87,6 @@ final class ScontoMaggiorazione
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return null|float
      */
     public function getPercentuale(): ?float
@@ -94,8 +95,6 @@ final class ScontoMaggiorazione
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  null|float $percentuale
      * @return static
      */
@@ -108,8 +107,6 @@ final class ScontoMaggiorazione
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function unsetPercentuale(): static

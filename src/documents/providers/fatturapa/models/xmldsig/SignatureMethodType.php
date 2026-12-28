@@ -2,6 +2,13 @@
 
 declare(strict_types=1);
 
+/**
+ * This file is a part of horstoeko/invoicesuite.
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
 namespace horstoeko\invoicesuite\documents\providers\fatturapa\models\xmldsig;
 
 use horstoeko\invoicesuite\concerns\HandlesConditionalFluentCalls;
@@ -9,7 +16,12 @@ use horstoeko\invoicesuite\concerns\HandlesObjectFlags;
 use JMS\Serializer\Annotation as JMS;
 
 /**
- * @translation-german-untranslated
+ * XML digital signature signature method type.
+ *
+ * @category InvoiceSuite
+ * @author   horstoeko <horstoeko@erling.com.de>
+ * @license  https://opensource.org/licenses/MIT MIT
+ * @see      https://github.com/horstoeko/invoicesuite
  */
 class SignatureMethodType
 {
@@ -17,8 +29,6 @@ class SignatureMethodType
     use HandlesObjectFlags;
 
     /**
-     * @translation-german-untranslated
-     *
      * @var null|int
      */
     #[JMS\Accessor(getter: 'getHMACOutputLength', setter: 'setHMACOutputLength')]
@@ -30,8 +40,6 @@ class SignatureMethodType
     private ?int $hMACOutputLength = null;
 
     /**
-     * @translation-german-untranslated
-     *
      * @var null|string
      */
     #[JMS\Accessor(getter: 'getAlgorithm', setter: 'setAlgorithm')]
@@ -43,8 +51,6 @@ class SignatureMethodType
     private ?string $algorithm = null;
 
     /**
-     * @translation-german-untranslated
-     *
      * @return null|int
      */
     public function getHMACOutputLength(): ?int
@@ -53,8 +59,6 @@ class SignatureMethodType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  int    $hMACOutputLength
      * @return static
      */
@@ -67,8 +71,6 @@ class SignatureMethodType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function unsetHMACOutputLength(): static
@@ -79,8 +81,6 @@ class SignatureMethodType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return null|string
      */
     public function getAlgorithm(): ?string
@@ -89,8 +89,6 @@ class SignatureMethodType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  string $algorithm
      * @return static
      */
@@ -103,8 +101,6 @@ class SignatureMethodType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function unsetAlgorithm(): static

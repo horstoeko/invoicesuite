@@ -2,6 +2,13 @@
 
 declare(strict_types=1);
 
+/**
+ * This file is a part of horstoeko/invoicesuite.
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
 namespace horstoeko\invoicesuite\documents\providers\fatturapa\models\xmldsig;
 
 use horstoeko\invoicesuite\concerns\HandlesConditionalFluentCalls;
@@ -10,7 +17,12 @@ use horstoeko\invoicesuite\utils\InvoiceSuiteArrayUtils;
 use JMS\Serializer\Annotation as JMS;
 
 /**
- * @translation-german-untranslated
+ * XML digital signature signature properties type.
+ *
+ * @category InvoiceSuite
+ * @author   horstoeko <horstoeko@erling.com.de>
+ * @license  https://opensource.org/licenses/MIT MIT
+ * @see      https://github.com/horstoeko/invoicesuite
  */
 class SignaturePropertiesType
 {
@@ -18,8 +30,6 @@ class SignaturePropertiesType
     use HandlesObjectFlags;
 
     /**
-     * @translation-german-untranslated
-     *
      * @var null|array<SignaturePropertyType>
      */
     #[JMS\Accessor(getter: 'getSignatureProperty', setter: 'setSignatureProperty')]
@@ -32,8 +42,6 @@ class SignaturePropertiesType
     private ?array $signatureProperty = null;
 
     /**
-     * @translation-german-untranslated
-     *
      * @var null|string
      */
     #[JMS\Accessor(getter: 'getId', setter: 'setId')]
@@ -45,8 +53,6 @@ class SignaturePropertiesType
     private ?string $id = null;
 
     /**
-     * @translation-german-untranslated
-     *
      * @return null|array<SignaturePropertyType>
      */
     public function getSignatureProperty(): ?array
@@ -55,8 +61,6 @@ class SignaturePropertiesType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  array<SignaturePropertyType> $signatureProperty
      * @return static
      */
@@ -69,8 +73,6 @@ class SignaturePropertiesType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function unsetSignatureProperty(): static
@@ -81,8 +83,6 @@ class SignaturePropertiesType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function clearSignatureProperty(): static
@@ -93,8 +93,6 @@ class SignaturePropertiesType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  SignaturePropertyType $signatureProperty
      * @return static
      */
@@ -107,8 +105,6 @@ class SignaturePropertiesType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return SignaturePropertyType
      */
     public function addToSignaturePropertyWithCreate(): SignaturePropertyType
@@ -119,8 +115,6 @@ class SignaturePropertiesType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  SignaturePropertyType $signatureProperty
      * @return static
      */
@@ -137,8 +131,6 @@ class SignaturePropertiesType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return SignaturePropertyType
      */
     public function addOnceToSignaturePropertyWithCreate(): SignaturePropertyType
@@ -183,8 +175,6 @@ class SignaturePropertiesType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return null|string
      */
     public function getId(): ?string
@@ -193,8 +183,6 @@ class SignaturePropertiesType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  string $id
      * @return static
      */
@@ -207,8 +195,6 @@ class SignaturePropertiesType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function unsetId(): static

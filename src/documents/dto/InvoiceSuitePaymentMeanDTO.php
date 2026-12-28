@@ -1,13 +1,13 @@
 <?php
 
+declare(strict_types=1);
+
 /**
  * This file is a part of horstoeko/invoicesuite.
  *
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
  */
-
-declare(strict_types=1);
 
 namespace horstoeko\invoicesuite\documents\dto;
 
@@ -17,7 +17,7 @@ use JMS\Serializer\Annotation as JMS;
 use JsonSerializable;
 
 /**
- * Class representing a DTO for ...
+ * DTO for payment means and associated payment account information.
  *
  * @category InvoiceSuite
  * @author   horstoeko <horstoeko@erling.com.de>

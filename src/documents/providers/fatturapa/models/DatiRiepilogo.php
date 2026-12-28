@@ -2,6 +2,13 @@
 
 declare(strict_types=1);
 
+/**
+ * This file is a part of horstoeko/invoicesuite.
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
 namespace horstoeko\invoicesuite\documents\providers\fatturapa\models;
 
 use horstoeko\invoicesuite\concerns\HandlesConditionalFluentCalls;
@@ -11,6 +18,14 @@ use horstoeko\invoicesuite\documents\providers\fatturapa\models\Enum\Natura;
 use horstoeko\invoicesuite\utils\InvoiceSuiteStringUtils;
 use JMS\Serializer\Annotation as JMS;
 
+/**
+ * VAT summary data for FatturaPA.
+ *
+ * @category InvoiceSuite
+ * @author   horstoeko <horstoeko@erling.com.de>
+ * @license  https://opensource.org/licenses/MIT MIT
+ * @see      https://github.com/horstoeko/invoicesuite
+ */
 final class DatiRiepilogo
 {
     use HandlesConditionalFluentCalls;
@@ -27,9 +42,6 @@ final class DatiRiepilogo
     #[JMS\XmlElement(cdata: false)]
     private ?float $aliquotaIVA = null;
 
-    /**
-     * @translation-german-untranslated
-     */
     #[JMS\Accessor(getter: 'getNatura', setter: 'setNatura')]
     #[JMS\Expose]
     #[JMS\Groups(['fatturapa'])]
@@ -38,9 +50,6 @@ final class DatiRiepilogo
     #[JMS\XmlElement(cdata: false)]
     private ?Natura $natura = null;
 
-    /**
-     * @translation-german-untranslated
-     */
     #[JMS\Accessor(getter: 'getSpeseAccessorie', setter: 'setSpeseAccessorie')]
     #[JMS\Expose]
     #[JMS\Groups(['fatturapa'])]
@@ -49,9 +58,6 @@ final class DatiRiepilogo
     #[JMS\XmlElement(cdata: false)]
     private ?float $speseAccessorie = null;
 
-    /**
-     * @translation-german-untranslated
-     */
     #[JMS\Accessor(getter: 'getArrotondamento', setter: 'setArrotondamento')]
     #[JMS\Expose]
     #[JMS\Groups(['fatturapa'])]
@@ -82,9 +88,6 @@ final class DatiRiepilogo
     #[JMS\XmlElement(cdata: false)]
     private ?float $imposta = null;
 
-    /**
-     * @translation-german-untranslated
-     */
     #[JMS\Accessor(getter: 'getEsigibilitaIVA', setter: 'setEsigibilitaIVA')]
     #[JMS\Expose]
     #[JMS\Groups(['fatturapa'])]
@@ -141,8 +144,6 @@ final class DatiRiepilogo
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return null|Natura
      */
     public function getNatura(): ?Natura
@@ -151,8 +152,6 @@ final class DatiRiepilogo
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  null|Natura $natura
      * @return static
      */
@@ -165,8 +164,6 @@ final class DatiRiepilogo
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function unsetNatura(): static
@@ -177,8 +174,6 @@ final class DatiRiepilogo
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return null|float
      */
     public function getSpeseAccessorie(): ?float
@@ -187,8 +182,6 @@ final class DatiRiepilogo
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  null|float $speseAccessorie
      * @return static
      */
@@ -201,8 +194,6 @@ final class DatiRiepilogo
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function unsetSpeseAccessorie(): static
@@ -213,8 +204,6 @@ final class DatiRiepilogo
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return null|float
      */
     public function getArrotondamento(): ?float
@@ -223,8 +212,6 @@ final class DatiRiepilogo
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  null|float $arrotondamento
      * @return static
      */
@@ -237,8 +224,6 @@ final class DatiRiepilogo
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function unsetArrotondamento(): static
@@ -321,8 +306,6 @@ final class DatiRiepilogo
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return null|EsigibilitaIVA
      */
     public function getEsigibilitaIVA(): ?EsigibilitaIVA
@@ -331,8 +314,6 @@ final class DatiRiepilogo
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  null|EsigibilitaIVA $esigibilitaIVA
      * @return static
      */
@@ -345,8 +326,6 @@ final class DatiRiepilogo
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function unsetEsigibilitaIVA(): static

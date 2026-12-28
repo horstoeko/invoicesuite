@@ -2,6 +2,13 @@
 
 declare(strict_types=1);
 
+/**
+ * This file is a part of horstoeko/invoicesuite.
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
 namespace horstoeko\invoicesuite\documents\providers\fatturapa\models;
 
 use DateTimeInterface;
@@ -10,14 +17,19 @@ use horstoeko\invoicesuite\concerns\HandlesObjectFlags;
 use horstoeko\invoicesuite\utils\InvoiceSuiteStringUtils;
 use JMS\Serializer\Annotation as JMS;
 
+/**
+ * Additional administrative information for an invoice line for FatturaPA.
+ *
+ * @category InvoiceSuite
+ * @author   horstoeko <horstoeko@erling.com.de>
+ * @license  https://opensource.org/licenses/MIT MIT
+ * @see      https://github.com/horstoeko/invoicesuite
+ */
 final class AltriDatiGestionali
 {
     use HandlesConditionalFluentCalls;
     use HandlesObjectFlags;
 
-    /**
-     * @translation-german-untranslated
-     */
     #[JMS\Accessor(getter: 'getTipoDato', setter: 'setTipoDato')]
     #[JMS\Expose]
     #[JMS\Groups(['fatturapa'])]
@@ -60,8 +72,6 @@ final class AltriDatiGestionali
     private ?DateTimeInterface $riferimentoData = null;
 
     /**
-     * @translation-german-untranslated
-     *
      * @return null|string
      */
     public function getTipoDato(): ?string
@@ -70,8 +80,6 @@ final class AltriDatiGestionali
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  null|string $tipoDato
      * @return static
      */
@@ -84,8 +92,6 @@ final class AltriDatiGestionali
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function unsetTipoDato(): static

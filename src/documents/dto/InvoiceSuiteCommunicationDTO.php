@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /**
  * This file is a part of horstoeko/invoicesuite.
  *
@@ -7,12 +9,10 @@
  * file that was distributed with this source code.
  */
 
-declare(strict_types=1);
-
 namespace horstoeko\invoicesuite\documents\dto;
 
 /**
- * Class representing a DTO for ...
+ * DTO for electronic communication address and scheme.
  *
  * @category InvoiceSuite
  * @author   horstoeko <horstoeko@erling.com.de>

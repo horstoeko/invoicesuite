@@ -2,6 +2,13 @@
 
 declare(strict_types=1);
 
+/**
+ * This file is a part of horstoeko/invoicesuite.
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
 namespace horstoeko\invoicesuite\documents\providers\fatturapa\models;
 
 use DateTimeInterface;
@@ -11,6 +18,14 @@ use horstoeko\invoicesuite\utils\InvoiceSuiteArrayUtils;
 use horstoeko\invoicesuite\utils\InvoiceSuiteStringUtils;
 use JMS\Serializer\Annotation as JMS;
 
+/**
+ * Related document references for FatturaPA.
+ *
+ * @category InvoiceSuite
+ * @author   horstoeko <horstoeko@erling.com.de>
+ * @license  https://opensource.org/licenses/MIT MIT
+ * @see      https://github.com/horstoeko/invoicesuite
+ */
 final class DatiDocumentiCorrelati
 {
     use HandlesConditionalFluentCalls;
@@ -30,9 +45,6 @@ final class DatiDocumentiCorrelati
     #[JMS\XmlList(entry: 'RiferimentoNumeroLinea', inline: true)]
     private ?array $riferimentoNumeroLinea = null;
 
-    /**
-     * @translation-german-untranslated
-     */
     #[JMS\Accessor(getter: 'getIdDocumento', setter: 'setIdDocumento')]
     #[JMS\Expose]
     #[JMS\Groups(['fatturapa'])]
@@ -52,9 +64,6 @@ final class DatiDocumentiCorrelati
     #[JMS\XmlElement(cdata: false)]
     private ?DateTimeInterface $data = null;
 
-    /**
-     * @translation-german-untranslated
-     */
     #[JMS\Accessor(getter: 'getNumItem', setter: 'setNumItem')]
     #[JMS\Expose]
     #[JMS\Groups(['fatturapa'])]
@@ -209,8 +218,6 @@ final class DatiDocumentiCorrelati
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return null|string
      */
     public function getIdDocumento(): ?string
@@ -219,8 +226,6 @@ final class DatiDocumentiCorrelati
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  null|string $idDocumento
      * @return static
      */
@@ -233,8 +238,6 @@ final class DatiDocumentiCorrelati
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function unsetIdDocumento(): static
@@ -281,8 +284,6 @@ final class DatiDocumentiCorrelati
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return null|string
      */
     public function getNumItem(): ?string
@@ -291,8 +292,6 @@ final class DatiDocumentiCorrelati
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  null|string $numItem
      * @return static
      */
@@ -305,8 +304,6 @@ final class DatiDocumentiCorrelati
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function unsetNumItem(): static

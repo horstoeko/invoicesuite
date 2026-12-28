@@ -85,6 +85,14 @@ use horstoeko\invoicesuite\utils\InvoiceSuiteAttachment;
 use horstoeko\invoicesuite\utils\InvoiceSuitePointerUtils;
 use horstoeko\invoicesuite\utils\InvoiceSuiteStringUtils;
 
+/**
+ * Reader for Peppol BIS Billing 3.0 credit notes.
+ *
+ * @category InvoiceSuite
+ * @author   horstoeko <horstoeko@erling.com.de>
+ * @license  https://opensource.org/licenses/MIT MIT
+ * @see      https://github.com/horstoeko/invoicesuite
+ */
 class InvoiceSuitePeppol30CreditNoteProviderReader extends InvoiceSuiteAbstractDocumentFormatReader
 {
     use HandlesReaderPointers;

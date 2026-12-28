@@ -81,6 +81,14 @@ use horstoeko\invoicesuite\utils\InvoiceSuitePointerUtils;
 use horstoeko\invoicesuite\utils\InvoiceSuiteStringUtils;
 use ValueError;
 
+/**
+ * Reader for ZUGFeRD and Factur-X documents.
+ *
+ * @category InvoiceSuite
+ * @author   horstoeko <horstoeko@erling.com.de>
+ * @license  https://opensource.org/licenses/MIT MIT
+ * @see      https://github.com/horstoeko/invoicesuite
+ */
 class InvoiceSuiteZfFxProviderReader extends InvoiceSuiteAbstractDocumentFormatReader
 {
     use HandlesReaderPointers;

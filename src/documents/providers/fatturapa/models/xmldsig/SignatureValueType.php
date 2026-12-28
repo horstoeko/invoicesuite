@@ -2,6 +2,13 @@
 
 declare(strict_types=1);
 
+/**
+ * This file is a part of horstoeko/invoicesuite.
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
 namespace horstoeko\invoicesuite\documents\providers\fatturapa\models\xmldsig;
 
 use horstoeko\invoicesuite\concerns\HandlesConditionalFluentCalls;
@@ -9,7 +16,12 @@ use horstoeko\invoicesuite\concerns\HandlesObjectFlags;
 use JMS\Serializer\Annotation as JMS;
 
 /**
- * @translation-german-untranslated
+ * XML digital signature signature value type.
+ *
+ * @category InvoiceSuite
+ * @author   horstoeko <horstoeko@erling.com.de>
+ * @license  https://opensource.org/licenses/MIT MIT
+ * @see      https://github.com/horstoeko/invoicesuite
  */
 class SignatureValueType
 {
@@ -17,8 +29,6 @@ class SignatureValueType
     use HandlesObjectFlags;
 
     /**
-     * @translation-german-untranslated
-     *
      * @var null|string
      */
     #[JMS\Accessor(getter: 'getValue', setter: 'setValue')]
@@ -29,8 +39,6 @@ class SignatureValueType
     private ?string $value = null;
 
     /**
-     * @translation-german-untranslated
-     *
      * @var null|string
      */
     #[JMS\Accessor(getter: 'getId', setter: 'setId')]
@@ -42,8 +50,6 @@ class SignatureValueType
     private ?string $id = null;
 
     /**
-     * @translation-german-untranslated
-     *
      * @return null|string
      */
     public function getValue(): ?string
@@ -52,8 +58,6 @@ class SignatureValueType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  string $value
      * @return static
      */
@@ -66,8 +70,6 @@ class SignatureValueType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function unsetValue(): static
@@ -78,8 +80,6 @@ class SignatureValueType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return null|string
      */
     public function getId(): ?string
@@ -88,8 +88,6 @@ class SignatureValueType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  string $id
      * @return static
      */
@@ -102,8 +100,6 @@ class SignatureValueType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function unsetId(): static

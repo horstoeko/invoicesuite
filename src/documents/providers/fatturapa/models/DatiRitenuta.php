@@ -2,6 +2,13 @@
 
 declare(strict_types=1);
 
+/**
+ * This file is a part of horstoeko/invoicesuite.
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
 namespace horstoeko\invoicesuite\documents\providers\fatturapa\models;
 
 use horstoeko\invoicesuite\concerns\HandlesConditionalFluentCalls;
@@ -10,14 +17,19 @@ use horstoeko\invoicesuite\documents\providers\fatturapa\models\Enum\CausalePaga
 use horstoeko\invoicesuite\documents\providers\fatturapa\models\Enum\TipoRitenuta;
 use JMS\Serializer\Annotation as JMS;
 
+/**
+ * Withholding tax data for FatturaPA.
+ *
+ * @category InvoiceSuite
+ * @author   horstoeko <horstoeko@erling.com.de>
+ * @license  https://opensource.org/licenses/MIT MIT
+ * @see      https://github.com/horstoeko/invoicesuite
+ */
 final class DatiRitenuta
 {
     use HandlesConditionalFluentCalls;
     use HandlesObjectFlags;
 
-    /**
-     * @translation-german-untranslated
-     */
     #[JMS\Accessor(getter: 'getTipoRitenuta', setter: 'setTipoRitenuta')]
     #[JMS\Expose]
     #[JMS\Groups(['fatturapa'])]
@@ -60,8 +72,6 @@ final class DatiRitenuta
     private ?CausalePagamento $causalePagamento = null;
 
     /**
-     * @translation-german-untranslated
-     *
      * @return null|TipoRitenuta
      */
     public function getTipoRitenuta(): ?TipoRitenuta
@@ -70,8 +80,6 @@ final class DatiRitenuta
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  null|TipoRitenuta $tipoRitenuta
      * @return static
      */
@@ -84,8 +92,6 @@ final class DatiRitenuta
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function unsetTipoRitenuta(): static

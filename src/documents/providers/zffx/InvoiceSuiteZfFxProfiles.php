@@ -11,6 +11,14 @@ declare(strict_types=1);
 
 namespace horstoeko\invoicesuite\documents\providers\zffx;
 
+/**
+ * Enumeration of supported ZUGFeRD and Factur-X profiles.
+ *
+ * @category InvoiceSuite
+ * @author   horstoeko <horstoeko@erling.com.de>
+ * @license  https://opensource.org/licenses/MIT MIT
+ * @see      https://github.com/horstoeko/invoicesuite
+ */
 enum InvoiceSuiteZfFxProfiles: int
 {
     /**

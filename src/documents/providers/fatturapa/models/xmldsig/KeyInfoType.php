@@ -2,6 +2,13 @@
 
 declare(strict_types=1);
 
+/**
+ * This file is a part of horstoeko/invoicesuite.
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
 namespace horstoeko\invoicesuite\documents\providers\fatturapa\models\xmldsig;
 
 use horstoeko\invoicesuite\concerns\HandlesConditionalFluentCalls;
@@ -9,7 +16,12 @@ use horstoeko\invoicesuite\concerns\HandlesObjectFlags;
 use JMS\Serializer\Annotation as JMS;
 
 /**
- * @translation-german-untranslated
+ * XML digital signature key info type.
+ *
+ * @category InvoiceSuite
+ * @author   horstoeko <horstoeko@erling.com.de>
+ * @license  https://opensource.org/licenses/MIT MIT
+ * @see      https://github.com/horstoeko/invoicesuite
  */
 class KeyInfoType
 {
@@ -17,8 +29,6 @@ class KeyInfoType
     use HandlesObjectFlags;
 
     /**
-     * @translation-german-untranslated
-     *
      * @var null|string
      */
     #[JMS\Accessor(getter: 'getKeyName', setter: 'setKeyName')]
@@ -30,8 +40,6 @@ class KeyInfoType
     private ?string $keyName = null;
 
     /**
-     * @translation-german-untranslated
-     *
      * @var null|KeyValueType
      */
     #[JMS\Accessor(getter: 'getKeyValue', setter: 'setKeyValue')]
@@ -43,8 +51,6 @@ class KeyInfoType
     private ?KeyValueType $keyValue = null;
 
     /**
-     * @translation-german-untranslated
-     *
      * @var null|RetrievalMethodType
      */
     #[JMS\Accessor(getter: 'getRetrievalMethod', setter: 'setRetrievalMethod')]
@@ -56,8 +62,6 @@ class KeyInfoType
     private ?RetrievalMethodType $retrievalMethod = null;
 
     /**
-     * @translation-german-untranslated
-     *
      * @var null|X509DataType
      */
     #[JMS\Accessor(getter: 'getX509Data', setter: 'setX509Data')]
@@ -69,8 +73,6 @@ class KeyInfoType
     private ?X509DataType $x509Data = null;
 
     /**
-     * @translation-german-untranslated
-     *
      * @var null|PGPDataType
      */
     #[JMS\Accessor(getter: 'getPGPData', setter: 'setPGPData')]
@@ -82,8 +84,6 @@ class KeyInfoType
     private ?PGPDataType $pGPData = null;
 
     /**
-     * @translation-german-untranslated
-     *
      * @var null|SPKIDataType
      */
     #[JMS\Accessor(getter: 'getSPKIData', setter: 'setSPKIData')]
@@ -95,8 +95,6 @@ class KeyInfoType
     private ?SPKIDataType $sPKIData = null;
 
     /**
-     * @translation-german-untranslated
-     *
      * @var null|string
      */
     #[JMS\Accessor(getter: 'getMgmtData', setter: 'setMgmtData')]
@@ -108,8 +106,6 @@ class KeyInfoType
     private ?string $mgmtData = null;
 
     /**
-     * @translation-german-untranslated
-     *
      * @var null|string
      */
     #[JMS\Accessor(getter: 'getId', setter: 'setId')]
@@ -121,8 +117,6 @@ class KeyInfoType
     private ?string $id = null;
 
     /**
-     * @translation-german-untranslated
-     *
      * @return null|string
      */
     public function getKeyName(): ?string
@@ -131,8 +125,6 @@ class KeyInfoType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  string $keyName
      * @return static
      */
@@ -145,8 +137,6 @@ class KeyInfoType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function unsetKeyName(): static
@@ -157,8 +147,6 @@ class KeyInfoType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return null|KeyValueType
      */
     public function getKeyValue(): ?KeyValueType
@@ -167,8 +155,6 @@ class KeyInfoType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return KeyValueType
      */
     public function getKeyValueWithCreate(): KeyValueType
@@ -179,8 +165,6 @@ class KeyInfoType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  KeyValueType $keyValue
      * @return static
      */
@@ -193,8 +177,6 @@ class KeyInfoType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function unsetKeyValue(): static
@@ -205,8 +187,6 @@ class KeyInfoType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return null|RetrievalMethodType
      */
     public function getRetrievalMethod(): ?RetrievalMethodType
@@ -215,8 +195,6 @@ class KeyInfoType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return RetrievalMethodType
      */
     public function getRetrievalMethodWithCreate(): RetrievalMethodType
@@ -227,8 +205,6 @@ class KeyInfoType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  RetrievalMethodType $retrievalMethod
      * @return static
      */
@@ -241,8 +217,6 @@ class KeyInfoType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function unsetRetrievalMethod(): static
@@ -253,8 +227,6 @@ class KeyInfoType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return null|X509DataType
      */
     public function getX509Data(): ?X509DataType
@@ -263,8 +235,6 @@ class KeyInfoType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return X509DataType
      */
     public function getX509DataWithCreate(): X509DataType
@@ -275,8 +245,6 @@ class KeyInfoType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  X509DataType $x509Data
      * @return static
      */
@@ -289,8 +257,6 @@ class KeyInfoType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function unsetX509Data(): static
@@ -301,8 +267,6 @@ class KeyInfoType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return null|PGPDataType
      */
     public function getPGPData(): ?PGPDataType
@@ -311,8 +275,6 @@ class KeyInfoType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return PGPDataType
      */
     public function getPGPDataWithCreate(): PGPDataType
@@ -323,8 +285,6 @@ class KeyInfoType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  PGPDataType $pGPData
      * @return static
      */
@@ -337,8 +297,6 @@ class KeyInfoType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function unsetPGPData(): static
@@ -349,8 +307,6 @@ class KeyInfoType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return null|SPKIDataType
      */
     public function getSPKIData(): ?SPKIDataType
@@ -359,8 +315,6 @@ class KeyInfoType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return SPKIDataType
      */
     public function getSPKIDataWithCreate(): SPKIDataType
@@ -371,8 +325,6 @@ class KeyInfoType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  SPKIDataType $sPKIData
      * @return static
      */
@@ -385,8 +337,6 @@ class KeyInfoType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function unsetSPKIData(): static
@@ -397,8 +347,6 @@ class KeyInfoType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return null|string
      */
     public function getMgmtData(): ?string
@@ -407,8 +355,6 @@ class KeyInfoType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  string $mgmtData
      * @return static
      */
@@ -421,8 +367,6 @@ class KeyInfoType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function unsetMgmtData(): static
@@ -433,8 +377,6 @@ class KeyInfoType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return null|string
      */
     public function getId(): ?string
@@ -443,8 +385,6 @@ class KeyInfoType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  string $id
      * @return static
      */
@@ -457,8 +397,6 @@ class KeyInfoType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function unsetId(): static

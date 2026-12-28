@@ -13,4 +13,12 @@ namespace horstoeko\invoicesuite\documents\providers\xr;
 
 use horstoeko\invoicesuite\documents\providers\peppol\InvoiceSuitePeppol30CreditNoteProviderBuilder;
 
+/**
+ * Builder for XRechnung UBL credit notes.
+ *
+ * @category InvoiceSuite
+ * @author   horstoeko <horstoeko@erling.com.de>
+ * @license  https://opensource.org/licenses/MIT MIT
+ * @see      https://github.com/horstoeko/invoicesuite
+ */
 class InvoiceSuiteXRechnungUBLCreditNoteProviderBuilder extends InvoiceSuitePeppol30CreditNoteProviderBuilder {}

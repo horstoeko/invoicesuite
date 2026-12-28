@@ -13,4 +13,12 @@ namespace horstoeko\invoicesuite\documents\providers\pinteu;
 
 use horstoeko\invoicesuite\documents\providers\peppol\InvoiceSuitePeppol30InvoiceProviderReader;
 
+/**
+ * Reader for Peppol PINT-EU Billing invoices.
+ *
+ * @category InvoiceSuite
+ * @author   horstoeko <horstoeko@erling.com.de>
+ * @license  https://opensource.org/licenses/MIT MIT
+ * @see      https://github.com/horstoeko/invoicesuite
+ */
 class InvoiceSuitePintEuInvoiceProviderReader extends InvoiceSuitePeppol30InvoiceProviderReader {}

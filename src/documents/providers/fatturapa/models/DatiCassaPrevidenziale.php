@@ -2,6 +2,13 @@
 
 declare(strict_types=1);
 
+/**
+ * This file is a part of horstoeko/invoicesuite.
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
 namespace horstoeko\invoicesuite\documents\providers\fatturapa\models;
 
 use horstoeko\invoicesuite\concerns\HandlesConditionalFluentCalls;
@@ -12,14 +19,19 @@ use horstoeko\invoicesuite\documents\providers\fatturapa\models\Enum\TipoCassa;
 use horstoeko\invoicesuite\utils\InvoiceSuiteStringUtils;
 use JMS\Serializer\Annotation as JMS;
 
+/**
+ * Social security fund contribution data for FatturaPA.
+ *
+ * @category InvoiceSuite
+ * @author   horstoeko <horstoeko@erling.com.de>
+ * @license  https://opensource.org/licenses/MIT MIT
+ * @see      https://github.com/horstoeko/invoicesuite
+ */
 final class DatiCassaPrevidenziale
 {
     use HandlesConditionalFluentCalls;
     use HandlesObjectFlags;
 
-    /**
-     * @translation-german-untranslated
-     */
     #[JMS\Accessor(getter: 'getTipoCassa', setter: 'setTipoCassa')]
     #[JMS\Expose]
     #[JMS\Groups(['fatturapa'])]
@@ -28,9 +40,6 @@ final class DatiCassaPrevidenziale
     #[JMS\XmlElement(cdata: false)]
     private ?TipoCassa $tipoCassa = null;
 
-    /**
-     * @translation-german-untranslated
-     */
     #[JMS\Accessor(getter: 'getAlCassa', setter: 'setAlCassa')]
     #[JMS\Expose]
     #[JMS\Groups(['fatturapa'])]
@@ -50,9 +59,6 @@ final class DatiCassaPrevidenziale
     #[JMS\XmlElement(cdata: false)]
     private ?float $importoContributoCassa = null;
 
-    /**
-     * @translation-german-untranslated
-     */
     #[JMS\Accessor(getter: 'getImponibileCassa', setter: 'setImponibileCassa')]
     #[JMS\Expose]
     #[JMS\Groups(['fatturapa'])]
@@ -72,9 +78,6 @@ final class DatiCassaPrevidenziale
     #[JMS\XmlElement(cdata: false)]
     private ?float $aliquotaIVA = null;
 
-    /**
-     * @translation-german-untranslated
-     */
     #[JMS\Accessor(getter: 'getRitenuta', setter: 'setRitenuta')]
     #[JMS\Expose]
     #[JMS\Groups(['fatturapa'])]
@@ -83,9 +86,6 @@ final class DatiCassaPrevidenziale
     #[JMS\XmlElement(cdata: false)]
     private ?Ritenuta $ritenuta = null;
 
-    /**
-     * @translation-german-untranslated
-     */
     #[JMS\Accessor(getter: 'getNatura', setter: 'setNatura')]
     #[JMS\Expose]
     #[JMS\Groups(['fatturapa'])]
@@ -106,8 +106,6 @@ final class DatiCassaPrevidenziale
     private ?string $riferimentoAmministrazione = null;
 
     /**
-     * @translation-german-untranslated
-     *
      * @return null|TipoCassa
      */
     public function getTipoCassa(): ?TipoCassa
@@ -116,8 +114,6 @@ final class DatiCassaPrevidenziale
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  null|TipoCassa $tipoCassa
      * @return static
      */
@@ -130,8 +126,6 @@ final class DatiCassaPrevidenziale
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function unsetTipoCassa(): static
@@ -142,8 +136,6 @@ final class DatiCassaPrevidenziale
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return null|float
      */
     public function getAlCassa(): ?float
@@ -152,8 +144,6 @@ final class DatiCassaPrevidenziale
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  null|float $alCassa
      * @return static
      */
@@ -166,8 +156,6 @@ final class DatiCassaPrevidenziale
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function unsetAlCassa(): static
@@ -214,8 +202,6 @@ final class DatiCassaPrevidenziale
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return null|float
      */
     public function getImponibileCassa(): ?float
@@ -224,8 +210,6 @@ final class DatiCassaPrevidenziale
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  null|float $imponibileCassa
      * @return static
      */
@@ -238,8 +222,6 @@ final class DatiCassaPrevidenziale
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function unsetImponibileCassa(): static
@@ -286,8 +268,6 @@ final class DatiCassaPrevidenziale
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return null|Ritenuta
      */
     public function getRitenuta(): ?Ritenuta
@@ -296,8 +276,6 @@ final class DatiCassaPrevidenziale
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  null|Ritenuta $ritenuta
      * @return static
      */
@@ -310,8 +288,6 @@ final class DatiCassaPrevidenziale
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function unsetRitenuta(): static
@@ -322,8 +298,6 @@ final class DatiCassaPrevidenziale
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return null|Natura
      */
     public function getNatura(): ?Natura
@@ -332,8 +306,6 @@ final class DatiCassaPrevidenziale
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  null|Natura $natura
      * @return static
      */
@@ -346,8 +318,6 @@ final class DatiCassaPrevidenziale
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function unsetNatura(): static

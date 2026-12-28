@@ -2,6 +2,13 @@
 
 declare(strict_types=1);
 
+/**
+ * This file is a part of horstoeko/invoicesuite.
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
 namespace horstoeko\invoicesuite\documents\providers\fatturapa\models\xmldsig;
 
 use horstoeko\invoicesuite\concerns\HandlesConditionalFluentCalls;
@@ -9,7 +16,12 @@ use horstoeko\invoicesuite\concerns\HandlesObjectFlags;
 use JMS\Serializer\Annotation as JMS;
 
 /**
- * @translation-german-untranslated
+ * XML digital signature DSA key value type.
+ *
+ * @category InvoiceSuite
+ * @author   horstoeko <horstoeko@erling.com.de>
+ * @license  https://opensource.org/licenses/MIT MIT
+ * @see      https://github.com/horstoeko/invoicesuite
  */
 class DSAKeyValueType
 {
@@ -17,8 +29,6 @@ class DSAKeyValueType
     use HandlesObjectFlags;
 
     /**
-     * @translation-german-untranslated
-     *
      * @var null|string
      */
     #[JMS\Accessor(getter: 'getP', setter: 'setP')]
@@ -30,8 +40,6 @@ class DSAKeyValueType
     private ?string $p = null;
 
     /**
-     * @translation-german-untranslated
-     *
      * @var null|string
      */
     #[JMS\Accessor(getter: 'getQ', setter: 'setQ')]
@@ -43,8 +51,6 @@ class DSAKeyValueType
     private ?string $q = null;
 
     /**
-     * @translation-german-untranslated
-     *
      * @var null|string
      */
     #[JMS\Accessor(getter: 'getG', setter: 'setG')]
@@ -56,8 +62,6 @@ class DSAKeyValueType
     private ?string $g = null;
 
     /**
-     * @translation-german-untranslated
-     *
      * @var null|string
      */
     #[JMS\Accessor(getter: 'getY', setter: 'setY')]
@@ -69,8 +73,6 @@ class DSAKeyValueType
     private ?string $y = null;
 
     /**
-     * @translation-german-untranslated
-     *
      * @var null|string
      */
     #[JMS\Accessor(getter: 'getJ', setter: 'setJ')]
@@ -82,8 +84,6 @@ class DSAKeyValueType
     private ?string $j = null;
 
     /**
-     * @translation-german-untranslated
-     *
      * @var null|string
      */
     #[JMS\Accessor(getter: 'getSeed', setter: 'setSeed')]
@@ -95,8 +95,6 @@ class DSAKeyValueType
     private ?string $seed = null;
 
     /**
-     * @translation-german-untranslated
-     *
      * @var null|string
      */
     #[JMS\Accessor(getter: 'getPgenCounter', setter: 'setPgenCounter')]
@@ -108,8 +106,6 @@ class DSAKeyValueType
     private ?string $pgenCounter = null;
 
     /**
-     * @translation-german-untranslated
-     *
      * @return null|string
      */
     public function getP(): ?string
@@ -118,8 +114,6 @@ class DSAKeyValueType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  string $p
      * @return static
      */
@@ -132,8 +126,6 @@ class DSAKeyValueType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function unsetP(): static
@@ -144,8 +136,6 @@ class DSAKeyValueType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return null|string
      */
     public function getQ(): ?string
@@ -154,8 +144,6 @@ class DSAKeyValueType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  string $q
      * @return static
      */
@@ -168,8 +156,6 @@ class DSAKeyValueType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function unsetQ(): static
@@ -180,8 +166,6 @@ class DSAKeyValueType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return null|string
      */
     public function getG(): ?string
@@ -190,8 +174,6 @@ class DSAKeyValueType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  string $g
      * @return static
      */
@@ -204,8 +186,6 @@ class DSAKeyValueType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function unsetG(): static
@@ -216,8 +196,6 @@ class DSAKeyValueType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return null|string
      */
     public function getY(): ?string
@@ -226,8 +204,6 @@ class DSAKeyValueType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  string $y
      * @return static
      */
@@ -240,8 +216,6 @@ class DSAKeyValueType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function unsetY(): static
@@ -252,8 +226,6 @@ class DSAKeyValueType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return null|string
      */
     public function getJ(): ?string
@@ -262,8 +234,6 @@ class DSAKeyValueType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  string $j
      * @return static
      */
@@ -276,8 +246,6 @@ class DSAKeyValueType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function unsetJ(): static
@@ -288,8 +256,6 @@ class DSAKeyValueType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return null|string
      */
     public function getSeed(): ?string
@@ -298,8 +264,6 @@ class DSAKeyValueType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  string $seed
      * @return static
      */
@@ -312,8 +276,6 @@ class DSAKeyValueType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function unsetSeed(): static
@@ -324,8 +286,6 @@ class DSAKeyValueType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return null|string
      */
     public function getPgenCounter(): ?string
@@ -334,8 +294,6 @@ class DSAKeyValueType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  string $pgenCounter
      * @return static
      */
@@ -348,8 +306,6 @@ class DSAKeyValueType
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function unsetPgenCounter(): static

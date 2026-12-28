@@ -2,6 +2,13 @@
 
 declare(strict_types=1);
 
+/**
+ * This file is a part of horstoeko/invoicesuite.
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
 namespace horstoeko\invoicesuite\documents\providers\fatturapa\models;
 
 use DateTimeInterface;
@@ -11,14 +18,19 @@ use horstoeko\invoicesuite\documents\providers\fatturapa\models\Enum\RegimeFisca
 use horstoeko\invoicesuite\utils\InvoiceSuiteStringUtils;
 use JMS\Serializer\Annotation as JMS;
 
+/**
+ * Supplier identification data for FatturaPA.
+ *
+ * @category InvoiceSuite
+ * @author   horstoeko <horstoeko@erling.com.de>
+ * @license  https://opensource.org/licenses/MIT MIT
+ * @see      https://github.com/horstoeko/invoicesuite
+ */
 final class DatiAnagraficiCedente
 {
     use HandlesConditionalFluentCalls;
     use HandlesObjectFlags;
 
-    /**
-     * @translation-german-untranslated
-     */
     #[JMS\Accessor(getter: 'getIdFiscaleIVA', setter: 'setIdFiscaleIVA')]
     #[JMS\Expose]
     #[JMS\Groups(['fatturapa'])]
@@ -38,9 +50,6 @@ final class DatiAnagraficiCedente
     #[JMS\XmlElement(cdata: false)]
     private ?string $codiceFiscale = null;
 
-    /**
-     * @translation-german-untranslated
-     */
     #[JMS\Accessor(getter: 'getAnagrafica', setter: 'setAnagrafica')]
     #[JMS\Expose]
     #[JMS\Groups(['fatturapa'])]
@@ -49,9 +58,6 @@ final class DatiAnagraficiCedente
     #[JMS\XmlElement(cdata: false)]
     private ?Anagrafica $anagrafica = null;
 
-    /**
-     * @translation-german-untranslated
-     */
     #[JMS\Accessor(getter: 'getAlboProfessionale', setter: 'setAlboProfessionale')]
     #[JMS\Expose]
     #[JMS\Groups(['fatturapa'])]
@@ -93,9 +99,6 @@ final class DatiAnagraficiCedente
     #[JMS\XmlElement(cdata: false)]
     private ?DateTimeInterface $dataIscrizioneAlbo = null;
 
-    /**
-     * @translation-german-untranslated
-     */
     #[JMS\Accessor(getter: 'getRegimeFiscale', setter: 'setRegimeFiscale')]
     #[JMS\Expose]
     #[JMS\Groups(['fatturapa'])]
@@ -105,8 +108,6 @@ final class DatiAnagraficiCedente
     private ?RegimeFiscale $regimeFiscale = null;
 
     /**
-     * @translation-german-untranslated
-     *
      * @return null|IdFiscale
      */
     public function getIdFiscaleIVA(): ?IdFiscale
@@ -115,8 +116,6 @@ final class DatiAnagraficiCedente
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return IdFiscale
      */
     public function getIdFiscaleIVAWithCreate(): IdFiscale
@@ -127,8 +126,6 @@ final class DatiAnagraficiCedente
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  null|IdFiscale $idFiscaleIVA
      * @return static
      */
@@ -141,8 +138,6 @@ final class DatiAnagraficiCedente
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function unsetIdFiscaleIVA(): static
@@ -189,8 +184,6 @@ final class DatiAnagraficiCedente
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return null|Anagrafica
      */
     public function getAnagrafica(): ?Anagrafica
@@ -199,8 +192,6 @@ final class DatiAnagraficiCedente
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return Anagrafica
      */
     public function getAnagraficaWithCreate(): Anagrafica
@@ -211,8 +202,6 @@ final class DatiAnagraficiCedente
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  null|Anagrafica $anagrafica
      * @return static
      */
@@ -225,8 +214,6 @@ final class DatiAnagraficiCedente
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function unsetAnagrafica(): static
@@ -237,8 +224,6 @@ final class DatiAnagraficiCedente
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return null|string
      */
     public function getAlboProfessionale(): ?string
@@ -247,8 +232,6 @@ final class DatiAnagraficiCedente
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  null|string $alboProfessionale
      * @return static
      */
@@ -261,8 +244,6 @@ final class DatiAnagraficiCedente
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function unsetAlboProfessionale(): static
@@ -381,8 +362,6 @@ final class DatiAnagraficiCedente
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return null|RegimeFiscale
      */
     public function getRegimeFiscale(): ?RegimeFiscale
@@ -391,8 +370,6 @@ final class DatiAnagraficiCedente
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @param  null|RegimeFiscale $regimeFiscale
      * @return static
      */
@@ -405,8 +382,6 @@ final class DatiAnagraficiCedente
     }
 
     /**
-     * @translation-german-untranslated
-     *
      * @return static
      */
     public function unsetRegimeFiscale(): static
