@@ -4174,7 +4174,7 @@ class InvoiceSuitePeppol30InvoiceProviderReader extends InvoiceSuiteAbstractDocu
         $newReferenceNumber = $documentAdditionalReference->getID()?->getValue();
         $newReferenceDate = null;
         $newTypeCode = $documentAdditionalReference->getDocumentTypeCode()?->getValue();
-        $newReferenceTypeCode = null;
+        $newReferenceTypeCode = $documentAdditionalReference->getID()?->getSchemeID();
         $newDescription = $documentAdditionalReference->firstDocumentDescription()?->getValue();
 
         $newInvoiceSuiteAttachment = null;

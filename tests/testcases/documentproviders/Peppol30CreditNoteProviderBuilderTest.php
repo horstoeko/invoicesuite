@@ -813,6 +813,7 @@ final class Peppol30CreditNoteProviderBuilderTest extends TestCase
         $this->assertXPathValue('/ns:CreditNote/cac:AdditionalDocumentReference/cbc:ID', 'ADD-1');
         $this->assertXPathNotExists('/ns:CreditNote/cac:AdditionalDocumentReference/cbc:IssueDate');
         $this->assertXPathNotExists('/ns:CreditNote/cac:AdditionalDocumentReference/cbc:DocumentTypeCode');
+        $this->assertXPathNotExists('/ns:CreditNote/cac:AdditionalDocumentReference/cbc:ID/@schemeID');
         $this->assertXPathValue('/ns:CreditNote/cac:AdditionalDocumentReference/cbc:DocumentDescription', 'description1');
 
         static::$document->setDocumentAdditionalReference('ADD-1', (new DateTime())->createFromFormat('d.m.Y', '01.01.1970'), 'typecode1', 'reftypecode1', 'description1');
@@ -942,22 +943,42 @@ final class Peppol30CreditNoteProviderBuilderTest extends TestCase
         $this->assertXPathNotExists('(/ns:CreditNote/cac:AdditionalDocumentReference/cac:Attachment/cbc:EmbeddedDocumentBinaryObject)[2]');
         $this->assertXPathNotExists('(/ns:CreditNote/cac:AdditionalDocumentReference/cac:Attachment/cac:ExternalReference/cbc:URI)[2]');
 
-        static::$document->setDocumentAdditionalReference('ADD-6', (new DateTime())->createFromFormat('d.m.Y', '06.01.1970'), '130', 'reftypecode6', 'description6', InvoiceSuiteAttachment::fromUrl('http://www.nowhere.all'));
+        static::$document->setDocumentAdditionalReference('ADD-6', (new DateTime())->createFromFormat('d.m.Y', '06.01.1970'), '130', 'AUN', 'description6', InvoiceSuiteAttachment::fromUrl('http://www.nowhere.all'));
 
         $this->disableRenderXmlContent();
 
         $this->assertXPathValue('/ns:CreditNote/cac:AdditionalDocumentReference/cbc:ID', 'ADD-6');
         $this->assertXPathNotExists('/ns:CreditNote/cac:AdditionalDocumentReference/cbc:IssueDate');
         $this->assertXPathValue('/ns:CreditNote/cac:AdditionalDocumentReference/cbc:DocumentTypeCode', '130');
-        $this->assertXPathValue('/ns:CreditNote/cac:AdditionalDocumentReference/cbc:DocumentDescription', 'description6');
+        $this->assertXPathValue('/ns:CreditNote/cac:AdditionalDocumentReference/cbc:ID/@schemeID', 'AUN');
+        $this->assertXPathNotExists('/ns:CreditNote/cac:AdditionalDocumentReference/cbc:DocumentDescription');
         $this->assertXPathNotExists('/ns:CreditNote/cac:AdditionalDocumentReference/cac:Attachment/cbc:EmbeddedDocumentBinaryObject');
-        $this->assertXPathValue('/ns:CreditNote/cac:AdditionalDocumentReference/cac:Attachment/cac:ExternalReference/cbc:URI', 'http://www.nowhere.all');
+        $this->assertXPathNotExists('/ns:CreditNote/cac:AdditionalDocumentReference/cac:Attachment');
         $this->assertXPathNotExists('(/ns:CreditNote/cac:AdditionalDocumentReference/cbc:ID)[2]');
         $this->assertXPathNotExists('(/ns:CreditNote/cac:AdditionalDocumentReference/cbc:IssueDate)[2]');
         $this->assertXPathNotExists('(/ns:CreditNote/cac:AdditionalDocumentReference/cbc:DocumentTypeCode)[2]');
         $this->assertXPathNotExists('(/ns:CreditNote/cac:AdditionalDocumentReference/cbc:DocumentDescription)[2]');
         $this->assertXPathNotExists('(/ns:CreditNote/cac:AdditionalDocumentReference/cac:Attachment/cbc:EmbeddedDocumentBinaryObject)[2]');
         $this->assertXPathNotExists('(/ns:CreditNote/cac:AdditionalDocumentReference/cac:Attachment/cac:ExternalReference/cbc:URI)[2]');
+
+        static::$document->addDocumentAdditionalReference('ADD-7', null, null, null, 'description7');
+
+        $this->disableRenderXmlContent();
+
+        $this->assertXPathValue('/ns:CreditNote/cac:AdditionalDocumentReference[not(cbc:DocumentTypeCode)]/cbc:ID', 'ADD-7');
+        $this->assertXPathValue('/ns:CreditNote/cac:AdditionalDocumentReference[not(cbc:DocumentTypeCode)]/cbc:DocumentDescription', 'description7');
+        $this->assertXPathValue('/ns:CreditNote/cac:AdditionalDocumentReference[cbc:DocumentTypeCode="130"]/cbc:ID', 'ADD-6');
+        $this->assertXPathValue('/ns:CreditNote/cac:AdditionalDocumentReference[cbc:DocumentTypeCode="130"]/cbc:ID/@schemeID', 'AUN');
+
+        static::$document->addDocumentAdditionalReference('ADD-8', null, '130');
+
+        $this->disableRenderXmlContent();
+
+        $this->assertXPathValue('/ns:CreditNote/cac:AdditionalDocumentReference[cbc:DocumentTypeCode="130"]/cbc:ID', 'ADD-8');
+        $this->assertXPathNotExists('/ns:CreditNote/cac:AdditionalDocumentReference[cbc:DocumentTypeCode="130"]/cbc:ID/@schemeID');
+        $this->assertXPathNotExists('(/ns:CreditNote/cac:AdditionalDocumentReference[cbc:DocumentTypeCode="130"])[2]');
+        $this->assertXPathValue('/ns:CreditNote/cac:AdditionalDocumentReference[not(cbc:DocumentTypeCode)]/cbc:ID', 'ADD-7');
+        $this->assertXPathValue('/ns:CreditNote/cac:AdditionalDocumentReference[not(cbc:DocumentTypeCode)]/cbc:DocumentDescription', 'description7');
     }
 
     public function testSetAddDocumentInvoiceReference(): void
@@ -1075,46 +1096,62 @@ final class Peppol30CreditNoteProviderBuilderTest extends TestCase
     {
         $this->disableRenderXmlContent();
 
-        $this->assertXPathNotExists('/ns:CreditNote/cac:ProjectReference/cbc:ID');
+        $this->assertXPathNotExists('/ns:CreditNote/cac:AdditionalDocumentReference[cbc:DocumentTypeCode="50"]');
 
         static::$document->setDocumentProjectReference('', '');
 
         $this->disableRenderXmlContent();
 
-        $this->assertXPathNotExists('/ns:CreditNote/cac:ProjectReference/cbc:ID');
+        $this->assertXPathNotExists('/ns:CreditNote/cac:AdditionalDocumentReference[cbc:DocumentTypeCode="50"]');
 
         static::$document->setDocumentProjectReference('PROJECT-1');
 
         $this->disableRenderXmlContent();
 
-        $this->assertXPathNotExists('/ns:CreditNote/cac:ProjectReference/cbc:ID');
+        $this->assertXPathValue('/ns:CreditNote/cac:AdditionalDocumentReference[cbc:DocumentTypeCode="50"]/cbc:ID', 'PROJECT-1');
 
         static::$document->setDocumentProjectReference('');
 
         $this->disableRenderXmlContent();
 
-        $this->assertXPathNotExists('/ns:CreditNote/cac:ProjectReference/cbc:ID');
+        $this->assertXPathNotExists('/ns:CreditNote/cac:AdditionalDocumentReference[cbc:DocumentTypeCode="50"]');
 
         static::$document->setDocumentProjectReference('PROJECT-1', 'Project 1');
 
         $this->disableRenderXmlContent();
 
-        $this->assertXPathNotExists('/ns:CreditNote/cac:ProjectReference/cbc:ID');
-        $this->assertXPathNotExists('(/ns:CreditNote/cac:ProjectReference/cbc:ID)[2]');
+        $this->assertXPathValue('/ns:CreditNote/cac:AdditionalDocumentReference[cbc:DocumentTypeCode="50"]/cbc:ID', 'PROJECT-1');
+        $this->assertXPathNotExists('(/ns:CreditNote/cac:AdditionalDocumentReference[cbc:DocumentTypeCode="50"])[2]');
 
         static::$document->addDocumentProjectReference('', '');
 
         $this->disableRenderXmlContent();
 
-        $this->assertXPathNotExists('/ns:CreditNote/cac:ProjectReference/cbc:ID');
-        $this->assertXPathNotExists('(/ns:CreditNote/cac:ProjectReference/cbc:ID)[2]');
+        $this->assertXPathValue('/ns:CreditNote/cac:AdditionalDocumentReference[cbc:DocumentTypeCode="50"]/cbc:ID', 'PROJECT-1');
+        $this->assertXPathNotExists('(/ns:CreditNote/cac:AdditionalDocumentReference[cbc:DocumentTypeCode="50"])[2]');
 
         static::$document->addDocumentProjectReference('PROJECT-2', '');
 
         $this->disableRenderXmlContent();
 
-        $this->assertXPathNotExists('/ns:CreditNote/cac:ProjectReference/cbc:ID');
-        $this->assertXPathNotExists('(/ns:CreditNote/cac:ProjectReference/cbc:ID)[2]');
+        $this->assertXPathValue('/ns:CreditNote/cac:AdditionalDocumentReference[cbc:DocumentTypeCode="50"]/cbc:ID', 'PROJECT-2');
+        $this->assertXPathNotExists('(/ns:CreditNote/cac:AdditionalDocumentReference[cbc:DocumentTypeCode="50"])[2]');
+
+        static::$document->setDocumentAdditionalReference('ADD-9', null, '130', 'AUN');
+
+        $this->disableRenderXmlContent();
+
+        $this->assertXPathValue('/ns:CreditNote/cac:AdditionalDocumentReference[cbc:DocumentTypeCode="50"]/cbc:ID', 'PROJECT-2');
+        $this->assertXPathValue('/ns:CreditNote/cac:AdditionalDocumentReference[cbc:DocumentTypeCode="130"]/cbc:ID', 'ADD-9');
+        $this->assertXPathValue('/ns:CreditNote/cac:AdditionalDocumentReference[cbc:DocumentTypeCode="130"]/cbc:ID/@schemeID', 'AUN');
+
+        static::$document->setDocumentProjectReference();
+
+        $this->disableRenderXmlContent();
+
+        $this->assertXPathNotExists('/ns:CreditNote/cac:AdditionalDocumentReference[cbc:DocumentTypeCode="50"]');
+        $this->assertXPathValue('/ns:CreditNote/cac:AdditionalDocumentReference[cbc:DocumentTypeCode="130"]/cbc:ID', 'ADD-9');
+        $this->assertXPathValue('/ns:CreditNote/cac:AdditionalDocumentReference[cbc:DocumentTypeCode="130"]/cbc:ID/@schemeID', 'AUN');
     }
 
     public function testSetAddDocumentUltimateCustomerOrderReference(): void

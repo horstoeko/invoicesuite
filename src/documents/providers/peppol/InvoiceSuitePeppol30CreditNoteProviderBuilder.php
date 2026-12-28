@@ -12,6 +12,7 @@ declare(strict_types=1);
 namespace horstoeko\invoicesuite\documents\providers\peppol;
 
 use DateTimeInterface;
+use horstoeko\invoicesuite\codelists\InvoiceSuiteCodelistDocumentTypes;
 use horstoeko\invoicesuite\codelists\InvoiceSuiteCodelistPaymentMeans;
 use horstoeko\invoicesuite\concerns\HandlesKeyValuePairs;
 use horstoeko\invoicesuite\documents\abstracts\InvoiceSuiteAbstractDocumentFormatBuilder;
@@ -37,6 +38,7 @@ use horstoeko\invoicesuite\documents\dto\InvoiceSuiteReferenceDocumentLineDTO;
 use horstoeko\invoicesuite\documents\dto\InvoiceSuiteSpecifiedAdvancePaymentDTO;
 use horstoeko\invoicesuite\documents\dto\InvoiceSuiteSummationDTO;
 use horstoeko\invoicesuite\documents\dto\InvoiceSuiteTaxDTO;
+use horstoeko\invoicesuite\documents\providers\peppol\models\cac\AdditionalDocumentReference;
 use horstoeko\invoicesuite\documents\providers\peppol\models\cac\PartyIdentification;
 use horstoeko\invoicesuite\documents\providers\peppol\models\cac\PaymentMeans;
 use horstoeko\invoicesuite\documents\providers\peppol\models\main\CreditNote;
@@ -1659,9 +1661,14 @@ class InvoiceSuitePeppol30CreditNoteProviderBuilder extends InvoiceSuiteAbstract
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $this
-            ->getUblRootObject()
-            ->unsetAdditionalDocumentReference();
+        $this->getUblRootObject()->setAdditionalDocumentReference(
+            InvoiceSuiteArrayUtils::values(
+                InvoiceSuiteArrayUtils::filter(
+                    $this->getUblRootObject()->getAdditionalDocumentReference() ?? [],
+                    static fn (AdditionalDocumentReference $additionalReference): bool => InvoiceSuiteCodelistDocumentTypes::VALIDATED_PRICED_TENDER->value === $additionalReference->getDocumentTypeCode()?->getValue()
+                )
+            )
+        );
 
         if (InvoiceSuiteStringUtils::stringIsNullOrEmpty($newReferenceNumber)) {
             return $this->traceMethodEarlyExit(__METHOD__, 'stringIsNullOrEmpty', 'InvoiceSuiteStringUtils::stringIsNullOrEmpty($newReferenceNumber)');
@@ -1706,14 +1713,30 @@ class InvoiceSuitePeppol30CreditNoteProviderBuilder extends InvoiceSuiteAbstract
             return $this->traceMethodEarlyExit(__METHOD__, 'stringIsNullOrEmpty', 'InvoiceSuiteStringUtils::stringIsNullOrEmpty($newReferenceNumber)');
         }
 
+        if (InvoiceSuiteCodelistDocumentTypes::INVOICING_DATA_SHEET->value === $newTypeCode) {
+            $this->getUblRootObject()->setAdditionalDocumentReference(
+                InvoiceSuiteArrayUtils::values(
+                    InvoiceSuiteArrayUtils::filter(
+                        $this->getUblRootObject()->getAdditionalDocumentReference() ?? [],
+                        static fn (AdditionalDocumentReference $additionalReference): bool => InvoiceSuiteCodelistDocumentTypes::INVOICING_DATA_SHEET->value !== $additionalReference->getDocumentTypeCode()?->getValue()
+                    )
+                )
+            );
+        }
+
         $additionalReference = $this
             ->getUblRootObject()
             ->addToAdditionalDocumentReferenceWithCreate();
 
         $additionalReference->getIDWithCreate()->setValue($newReferenceNumber);
 
-        if ('130' === $newTypeCode) {
+        if (InvoiceSuiteCodelistDocumentTypes::INVOICING_DATA_SHEET->value === $newTypeCode) {
             $additionalReference->getDocumentTypeCodeWithCreate()->setValue($newTypeCode);
+            $additionalReference->getIDWithCreate()->setSchemeID($newReferenceTypeCode);
+
+            $this->traceMethodExit(__METHOD__);
+
+            return $this;
         }
 
         if (!InvoiceSuiteStringUtils::stringIsNullOrEmpty($newDescription)) {
@@ -1828,6 +1851,26 @@ class InvoiceSuitePeppol30CreditNoteProviderBuilder extends InvoiceSuiteAbstract
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
+        $this->getUblRootObject()->setAdditionalDocumentReference(
+            InvoiceSuiteArrayUtils::values(
+                InvoiceSuiteArrayUtils::filter(
+                    $this->getUblRootObject()->getAdditionalDocumentReference() ?? [],
+                    static fn (AdditionalDocumentReference $additionalReference): bool => InvoiceSuiteCodelistDocumentTypes::VALIDATED_PRICED_TENDER->value !== $additionalReference->getDocumentTypeCode()?->getValue()
+                )
+            )
+        );
+
+        if (InvoiceSuiteStringUtils::stringIsNullOrEmpty($newReferenceNumber)) {
+            return $this->traceMethodEarlyExit(__METHOD__, 'stringIsNullOrEmpty', 'InvoiceSuiteStringUtils::stringIsNullOrEmpty($newReferenceNumber)');
+        }
+
+        $additionalReference = $this
+            ->getUblRootObject()
+            ->addToAdditionalDocumentReferenceWithCreate();
+
+        $additionalReference->getIDWithCreate()->setValue($newReferenceNumber);
+        $additionalReference->getDocumentTypeCodeWithCreate()->setValue(InvoiceSuiteCodelistDocumentTypes::VALIDATED_PRICED_TENDER->value);
+
         $this->traceMethodExit(__METHOD__);
 
         return $this;
@@ -1845,6 +1888,12 @@ class InvoiceSuitePeppol30CreditNoteProviderBuilder extends InvoiceSuiteAbstract
         ?string $newName = null
     ): static {
         $this->traceMethodEnter(__METHOD__);
+
+        if (InvoiceSuiteStringUtils::stringIsNullOrEmpty($newReferenceNumber)) {
+            return $this->traceMethodEarlyExit(__METHOD__, 'stringIsNullOrEmpty', 'InvoiceSuiteStringUtils::stringIsNullOrEmpty($newReferenceNumber)');
+        }
+
+        $this->setDocumentProjectReference($newReferenceNumber, $newName);
 
         $this->traceMethodExit(__METHOD__);
 
@@ -11107,7 +11156,7 @@ class InvoiceSuitePeppol30CreditNoteProviderBuilder extends InvoiceSuiteAbstract
 
         $documentReference->getIDWithCreate()->setValue($newReferenceNumber);
 
-        if ('130' === $newTypeCode) {
+        if (InvoiceSuiteCodelistDocumentTypes::INVOICING_DATA_SHEET->value === $newTypeCode) {
             $documentReference->getDocumentTypeCodeWithCreate()->setValue($newTypeCode);
         }
 

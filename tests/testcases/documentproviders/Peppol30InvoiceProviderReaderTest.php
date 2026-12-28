@@ -268,7 +268,7 @@ final class Peppol30InvoiceProviderReaderTest extends TestCase
         $this->assertSame('ADD-1', $newReferenceNumber);
         $this->assertNotInstanceOf(DateTimeInterface::class, $newReferenceDate);
         $this->assertSame('typecode', $newTypeCode);
-        $this->assertNull($newReferenceTypeCode);
+        $this->assertSame('AUN', $newReferenceTypeCode);
         $this->assertSame('description', $newDescription);
         $this->assertNotInstanceOf(InvoiceSuiteAttachment::class, $newInvoiceSuiteAttachment);
 
@@ -289,6 +289,26 @@ final class Peppol30InvoiceProviderReaderTest extends TestCase
         $this->assertNull($newReferenceTypeCode);
         $this->assertSame('description2', $newDescription);
         $this->assertNotInstanceOf(InvoiceSuiteAttachment::class, $newInvoiceSuiteAttachment);
+
+        $this->assertTrue(static::$document->nextDocumentAdditionalReference());
+
+        static::$document->getDocumentAdditionalReference(
+            $newReferenceNumber,
+            $newReferenceDate,
+            $newTypeCode,
+            $newReferenceTypeCode,
+            $newDescription,
+            $newInvoiceSuiteAttachment
+        );
+
+        $this->assertSame('OBJ-1', $newReferenceNumber);
+        $this->assertNotInstanceOf(DateTimeInterface::class, $newReferenceDate);
+        $this->assertSame('130', $newTypeCode);
+        $this->assertSame('AUN', $newReferenceTypeCode);
+        $this->assertSame('Object description', $newDescription);
+        $this->assertInstanceOf(InvoiceSuiteAttachment::class, $newInvoiceSuiteAttachment);
+        $this->assertTrue($newInvoiceSuiteAttachment->isUrlAttachment());
+        $this->assertSame('https://example.org/object.pdf', $newInvoiceSuiteAttachment->getContent());
 
         $this->assertFalse(static::$document->nextDocumentAdditionalReference());
 
@@ -4103,7 +4123,7 @@ final class Peppol30InvoiceProviderReaderTest extends TestCase
 
         // Additional references
 
-        $this->assertCount(2, $documentDTO->getAdditionalReferences());
+        $this->assertCount(3, $documentDTO->getAdditionalReferences());
 
         $additionalReference = $documentDTO->getAdditionalReferences()[0];
 
@@ -4111,7 +4131,7 @@ final class Peppol30InvoiceProviderReaderTest extends TestCase
         $this->assertSame('ADD-1', $additionalReference->getReferenceNumber());
         $this->assertNull($additionalReference->getReferenceDate());
         $this->assertSame('typecode', $additionalReference->getTypeCode());
-        $this->assertNull($additionalReference->getReferenceTypeCode());
+        $this->assertSame('AUN', $additionalReference->getReferenceTypeCode());
         $this->assertSame('description', $additionalReference->getDescription());
         $this->assertNull($additionalReference->getAttachment());
 
@@ -4124,6 +4144,18 @@ final class Peppol30InvoiceProviderReaderTest extends TestCase
         $this->assertNull($additionalReference->getReferenceTypeCode());
         $this->assertSame('description2', $additionalReference->getDescription());
         $this->assertNull($additionalReference->getAttachment());
+
+        $additionalReference = $documentDTO->getAdditionalReferences()[2];
+
+        $this->assertInstanceOf(InvoiceSuiteReferenceDocumentExtDTO::class, $additionalReference);
+        $this->assertSame('OBJ-1', $additionalReference->getReferenceNumber());
+        $this->assertNull($additionalReference->getReferenceDate());
+        $this->assertSame('130', $additionalReference->getTypeCode());
+        $this->assertSame('AUN', $additionalReference->getReferenceTypeCode());
+        $this->assertSame('Object description', $additionalReference->getDescription());
+        $this->assertInstanceOf(InvoiceSuiteAttachment::class, $additionalReference->getAttachment());
+        $this->assertTrue($additionalReference->getAttachment()->isUrlAttachment());
+        $this->assertSame('https://example.org/object.pdf', $additionalReference->getAttachment()->getContent());
 
         // Invoice references
 

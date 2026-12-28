@@ -44,7 +44,11 @@
     <cbc:ID>CON-1</cbc:ID>
   </cac:ContractDocumentReference>
   <cac:AdditionalDocumentReference>
-    <cbc:ID>ADD-1</cbc:ID>
+    <cbc:ID>PROJECT-1</cbc:ID>
+    <cbc:DocumentTypeCode>50</cbc:DocumentTypeCode>
+  </cac:AdditionalDocumentReference>
+  <cac:AdditionalDocumentReference>
+    <cbc:ID schemeID="AUN">ADD-1</cbc:ID>
     <cbc:IssueDate>1970-01-01</cbc:IssueDate>
     <cbc:DocumentTypeCode>typecode</cbc:DocumentTypeCode>
     <cbc:DocumentDescription>description</cbc:DocumentDescription>
@@ -54,6 +58,16 @@
     <cbc:IssueDate>1970-01-02</cbc:IssueDate>
     <cbc:DocumentTypeCode>typecode2</cbc:DocumentTypeCode>
     <cbc:DocumentDescription>description2</cbc:DocumentDescription>
+  </cac:AdditionalDocumentReference>
+  <cac:AdditionalDocumentReference>
+    <cbc:ID schemeID="AUN">OBJ-1</cbc:ID>
+    <cbc:DocumentTypeCode>130</cbc:DocumentTypeCode>
+    <cbc:DocumentDescription>Object description</cbc:DocumentDescription>
+    <cac:Attachment>
+      <cac:ExternalReference>
+        <cbc:URI>https://example.org/object.pdf</cbc:URI>
+      </cac:ExternalReference>
+    </cac:Attachment>
   </cac:AdditionalDocumentReference>
   <cac:AccountingSupplierParty>
     <cac:Party>

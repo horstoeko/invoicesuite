@@ -12,6 +12,7 @@ declare(strict_types=1);
 namespace horstoeko\invoicesuite\documents\providers\peppol;
 
 use DateTimeInterface;
+use horstoeko\invoicesuite\codelists\InvoiceSuiteCodelistDocumentTypes;
 use horstoeko\invoicesuite\documents\abstracts\InvoiceSuiteAbstractDocumentFormatReader;
 use horstoeko\invoicesuite\documents\concerns\HandlesReaderPointers;
 use horstoeko\invoicesuite\documents\dto\InvoiceSuiteAddressDTO;
@@ -4110,9 +4111,7 @@ class InvoiceSuitePeppol30CreditNoteProviderReader extends InvoiceSuiteAbstractD
     public function firstDocumentAdditionalReference(): bool
     {
         return InvoiceSuitePointerUtils::hasFirst(
-            InvoiceSuiteArrayUtils::ensure(
-                $this->getUblRootObject()->getAdditionalDocumentReference() ?? []
-            ),
+            $this->resolveDocumentAdditionalReferences(),
             'documentadditionalreference'
         );
     }
@@ -4125,9 +4124,7 @@ class InvoiceSuitePeppol30CreditNoteProviderReader extends InvoiceSuiteAbstractD
     public function nextDocumentAdditionalReference(): bool
     {
         return InvoiceSuitePointerUtils::hasNext(
-            InvoiceSuiteArrayUtils::ensure(
-                $this->getUblRootObject()->getAdditionalDocumentReference() ?? []
-            ),
+            $this->resolveDocumentAdditionalReferences(),
             'documentadditionalreference'
         );
     }
@@ -4163,7 +4160,7 @@ class InvoiceSuitePeppol30CreditNoteProviderReader extends InvoiceSuiteAbstractD
         /**
          * @var array<AdditionalDocumentReference>
          */
-        $documentAdditionalReferences = InvoiceSuiteArrayUtils::ensure($this->getUblRootObject()->getAdditionalDocumentReference() ?? []);
+        $documentAdditionalReferences = $this->resolveDocumentAdditionalReferences();
 
         /**
          * @var AdditionalDocumentReference
@@ -4173,7 +4170,7 @@ class InvoiceSuitePeppol30CreditNoteProviderReader extends InvoiceSuiteAbstractD
         $newReferenceNumber = $documentAdditionalReference->getID()?->getValue();
         $newReferenceDate = null;
         $newTypeCode = $documentAdditionalReference->getDocumentTypeCode()?->getValue();
-        $newReferenceTypeCode = null;
+        $newReferenceTypeCode = $documentAdditionalReference->getID()?->getSchemeID();
         $newDescription = $documentAdditionalReference->firstDocumentDescription()?->getValue();
 
         $newInvoiceSuiteAttachment = null;
@@ -4271,7 +4268,10 @@ class InvoiceSuitePeppol30CreditNoteProviderReader extends InvoiceSuiteAbstractD
      */
     public function firstDocumentProjectReference(): bool
     {
-        return false;
+        return InvoiceSuitePointerUtils::hasFirst(
+            $this->resolveDocumentProjectReferences(),
+            'documentprojectreference'
+        );
     }
 
     /**
@@ -4281,7 +4281,10 @@ class InvoiceSuitePeppol30CreditNoteProviderReader extends InvoiceSuiteAbstractD
      */
     public function nextDocumentProjectReference(): bool
     {
-        return false;
+        return InvoiceSuitePointerUtils::hasNext(
+            $this->resolveDocumentProjectReferences(),
+            'documentprojectreference'
+        );
     }
 
     /**
@@ -4300,7 +4303,10 @@ class InvoiceSuitePeppol30CreditNoteProviderReader extends InvoiceSuiteAbstractD
     ): static {
         $this->traceMethodEnter(__METHOD__);
 
-        $newReferenceNumber = null;
+        $documentProjectReferences = $this->resolveDocumentProjectReferences();
+        $documentProjectReference = $documentProjectReferences[InvoiceSuitePointerUtils::getValue('documentprojectreference')] ?? null;
+
+        $newReferenceNumber = $documentProjectReference?->getID()?->getValue();
         $newName = null;
 
         $this->traceMethodExit(__METHOD__);
@@ -14699,6 +14705,38 @@ class InvoiceSuitePeppol30CreditNoteProviderReader extends InvoiceSuiteAbstractD
         $documentPositions = InvoiceSuiteArrayUtils::ensure($this->getUblRootObject()->getCreditNoteLine() ?? []);
 
         return $documentPositions[InvoiceSuitePointerUtils::getValue('documentposition')];
+    }
+
+    /**
+     * Get all additional document references
+     *
+     * @return array<AdditionalDocumentReference>
+     */
+    private function resolveDocumentAdditionalReferences(): array
+    {
+        return
+            InvoiceSuiteArrayUtils::values(
+                InvoiceSuiteArrayUtils::filter(
+                    $this->getUblRootObject()->getAdditionalDocumentReference() ?? [],
+                    static fn (AdditionalDocumentReference $additionalReference): bool => InvoiceSuiteCodelistDocumentTypes::VALIDATED_PRICED_TENDER->value !== $additionalReference->getDocumentTypeCode()?->getValue()
+                )
+            );
+    }
+
+    /**
+     * Get all project references
+     *
+     * @return array<AdditionalDocumentReference>
+     */
+    private function resolveDocumentProjectReferences(): array
+    {
+        return
+            InvoiceSuiteArrayUtils::values(
+                InvoiceSuiteArrayUtils::filter(
+                    $this->getUblRootObject()->getAdditionalDocumentReference() ?? [],
+                    static fn (AdditionalDocumentReference $additionalReference): bool => InvoiceSuiteCodelistDocumentTypes::VALIDATED_PRICED_TENDER->value === $additionalReference->getDocumentTypeCode()?->getValue()
+                )
+            );
     }
 
     /**

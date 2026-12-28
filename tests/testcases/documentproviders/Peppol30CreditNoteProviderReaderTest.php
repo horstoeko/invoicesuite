@@ -25,6 +25,7 @@ use horstoeko\invoicesuite\documents\dto\InvoiceSuitePriceNetDTO;
 use horstoeko\invoicesuite\documents\dto\InvoiceSuiteProductCharacteristicDTO;
 use horstoeko\invoicesuite\documents\dto\InvoiceSuiteProductClassificationDTO;
 use horstoeko\invoicesuite\documents\dto\InvoiceSuiteProductDTO;
+use horstoeko\invoicesuite\documents\dto\InvoiceSuiteProjectDTO;
 use horstoeko\invoicesuite\documents\dto\InvoiceSuiteQuantityDTO;
 use horstoeko\invoicesuite\documents\dto\InvoiceSuiteReferenceDocumentDTO;
 use horstoeko\invoicesuite\documents\dto\InvoiceSuiteReferenceDocumentExtDTO;
@@ -267,7 +268,7 @@ final class Peppol30CreditNoteProviderReaderTest extends TestCase
         $this->assertSame('ADD-1', $newReferenceNumber);
         $this->assertNotInstanceOf(DateTimeInterface::class, $newReferenceDate);
         $this->assertSame('typecode', $newTypeCode);
-        $this->assertNull($newReferenceTypeCode);
+        $this->assertSame('AUN', $newReferenceTypeCode);
         $this->assertSame('description', $newDescription);
         $this->assertNotInstanceOf(InvoiceSuiteAttachment::class, $newInvoiceSuiteAttachment);
 
@@ -288,6 +289,26 @@ final class Peppol30CreditNoteProviderReaderTest extends TestCase
         $this->assertNull($newReferenceTypeCode);
         $this->assertSame('description2', $newDescription);
         $this->assertNotInstanceOf(InvoiceSuiteAttachment::class, $newInvoiceSuiteAttachment);
+
+        $this->assertTrue(static::$document->nextDocumentAdditionalReference());
+
+        static::$document->getDocumentAdditionalReference(
+            $newReferenceNumber,
+            $newReferenceDate,
+            $newTypeCode,
+            $newReferenceTypeCode,
+            $newDescription,
+            $newInvoiceSuiteAttachment
+        );
+
+        $this->assertSame('OBJ-1', $newReferenceNumber);
+        $this->assertNotInstanceOf(DateTimeInterface::class, $newReferenceDate);
+        $this->assertSame('130', $newTypeCode);
+        $this->assertSame('AUN', $newReferenceTypeCode);
+        $this->assertSame('Object description', $newDescription);
+        $this->assertInstanceOf(InvoiceSuiteAttachment::class, $newInvoiceSuiteAttachment);
+        $this->assertTrue($newInvoiceSuiteAttachment->isUrlAttachment());
+        $this->assertSame('https://example.org/object.pdf', $newInvoiceSuiteAttachment->getContent());
 
         $this->assertFalse(static::$document->nextDocumentAdditionalReference());
 
@@ -330,14 +351,19 @@ final class Peppol30CreditNoteProviderReaderTest extends TestCase
 
     public function testFirstNextGetDocumentProjectReference(): void
     {
-        $this->assertFalse(static::$document->firstDocumentProjectReference());
+        $this->assertTrue(static::$document->firstDocumentProjectReference());
+
+        static::$document->getDocumentProjectReference($newReferenceNumber, $newName);
+
+        $this->assertSame('PROJECT-1', $newReferenceNumber);
+        $this->assertNull($newName);
+
+        $this->assertFalse(static::$document->nextDocumentProjectReference());
 
         static::$document->getDocumentProjectReference($newReferenceNumber, $newName);
 
         $this->assertNull($newReferenceNumber);
         $this->assertNull($newName);
-
-        $this->assertFalse(static::$document->nextDocumentProjectReference());
     }
 
     public function testFirstNextGetDocumentUltimateCustomerOrderReference(): void
@@ -4099,7 +4125,7 @@ final class Peppol30CreditNoteProviderReaderTest extends TestCase
 
         // Additional references
 
-        $this->assertCount(2, $documentDTO->getAdditionalReferences());
+        $this->assertCount(3, $documentDTO->getAdditionalReferences());
 
         $additionalReference = $documentDTO->getAdditionalReferences()[0];
 
@@ -4107,7 +4133,7 @@ final class Peppol30CreditNoteProviderReaderTest extends TestCase
         $this->assertSame('ADD-1', $additionalReference->getReferenceNumber());
         $this->assertNull($additionalReference->getReferenceDate());
         $this->assertSame('typecode', $additionalReference->getTypeCode());
-        $this->assertNull($additionalReference->getReferenceTypeCode());
+        $this->assertSame('AUN', $additionalReference->getReferenceTypeCode());
         $this->assertSame('description', $additionalReference->getDescription());
         $this->assertNull($additionalReference->getAttachment());
 
@@ -4120,6 +4146,18 @@ final class Peppol30CreditNoteProviderReaderTest extends TestCase
         $this->assertNull($additionalReference->getReferenceTypeCode());
         $this->assertSame('description2', $additionalReference->getDescription());
         $this->assertNull($additionalReference->getAttachment());
+
+        $additionalReference = $documentDTO->getAdditionalReferences()[2];
+
+        $this->assertInstanceOf(InvoiceSuiteReferenceDocumentExtDTO::class, $additionalReference);
+        $this->assertSame('OBJ-1', $additionalReference->getReferenceNumber());
+        $this->assertNull($additionalReference->getReferenceDate());
+        $this->assertSame('130', $additionalReference->getTypeCode());
+        $this->assertSame('AUN', $additionalReference->getReferenceTypeCode());
+        $this->assertSame('Object description', $additionalReference->getDescription());
+        $this->assertInstanceOf(InvoiceSuiteAttachment::class, $additionalReference->getAttachment());
+        $this->assertTrue($additionalReference->getAttachment()->isUrlAttachment());
+        $this->assertSame('https://example.org/object.pdf', $additionalReference->getAttachment()->getContent());
 
         // Invoice references
 
@@ -4149,7 +4187,13 @@ final class Peppol30CreditNoteProviderReaderTest extends TestCase
 
         // Project references
 
-        $this->assertSame([], $documentDTO->getProjectReferences());
+        $this->assertCount(1, $documentDTO->getProjectReferences());
+
+        $projectReference = $documentDTO->getProjectReferences()[0];
+
+        $this->assertInstanceOf(InvoiceSuiteProjectDTO::class, $projectReference);
+        $this->assertSame('PROJECT-1', $projectReference->getProjectNumber());
+        $this->assertNull($projectReference->getProjectName());
 
         // Ultimate customer order references
 
