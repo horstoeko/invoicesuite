@@ -1,3 +1,14 @@
+## v0.2.4
+
+``Previous version v0.2.3``
+
+| Type | Hash    | Date    | Author  | Subject  | Issue(s)
+| :--- | :------ | :------ | :------ | :------- | :-----------: 
+| :bug:  | [b2330607](https://github.com/horstoeko/invoicesuite/commit/b2330607) | 2026-12-28 10:46:04 CET | HorstOeko | [FIX] Correct BT-11 and BT-18 handling in UBL providers | 
+| :new:  | [ddf65824](https://github.com/horstoeko/invoicesuite/commit/ddf65824) | 2026-12-26 15:08:32 CET | HorstOeko | [ENH] Secure temporary directories and default cache locations | 
+
+:exclamation: _There is one internal commit_
+
 ## v0.2.3
 
 ``Previous version v0.2.2``
