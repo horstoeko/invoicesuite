@@ -4,11 +4,7 @@ declare(strict_types=1);
 
 namespace horstoeko\invoicesuite\documents\providers\peppol\models\cac;
 
-use horstoeko\invoicesuite\concerns\HandlesObjectFlags;
 use JMS\Serializer\Annotation as JMS;
 
 #[JMS\XmlRoot(name: 'MediationParty', namespace: 'urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2')]
-class MediationParty extends PartyType
-{
-    use HandlesObjectFlags;
-}
+class MediationParty extends PartyType {}

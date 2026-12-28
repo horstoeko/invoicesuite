@@ -4,11 +4,7 @@ declare(strict_types=1);
 
 namespace horstoeko\invoicesuite\documents\providers\peppol\models\ext;
 
-use horstoeko\invoicesuite\concerns\HandlesObjectFlags;
 use JMS\Serializer\Annotation as JMS;
 
 #[JMS\XmlRoot(name: 'ExtensionContent', namespace: 'urn:oasis:names:specification:ubl:schema:xsd:CommonExtensionComponents-2')]
-class ExtensionContent extends ExtensionContentType
-{
-    use HandlesObjectFlags;
-}
+class ExtensionContent extends ExtensionContentType {}

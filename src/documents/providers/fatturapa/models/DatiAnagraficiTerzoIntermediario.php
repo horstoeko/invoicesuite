@@ -4,12 +4,14 @@ declare(strict_types=1);
 
 namespace horstoeko\invoicesuite\documents\providers\fatturapa\models;
 
+use horstoeko\invoicesuite\concerns\HandlesConditionalFluentCalls;
 use horstoeko\invoicesuite\concerns\HandlesObjectFlags;
 use horstoeko\invoicesuite\utils\InvoiceSuiteStringUtils;
 use JMS\Serializer\Annotation as JMS;
 
 final class DatiAnagraficiTerzoIntermediario
 {
+    use HandlesConditionalFluentCalls;
     use HandlesObjectFlags;
 
     /**

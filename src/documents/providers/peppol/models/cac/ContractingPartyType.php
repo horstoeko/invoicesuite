@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace horstoeko\invoicesuite\documents\providers\peppol\models\cac;
 
-use horstoeko\invoicesuite\concerns\HandlesObjectFlags;
 use horstoeko\invoicesuite\documents\providers\peppol\models\cac\ContractingPartyType as ContractingPartyType1;
 use horstoeko\invoicesuite\documents\providers\peppol\models\cbc\BuyerProfileURI;
 use horstoeko\invoicesuite\utils\InvoiceSuiteArrayUtils;
@@ -12,8 +11,6 @@ use JMS\Serializer\Annotation as JMS;
 
 class ContractingPartyType extends ContractingPartyTypeType
 {
-    use HandlesObjectFlags;
-
     /**
      * @var null|BuyerProfileURI
      */

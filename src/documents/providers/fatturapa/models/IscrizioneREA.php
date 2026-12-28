@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace horstoeko\invoicesuite\documents\providers\fatturapa\models;
 
+use horstoeko\invoicesuite\concerns\HandlesConditionalFluentCalls;
 use horstoeko\invoicesuite\concerns\HandlesObjectFlags;
 use horstoeko\invoicesuite\documents\providers\fatturapa\models\Enum\SocioUnico;
 use horstoeko\invoicesuite\documents\providers\fatturapa\models\Enum\StatoLiquidazione;
@@ -12,6 +13,7 @@ use JMS\Serializer\Annotation as JMS;
 
 final class IscrizioneREA
 {
+    use HandlesConditionalFluentCalls;
     use HandlesObjectFlags;
 
     /**

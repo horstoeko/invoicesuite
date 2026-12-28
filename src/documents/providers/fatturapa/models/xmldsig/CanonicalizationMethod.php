@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace horstoeko\invoicesuite\documents\providers\fatturapa\models\xmldsig;
 
-use horstoeko\invoicesuite\concerns\HandlesObjectFlags;
 use JMS\Serializer\Annotation as JMS;
 
 /**
@@ -12,7 +11,4 @@ use JMS\Serializer\Annotation as JMS;
  */
 #[JMS\XmlNamespace(uri: 'http://www.w3.org/2000/09/xmldsig#', prefix: 'ds')]
 #[JMS\XmlRoot('CanonicalizationMethod')]
-class CanonicalizationMethod extends CanonicalizationMethodType
-{
-    use HandlesObjectFlags;
-}
+class CanonicalizationMethod extends CanonicalizationMethodType {}

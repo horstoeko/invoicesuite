@@ -4,12 +4,14 @@ declare(strict_types=1);
 
 namespace horstoeko\invoicesuite\documents\providers\zffx\models\ram;
 
+use horstoeko\invoicesuite\concerns\HandlesConditionalFluentCalls;
 use horstoeko\invoicesuite\concerns\HandlesObjectFlags;
 use horstoeko\invoicesuite\utils\InvoiceSuiteArrayUtils;
 use JMS\Serializer\Annotation as JMS;
 
 class SupplyChainConsignmentType
 {
+    use HandlesConditionalFluentCalls;
     use HandlesObjectFlags;
 
     /**

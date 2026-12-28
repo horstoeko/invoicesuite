@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace horstoeko\invoicesuite\documents\providers\peppol\models\main;
 
 use DateTimeInterface;
+use horstoeko\invoicesuite\concerns\HandlesConditionalFluentCalls;
 use horstoeko\invoicesuite\concerns\HandlesObjectFlags;
 use horstoeko\invoicesuite\documents\providers\peppol\models\cac\AccountingCustomerParty;
 use horstoeko\invoicesuite\documents\providers\peppol\models\cac\AccountingSupplierParty;
@@ -62,6 +63,7 @@ use JMS\Serializer\Annotation as JMS;
 #[JMS\XmlNamespace(uri: 'urn:oasis:names:specification:ubl:schema:xsd:CommonExtensionComponents-2', prefix: 'cec')]
 class CreditNoteType
 {
+    use HandlesConditionalFluentCalls;
     use HandlesObjectFlags;
 
     /**

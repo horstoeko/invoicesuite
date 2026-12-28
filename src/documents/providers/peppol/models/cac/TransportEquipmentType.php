@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace horstoeko\invoicesuite\documents\providers\peppol\models\cac;
 
+use horstoeko\invoicesuite\concerns\HandlesConditionalFluentCalls;
 use horstoeko\invoicesuite\concerns\HandlesObjectFlags;
 use horstoeko\invoicesuite\documents\providers\peppol\models\cbc\AirFlowPercent;
 use horstoeko\invoicesuite\documents\providers\peppol\models\cbc\Characteristics;
@@ -30,6 +31,7 @@ use JMS\Serializer\Annotation as JMS;
 
 class TransportEquipmentType
 {
+    use HandlesConditionalFluentCalls;
     use HandlesObjectFlags;
 
     /**

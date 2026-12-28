@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace horstoeko\invoicesuite\documents\providers\peppol\models\cac;
 
+use horstoeko\invoicesuite\concerns\HandlesConditionalFluentCalls;
 use horstoeko\invoicesuite\concerns\HandlesObjectFlags;
 use horstoeko\invoicesuite\documents\providers\peppol\models\cbc\Name;
 use horstoeko\invoicesuite\documents\providers\peppol\models\cbc\NameCode;
@@ -15,6 +16,7 @@ use JMS\Serializer\Annotation as JMS;
 
 class MeterPropertyType
 {
+    use HandlesConditionalFluentCalls;
     use HandlesObjectFlags;
 
     /**

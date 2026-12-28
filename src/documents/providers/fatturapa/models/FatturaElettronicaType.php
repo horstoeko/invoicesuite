@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace horstoeko\invoicesuite\documents\providers\fatturapa\models;
 
+use horstoeko\invoicesuite\concerns\HandlesConditionalFluentCalls;
+use horstoeko\invoicesuite\concerns\HandlesObjectFlags;
 use horstoeko\invoicesuite\documents\providers\fatturapa\models\Enum\FormatoTrasmissione;
 use horstoeko\invoicesuite\documents\providers\fatturapa\models\xmldsig\Signature;
 use horstoeko\invoicesuite\utils\InvoiceSuiteArrayUtils;
@@ -15,6 +17,9 @@ use JMS\Serializer\Annotation as JMS;
 #[JMS\XmlNamespace(uri: 'http://www.w3.org/2001/XMLSchema-instance', prefix: 'xsi')]
 class FatturaElettronicaType
 {
+    use HandlesConditionalFluentCalls;
+    use HandlesObjectFlags;
+
     /**
      * @translation-german-untranslated
      */

@@ -4,12 +4,14 @@ declare(strict_types=1);
 
 namespace horstoeko\invoicesuite\documents\providers\fatturapa\models;
 
+use horstoeko\invoicesuite\concerns\HandlesConditionalFluentCalls;
 use horstoeko\invoicesuite\concerns\HandlesObjectFlags;
 use horstoeko\invoicesuite\documents\providers\fatturapa\models\Enum\BolloVirtuale;
 use JMS\Serializer\Annotation as JMS;
 
 final class DatiBollo
 {
+    use HandlesConditionalFluentCalls;
     use HandlesObjectFlags;
 
     /**

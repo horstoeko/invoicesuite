@@ -4,11 +4,7 @@ declare(strict_types=1);
 
 namespace horstoeko\invoicesuite\documents\providers\peppol\models\cbc;
 
-use horstoeko\invoicesuite\concerns\HandlesObjectFlags;
 use JMS\Serializer\Annotation as JMS;
 
 #[JMS\XmlRoot(name: 'CrewQuantity', namespace: 'urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2')]
-class CrewQuantity extends CrewQuantityType
-{
-    use HandlesObjectFlags;
-}
+class CrewQuantity extends CrewQuantityType {}

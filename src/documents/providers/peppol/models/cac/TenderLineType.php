@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace horstoeko\invoicesuite\documents\providers\peppol\models\cac;
 
+use horstoeko\invoicesuite\concerns\HandlesConditionalFluentCalls;
 use horstoeko\invoicesuite\concerns\HandlesObjectFlags;
 use horstoeko\invoicesuite\documents\providers\peppol\models\cbc\ContentUnitQuantity;
 use horstoeko\invoicesuite\documents\providers\peppol\models\cbc\ID;
@@ -22,6 +23,7 @@ use JMS\Serializer\Annotation as JMS;
 
 class TenderLineType
 {
+    use HandlesConditionalFluentCalls;
     use HandlesObjectFlags;
 
     /**

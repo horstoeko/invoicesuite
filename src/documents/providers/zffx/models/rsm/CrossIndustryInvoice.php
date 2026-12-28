@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace horstoeko\invoicesuite\documents\providers\zffx\models\rsm;
 
-use horstoeko\invoicesuite\concerns\HandlesObjectFlags;
 use JMS\Serializer\Annotation as JMS;
 
 #[JMS\XmlNamespace(uri: 'urn:un:unece:uncefact:data:standard:CrossIndustryInvoice:100', prefix: 'rsm')]
@@ -14,7 +13,4 @@ use JMS\Serializer\Annotation as JMS;
 #[JMS\XmlNamespace(uri: 'urn:un:unece:uncefact:data:standard:UnqualifiedDataType:100', prefix: 'udt')]
 #[JMS\XmlNamespace(uri: 'http://www.w3.org/2001/XMLSchema-instance', prefix: 'xsi')]
 #[JMS\XmlRoot(name: 'rsm:CrossIndustryInvoice', namespace: 'urn:un:unece:uncefact:data:standard:CrossIndustryInvoice:100')]
-class CrossIndustryInvoice extends CrossIndustryInvoiceType
-{
-    use HandlesObjectFlags;
-}
+class CrossIndustryInvoice extends CrossIndustryInvoiceType {}

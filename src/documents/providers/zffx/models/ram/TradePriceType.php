@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace horstoeko\invoicesuite\documents\providers\zffx\models\ram;
 
+use horstoeko\invoicesuite\concerns\HandlesConditionalFluentCalls;
 use horstoeko\invoicesuite\concerns\HandlesObjectFlags;
 use horstoeko\invoicesuite\documents\providers\zffx\models\udt\AmountType;
 use horstoeko\invoicesuite\documents\providers\zffx\models\udt\QuantityType;
@@ -12,6 +13,7 @@ use JMS\Serializer\Annotation as JMS;
 
 class TradePriceType
 {
+    use HandlesConditionalFluentCalls;
     use HandlesObjectFlags;
 
     /**

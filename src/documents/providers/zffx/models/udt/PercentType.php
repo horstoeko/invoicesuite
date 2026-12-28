@@ -4,11 +4,13 @@ declare(strict_types=1);
 
 namespace horstoeko\invoicesuite\documents\providers\zffx\models\udt;
 
+use horstoeko\invoicesuite\concerns\HandlesConditionalFluentCalls;
 use horstoeko\invoicesuite\concerns\HandlesObjectFlags;
 use JMS\Serializer\Annotation as JMS;
 
 class PercentType
 {
+    use HandlesConditionalFluentCalls;
     use HandlesObjectFlags;
 
     /**

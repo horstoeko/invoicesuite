@@ -4,10 +4,6 @@ declare(strict_types=1);
 
 namespace horstoeko\invoicesuite\documents\providers\peppol\models\cbc;
 
-use horstoeko\invoicesuite\concerns\HandlesObjectFlags;
 use horstoeko\invoicesuite\documents\providers\peppol\models\udt\AmountType;
 
-class EstimatedOverallContractAmountType extends AmountType
-{
-    use HandlesObjectFlags;
-}
+class EstimatedOverallContractAmountType extends AmountType {}

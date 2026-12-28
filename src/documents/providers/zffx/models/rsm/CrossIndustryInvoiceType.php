@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace horstoeko\invoicesuite\documents\providers\zffx\models\rsm;
 
+use horstoeko\invoicesuite\concerns\HandlesConditionalFluentCalls;
 use horstoeko\invoicesuite\concerns\HandlesObjectFlags;
 use horstoeko\invoicesuite\documents\providers\zffx\models\ram\ExchangedDocumentContextType;
 use horstoeko\invoicesuite\documents\providers\zffx\models\ram\ExchangedDocumentType;
@@ -18,6 +19,7 @@ use JMS\Serializer\Annotation as JMS;
 #[JMS\XmlNamespace(uri: 'http://www.w3.org/2001/XMLSchema-instance', prefix: 'xsi')]
 class CrossIndustryInvoiceType
 {
+    use HandlesConditionalFluentCalls;
     use HandlesObjectFlags;
 
     /**

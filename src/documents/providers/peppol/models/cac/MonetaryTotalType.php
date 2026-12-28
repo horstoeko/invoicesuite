@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace horstoeko\invoicesuite\documents\providers\peppol\models\cac;
 
+use horstoeko\invoicesuite\concerns\HandlesConditionalFluentCalls;
 use horstoeko\invoicesuite\concerns\HandlesObjectFlags;
 use horstoeko\invoicesuite\documents\providers\peppol\models\cbc\AllowanceTotalAmount;
 use horstoeko\invoicesuite\documents\providers\peppol\models\cbc\ChargeTotalAmount;
@@ -18,6 +19,7 @@ use JMS\Serializer\Annotation as JMS;
 
 class MonetaryTotalType
 {
+    use HandlesConditionalFluentCalls;
     use HandlesObjectFlags;
 
     /**

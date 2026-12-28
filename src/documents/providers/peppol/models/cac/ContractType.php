@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace horstoeko\invoicesuite\documents\providers\peppol\models\cac;
 
 use DateTimeInterface;
+use horstoeko\invoicesuite\concerns\HandlesConditionalFluentCalls;
 use horstoeko\invoicesuite\concerns\HandlesObjectFlags;
 use horstoeko\invoicesuite\documents\providers\peppol\models\cbc\ContractType as ContractType1;
 use horstoeko\invoicesuite\documents\providers\peppol\models\cbc\ContractTypeCode;
@@ -17,6 +18,7 @@ use JMS\Serializer\Annotation as JMS;
 
 class ContractType
 {
+    use HandlesConditionalFluentCalls;
     use HandlesObjectFlags;
 
     /**

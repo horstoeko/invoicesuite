@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace horstoeko\invoicesuite\documents\providers\peppol\models\cac;
 
+use horstoeko\invoicesuite\concerns\HandlesConditionalFluentCalls;
 use horstoeko\invoicesuite\concerns\HandlesObjectFlags;
 use horstoeko\invoicesuite\documents\providers\peppol\models\cbc\BrokerAssignedID;
 use horstoeko\invoicesuite\documents\providers\peppol\models\cbc\CarrierAssignedID;
@@ -54,6 +55,7 @@ use JMS\Serializer\Annotation as JMS;
 
 class ConsignmentType
 {
+    use HandlesConditionalFluentCalls;
     use HandlesObjectFlags;
 
     /**

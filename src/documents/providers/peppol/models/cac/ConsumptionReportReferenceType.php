@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace horstoeko\invoicesuite\documents\providers\peppol\models\cac;
 
+use horstoeko\invoicesuite\concerns\HandlesConditionalFluentCalls;
 use horstoeko\invoicesuite\concerns\HandlesObjectFlags;
 use horstoeko\invoicesuite\documents\providers\peppol\models\cbc\ConsumptionReportID;
 use horstoeko\invoicesuite\documents\providers\peppol\models\cbc\ConsumptionType;
@@ -13,6 +14,7 @@ use JMS\Serializer\Annotation as JMS;
 
 class ConsumptionReportReferenceType
 {
+    use HandlesConditionalFluentCalls;
     use HandlesObjectFlags;
 
     /**

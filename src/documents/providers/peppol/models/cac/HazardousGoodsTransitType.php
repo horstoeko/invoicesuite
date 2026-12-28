@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace horstoeko\invoicesuite\documents\providers\peppol\models\cac;
 
+use horstoeko\invoicesuite\concerns\HandlesConditionalFluentCalls;
 use horstoeko\invoicesuite\concerns\HandlesObjectFlags;
 use horstoeko\invoicesuite\documents\providers\peppol\models\cbc\HazardousRegulationCode;
 use horstoeko\invoicesuite\documents\providers\peppol\models\cbc\InhalationToxicityZoneCode;
@@ -14,6 +15,7 @@ use JMS\Serializer\Annotation as JMS;
 
 class HazardousGoodsTransitType
 {
+    use HandlesConditionalFluentCalls;
     use HandlesObjectFlags;
 
     /**

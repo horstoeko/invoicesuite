@@ -4,11 +4,7 @@ declare(strict_types=1);
 
 namespace horstoeko\invoicesuite\documents\providers\peppol\models\cbc;
 
-use horstoeko\invoicesuite\concerns\HandlesObjectFlags;
 use JMS\Serializer\Annotation as JMS;
 
 #[JMS\XmlRoot(name: 'TargetCurrencyBaseRate', namespace: 'urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2')]
-class TargetCurrencyBaseRate extends TargetCurrencyBaseRateType
-{
-    use HandlesObjectFlags;
-}
+class TargetCurrencyBaseRate extends TargetCurrencyBaseRateType {}

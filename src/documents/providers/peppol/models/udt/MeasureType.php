@@ -4,15 +4,12 @@ declare(strict_types=1);
 
 namespace horstoeko\invoicesuite\documents\providers\peppol\models\udt;
 
-use horstoeko\invoicesuite\concerns\HandlesObjectFlags;
 use horstoeko\invoicesuite\documents\providers\peppol\models\cct\MeasureType as MeasureTypeBase;
 use horstoeko\invoicesuite\utils\InvoiceSuiteStringUtils;
 use JMS\Serializer\Annotation as JMS;
 
 class MeasureType extends MeasureTypeBase
 {
-    use HandlesObjectFlags;
-
     /**
      * @var null|string
      */

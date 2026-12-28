@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace horstoeko\invoicesuite\documents\providers\peppol\models\cac;
 
+use horstoeko\invoicesuite\concerns\HandlesConditionalFluentCalls;
 use horstoeko\invoicesuite\concerns\HandlesObjectFlags;
 use horstoeko\invoicesuite\documents\providers\peppol\models\cbc\ComparisonDataSourceCode;
 use horstoeko\invoicesuite\documents\providers\peppol\models\cbc\DataSourceCode;
@@ -14,6 +15,7 @@ use JMS\Serializer\Annotation as JMS;
 
 class ForecastExceptionCriterionLineType
 {
+    use HandlesConditionalFluentCalls;
     use HandlesObjectFlags;
 
     /**

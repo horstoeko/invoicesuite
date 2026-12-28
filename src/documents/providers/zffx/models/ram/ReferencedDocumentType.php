@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace horstoeko\invoicesuite\documents\providers\zffx\models\ram;
 
+use horstoeko\invoicesuite\concerns\HandlesConditionalFluentCalls;
 use horstoeko\invoicesuite\concerns\HandlesObjectFlags;
 use horstoeko\invoicesuite\documents\providers\zffx\models\qdt\DocumentCodeType;
 use horstoeko\invoicesuite\documents\providers\zffx\models\qdt\FormattedDateTimeType;
@@ -15,6 +16,7 @@ use JMS\Serializer\Annotation as JMS;
 
 class ReferencedDocumentType
 {
+    use HandlesConditionalFluentCalls;
     use HandlesObjectFlags;
 
     /**

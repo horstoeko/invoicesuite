@@ -4,10 +4,6 @@ declare(strict_types=1);
 
 namespace horstoeko\invoicesuite\documents\providers\peppol\models\cbc;
 
-use horstoeko\invoicesuite\concerns\HandlesObjectFlags;
 use horstoeko\invoicesuite\documents\providers\peppol\models\udt\NameType;
 
-class CitySubdivisionNameType extends NameType
-{
-    use HandlesObjectFlags;
-}
+class CitySubdivisionNameType extends NameType {}

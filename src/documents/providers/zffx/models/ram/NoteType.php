@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace horstoeko\invoicesuite\documents\providers\zffx\models\ram;
 
+use horstoeko\invoicesuite\concerns\HandlesConditionalFluentCalls;
 use horstoeko\invoicesuite\concerns\HandlesObjectFlags;
 use horstoeko\invoicesuite\documents\providers\zffx\models\udt\CodeType;
 use horstoeko\invoicesuite\documents\providers\zffx\models\udt\TextType;
@@ -11,6 +12,7 @@ use JMS\Serializer\Annotation as JMS;
 
 class NoteType
 {
+    use HandlesConditionalFluentCalls;
     use HandlesObjectFlags;
 
     /**

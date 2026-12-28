@@ -5,12 +5,14 @@ declare(strict_types=1);
 namespace horstoeko\invoicesuite\documents\providers\peppol\models\cbc;
 
 use DateTimeInterface;
+use horstoeko\invoicesuite\concerns\HandlesConditionalFluentCalls;
 use horstoeko\invoicesuite\concerns\HandlesObjectFlags;
 use JMS\Serializer\Annotation as JMS;
 
 #[JMS\XmlRoot(name: 'ManufactureDate', namespace: 'urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2')]
 class ManufactureDate
 {
+    use HandlesConditionalFluentCalls;
     use HandlesObjectFlags;
 
     /**

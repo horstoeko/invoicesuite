@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace horstoeko\invoicesuite\documents\providers\fatturapa\models\xmldsig;
 
+use horstoeko\invoicesuite\concerns\HandlesConditionalFluentCalls;
 use horstoeko\invoicesuite\concerns\HandlesObjectFlags;
 use horstoeko\invoicesuite\utils\InvoiceSuiteArrayUtils;
 use JMS\Serializer\Annotation as JMS;
@@ -13,6 +14,7 @@ use JMS\Serializer\Annotation as JMS;
  */
 class TransformsType
 {
+    use HandlesConditionalFluentCalls;
     use HandlesObjectFlags;
 
     /**

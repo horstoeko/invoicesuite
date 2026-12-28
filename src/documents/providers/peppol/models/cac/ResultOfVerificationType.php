@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace horstoeko\invoicesuite\documents\providers\peppol\models\cac;
 
 use DateTimeInterface;
+use horstoeko\invoicesuite\concerns\HandlesConditionalFluentCalls;
 use horstoeko\invoicesuite\concerns\HandlesObjectFlags;
 use horstoeko\invoicesuite\documents\providers\peppol\models\cbc\ValidateProcess;
 use horstoeko\invoicesuite\documents\providers\peppol\models\cbc\ValidateTool;
@@ -15,6 +16,7 @@ use JMS\Serializer\Annotation as JMS;
 
 class ResultOfVerificationType
 {
+    use HandlesConditionalFluentCalls;
     use HandlesObjectFlags;
 
     /**

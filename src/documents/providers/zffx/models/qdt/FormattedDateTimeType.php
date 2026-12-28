@@ -4,12 +4,14 @@ declare(strict_types=1);
 
 namespace horstoeko\invoicesuite\documents\providers\zffx\models\qdt;
 
+use horstoeko\invoicesuite\concerns\HandlesConditionalFluentCalls;
 use horstoeko\invoicesuite\concerns\HandlesObjectFlags;
 use horstoeko\invoicesuite\documents\providers\zffx\models\qdt\FormattedDateTimeType\DateTimeStringAType;
 use JMS\Serializer\Annotation as JMS;
 
 class FormattedDateTimeType
 {
+    use HandlesConditionalFluentCalls;
     use HandlesObjectFlags;
 
     /**

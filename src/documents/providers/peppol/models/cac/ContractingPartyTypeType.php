@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace horstoeko\invoicesuite\documents\providers\peppol\models\cac;
 
+use horstoeko\invoicesuite\concerns\HandlesConditionalFluentCalls;
 use horstoeko\invoicesuite\concerns\HandlesObjectFlags;
 use horstoeko\invoicesuite\documents\providers\peppol\models\cbc\PartyType;
 use horstoeko\invoicesuite\documents\providers\peppol\models\cbc\PartyTypeCode;
@@ -11,6 +12,7 @@ use JMS\Serializer\Annotation as JMS;
 
 class ContractingPartyTypeType
 {
+    use HandlesConditionalFluentCalls;
     use HandlesObjectFlags;
 
     /**

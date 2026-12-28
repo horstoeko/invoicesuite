@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace horstoeko\invoicesuite\documents\providers\peppol\models\cac;
 
+use horstoeko\invoicesuite\concerns\HandlesConditionalFluentCalls;
 use horstoeko\invoicesuite\concerns\HandlesObjectFlags;
 use horstoeko\invoicesuite\documents\providers\peppol\models\cbc\ID;
 use horstoeko\invoicesuite\documents\providers\peppol\models\cbc\Note;
@@ -15,6 +16,7 @@ use JMS\Serializer\Annotation as JMS;
 
 class RequestForQuotationLineType
 {
+    use HandlesConditionalFluentCalls;
     use HandlesObjectFlags;
 
     /**

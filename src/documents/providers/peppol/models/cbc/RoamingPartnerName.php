@@ -4,11 +4,7 @@ declare(strict_types=1);
 
 namespace horstoeko\invoicesuite\documents\providers\peppol\models\cbc;
 
-use horstoeko\invoicesuite\concerns\HandlesObjectFlags;
 use JMS\Serializer\Annotation as JMS;
 
 #[JMS\XmlRoot(name: 'RoamingPartnerName', namespace: 'urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2')]
-class RoamingPartnerName extends RoamingPartnerNameType
-{
-    use HandlesObjectFlags;
-}
+class RoamingPartnerName extends RoamingPartnerNameType {}

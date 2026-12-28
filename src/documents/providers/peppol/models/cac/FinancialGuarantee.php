@@ -4,11 +4,7 @@ declare(strict_types=1);
 
 namespace horstoeko\invoicesuite\documents\providers\peppol\models\cac;
 
-use horstoeko\invoicesuite\concerns\HandlesObjectFlags;
 use JMS\Serializer\Annotation as JMS;
 
 #[JMS\XmlRoot(name: 'FinancialGuarantee', namespace: 'urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2')]
-class FinancialGuarantee extends FinancialGuaranteeType
-{
-    use HandlesObjectFlags;
-}
+class FinancialGuarantee extends FinancialGuaranteeType {}

@@ -4,15 +4,12 @@ declare(strict_types=1);
 
 namespace horstoeko\invoicesuite\documents\providers\peppol\models\udt;
 
-use horstoeko\invoicesuite\concerns\HandlesObjectFlags;
 use horstoeko\invoicesuite\documents\providers\peppol\models\cct\BinaryObjectType as BinaryObjectTypeBase;
 use horstoeko\invoicesuite\utils\InvoiceSuiteStringUtils;
 use JMS\Serializer\Annotation as JMS;
 
 class BinaryObjectType extends BinaryObjectTypeBase
 {
-    use HandlesObjectFlags;
-
     /**
      * @var null|string
      */

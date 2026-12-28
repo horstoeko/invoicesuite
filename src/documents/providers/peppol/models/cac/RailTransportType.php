@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace horstoeko\invoicesuite\documents\providers\peppol\models\cac;
 
+use horstoeko\invoicesuite\concerns\HandlesConditionalFluentCalls;
 use horstoeko\invoicesuite\concerns\HandlesObjectFlags;
 use horstoeko\invoicesuite\documents\providers\peppol\models\cbc\RailCarID;
 use horstoeko\invoicesuite\documents\providers\peppol\models\cbc\TrainID;
@@ -11,6 +12,7 @@ use JMS\Serializer\Annotation as JMS;
 
 class RailTransportType
 {
+    use HandlesConditionalFluentCalls;
     use HandlesObjectFlags;
 
     /**

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace horstoeko\invoicesuite\documents\providers\peppol\models\cac;
 
+use horstoeko\invoicesuite\concerns\HandlesConditionalFluentCalls;
 use horstoeko\invoicesuite\concerns\HandlesObjectFlags;
 use horstoeko\invoicesuite\documents\providers\peppol\models\cbc\GrossTonnageMeasure;
 use horstoeko\invoicesuite\documents\providers\peppol\models\cbc\NetTonnageMeasure;
@@ -16,6 +17,7 @@ use JMS\Serializer\Annotation as JMS;
 
 class MaritimeTransportType
 {
+    use HandlesConditionalFluentCalls;
     use HandlesObjectFlags;
 
     /**

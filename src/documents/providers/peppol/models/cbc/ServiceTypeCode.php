@@ -4,11 +4,7 @@ declare(strict_types=1);
 
 namespace horstoeko\invoicesuite\documents\providers\peppol\models\cbc;
 
-use horstoeko\invoicesuite\concerns\HandlesObjectFlags;
 use JMS\Serializer\Annotation as JMS;
 
 #[JMS\XmlRoot(name: 'ServiceTypeCode', namespace: 'urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2')]
-class ServiceTypeCode extends ServiceTypeCodeType
-{
-    use HandlesObjectFlags;
-}
+class ServiceTypeCode extends ServiceTypeCodeType {}

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace horstoeko\invoicesuite\documents\providers\peppol\models\cac;
 
 use DateTimeInterface;
+use horstoeko\invoicesuite\concerns\HandlesConditionalFluentCalls;
 use horstoeko\invoicesuite\concerns\HandlesObjectFlags;
 use horstoeko\invoicesuite\documents\providers\peppol\models\cbc\Description;
 use horstoeko\invoicesuite\documents\providers\peppol\models\cbc\IdentificationID;
@@ -14,6 +15,7 @@ use JMS\Serializer\Annotation as JMS;
 
 class TransportEventType
 {
+    use HandlesConditionalFluentCalls;
     use HandlesObjectFlags;
 
     /**

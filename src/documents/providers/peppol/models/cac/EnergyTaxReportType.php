@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace horstoeko\invoicesuite\documents\providers\peppol\models\cac;
 
+use horstoeko\invoicesuite\concerns\HandlesConditionalFluentCalls;
 use horstoeko\invoicesuite\concerns\HandlesObjectFlags;
 use horstoeko\invoicesuite\documents\providers\peppol\models\cbc\TaxEnergyAmount;
 use horstoeko\invoicesuite\documents\providers\peppol\models\cbc\TaxEnergyBalanceAmount;
@@ -12,6 +13,7 @@ use JMS\Serializer\Annotation as JMS;
 
 class EnergyTaxReportType
 {
+    use HandlesConditionalFluentCalls;
     use HandlesObjectFlags;
 
     /**

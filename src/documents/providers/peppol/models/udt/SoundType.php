@@ -4,15 +4,12 @@ declare(strict_types=1);
 
 namespace horstoeko\invoicesuite\documents\providers\peppol\models\udt;
 
-use horstoeko\invoicesuite\concerns\HandlesObjectFlags;
 use horstoeko\invoicesuite\documents\providers\peppol\models\cct\BinaryObjectType;
 use horstoeko\invoicesuite\utils\InvoiceSuiteStringUtils;
 use JMS\Serializer\Annotation as JMS;
 
 class SoundType extends BinaryObjectType
 {
-    use HandlesObjectFlags;
-
     /**
      * @var null|string
      */

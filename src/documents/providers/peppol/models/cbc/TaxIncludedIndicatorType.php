@@ -4,11 +4,13 @@ declare(strict_types=1);
 
 namespace horstoeko\invoicesuite\documents\providers\peppol\models\cbc;
 
+use horstoeko\invoicesuite\concerns\HandlesConditionalFluentCalls;
 use horstoeko\invoicesuite\concerns\HandlesObjectFlags;
 use JMS\Serializer\Annotation as JMS;
 
 class TaxIncludedIndicatorType
 {
+    use HandlesConditionalFluentCalls;
     use HandlesObjectFlags;
 
     /**

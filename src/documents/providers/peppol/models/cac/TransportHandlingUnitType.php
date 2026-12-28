@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace horstoeko\invoicesuite\documents\providers\peppol\models\cac;
 
+use horstoeko\invoicesuite\concerns\HandlesConditionalFluentCalls;
 use horstoeko\invoicesuite\concerns\HandlesObjectFlags;
 use horstoeko\invoicesuite\documents\providers\peppol\models\cbc\DamageRemarks;
 use horstoeko\invoicesuite\documents\providers\peppol\models\cbc\HandlingCode;
@@ -19,6 +20,7 @@ use JMS\Serializer\Annotation as JMS;
 
 class TransportHandlingUnitType
 {
+    use HandlesConditionalFluentCalls;
     use HandlesObjectFlags;
 
     /**

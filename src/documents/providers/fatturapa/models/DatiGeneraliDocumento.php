@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace horstoeko\invoicesuite\documents\providers\fatturapa\models;
 
 use DateTimeInterface;
+use horstoeko\invoicesuite\concerns\HandlesConditionalFluentCalls;
 use horstoeko\invoicesuite\concerns\HandlesObjectFlags;
 use horstoeko\invoicesuite\documents\providers\fatturapa\models\Enum\Art73;
 use horstoeko\invoicesuite\documents\providers\fatturapa\models\Enum\TipoDocumento;
@@ -14,6 +15,7 @@ use JMS\Serializer\Annotation as JMS;
 
 final class DatiGeneraliDocumento
 {
+    use HandlesConditionalFluentCalls;
     use HandlesObjectFlags;
 
     /**
