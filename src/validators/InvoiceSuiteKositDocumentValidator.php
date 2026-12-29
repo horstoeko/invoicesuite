@@ -14,6 +14,7 @@ namespace horstoeko\invoicesuite\validators;
 use DOMDocument;
 use DOMElement;
 use horstoeko\invoicesuite\exceptions\InvoiceSuiteInvalidArgumentException;
+use horstoeko\invoicesuite\InvoiceSuiteBuiltInProviders;
 use horstoeko\invoicesuite\utils\InvoiceSuiteArrayUtils;
 use horstoeko\invoicesuite\utils\InvoiceSuiteContentType;
 use horstoeko\invoicesuite\utils\InvoiceSuiteContentTypeResolver;
@@ -42,6 +43,20 @@ use ZipArchive;
 class InvoiceSuiteKositDocumentValidator extends InvoiceSuiteAbstractDocumentValidator
 {
     /**
+     * Kosit Validator scenarios download url for XRechnung
+     *
+     * @var string
+     */
+    private const SCENARIO_DOWNLOAD_URL_XRECHNUNG = 'https://github.com/itplr-kosit/validator-configuration-xrechnung/releases/download/v2026-01-31/xrechnung-3.0.2-validator-configuration-2026-01-31.zip';
+
+    /**
+     * Kosit Validator scenarios download url for Peppol BIS Billing
+     *
+     * @var string
+     */
+    private const SCENARIO_DOWNLOAD_URL_PEPPOL = 'https://github.com/itplr-kosit/validator-configuration-bis/releases/download/release-3.0.21/validation-configuration-bis-3.0.21.zip';
+
+    /**
      * Base directory (download)
      *
      * @var string
@@ -56,11 +71,11 @@ class InvoiceSuiteKositDocumentValidator extends InvoiceSuiteAbstractDocumentVal
     private $validatorDownloadUrl = 'https://github.com/itplr-kosit/validator/releases/download/v1.6.2/validator-1.6.2-standalone.jar';
 
     /**
-     * Kosit Validator scenarios download url
+     * Kosit Validator scenarios download url (null for automatic selection)
      *
-     * @var string
+     * @var null|string
      */
-    private $validatorScenarioDownloadUrl = 'https://github.com/itplr-kosit/validator-configuration-xrechnung/releases/download/v2026-01-31/xrechnung-3.0.2-validator-configuration-2026-01-31.zip';
+    private $validatorScenarioDownloadUrl;
 
     /**
      * The filename of the validation application zip archive
@@ -401,13 +416,27 @@ class InvoiceSuiteKositDocumentValidator extends InvoiceSuiteAbstractDocumentVal
     }
 
     /**
+     * Resolve the scenarios download url for the current document format provider
+     *
+     * @return string
+     */
+    private function resolveValidatorScenarioDownloadUrl(): string
+    {
+        return $this->validatorScenarioDownloadUrl ?? match ($this->getCurrentDocumentFormatProvider()?->getUniqueId()) {
+            InvoiceSuiteBuiltInProviders::PEPPOL_30_INVOICE,
+            InvoiceSuiteBuiltInProviders::PEPPOL_30_CREDIT_NOTE => self::SCENARIO_DOWNLOAD_URL_PEPPOL,
+            default => self::SCENARIO_DOWNLOAD_URL_XRECHNUNG,
+        };
+    }
+
+    /**
      * Internal get (and create) the directory for downloads and file creation
      *
      * @return string
      */
     private function resolveBaseDirectory(): string
     {
-        $baseDirectorySuffix = InvoiceSuiteStringUtils::md5($this->validatorDownloadUrl . $this->validatorScenarioDownloadUrl);
+        $baseDirectorySuffix = InvoiceSuiteStringUtils::md5($this->validatorDownloadUrl . $this->resolveValidatorScenarioDownloadUrl());
 
         $baseDirectory = InvoiceSuitePathUtils::combinePathWithPath($this->baseDirectory, InvoiceSuiteStringUtils::sprintf('kositvalidator-%s', $baseDirectorySuffix));
 
@@ -643,8 +672,10 @@ class InvoiceSuiteKositDocumentValidator extends InvoiceSuiteAbstractDocumentVal
             return false;
         }
 
-        if (!$this->runFileDownload($this->validatorScenarioDownloadUrl, $this->resolveScenatioZipFilename())) {
-            $this->addInternalErrorMessageToMessageBag(InvoiceSuiteStringUtils::sprintf('Unable to download from %s containing the validation scenarios', $this->validatorScenarioDownloadUrl));
+        $validatorScenarioDownloadUrl = $this->resolveValidatorScenarioDownloadUrl();
+
+        if (!$this->runFileDownload($validatorScenarioDownloadUrl, $this->resolveScenatioZipFilename())) {
+            $this->addInternalErrorMessageToMessageBag(InvoiceSuiteStringUtils::sprintf('Unable to download from %s containing the validation scenarios', $validatorScenarioDownloadUrl));
 
             return false;
         }

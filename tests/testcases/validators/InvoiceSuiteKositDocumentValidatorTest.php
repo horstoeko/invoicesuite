@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 namespace horstoeko\invoicesuite\tests\testcases\validators;
 
+use horstoeko\invoicesuite\InvoiceSuiteBuiltInProviders;
 use horstoeko\invoicesuite\tests\TestCase;
 use horstoeko\invoicesuite\tests\traits\HandlesValidatorServerTests;
+use horstoeko\invoicesuite\utils\InvoiceSuitePathUtils;
 use horstoeko\invoicesuite\validators\InvoiceSuiteKositDocumentValidator;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\RequiresPhpExtension;
@@ -13,6 +15,37 @@ use PHPUnit\Framework\Attributes\RequiresPhpExtension;
 final class InvoiceSuiteKositDocumentValidatorTest extends TestCase
 {
     use HandlesValidatorServerTests;
+
+    #[DataProvider('scenarioDownloadUrlProvider')]
+    public function testResolveValidatorScenarioDownloadUrl(
+        string $filename,
+        string $expectedProvider,
+        string $expectedDownloadUrl
+    ): void {
+        $validator = InvoiceSuiteKositDocumentValidator::createFromFile(InvoiceSuitePathUtils::combineAllPaths(__DIR__, '..', '..', 'assets', $filename));
+
+        $this->assertSame($expectedProvider, $validator->getCurrentDocumentFormatProvider()->getUniqueId());
+        $this->assertSame($expectedDownloadUrl, $this->getPrivateMethodFromObject($validator, 'resolveValidatorScenarioDownloadUrl')->invoke($validator));
+
+        $validator->setValidatorScenarioDownloadUrl('https://example.com/validator-configuration.zip');
+
+        $this->assertSame('https://example.com/validator-configuration.zip', $this->getPrivateMethodFromObject($validator, 'resolveValidatorScenarioDownloadUrl')->invoke($validator));
+    }
+
+    public static function scenarioDownloadUrlProvider(): array
+    {
+        $xrechnungDownloadUrl = 'https://github.com/itplr-kosit/validator-configuration-xrechnung/releases/download/v2026-01-31/xrechnung-3.0.2-validator-configuration-2026-01-31.zip';
+        $peppolDownloadUrl = 'https://github.com/itplr-kosit/validator-configuration-bis/releases/download/release-3.0.21/validation-configuration-bis-3.0.21.zip';
+
+        return [
+            'XRechnung CII' => ['00_case_xrechnung_cii_simple.xml', InvoiceSuiteBuiltInProviders::XRECHNUNG_CII, $xrechnungDownloadUrl],
+            'XRechnung UBL Invoice' => ['00_case_xrechnung_ublinvoice_simple.xml', InvoiceSuiteBuiltInProviders::XRECHNUNG_UBL_INVOICE, $xrechnungDownloadUrl],
+            'XRechnung UBL CreditNote' => ['00_case_xrechnung_ublcreditnote_simple.xml', InvoiceSuiteBuiltInProviders::XRECHNUNG_UBL_CREDIT_NOTE, $xrechnungDownloadUrl],
+            'Peppol BIS Billing Invoice' => ['02_technical_xml_peppol30_ubl_invoice.xml', InvoiceSuiteBuiltInProviders::PEPPOL_30_INVOICE, $peppolDownloadUrl],
+            'Peppol BIS Billing CreditNote' => ['02_technical_xml_peppol30_ubl_creditnote.xml', InvoiceSuiteBuiltInProviders::PEPPOL_30_CREDIT_NOTE, $peppolDownloadUrl],
+            'ZUGFeRD Comfort' => ['00_case_comfort_simple.xml', InvoiceSuiteBuiltInProviders::ZFFX_COMFORT, $xrechnungDownloadUrl],
+        ];
+    }
 
     public function testValidateTreatsTechnicalRequirementFailureAsInternalError(): void
     {
