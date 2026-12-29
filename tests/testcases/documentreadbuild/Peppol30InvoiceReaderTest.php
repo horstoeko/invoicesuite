@@ -583,8 +583,8 @@ final class Peppol30InvoiceReaderTest extends TestCase
 
         static::$document->getDocumentSellerCommunication($newType, $newUri);
 
-        $this->assertSame('EM', $newType);
-        $this->assertSame('info@lieferant.de', $newUri);
+        $this->assertSame('0088', $newType);
+        $this->assertSame('1234567890128', $newUri);
 
         $this->assertFalse(static::$document->nextDocumentSellerCommunication());
 
@@ -742,8 +742,8 @@ final class Peppol30InvoiceReaderTest extends TestCase
 
         static::$document->getDocumentBuyerCommunication($newType, $newUri);
 
-        $this->assertSame('EM', $newType);
-        $this->assertSame('info@kunde.de', $newUri);
+        $this->assertSame('0088', $newType);
+        $this->assertSame('1234567890135', $newUri);
 
         $this->assertFalse(static::$document->nextDocumentBuyerCommunication());
 
@@ -4308,8 +4308,8 @@ final class Peppol30InvoiceReaderTest extends TestCase
         $communication = $sellerParty->getCommunications()[0];
 
         $this->assertInstanceOf(InvoiceSuiteCommunicationDTO::class, $communication);
-        $this->assertSame('info@lieferant.de', $communication->getId());
-        $this->assertSame('EM', $communication->getIdType());
+        $this->assertSame('1234567890128', $communication->getId());
+        $this->assertSame('0088', $communication->getIdType());
 
         // Buyer party
 
@@ -4375,8 +4375,8 @@ final class Peppol30InvoiceReaderTest extends TestCase
         $communication = $buyerParty->getCommunications()[0];
 
         $this->assertInstanceOf(InvoiceSuiteCommunicationDTO::class, $communication);
-        $this->assertSame('info@kunde.de', $communication->getId());
-        $this->assertSame('EM', $communication->getIdType());
+        $this->assertSame('1234567890135', $communication->getId());
+        $this->assertSame('0088', $communication->getIdType());
 
         // Seller tax representative party
 

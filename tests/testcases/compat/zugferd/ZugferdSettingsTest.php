@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace horstoeko\invoicesuite\tests\testcases\compat\zugferd;
 
+use horstoeko\invoicesuite\InvoiceSuiteBuiltInProviders;
 use horstoeko\invoicesuite\InvoiceSuiteSettings;
 use horstoeko\invoicesuite\tests\TestCase;
 use horstoeko\invoicesuite\utils\InvoiceSuitePathUtils;
@@ -201,6 +202,75 @@ final class ZugferdSettingsTest extends TestCase
         $this->assertSame(6, ZugferdSettings::getSpecialDecimalPlacesMap('/rsm:CrossIndustryInvoice/rsm:SupplyChainTradeTransaction/ram:IncludedSupplyChainTradeLineItem/ram:SpecifiedLineTradeAgreement/ram:NetPriceProductTradePrice/ram:ChargeAmount', 2));
 
         $this->assertCount(2, ZugferdSettings::getSpecialDecimalPlacesMaps());
+    }
+
+    public function testKositValidatorDownloadUrls(): void
+    {
+        $validatorDownloadUrl = InvoiceSuiteSettings::getKositValidatorDownloadUrl();
+        $defaultScenarioDownloadUrl = InvoiceSuiteSettings::getKositValidatorDefaultScenarioDownloadUrl();
+        $scenarioDownloadUrls = InvoiceSuiteSettings::getKositValidatorScenarioDownloadUrls();
+
+        $this->assertSame('https://github.com/itplr-kosit/validator/releases/download/v1.6.2/validator-1.6.2-standalone.jar', ZugferdSettings::getKositValidatorDownloadUrl());
+        $this->assertSame('https://github.com/itplr-kosit/validator-configuration-xrechnung/releases/download/v2026-01-31/xrechnung-3.0.2-validator-configuration-2026-01-31.zip', ZugferdSettings::getKositValidatorDefaultScenarioDownloadUrl());
+        $this->assertSame($scenarioDownloadUrls, ZugferdSettings::getKositValidatorScenarioDownloadUrls());
+        $this->assertSame([
+            InvoiceSuiteBuiltInProviders::PEPPOL_30_INVOICE => 'https://github.com/itplr-kosit/validator-configuration-bis/releases/download/release-3.0.21/validation-configuration-bis-3.0.21.zip',
+            InvoiceSuiteBuiltInProviders::PEPPOL_30_CREDIT_NOTE => 'https://github.com/itplr-kosit/validator-configuration-bis/releases/download/release-3.0.21/validation-configuration-bis-3.0.21.zip',
+        ], $scenarioDownloadUrls);
+
+        ZugferdSettings::setKositValidatorDownloadUrl('https://example.com/validator.jar');
+        ZugferdSettings::setKositValidatorDefaultScenarioDownloadUrl('https://example.com/default.zip');
+        ZugferdSettings::addKositValidatorScenarioDownloadUrl(InvoiceSuiteBuiltInProviders::PEPPOL_30_INVOICE, 'https://example.com/peppol.zip');
+
+        $this->assertSame('https://example.com/validator.jar', InvoiceSuiteSettings::getKositValidatorDownloadUrl());
+        $this->assertSame('https://example.com/default.zip', InvoiceSuiteSettings::getKositValidatorDefaultScenarioDownloadUrl());
+        $this->assertSame([
+            InvoiceSuiteBuiltInProviders::PEPPOL_30_INVOICE => 'https://example.com/peppol.zip',
+            InvoiceSuiteBuiltInProviders::PEPPOL_30_CREDIT_NOTE => $scenarioDownloadUrls[InvoiceSuiteBuiltInProviders::PEPPOL_30_CREDIT_NOTE],
+        ], InvoiceSuiteSettings::getKositValidatorScenarioDownloadUrls());
+
+        ZugferdSettings::addKositValidatorScenarioDownloadUrls([
+            'customprovider' => 'https://example.com/custom.zip',
+            'invalidprovider' => 'invalid',
+        ]);
+
+        $this->assertSame([
+            InvoiceSuiteBuiltInProviders::PEPPOL_30_INVOICE => 'https://example.com/peppol.zip',
+            InvoiceSuiteBuiltInProviders::PEPPOL_30_CREDIT_NOTE => $scenarioDownloadUrls[InvoiceSuiteBuiltInProviders::PEPPOL_30_CREDIT_NOTE],
+            'customprovider' => 'https://example.com/custom.zip',
+        ], ZugferdSettings::getKositValidatorScenarioDownloadUrls());
+
+        ZugferdSettings::setKositValidatorScenarioDownloadUrls([
+            'customprovider' => 'https://example.com/custom.zip',
+            'invalidprovider' => 'invalid',
+        ]);
+
+        $this->assertSame(['customprovider' => 'https://example.com/custom.zip'], InvoiceSuiteSettings::getKositValidatorScenarioDownloadUrls());
+
+        ZugferdSettings::setKositValidatorDownloadUrl('invalid');
+        ZugferdSettings::setKositValidatorDefaultScenarioDownloadUrl('invalid');
+        ZugferdSettings::addKositValidatorScenarioDownloadUrl('customprovider', 'invalid');
+
+        $this->assertSame('https://example.com/validator.jar', InvoiceSuiteSettings::getKositValidatorDownloadUrl());
+        $this->assertSame('https://example.com/default.zip', InvoiceSuiteSettings::getKositValidatorDefaultScenarioDownloadUrl());
+        $this->assertSame(['customprovider' => 'https://example.com/custom.zip'], InvoiceSuiteSettings::getKositValidatorScenarioDownloadUrls());
+
+        ZugferdSettings::setKositValidatorScenarioDownloadUrls(['customprovider' => 'invalid']);
+
+        $this->assertSame([], InvoiceSuiteSettings::getKositValidatorScenarioDownloadUrls());
+
+        ZugferdSettings::setDefaultKositValidatorScenarioDownloadUrls();
+
+        $this->assertSame($scenarioDownloadUrls, InvoiceSuiteSettings::getKositValidatorScenarioDownloadUrls());
+        $this->assertSame('https://example.com/default.zip', InvoiceSuiteSettings::getKositValidatorDefaultScenarioDownloadUrl());
+
+        InvoiceSuiteSettings::setKositValidatorScenarioDownloadUrls([]);
+
+        $this->assertSame([], ZugferdSettings::getKositValidatorScenarioDownloadUrls());
+
+        InvoiceSuiteSettings::setKositValidatorDownloadUrl($validatorDownloadUrl);
+        InvoiceSuiteSettings::setKositValidatorDefaultScenarioDownloadUrl($defaultScenarioDownloadUrl);
+        InvoiceSuiteSettings::setKositValidatorScenarioDownloadUrls($scenarioDownloadUrls);
     }
 
     public function testSerializerCacheDirectory(): void

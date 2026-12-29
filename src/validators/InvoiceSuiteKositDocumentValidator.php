@@ -14,6 +14,7 @@ namespace horstoeko\invoicesuite\validators;
 use DOMDocument;
 use DOMElement;
 use horstoeko\invoicesuite\exceptions\InvoiceSuiteInvalidArgumentException;
+use horstoeko\invoicesuite\InvoiceSuiteSettings;
 use horstoeko\invoicesuite\utils\InvoiceSuiteArrayUtils;
 use horstoeko\invoicesuite\utils\InvoiceSuiteContentType;
 use horstoeko\invoicesuite\utils\InvoiceSuiteContentTypeResolver;
@@ -53,14 +54,28 @@ class InvoiceSuiteKositDocumentValidator extends InvoiceSuiteAbstractDocumentVal
      *
      * @var string
      */
-    private $validatorDownloadUrl = 'https://github.com/itplr-kosit/validator/releases/download/v1.6.2/validator-1.6.2-standalone.jar';
+    private $validatorDownloadUrl;
 
     /**
-     * Kosit Validator scenarios download url
+     * Kosit Validator scenarios download url (null for automatic selection)
+     *
+     * @var null|string
+     */
+    private $validatorScenarioDownloadUrl;
+
+    /**
+     * Default KoSIT validation scenario download URL
      *
      * @var string
      */
-    private $validatorScenarioDownloadUrl = 'https://github.com/itplr-kosit/validator-configuration-xrechnung/releases/download/v2026-01-31/xrechnung-3.0.2-validator-configuration-2026-01-31.zip';
+    private $validatorDefaultScenarioDownloadUrl;
+
+    /**
+     * KoSIT validation scenario download URLs by document format provider unique ID
+     *
+     * @var array<string, string>
+     */
+    private $validatorScenarioDownloadUrls;
 
     /**
      * The filename of the validation application zip archive
@@ -396,8 +411,23 @@ class InvoiceSuiteKositDocumentValidator extends InvoiceSuiteAbstractDocumentVal
     protected function intializeAfterConstruct(): static
     {
         $this->baseDirectory = InvoiceSuitePathUtils::getPrivateTempDirectory();
+        $this->validatorDownloadUrl = InvoiceSuiteSettings::getKositValidatorDownloadUrl();
+        $this->validatorDefaultScenarioDownloadUrl = InvoiceSuiteSettings::getKositValidatorDefaultScenarioDownloadUrl();
+        $this->validatorScenarioDownloadUrls = InvoiceSuiteSettings::getKositValidatorScenarioDownloadUrls();
 
         return parent::intializeAfterConstruct();
+    }
+
+    /**
+     * Resolve the scenarios download url for the current document format provider
+     *
+     * @return string
+     */
+    private function resolveValidatorScenarioDownloadUrl(): string
+    {
+        return $this->validatorScenarioDownloadUrl
+            ?? $this->validatorScenarioDownloadUrls[$this->getCurrentDocumentFormatProvider()?->getUniqueId() ?? '']
+            ?? $this->validatorDefaultScenarioDownloadUrl;
     }
 
     /**
@@ -407,7 +437,7 @@ class InvoiceSuiteKositDocumentValidator extends InvoiceSuiteAbstractDocumentVal
      */
     private function resolveBaseDirectory(): string
     {
-        $baseDirectorySuffix = InvoiceSuiteStringUtils::md5($this->validatorDownloadUrl . $this->validatorScenarioDownloadUrl);
+        $baseDirectorySuffix = InvoiceSuiteStringUtils::md5($this->validatorDownloadUrl . $this->resolveValidatorScenarioDownloadUrl());
 
         $baseDirectory = InvoiceSuitePathUtils::combinePathWithPath($this->baseDirectory, InvoiceSuiteStringUtils::sprintf('kositvalidator-%s', $baseDirectorySuffix));
 
@@ -643,8 +673,10 @@ class InvoiceSuiteKositDocumentValidator extends InvoiceSuiteAbstractDocumentVal
             return false;
         }
 
-        if (!$this->runFileDownload($this->validatorScenarioDownloadUrl, $this->resolveScenatioZipFilename())) {
-            $this->addInternalErrorMessageToMessageBag(InvoiceSuiteStringUtils::sprintf('Unable to download from %s containing the validation scenarios', $this->validatorScenarioDownloadUrl));
+        $validatorScenarioDownloadUrl = $this->resolveValidatorScenarioDownloadUrl();
+
+        if (!$this->runFileDownload($validatorScenarioDownloadUrl, $this->resolveScenatioZipFilename())) {
+            $this->addInternalErrorMessageToMessageBag(InvoiceSuiteStringUtils::sprintf('Unable to download from %s containing the validation scenarios', $validatorScenarioDownloadUrl));
 
             return false;
         }

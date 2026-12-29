@@ -529,7 +529,7 @@ final class InvoiceSuiteDocumentDTOSerializerTest extends TestCase
         $address = new InvoiceSuiteAddressDTO('Main Street 12', 'Building B', 'Second floor', '10115', 'Berlin', 'DE', 'BE');
         $contact = new InvoiceSuiteContactDTO('Alex Meyer', 'Accounting', '+49305550100', '+49305550101', 'billing@example.org');
         $id = new InvoiceSuiteIdDTO('DE123456789', 'VA');
-        $communication = new InvoiceSuiteCommunicationDTO('billing@example.org', 'EM');
+        $communication = new InvoiceSuiteCommunicationDTO('1234567890128', '0088');
         $organisation = new InvoiceSuiteOrganisationDTO('HRB12345', '0088', 'Example GmbH');
         $party = new InvoiceSuitePartyDTO(
             names: ['Example GmbH', 'Example Trading'],

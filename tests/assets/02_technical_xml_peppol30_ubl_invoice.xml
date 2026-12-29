@@ -75,7 +75,7 @@
   </cac:ProjectReference>
   <cac:AccountingSupplierParty>
     <cac:Party>
-      <cbc:EndpointID schemeID="EM">info@lieferant.de</cbc:EndpointID>
+      <cbc:EndpointID schemeID="0088">1234567890128</cbc:EndpointID>
       <cac:PartyIdentification>
         <cbc:ID>0815-4711</cbc:ID>
       </cac:PartyIdentification>
@@ -131,7 +131,7 @@
   </cac:AccountingSupplierParty>
   <cac:AccountingCustomerParty>
     <cac:Party>
-      <cbc:EndpointID schemeID="EM">info@kunde.de</cbc:EndpointID>
+      <cbc:EndpointID schemeID="0088">1234567890135</cbc:EndpointID>
       <cac:PartyIdentification>
         <cbc:ID>0815-4711</cbc:ID>
       </cac:PartyIdentification>
@@ -168,7 +168,7 @@
     </cac:Party>
   </cac:AccountingCustomerParty>
   <cac:PayeeParty>
-    <cbc:EndpointID schemeID="EM">info@payee.de</cbc:EndpointID>
+    <cbc:EndpointID schemeID="0088">1234567890166</cbc:EndpointID>
     <cac:PartyIdentification>
       <cbc:ID>0815-4711</cbc:ID>
     </cac:PartyIdentification>
