@@ -14,7 +14,7 @@ namespace horstoeko\invoicesuite\validators;
 use DOMDocument;
 use DOMElement;
 use horstoeko\invoicesuite\exceptions\InvoiceSuiteInvalidArgumentException;
-use horstoeko\invoicesuite\InvoiceSuiteBuiltInProviders;
+use horstoeko\invoicesuite\InvoiceSuiteSettings;
 use horstoeko\invoicesuite\utils\InvoiceSuiteArrayUtils;
 use horstoeko\invoicesuite\utils\InvoiceSuiteContentType;
 use horstoeko\invoicesuite\utils\InvoiceSuiteContentTypeResolver;
@@ -43,20 +43,6 @@ use ZipArchive;
 class InvoiceSuiteKositDocumentValidator extends InvoiceSuiteAbstractDocumentValidator
 {
     /**
-     * Kosit Validator scenarios download url for XRechnung
-     *
-     * @var string
-     */
-    private const SCENARIO_DOWNLOAD_URL_XRECHNUNG = 'https://github.com/itplr-kosit/validator-configuration-xrechnung/releases/download/v2026-01-31/xrechnung-3.0.2-validator-configuration-2026-01-31.zip';
-
-    /**
-     * Kosit Validator scenarios download url for Peppol BIS Billing
-     *
-     * @var string
-     */
-    private const SCENARIO_DOWNLOAD_URL_PEPPOL = 'https://github.com/itplr-kosit/validator-configuration-bis/releases/download/release-3.0.21/validation-configuration-bis-3.0.21.zip';
-
-    /**
      * Base directory (download)
      *
      * @var string
@@ -68,7 +54,7 @@ class InvoiceSuiteKositDocumentValidator extends InvoiceSuiteAbstractDocumentVal
      *
      * @var string
      */
-    private $validatorDownloadUrl = 'https://github.com/itplr-kosit/validator/releases/download/v1.6.2/validator-1.6.2-standalone.jar';
+    private $validatorDownloadUrl;
 
     /**
      * Kosit Validator scenarios download url (null for automatic selection)
@@ -76,6 +62,20 @@ class InvoiceSuiteKositDocumentValidator extends InvoiceSuiteAbstractDocumentVal
      * @var null|string
      */
     private $validatorScenarioDownloadUrl;
+
+    /**
+     * Default KoSIT validation scenario download URL
+     *
+     * @var string
+     */
+    private $validatorDefaultScenarioDownloadUrl;
+
+    /**
+     * KoSIT validation scenario download URLs by document format provider unique ID
+     *
+     * @var array<string, string>
+     */
+    private $validatorScenarioDownloadUrls;
 
     /**
      * The filename of the validation application zip archive
@@ -411,6 +411,9 @@ class InvoiceSuiteKositDocumentValidator extends InvoiceSuiteAbstractDocumentVal
     protected function intializeAfterConstruct(): static
     {
         $this->baseDirectory = InvoiceSuitePathUtils::getPrivateTempDirectory();
+        $this->validatorDownloadUrl = InvoiceSuiteSettings::getKositValidatorDownloadUrl();
+        $this->validatorDefaultScenarioDownloadUrl = InvoiceSuiteSettings::getKositValidatorDefaultScenarioDownloadUrl();
+        $this->validatorScenarioDownloadUrls = InvoiceSuiteSettings::getKositValidatorScenarioDownloadUrls();
 
         return parent::intializeAfterConstruct();
     }
@@ -422,11 +425,9 @@ class InvoiceSuiteKositDocumentValidator extends InvoiceSuiteAbstractDocumentVal
      */
     private function resolveValidatorScenarioDownloadUrl(): string
     {
-        return $this->validatorScenarioDownloadUrl ?? match ($this->getCurrentDocumentFormatProvider()?->getUniqueId()) {
-            InvoiceSuiteBuiltInProviders::PEPPOL_30_INVOICE,
-            InvoiceSuiteBuiltInProviders::PEPPOL_30_CREDIT_NOTE => self::SCENARIO_DOWNLOAD_URL_PEPPOL,
-            default => self::SCENARIO_DOWNLOAD_URL_XRECHNUNG,
-        };
+        return $this->validatorScenarioDownloadUrl
+            ?? $this->validatorScenarioDownloadUrls[$this->getCurrentDocumentFormatProvider()?->getUniqueId() ?? '']
+            ?? $this->validatorDefaultScenarioDownloadUrl;
     }
 
     /**

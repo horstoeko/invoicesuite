@@ -537,4 +537,109 @@ class ZugferdSettings
     {
         return InvoiceSuiteSettings::getPdfParserConfig();
     }
+
+    /**
+     * Get the KoSIT validator application download URL
+     *
+     * @return string
+     */
+    public static function getKositValidatorDownloadUrl(): string
+    {
+        return InvoiceSuiteSettings::getKositValidatorDownloadUrl();
+    }
+
+    /**
+     * Set the KoSIT validator application download URL
+     *
+     * @param  string $kositValidatorDownloadUrl
+     * @return void
+     */
+    public static function setKositValidatorDownloadUrl(
+        string $kositValidatorDownloadUrl
+    ): void {
+        InvoiceSuiteSettings::setKositValidatorDownloadUrl($kositValidatorDownloadUrl);
+    }
+
+    /**
+     * Get the default KoSIT validation scenario download URL
+     *
+     * @return string
+     */
+    public static function getKositValidatorDefaultScenarioDownloadUrl(): string
+    {
+        return InvoiceSuiteSettings::getKositValidatorDefaultScenarioDownloadUrl();
+    }
+
+    /**
+     * Set the default KoSIT validation scenario download URL
+     *
+     * @param  string $kositValidatorDefaultScenarioDownloadUrl
+     * @return void
+     */
+    public static function setKositValidatorDefaultScenarioDownloadUrl(
+        string $kositValidatorDefaultScenarioDownloadUrl
+    ): void {
+        InvoiceSuiteSettings::setKositValidatorDefaultScenarioDownloadUrl($kositValidatorDefaultScenarioDownloadUrl);
+    }
+
+    /**
+     * Get the KoSIT validation scenario download URLs by document format provider unique ID
+     *
+     * @return array<string, string>
+     */
+    public static function getKositValidatorScenarioDownloadUrls(): array
+    {
+        return InvoiceSuiteSettings::getKositValidatorScenarioDownloadUrls();
+    }
+
+    /**
+     * Replace the KoSIT validation scenario download URLs by document format provider unique ID.
+     * Invalid URLs are ignored.
+     *
+     * @param  array<string, string> $kositValidatorScenarioDownloadUrls
+     * @return void
+     */
+    public static function setKositValidatorScenarioDownloadUrls(
+        array $kositValidatorScenarioDownloadUrls
+    ): void {
+        InvoiceSuiteSettings::setKositValidatorScenarioDownloadUrls($kositValidatorScenarioDownloadUrls);
+    }
+
+    /**
+     * Add or replace the KoSIT validation scenario download URL for a document format provider.
+     * Invalid URLs are ignored.
+     *
+     * @param  string $providerUniqueId
+     * @param  string $kositValidatorScenarioDownloadUrl
+     * @return void
+     */
+    public static function addKositValidatorScenarioDownloadUrl(
+        string $providerUniqueId,
+        string $kositValidatorScenarioDownloadUrl
+    ): void {
+        InvoiceSuiteSettings::addKositValidatorScenarioDownloadUrl($providerUniqueId, $kositValidatorScenarioDownloadUrl);
+    }
+
+    /**
+     * Add or replace KoSIT validation scenario download URLs by document format provider unique ID.
+     * Invalid URLs are ignored.
+     *
+     * @param  array<string, string> $kositValidatorScenarioDownloadUrls
+     * @return void
+     */
+    public static function addKositValidatorScenarioDownloadUrls(
+        array $kositValidatorScenarioDownloadUrls
+    ): void {
+        InvoiceSuiteSettings::addKositValidatorScenarioDownloadUrls($kositValidatorScenarioDownloadUrls);
+    }
+
+    /**
+     * Set default KoSIT validation scenario download URLs by document format provider unique ID
+     *
+     * @return void
+     */
+    public static function setDefaultKositValidatorScenarioDownloadUrls(): void
+    {
+        InvoiceSuiteSettings::setDefaultKositValidatorScenarioDownloadUrls();
+    }
 }

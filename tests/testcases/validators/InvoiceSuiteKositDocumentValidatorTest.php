@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace horstoeko\invoicesuite\tests\testcases\validators;
 
 use horstoeko\invoicesuite\InvoiceSuiteBuiltInProviders;
+use horstoeko\invoicesuite\InvoiceSuiteSettings;
 use horstoeko\invoicesuite\tests\TestCase;
 use horstoeko\invoicesuite\tests\traits\HandlesValidatorServerTests;
 use horstoeko\invoicesuite\utils\InvoiceSuitePathUtils;
@@ -27,9 +28,40 @@ final class InvoiceSuiteKositDocumentValidatorTest extends TestCase
         $this->assertSame($expectedProvider, $validator->getCurrentDocumentFormatProvider()->getUniqueId());
         $this->assertSame($expectedDownloadUrl, $this->getPrivateMethodFromObject($validator, 'resolveValidatorScenarioDownloadUrl')->invoke($validator));
 
-        $validator->setValidatorScenarioDownloadUrl('https://example.com/validator-configuration.zip');
+        $validatorDownloadUrl = InvoiceSuiteSettings::getKositValidatorDownloadUrl();
+        $defaultScenarioDownloadUrl = InvoiceSuiteSettings::getKositValidatorDefaultScenarioDownloadUrl();
+        $scenarioDownloadUrls = InvoiceSuiteSettings::getKositValidatorScenarioDownloadUrls();
 
-        $this->assertSame('https://example.com/validator-configuration.zip', $this->getPrivateMethodFromObject($validator, 'resolveValidatorScenarioDownloadUrl')->invoke($validator));
+        $this->assertSame($validatorDownloadUrl, $this->getPrivatePropertyFromObject($validator, 'validatorDownloadUrl')->getValue($validator));
+
+        InvoiceSuiteSettings::setKositValidatorDownloadUrl('https://example.com/validator.jar');
+        InvoiceSuiteSettings::setKositValidatorDefaultScenarioDownloadUrl('https://example.com/default.zip');
+        InvoiceSuiteSettings::setKositValidatorScenarioDownloadUrls([]);
+
+        $configuredValidator = InvoiceSuiteKositDocumentValidator::createFromFile(InvoiceSuitePathUtils::combineAllPaths(__DIR__, '..', '..', 'assets', $filename));
+
+        $this->assertSame('https://example.com/validator.jar', $this->getPrivatePropertyFromObject($configuredValidator, 'validatorDownloadUrl')->getValue($configuredValidator));
+        $this->assertSame('https://example.com/default.zip', $this->getPrivateMethodFromObject($configuredValidator, 'resolveValidatorScenarioDownloadUrl')->invoke($configuredValidator));
+
+        InvoiceSuiteSettings::addKositValidatorScenarioDownloadUrl($expectedProvider, 'https://example.com/provider.zip');
+
+        $configuredValidator = InvoiceSuiteKositDocumentValidator::createFromFile(InvoiceSuitePathUtils::combineAllPaths(__DIR__, '..', '..', 'assets', $filename));
+
+        $this->assertSame('https://example.com/provider.zip', $this->getPrivateMethodFromObject($configuredValidator, 'resolveValidatorScenarioDownloadUrl')->invoke($configuredValidator));
+        $this->assertSame($expectedDownloadUrl, $this->getPrivateMethodFromObject($validator, 'resolveValidatorScenarioDownloadUrl')->invoke($validator));
+        $this->assertSame($validatorDownloadUrl, $this->getPrivatePropertyFromObject($validator, 'validatorDownloadUrl')->getValue($validator));
+
+        $configuredValidator->setValidatorDownloadUrl('https://example.com/override.jar');
+        $configuredValidator->setValidatorScenarioDownloadUrl('https://example.com/validator-configuration.zip');
+
+        $this->assertSame('https://example.com/override.jar', $this->getPrivatePropertyFromObject($configuredValidator, 'validatorDownloadUrl')->getValue($configuredValidator));
+        $this->assertSame('https://example.com/validator-configuration.zip', $this->getPrivateMethodFromObject($configuredValidator, 'resolveValidatorScenarioDownloadUrl')->invoke($configuredValidator));
+        $this->assertSame('https://example.com/validator.jar', InvoiceSuiteSettings::getKositValidatorDownloadUrl());
+        $this->assertSame([$expectedProvider => 'https://example.com/provider.zip'], InvoiceSuiteSettings::getKositValidatorScenarioDownloadUrls());
+
+        InvoiceSuiteSettings::setKositValidatorDownloadUrl($validatorDownloadUrl);
+        InvoiceSuiteSettings::setKositValidatorDefaultScenarioDownloadUrl($defaultScenarioDownloadUrl);
+        InvoiceSuiteSettings::setKositValidatorScenarioDownloadUrls($scenarioDownloadUrls);
     }
 
     public static function scenarioDownloadUrlProvider(): array
