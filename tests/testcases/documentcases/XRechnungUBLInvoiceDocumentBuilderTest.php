@@ -81,7 +81,7 @@ final class XRechnungUBLInvoiceDocumentBuilderTest extends TestCase
         );
         static::$document->addDocumentSellerTaxRegistration('FC', '201/113/40209');
         static::$document->addDocumentSellerTaxRegistration('VA', 'DE123456789');
-        static::$document->setDocumentSellerCommunication('EM', 'user@lieferant.de');
+        static::$document->setDocumentSellerCommunication('0088', '1234567890128');
         static::$document->setDocumentSellerContact(
             newPersonName: 'Hans Meyer',
             newPhoneNumber: '0800-12345678',
@@ -97,7 +97,7 @@ final class XRechnungUBLInvoiceDocumentBuilderTest extends TestCase
             newCity: 'Frankfurt',
             newCountryId: 'DE'
         );
-        static::$document->setDocumentBuyerCommunication('EM', 'user@kunde.de');
+        static::$document->setDocumentBuyerCommunication('0088', '1234567890135');
 
         static::$document->setDocumentSupplyChainEvent(DateTime::createFromFormat('Ymd', '20241114'));
 
@@ -211,7 +211,7 @@ final class XRechnungUBLInvoiceDocumentBuilderTest extends TestCase
 
         // Vendor
 
-        $this->assertXPathValue('/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cbc:EndpointID[@schemeID="EM"]', 'user@lieferant.de');
+        $this->assertXPathValue('/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cbc:EndpointID[@schemeID="0088"]', '1234567890128');
         $this->assertXPathNotExists('(/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cbc:EndpointID)[2]');
 
         $this->assertXPathNotExists('/ubl:Invoice/cac:AccountingSupplierParty/cac:Party/cac:PartyName/cbc:Name');
@@ -265,7 +265,7 @@ final class XRechnungUBLInvoiceDocumentBuilderTest extends TestCase
 
         // Customer
 
-        $this->assertXPathValue('/ubl:Invoice/cac:AccountingCustomerParty/cac:Party/cbc:EndpointID[@schemeID="EM"]', 'user@kunde.de');
+        $this->assertXPathValue('/ubl:Invoice/cac:AccountingCustomerParty/cac:Party/cbc:EndpointID[@schemeID="0088"]', '1234567890135');
         $this->assertXPathNotExists('(/ubl:Invoice/cac:AccountingCustomerParty/cac:Party/cbc:EndpointID)[2]');
 
         $this->assertXPathNotExists('/ubl:Invoice/cac:AccountingCustomerParty/cac:Party/cac:PartyName/cbc:Name');

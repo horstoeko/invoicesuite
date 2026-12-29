@@ -39,7 +39,7 @@ $documentBuilder->setDocumentSellerAddress(
 $documentBuilder->addDocumentSellerTaxRegistration('FC', '201/113/40209');
 $documentBuilder->addDocumentSellerTaxRegistration('VA', 'DE123456789');
 $documentBuilder->addDocumentSellerContact('Hans Meier', '', '+49-800-1234567-0', '+49-800-1234567-1', 'hm@seller.de');
-$documentBuilder->addDocumentSellerCommunication('EM', 'info@seller.de');
+$documentBuilder->addDocumentSellerCommunication('0088', '1234567890128');
 
 // Set the buyer's/customer's information - this could be your customer who's bought some goods from you
 
@@ -51,7 +51,7 @@ $documentBuilder->setDocumentBuyerAddress(
     newCity: 'Frankfurt',
     newCountryId: 'DE'
 );
-$documentBuilder->addDocumentBuyerCommunication('EM', 'info@buyer.de');
+$documentBuilder->addDocumentBuyerCommunication('0088', '1234567890135');
 
 // Set information about the actual delivery date
 

@@ -2253,60 +2253,60 @@ final class Peppol30CiusAtInvoiceBuilderTest extends TestCase
         $this->assertXPathNotExists('/ns:Invoice/cac:AccountingSupplierParty/cac:Party/cbc:EndpointID');
         $this->assertXPathNotExists('(/ns:Invoice/cac:AccountingSupplierParty/cac:Party/cbc:EndpointID)[2]');
 
-        static::$document->setDocumentSellerCommunication('EM', '');
+        static::$document->setDocumentSellerCommunication('0088', '');
 
         $this->disableRenderXmlContent();
 
         $this->assertXPathNotExists('/ns:Invoice/cac:AccountingSupplierParty/cac:Party/cbc:EndpointID');
         $this->assertXPathNotExists('(/ns:Invoice/cac:AccountingSupplierParty/cac:Party/cbc:EndpointID)[2]');
 
-        static::$document->setDocumentSellerCommunication('', 'user@somewhere.all');
+        static::$document->setDocumentSellerCommunication('', '1234567890128');
 
         $this->disableRenderXmlContent();
 
         $this->assertXPathNotExists('/ns:Invoice/cac:AccountingSupplierParty/cac:Party/cbc:EndpointID');
         $this->assertXPathNotExists('(/ns:Invoice/cac:AccountingSupplierParty/cac:Party/cbc:EndpointID)[2]');
 
-        static::$document->setDocumentSellerCommunication('EM', 'user@somewhere.all');
+        static::$document->setDocumentSellerCommunication('0088', '1234567890128');
 
         $this->disableRenderXmlContent();
 
-        $this->assertXPathValue('/ns:Invoice/cac:AccountingSupplierParty/cac:Party/cbc:EndpointID[@schemeID="EM"]', 'user@somewhere.all');
+        $this->assertXPathValue('/ns:Invoice/cac:AccountingSupplierParty/cac:Party/cbc:EndpointID[@schemeID="0088"]', '1234567890128');
         $this->assertXPathNotExists('(/ns:Invoice/cac:AccountingSupplierParty/cac:Party/cbc:EndpointID)[2]');
 
         static::$document->addDocumentSellerCommunication();
 
         $this->disableRenderXmlContent();
 
-        $this->assertXPathValue('/ns:Invoice/cac:AccountingSupplierParty/cac:Party/cbc:EndpointID[@schemeID="EM"]', 'user@somewhere.all');
+        $this->assertXPathValue('/ns:Invoice/cac:AccountingSupplierParty/cac:Party/cbc:EndpointID[@schemeID="0088"]', '1234567890128');
         $this->assertXPathNotExists('(/ns:Invoice/cac:AccountingSupplierParty/cac:Party/cbc:EndpointID)[2]');
 
         static::$document->addDocumentSellerCommunication('', '');
 
         $this->disableRenderXmlContent();
 
-        $this->assertXPathValue('/ns:Invoice/cac:AccountingSupplierParty/cac:Party/cbc:EndpointID[@schemeID="EM"]', 'user@somewhere.all');
+        $this->assertXPathValue('/ns:Invoice/cac:AccountingSupplierParty/cac:Party/cbc:EndpointID[@schemeID="0088"]', '1234567890128');
         $this->assertXPathNotExists('(/ns:Invoice/cac:AccountingSupplierParty/cac:Party/cbc:EndpointID)[2]');
 
-        static::$document->addDocumentSellerCommunication('EM', '');
+        static::$document->addDocumentSellerCommunication('0088', '');
 
         $this->disableRenderXmlContent();
 
-        $this->assertXPathValue('/ns:Invoice/cac:AccountingSupplierParty/cac:Party/cbc:EndpointID[@schemeID="EM"]', 'user@somewhere.all');
+        $this->assertXPathValue('/ns:Invoice/cac:AccountingSupplierParty/cac:Party/cbc:EndpointID[@schemeID="0088"]', '1234567890128');
         $this->assertXPathNotExists('(/ns:Invoice/cac:AccountingSupplierParty/cac:Party/cbc:EndpointID)[2]');
 
-        static::$document->addDocumentSellerCommunication('', 'user2@somewhere.all');
+        static::$document->addDocumentSellerCommunication('', '1234567890142');
 
         $this->disableRenderXmlContent();
 
-        $this->assertXPathValue('/ns:Invoice/cac:AccountingSupplierParty/cac:Party/cbc:EndpointID[@schemeID="EM"]', 'user@somewhere.all');
+        $this->assertXPathValue('/ns:Invoice/cac:AccountingSupplierParty/cac:Party/cbc:EndpointID[@schemeID="0088"]', '1234567890128');
         $this->assertXPathNotExists('(/ns:Invoice/cac:AccountingSupplierParty/cac:Party/cbc:EndpointID)[2]');
 
-        static::$document->addDocumentSellerCommunication('EM', 'user2@somewhere.all');
+        static::$document->addDocumentSellerCommunication('0088', '1234567890142');
 
         $this->disableRenderXmlContent();
 
-        $this->assertXPathValue('/ns:Invoice/cac:AccountingSupplierParty/cac:Party/cbc:EndpointID[@schemeID="EM"]', 'user2@somewhere.all');
+        $this->assertXPathValue('/ns:Invoice/cac:AccountingSupplierParty/cac:Party/cbc:EndpointID[@schemeID="0088"]', '1234567890142');
         $this->assertXPathNotExists('(/ns:Invoice/cac:AccountingSupplierParty/cac:Party/cbc:EndpointID)[2]');
     }
 
@@ -3166,60 +3166,60 @@ final class Peppol30CiusAtInvoiceBuilderTest extends TestCase
         $this->assertXPathNotExists('/ns:Invoice/cac:AccountingCustomerParty/cac:Party/cbc:EndpointID');
         $this->assertXPathNotExists('(/ns:Invoice/cac:AccountingCustomerParty/cac:Party/cbc:EndpointID)[2]');
 
-        static::$document->setDocumentBuyerCommunication('EM', '');
+        static::$document->setDocumentBuyerCommunication('0088', '');
 
         $this->disableRenderXmlContent();
 
         $this->assertXPathNotExists('/ns:Invoice/cac:AccountingCustomerParty/cac:Party/cbc:EndpointID');
         $this->assertXPathNotExists('(/ns:Invoice/cac:AccountingCustomerParty/cac:Party/cbc:EndpointID)[2]');
 
-        static::$document->setDocumentBuyerCommunication('', 'user@somewhere.all');
+        static::$document->setDocumentBuyerCommunication('', '1234567890135');
 
         $this->disableRenderXmlContent();
 
         $this->assertXPathNotExists('/ns:Invoice/cac:AccountingCustomerParty/cac:Party/cbc:EndpointID');
         $this->assertXPathNotExists('(/ns:Invoice/cac:AccountingCustomerParty/cac:Party/cbc:EndpointID)[2]');
 
-        static::$document->setDocumentBuyerCommunication('EM', 'user@somewhere.all');
+        static::$document->setDocumentBuyerCommunication('0088', '1234567890135');
 
         $this->disableRenderXmlContent();
 
-        $this->assertXPathValue('/ns:Invoice/cac:AccountingCustomerParty/cac:Party/cbc:EndpointID[@schemeID="EM"]', 'user@somewhere.all');
+        $this->assertXPathValue('/ns:Invoice/cac:AccountingCustomerParty/cac:Party/cbc:EndpointID[@schemeID="0088"]', '1234567890135');
         $this->assertXPathNotExists('(/ns:Invoice/cac:AccountingCustomerParty/cac:Party/cbc:EndpointID)[2]');
 
         static::$document->addDocumentBuyerCommunication();
 
         $this->disableRenderXmlContent();
 
-        $this->assertXPathValue('/ns:Invoice/cac:AccountingCustomerParty/cac:Party/cbc:EndpointID[@schemeID="EM"]', 'user@somewhere.all');
+        $this->assertXPathValue('/ns:Invoice/cac:AccountingCustomerParty/cac:Party/cbc:EndpointID[@schemeID="0088"]', '1234567890135');
         $this->assertXPathNotExists('(/ns:Invoice/cac:AccountingCustomerParty/cac:Party/cbc:EndpointID)[2]');
 
         static::$document->addDocumentBuyerCommunication('', '');
 
         $this->disableRenderXmlContent();
 
-        $this->assertXPathValue('/ns:Invoice/cac:AccountingCustomerParty/cac:Party/cbc:EndpointID[@schemeID="EM"]', 'user@somewhere.all');
+        $this->assertXPathValue('/ns:Invoice/cac:AccountingCustomerParty/cac:Party/cbc:EndpointID[@schemeID="0088"]', '1234567890135');
         $this->assertXPathNotExists('(/ns:Invoice/cac:AccountingCustomerParty/cac:Party/cbc:EndpointID)[2]');
 
-        static::$document->addDocumentBuyerCommunication('EM', '');
+        static::$document->addDocumentBuyerCommunication('0088', '');
 
         $this->disableRenderXmlContent();
 
-        $this->assertXPathValue('/ns:Invoice/cac:AccountingCustomerParty/cac:Party/cbc:EndpointID[@schemeID="EM"]', 'user@somewhere.all');
+        $this->assertXPathValue('/ns:Invoice/cac:AccountingCustomerParty/cac:Party/cbc:EndpointID[@schemeID="0088"]', '1234567890135');
         $this->assertXPathNotExists('(/ns:Invoice/cac:AccountingCustomerParty/cac:Party/cbc:EndpointID)[2]');
 
-        static::$document->addDocumentBuyerCommunication('', 'user2@somewhere.all');
+        static::$document->addDocumentBuyerCommunication('', '1234567890159');
 
         $this->disableRenderXmlContent();
 
-        $this->assertXPathValue('/ns:Invoice/cac:AccountingCustomerParty/cac:Party/cbc:EndpointID[@schemeID="EM"]', 'user@somewhere.all');
+        $this->assertXPathValue('/ns:Invoice/cac:AccountingCustomerParty/cac:Party/cbc:EndpointID[@schemeID="0088"]', '1234567890135');
         $this->assertXPathNotExists('(/ns:Invoice/cac:AccountingCustomerParty/cac:Party/cbc:EndpointID)[2]');
 
-        static::$document->addDocumentBuyerCommunication('EM', 'user2@somewhere.all');
+        static::$document->addDocumentBuyerCommunication('0088', '1234567890159');
 
         $this->disableRenderXmlContent();
 
-        $this->assertXPathValue('/ns:Invoice/cac:AccountingCustomerParty/cac:Party/cbc:EndpointID[@schemeID="EM"]', 'user2@somewhere.all');
+        $this->assertXPathValue('/ns:Invoice/cac:AccountingCustomerParty/cac:Party/cbc:EndpointID[@schemeID="0088"]', '1234567890159');
         $this->assertXPathNotExists('(/ns:Invoice/cac:AccountingCustomerParty/cac:Party/cbc:EndpointID)[2]');
     }
 
@@ -10380,7 +10380,7 @@ final class Peppol30CiusAtInvoiceBuilderTest extends TestCase
                     ->addLegalOrganisation(new InvoiceSuiteOrganisationDTO('3874837489237', '8884', 'Lieferant AG'))
                     ->addContact(new InvoiceSuiteContactDTO('Horst Meier', 'Buchhaltung', '0815-4711', '0815-4712', 'horst.meier@lieferant.de'))
                     ->addContact(new InvoiceSuiteContactDTO('Erika Mustermann', 'Vertrieb', '0815-4721', '0815-4722', 'erika.mustermann@lieferant.de'))
-                    ->addCommunication(new InvoiceSuiteCommunicationDTO('info@lieferant.de', 'EM'))
+                    ->addCommunication(new InvoiceSuiteCommunicationDTO('1234567890128', '0088'))
             )
             ->setBuyerParty(
                 (new InvoiceSuitePartyDTO())
@@ -10398,7 +10398,7 @@ final class Peppol30CiusAtInvoiceBuilderTest extends TestCase
                     ->addAddress(new InvoiceSuiteAddressDTO('Line 1', 'Line 2', 'Line 3', '06108', 'City', 'DE', 'Bavaria'))
                     ->addLegalOrganisation(new InvoiceSuiteOrganisationDTO('3874837489237', '8884', 'Kunde AG'))
                     ->addContact(new InvoiceSuiteContactDTO('Horst Meier', 'Buchhaltung', '0815-4711', '0815-4712', 'horst.meier@kunde.de'))
-                    ->addCommunication(new InvoiceSuiteCommunicationDTO('info@kunde.de', 'EM'))
+                    ->addCommunication(new InvoiceSuiteCommunicationDTO('1234567890135', '0088'))
             )
             ->setSellerTaxRepresentativeParty(
                 (new InvoiceSuitePartyDTO())
@@ -10596,7 +10596,7 @@ final class Peppol30CiusAtInvoiceBuilderTest extends TestCase
                     ->addAddress(new InvoiceSuiteAddressDTO('Line 1', 'Line 2', 'Line 3', '06108', 'City', 'DE', 'Bavaria'))
                     ->addLegalOrganisation(new InvoiceSuiteOrganisationDTO('3874837489237', '8884', 'Payee AG'))
                     ->addContact(new InvoiceSuiteContactDTO('Horst Meier', 'Buchhaltung', '0815-4711', '0815-4712', 'horst.meier@payee.de'))
-                    ->addCommunication(new InvoiceSuiteCommunicationDTO('info@payee.de', 'EM'))
+                    ->addCommunication(new InvoiceSuiteCommunicationDTO('1234567890166', '0088'))
             )
             ->setPayerParty(
                 (new InvoiceSuitePartyDTO())
@@ -11047,7 +11047,7 @@ final class Peppol30CiusAtInvoiceBuilderTest extends TestCase
         $this->assertXPathNotExists('(/ns:Invoice/cac:AccountingSupplierParty/cac:Party/cac:Contact/cbc:Telefax)[2]');
         $this->assertXPathNotExists('(/ns:Invoice/cac:AccountingSupplierParty/cac:Party/cac:Contact/cbc:ElectronicMail)[2]');
 
-        $this->assertXPathValue('/ns:Invoice/cac:AccountingSupplierParty/cac:Party/cbc:EndpointID[@schemeID="EM"]', 'info@lieferant.de');
+        $this->assertXPathValue('/ns:Invoice/cac:AccountingSupplierParty/cac:Party/cbc:EndpointID[@schemeID="0088"]', '1234567890128');
         $this->assertXPathNotExists('(/ns:Invoice/cac:AccountingSupplierParty/cac:Party/cbc:EndpointID)[2]');
 
         // Buyer Party
@@ -11091,7 +11091,7 @@ final class Peppol30CiusAtInvoiceBuilderTest extends TestCase
         $this->assertXPathNotExists('(/ns:Invoice/cac:AccountingCustomerParty/cac:Party/cac:Contact/cbc:Telefax)[2]');
         $this->assertXPathNotExists('(/ns:Invoice/cac:AccountingCustomerParty/cac:Party/cac:Contact/cbc:ElectronicMail)[2]');
 
-        $this->assertXPathValue('/ns:Invoice/cac:AccountingCustomerParty/cac:Party/cbc:EndpointID[@schemeID="EM"]', 'info@kunde.de');
+        $this->assertXPathValue('/ns:Invoice/cac:AccountingCustomerParty/cac:Party/cbc:EndpointID[@schemeID="0088"]', '1234567890135');
         $this->assertXPathNotExists('(/ns:Invoice/cac:AccountingCustomerParty/cac:Party/cbc:EndpointID)[2]');
 
         // seller's tax representative party

@@ -2208,60 +2208,60 @@ final class XRechnungUBLCreditNoteProviderBuilderTest extends TestCase
         $this->assertXPathNotExists('/ns:CreditNote/cac:AccountingSupplierParty/cac:Party/cbc:EndpointID');
         $this->assertXPathNotExists('(/ns:CreditNote/cac:AccountingSupplierParty/cac:Party/cbc:EndpointID)[2]');
 
-        static::$document->setDocumentSellerCommunication('EM', '');
+        static::$document->setDocumentSellerCommunication('0088', '');
 
         $this->disableRenderXmlContent();
 
         $this->assertXPathNotExists('/ns:CreditNote/cac:AccountingSupplierParty/cac:Party/cbc:EndpointID');
         $this->assertXPathNotExists('(/ns:CreditNote/cac:AccountingSupplierParty/cac:Party/cbc:EndpointID)[2]');
 
-        static::$document->setDocumentSellerCommunication('', 'user@somewhere.all');
+        static::$document->setDocumentSellerCommunication('', '1234567890128');
 
         $this->disableRenderXmlContent();
 
         $this->assertXPathNotExists('/ns:CreditNote/cac:AccountingSupplierParty/cac:Party/cbc:EndpointID');
         $this->assertXPathNotExists('(/ns:CreditNote/cac:AccountingSupplierParty/cac:Party/cbc:EndpointID)[2]');
 
-        static::$document->setDocumentSellerCommunication('EM', 'user@somewhere.all');
+        static::$document->setDocumentSellerCommunication('0088', '1234567890128');
 
         $this->disableRenderXmlContent();
 
-        $this->assertXPathValue('/ns:CreditNote/cac:AccountingSupplierParty/cac:Party/cbc:EndpointID[@schemeID="EM"]', 'user@somewhere.all');
+        $this->assertXPathValue('/ns:CreditNote/cac:AccountingSupplierParty/cac:Party/cbc:EndpointID[@schemeID="0088"]', '1234567890128');
         $this->assertXPathNotExists('(/ns:CreditNote/cac:AccountingSupplierParty/cac:Party/cbc:EndpointID)[2]');
 
         static::$document->addDocumentSellerCommunication();
 
         $this->disableRenderXmlContent();
 
-        $this->assertXPathValue('/ns:CreditNote/cac:AccountingSupplierParty/cac:Party/cbc:EndpointID[@schemeID="EM"]', 'user@somewhere.all');
+        $this->assertXPathValue('/ns:CreditNote/cac:AccountingSupplierParty/cac:Party/cbc:EndpointID[@schemeID="0088"]', '1234567890128');
         $this->assertXPathNotExists('(/ns:CreditNote/cac:AccountingSupplierParty/cac:Party/cbc:EndpointID)[2]');
 
         static::$document->addDocumentSellerCommunication('', '');
 
         $this->disableRenderXmlContent();
 
-        $this->assertXPathValue('/ns:CreditNote/cac:AccountingSupplierParty/cac:Party/cbc:EndpointID[@schemeID="EM"]', 'user@somewhere.all');
+        $this->assertXPathValue('/ns:CreditNote/cac:AccountingSupplierParty/cac:Party/cbc:EndpointID[@schemeID="0088"]', '1234567890128');
         $this->assertXPathNotExists('(/ns:CreditNote/cac:AccountingSupplierParty/cac:Party/cbc:EndpointID)[2]');
 
-        static::$document->addDocumentSellerCommunication('EM', '');
+        static::$document->addDocumentSellerCommunication('0088', '');
 
         $this->disableRenderXmlContent();
 
-        $this->assertXPathValue('/ns:CreditNote/cac:AccountingSupplierParty/cac:Party/cbc:EndpointID[@schemeID="EM"]', 'user@somewhere.all');
+        $this->assertXPathValue('/ns:CreditNote/cac:AccountingSupplierParty/cac:Party/cbc:EndpointID[@schemeID="0088"]', '1234567890128');
         $this->assertXPathNotExists('(/ns:CreditNote/cac:AccountingSupplierParty/cac:Party/cbc:EndpointID)[2]');
 
-        static::$document->addDocumentSellerCommunication('', 'user2@somewhere.all');
+        static::$document->addDocumentSellerCommunication('', '1234567890142');
 
         $this->disableRenderXmlContent();
 
-        $this->assertXPathValue('/ns:CreditNote/cac:AccountingSupplierParty/cac:Party/cbc:EndpointID[@schemeID="EM"]', 'user@somewhere.all');
+        $this->assertXPathValue('/ns:CreditNote/cac:AccountingSupplierParty/cac:Party/cbc:EndpointID[@schemeID="0088"]', '1234567890128');
         $this->assertXPathNotExists('(/ns:CreditNote/cac:AccountingSupplierParty/cac:Party/cbc:EndpointID)[2]');
 
-        static::$document->addDocumentSellerCommunication('EM', 'user2@somewhere.all');
+        static::$document->addDocumentSellerCommunication('0088', '1234567890142');
 
         $this->disableRenderXmlContent();
 
-        $this->assertXPathValue('/ns:CreditNote/cac:AccountingSupplierParty/cac:Party/cbc:EndpointID[@schemeID="EM"]', 'user2@somewhere.all');
+        $this->assertXPathValue('/ns:CreditNote/cac:AccountingSupplierParty/cac:Party/cbc:EndpointID[@schemeID="0088"]', '1234567890142');
         $this->assertXPathNotExists('(/ns:CreditNote/cac:AccountingSupplierParty/cac:Party/cbc:EndpointID)[2]');
     }
 
@@ -3115,60 +3115,60 @@ final class XRechnungUBLCreditNoteProviderBuilderTest extends TestCase
         $this->assertXPathNotExists('/ns:CreditNote/cac:AccountingCustomerParty/cac:Party/cbc:EndpointID');
         $this->assertXPathNotExists('(/ns:CreditNote/cac:AccountingCustomerParty/cac:Party/cbc:EndpointID)[2]');
 
-        static::$document->setDocumentBuyerCommunication('EM', '');
+        static::$document->setDocumentBuyerCommunication('0088', '');
 
         $this->disableRenderXmlContent();
 
         $this->assertXPathNotExists('/ns:CreditNote/cac:AccountingCustomerParty/cac:Party/cbc:EndpointID');
         $this->assertXPathNotExists('(/ns:CreditNote/cac:AccountingCustomerParty/cac:Party/cbc:EndpointID)[2]');
 
-        static::$document->setDocumentBuyerCommunication('', 'user@somewhere.all');
+        static::$document->setDocumentBuyerCommunication('', '1234567890135');
 
         $this->disableRenderXmlContent();
 
         $this->assertXPathNotExists('/ns:CreditNote/cac:AccountingCustomerParty/cac:Party/cbc:EndpointID');
         $this->assertXPathNotExists('(/ns:CreditNote/cac:AccountingCustomerParty/cac:Party/cbc:EndpointID)[2]');
 
-        static::$document->setDocumentBuyerCommunication('EM', 'user@somewhere.all');
+        static::$document->setDocumentBuyerCommunication('0088', '1234567890135');
 
         $this->disableRenderXmlContent();
 
-        $this->assertXPathValue('/ns:CreditNote/cac:AccountingCustomerParty/cac:Party/cbc:EndpointID[@schemeID="EM"]', 'user@somewhere.all');
+        $this->assertXPathValue('/ns:CreditNote/cac:AccountingCustomerParty/cac:Party/cbc:EndpointID[@schemeID="0088"]', '1234567890135');
         $this->assertXPathNotExists('(/ns:CreditNote/cac:AccountingCustomerParty/cac:Party/cbc:EndpointID)[2]');
 
         static::$document->addDocumentBuyerCommunication();
 
         $this->disableRenderXmlContent();
 
-        $this->assertXPathValue('/ns:CreditNote/cac:AccountingCustomerParty/cac:Party/cbc:EndpointID[@schemeID="EM"]', 'user@somewhere.all');
+        $this->assertXPathValue('/ns:CreditNote/cac:AccountingCustomerParty/cac:Party/cbc:EndpointID[@schemeID="0088"]', '1234567890135');
         $this->assertXPathNotExists('(/ns:CreditNote/cac:AccountingCustomerParty/cac:Party/cbc:EndpointID)[2]');
 
         static::$document->addDocumentBuyerCommunication('', '');
 
         $this->disableRenderXmlContent();
 
-        $this->assertXPathValue('/ns:CreditNote/cac:AccountingCustomerParty/cac:Party/cbc:EndpointID[@schemeID="EM"]', 'user@somewhere.all');
+        $this->assertXPathValue('/ns:CreditNote/cac:AccountingCustomerParty/cac:Party/cbc:EndpointID[@schemeID="0088"]', '1234567890135');
         $this->assertXPathNotExists('(/ns:CreditNote/cac:AccountingCustomerParty/cac:Party/cbc:EndpointID)[2]');
 
-        static::$document->addDocumentBuyerCommunication('EM', '');
+        static::$document->addDocumentBuyerCommunication('0088', '');
 
         $this->disableRenderXmlContent();
 
-        $this->assertXPathValue('/ns:CreditNote/cac:AccountingCustomerParty/cac:Party/cbc:EndpointID[@schemeID="EM"]', 'user@somewhere.all');
+        $this->assertXPathValue('/ns:CreditNote/cac:AccountingCustomerParty/cac:Party/cbc:EndpointID[@schemeID="0088"]', '1234567890135');
         $this->assertXPathNotExists('(/ns:CreditNote/cac:AccountingCustomerParty/cac:Party/cbc:EndpointID)[2]');
 
-        static::$document->addDocumentBuyerCommunication('', 'user2@somewhere.all');
+        static::$document->addDocumentBuyerCommunication('', '1234567890159');
 
         $this->disableRenderXmlContent();
 
-        $this->assertXPathValue('/ns:CreditNote/cac:AccountingCustomerParty/cac:Party/cbc:EndpointID[@schemeID="EM"]', 'user@somewhere.all');
+        $this->assertXPathValue('/ns:CreditNote/cac:AccountingCustomerParty/cac:Party/cbc:EndpointID[@schemeID="0088"]', '1234567890135');
         $this->assertXPathNotExists('(/ns:CreditNote/cac:AccountingCustomerParty/cac:Party/cbc:EndpointID)[2]');
 
-        static::$document->addDocumentBuyerCommunication('EM', 'user2@somewhere.all');
+        static::$document->addDocumentBuyerCommunication('0088', '1234567890159');
 
         $this->disableRenderXmlContent();
 
-        $this->assertXPathValue('/ns:CreditNote/cac:AccountingCustomerParty/cac:Party/cbc:EndpointID[@schemeID="EM"]', 'user2@somewhere.all');
+        $this->assertXPathValue('/ns:CreditNote/cac:AccountingCustomerParty/cac:Party/cbc:EndpointID[@schemeID="0088"]', '1234567890159');
         $this->assertXPathNotExists('(/ns:CreditNote/cac:AccountingCustomerParty/cac:Party/cbc:EndpointID)[2]');
     }
 
