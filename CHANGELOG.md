@@ -1,3 +1,15 @@
+## v0.2.5
+
+``Previous version v0.2.4``
+
+| Type | Hash    | Date    | Author  | Subject  | Issue(s)
+| :--- | :------ | :------ | :------ | :------- | :-----------: 
+| :new:  | [2f49459d](https://github.com/horstoeko/invoicesuite/commit/2f49459d) | 2026-12-29 13:15:12 CET | HorstOeko | [ENH] Extend and centralize KoSIT validator configuration () | [#80](https://github.com/horstoeko/invoicesuite/issues/80)
+| :new:  | [2aa80b0c](https://github.com/horstoeko/invoicesuite/commit/2aa80b0c) | 2026-12-28 16:25:40 CET | HorstOeko | [ENH] Extend conditional fluent calls with reusable condition helpers | 
+| :new:  | [0a16947f](https://github.com/horstoeko/invoicesuite/commit/0a16947f) | 2026-12-28 14:04:07 CET | HorstOeko | [ENH] Introduce conditional fluent calls across all document models | 
+
+:exclamation: _There are 2 internal commit(s)_
+
 ## v0.2.4
 
 ``Previous version v0.2.3``
