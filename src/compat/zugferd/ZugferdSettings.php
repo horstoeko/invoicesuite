@@ -642,4 +642,48 @@ class ZugferdSettings
     {
         InvoiceSuiteSettings::setDefaultKositValidatorScenarioDownloadUrls();
     }
+
+    /**
+     * Get the Docuflair validator base URL
+     *
+     * @return string
+     */
+    public static function getDocuflairValidatorBaseUrl(): string
+    {
+        return InvoiceSuiteSettings::getDocuflairValidatorBaseUrl();
+    }
+
+    /**
+     * Set the Docuflair validator base URL
+     *
+     * @param  string $docuflairValidatorBaseUrl
+     * @return void
+     */
+    public static function setDocuflairValidatorBaseUrl(
+        string $docuflairValidatorBaseUrl
+    ): void {
+        InvoiceSuiteSettings::setDocuflairValidatorBaseUrl($docuflairValidatorBaseUrl);
+    }
+
+    /**
+     * Get the Docuflair validator API key
+     *
+     * @return string
+     */
+    public static function getDocuflairValidatorApiKey(): string
+    {
+        return InvoiceSuiteSettings::getDocuflairValidatorApiKey();
+    }
+
+    /**
+     * Set the Docuflair validator API key. An empty string clears the configured key.
+     *
+     * @param  string $docuflairValidatorApiKey
+     * @return void
+     */
+    public static function setDocuflairValidatorApiKey(
+        string $docuflairValidatorApiKey
+    ): void {
+        InvoiceSuiteSettings::setDocuflairValidatorApiKey($docuflairValidatorApiKey);
+    }
 }

@@ -17,8 +17,8 @@ final class InvoiceSuiteKositDocumentValidatorTest extends TestCase
 {
     use HandlesValidatorServerTests;
 
-    #[DataProvider('scenarioDownloadUrlProvider')]
-    public function testResolveValidatorScenarioDownloadUrl(
+    #[DataProvider('validatorSettingsProvider')]
+    public function testValidatorSettings(
         string $filename,
         string $expectedProvider,
         string $expectedDownloadUrl
@@ -64,7 +64,7 @@ final class InvoiceSuiteKositDocumentValidatorTest extends TestCase
         InvoiceSuiteSettings::setKositValidatorScenarioDownloadUrls($scenarioDownloadUrls);
     }
 
-    public static function scenarioDownloadUrlProvider(): array
+    public static function validatorSettingsProvider(): array
     {
         $xrechnungDownloadUrl = 'https://github.com/itplr-kosit/validator-configuration-xrechnung/releases/download/v2026-01-31/xrechnung-3.0.2-validator-configuration-2026-01-31.zip';
         $peppolDownloadUrl = 'https://github.com/itplr-kosit/validator-configuration-bis/releases/download/release-3.0.21/validation-configuration-bis-3.0.21.zip';
