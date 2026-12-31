@@ -1,3 +1,13 @@
+## v0.2.6
+
+``Previous version v0.2.5``
+
+| Type | Hash    | Date    | Author  | Subject  | Issue(s)
+| :--- | :------ | :------ | :------ | :------- | :-----------: 
+| :new:  | [059b2f27](https://github.com/horstoeko/invoicesuite/commit/059b2f27) | 2026-12-31 16:06:07 CET | HorstOeko | [ENH] Centralize DocuFlair validator configuration () | [#81](https://github.com/horstoeko/invoicesuite/issues/81)
+
+:exclamation: _There are 2 internal commit(s)_
+
 ## v0.2.5
 
 ``Previous version v0.2.4``
