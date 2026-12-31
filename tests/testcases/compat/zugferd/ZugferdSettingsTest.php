@@ -204,7 +204,7 @@ final class ZugferdSettingsTest extends TestCase
         $this->assertCount(2, ZugferdSettings::getSpecialDecimalPlacesMaps());
     }
 
-    public function testKositValidatorDownloadUrls(): void
+    public function testKositValidatorSettings(): void
     {
         $validatorDownloadUrl = InvoiceSuiteSettings::getKositValidatorDownloadUrl();
         $defaultScenarioDownloadUrl = InvoiceSuiteSettings::getKositValidatorDefaultScenarioDownloadUrl();
@@ -271,6 +271,38 @@ final class ZugferdSettingsTest extends TestCase
         InvoiceSuiteSettings::setKositValidatorDownloadUrl($validatorDownloadUrl);
         InvoiceSuiteSettings::setKositValidatorDefaultScenarioDownloadUrl($defaultScenarioDownloadUrl);
         InvoiceSuiteSettings::setKositValidatorScenarioDownloadUrls($scenarioDownloadUrls);
+    }
+
+    public function testDocuflairValidatorSettings(): void
+    {
+        $baseUrl = InvoiceSuiteSettings::getDocuflairValidatorBaseUrl();
+        $apiKey = InvoiceSuiteSettings::getDocuflairValidatorApiKey();
+
+        $this->assertSame('https://invoice.docuflair.com', ZugferdSettings::getDocuflairValidatorBaseUrl());
+        $this->assertSame('', ZugferdSettings::getDocuflairValidatorApiKey());
+
+        ZugferdSettings::setDocuflairValidatorBaseUrl('https://example.com/docuflair/');
+        ZugferdSettings::setDocuflairValidatorApiKey('test-key');
+
+        $this->assertSame('https://example.com/docuflair', InvoiceSuiteSettings::getDocuflairValidatorBaseUrl());
+        $this->assertSame('test-key', InvoiceSuiteSettings::getDocuflairValidatorApiKey());
+
+        InvoiceSuiteSettings::setDocuflairValidatorBaseUrl('invalid');
+
+        $this->assertSame('https://example.com/docuflair', ZugferdSettings::getDocuflairValidatorBaseUrl());
+
+        InvoiceSuiteSettings::setDocuflairValidatorBaseUrl('https://example.com/other');
+        InvoiceSuiteSettings::setDocuflairValidatorApiKey('other-test-key');
+
+        $this->assertSame('https://example.com/other', ZugferdSettings::getDocuflairValidatorBaseUrl());
+        $this->assertSame('other-test-key', ZugferdSettings::getDocuflairValidatorApiKey());
+
+        ZugferdSettings::setDocuflairValidatorApiKey('');
+
+        $this->assertSame('', InvoiceSuiteSettings::getDocuflairValidatorApiKey());
+
+        InvoiceSuiteSettings::setDocuflairValidatorBaseUrl($baseUrl);
+        InvoiceSuiteSettings::setDocuflairValidatorApiKey($apiKey);
     }
 
     public function testSerializerCacheDirectory(): void

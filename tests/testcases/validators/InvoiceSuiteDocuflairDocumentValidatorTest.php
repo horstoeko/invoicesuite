@@ -4,11 +4,13 @@ declare(strict_types=1);
 
 namespace horstoeko\invoicesuite\tests\testcases\validators;
 
+use horstoeko\invoicesuite\InvoiceSuiteSettings;
 use horstoeko\invoicesuite\tests\TestCase;
 use horstoeko\invoicesuite\tests\traits\HandlesValidatorServerTests;
 use horstoeko\invoicesuite\utils\InvoiceSuiteFileUtils;
 use horstoeko\invoicesuite\utils\InvoiceSuitePathUtils;
 use horstoeko\invoicesuite\validators\InvoiceSuiteDocuflairDocumentValidator;
+use horstoeko\zugferd\ZugferdDocuflairValidator;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\RequiresPhpExtension;
 use Symfony\Component\Process\PhpProcess;
@@ -16,6 +18,60 @@ use Symfony\Component\Process\PhpProcess;
 final class InvoiceSuiteDocuflairDocumentValidatorTest extends TestCase
 {
     use HandlesValidatorServerTests;
+
+    public function testValidatorSettings(): void
+    {
+        $baseUrl = InvoiceSuiteSettings::getDocuflairValidatorBaseUrl();
+        $apiKey = InvoiceSuiteSettings::getDocuflairValidatorApiKey();
+
+        $validator = InvoiceSuiteDocuflairDocumentValidator::createFromFile($this->getValidatorSampleFile());
+
+        $this->assertSame('https://invoice.docuflair.com', $this->getPrivatePropertyFromObject($validator, 'baseUrl')->getValue($validator));
+        $this->assertSame('', $this->getPrivatePropertyFromObject($validator, 'apiKey')->getValue($validator));
+
+        InvoiceSuiteSettings::setDocuflairValidatorBaseUrl('https://example.com/docuflair/');
+        InvoiceSuiteSettings::setDocuflairValidatorApiKey('test-key');
+
+        $configuredValidator = InvoiceSuiteDocuflairDocumentValidator::createFromFile($this->getValidatorSampleFile());
+        $legacyValidator = ZugferdDocuflairValidator::fromString(InvoiceSuiteFileUtils::getContentFromFile($this->getValidatorSampleFile()));
+        $legacyDocuflairValidator = $this->getPrivatePropertyFromObject($legacyValidator, 'docuflairValidator')->getValue($legacyValidator);
+
+        $this->assertInstanceOf(InvoiceSuiteDocuflairDocumentValidator::class, $legacyDocuflairValidator);
+        $this->assertSame('https://example.com/docuflair', $this->getPrivatePropertyFromObject($configuredValidator, 'baseUrl')->getValue($configuredValidator));
+        $this->assertSame('test-key', $this->getPrivatePropertyFromObject($configuredValidator, 'apiKey')->getValue($configuredValidator));
+        $this->assertSame('https://example.com/docuflair', $this->getPrivatePropertyFromObject($legacyDocuflairValidator, 'baseUrl')->getValue($legacyDocuflairValidator));
+        $this->assertSame('test-key', $this->getPrivatePropertyFromObject($legacyDocuflairValidator, 'apiKey')->getValue($legacyDocuflairValidator));
+        $this->assertSame($baseUrl, $this->getPrivatePropertyFromObject($validator, 'baseUrl')->getValue($validator));
+        $this->assertSame($apiKey, $this->getPrivatePropertyFromObject($validator, 'apiKey')->getValue($validator));
+
+        $configuredValidator->setBaseUrl('https://example.com/override/');
+        $configuredValidator->setApiKey('override-test-key');
+        $legacyValidator->setBaseUrl('https://example.com/legacy/');
+        $legacyValidator->setApiKey('legacy-test-key');
+
+        $this->assertSame('https://example.com/override', $this->getPrivatePropertyFromObject($configuredValidator, 'baseUrl')->getValue($configuredValidator));
+        $this->assertSame('override-test-key', $this->getPrivatePropertyFromObject($configuredValidator, 'apiKey')->getValue($configuredValidator));
+        $this->assertSame('https://example.com/legacy', $this->getPrivatePropertyFromObject($legacyDocuflairValidator, 'baseUrl')->getValue($legacyDocuflairValidator));
+        $this->assertSame('legacy-test-key', $this->getPrivatePropertyFromObject($legacyDocuflairValidator, 'apiKey')->getValue($legacyDocuflairValidator));
+        $this->assertSame('https://example.com/docuflair', InvoiceSuiteSettings::getDocuflairValidatorBaseUrl());
+        $this->assertSame('test-key', InvoiceSuiteSettings::getDocuflairValidatorApiKey());
+
+        $configuredValidator->setBaseUrl('invalid');
+        $configuredValidator->setApiKey('');
+
+        $this->assertSame('https://example.com/override', $this->getPrivatePropertyFromObject($configuredValidator, 'baseUrl')->getValue($configuredValidator));
+        $this->assertSame('override-test-key', $this->getPrivatePropertyFromObject($configuredValidator, 'apiKey')->getValue($configuredValidator));
+
+        InvoiceSuiteSettings::setDocuflairValidatorApiKey('');
+
+        $newValidator = InvoiceSuiteDocuflairDocumentValidator::createFromFile($this->getValidatorSampleFile());
+
+        $this->assertSame('', $this->getPrivatePropertyFromObject($newValidator, 'apiKey')->getValue($newValidator));
+        $this->assertSame('override-test-key', $this->getPrivatePropertyFromObject($configuredValidator, 'apiKey')->getValue($configuredValidator));
+
+        InvoiceSuiteSettings::setDocuflairValidatorBaseUrl($baseUrl);
+        InvoiceSuiteSettings::setDocuflairValidatorApiKey($apiKey);
+    }
 
     #[RequiresPhpExtension('curl')]
     public function testValidateRequiresHttps(): void

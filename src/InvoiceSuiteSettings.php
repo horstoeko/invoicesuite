@@ -129,6 +129,20 @@ class InvoiceSuiteSettings
     protected static $kositValidatorScenarioDownloadUrls = self::KOSIT_VALIDATOR_DEFAULT_SCENARIO_DOWNLOAD_URLS;
 
     /**
+     * Docuflair validator base URL
+     *
+     * @var string
+     */
+    protected static $docuflairValidatorBaseUrl = 'https://invoice.docuflair.com';
+
+    /**
+     * Docuflair validator API key
+     *
+     * @var string
+     */
+    protected static $docuflairValidatorApiKey = '';
+
+    /**
      * Get the number of decimals to use for amount values
      *
      * @return int
@@ -684,5 +698,51 @@ class InvoiceSuiteSettings
     public static function setDefaultKositValidatorScenarioDownloadUrls(): void
     {
         static::setKositValidatorScenarioDownloadUrls(self::KOSIT_VALIDATOR_DEFAULT_SCENARIO_DOWNLOAD_URLS);
+    }
+
+    /**
+     * Get the Docuflair validator base URL
+     *
+     * @return string
+     */
+    public static function getDocuflairValidatorBaseUrl(): string
+    {
+        return static::$docuflairValidatorBaseUrl;
+    }
+
+    /**
+     * Set the Docuflair validator base URL
+     *
+     * @param  string $docuflairValidatorBaseUrl
+     * @return void
+     */
+    public static function setDocuflairValidatorBaseUrl(
+        string $docuflairValidatorBaseUrl
+    ): void {
+        if (false !== filter_var($docuflairValidatorBaseUrl, FILTER_VALIDATE_URL)) {
+            static::$docuflairValidatorBaseUrl = InvoiceSuiteStringUtils::trimEnd($docuflairValidatorBaseUrl, '/');
+        }
+    }
+
+    /**
+     * Get the Docuflair validator API key
+     *
+     * @return string
+     */
+    public static function getDocuflairValidatorApiKey(): string
+    {
+        return static::$docuflairValidatorApiKey;
+    }
+
+    /**
+     * Set the Docuflair validator API key. An empty string clears the configured key.
+     *
+     * @param  string $docuflairValidatorApiKey
+     * @return void
+     */
+    public static function setDocuflairValidatorApiKey(
+        string $docuflairValidatorApiKey
+    ): void {
+        static::$docuflairValidatorApiKey = $docuflairValidatorApiKey;
     }
 }

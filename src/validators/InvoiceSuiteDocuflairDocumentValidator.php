@@ -13,6 +13,7 @@ namespace horstoeko\invoicesuite\validators;
 
 use CURLStringFile;
 use horstoeko\invoicesuite\exceptions\InvoiceSuiteInvalidArgumentException;
+use horstoeko\invoicesuite\InvoiceSuiteSettings;
 use horstoeko\invoicesuite\utils\InvoiceSuiteArrayUtils;
 use horstoeko\invoicesuite\utils\InvoiceSuiteContentType;
 use horstoeko\invoicesuite\utils\InvoiceSuiteContentTypeResolver;
@@ -36,14 +37,14 @@ class InvoiceSuiteDocuflairDocumentValidator extends InvoiceSuiteAbstractDocumen
      *
      * @var string
      */
-    private string $baseUrl = 'https://invoice.docuflair.com';
+    private string $baseUrl;
 
     /**
      * Set the required API key
      *
      * @var string
      */
-    private string $apiKey = '';
+    private string $apiKey;
 
     /**
      * Set the base URL
@@ -93,6 +94,19 @@ class InvoiceSuiteDocuflairDocumentValidator extends InvoiceSuiteAbstractDocumen
         $this->performValidation();
 
         return $this;
+    }
+
+    /**
+     * Some initialization after constructing an instance
+     *
+     * @return static
+     */
+    protected function intializeAfterConstruct(): static
+    {
+        $this->baseUrl = InvoiceSuiteSettings::getDocuflairValidatorBaseUrl();
+        $this->apiKey = InvoiceSuiteSettings::getDocuflairValidatorApiKey();
+
+        return parent::intializeAfterConstruct();
     }
 
     /**
